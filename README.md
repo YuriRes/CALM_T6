@@ -58,7 +58,7 @@ O piloto mudou quatro afirmações do [resumo](docs/resumo-grupo-calm.pdf):
 
 ## Como rodar
 
-### 1. Ambiente (uma vez; ≈ 15 min e ≈ 3 GB de download)
+### 1. Ambiente (uma vez; ≈ 15 min, ≈ 3 GB de download e ≈ 5 GB em disco)
 
 O código oficial exige `transformers==4.43.0`, e por isso usamos Python 3.11. Os scripts de
 instalação baixam esse Python só para o projeto, com o [uv](https://docs.astral.sh/uv/).
