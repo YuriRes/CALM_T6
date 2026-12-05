@@ -1,3 +1,4 @@
 [submodule "external/calm"]
 	path = external/calm
 	url = https://github.com/shaochenze/calm.git
+	ignore = untracked
