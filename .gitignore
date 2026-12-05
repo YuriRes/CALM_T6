@@ -1,0 +1,24 @@
+# Ambiente Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Pesos e dados grandes (baixados por scripts/baixar_checkpoints.py e pelo `datasets`)
+checkpoints/
+data/cache/
+
+# Saídas pesadas de experimentos (JSON, MD e PNG pequenos de results/ SÃO versionados)
+results/**/*.pt
+results/**/*.npy
+results/**/*.npz
+results/**/*.safetensors
+results/**/_*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

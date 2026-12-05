@@ -1,0 +1,63 @@
+{
+  "posterior": {
+    "acuracia_token": 0.9998639822006226,
+    "acuracia_bloco": 0.99951171875
+  },
+  "curva_ruido": [
+    {
+      "ruido": 0.0,
+      "acuracia_token": 0.9998709559440613,
+      "acuracia_bloco": 0.9995256662368774
+    },
+    {
+      "ruido": 0.1,
+      "acuracia_token": 0.9998709559440613,
+      "acuracia_bloco": 0.9995256662368774
+    },
+    {
+      "ruido": 0.2,
+      "acuracia_token": 0.999874472618103,
+      "acuracia_bloco": 0.9995396137237549
+    },
+    {
+      "ruido": 0.3,
+      "acuracia_token": 0.9998674988746643,
+      "acuracia_bloco": 0.99951171875
+    },
+    {
+      "ruido": 0.4,
+      "acuracia_token": 0.9998430609703064,
+      "acuracia_bloco": 0.9994280338287354
+    },
+    {
+      "ruido": 0.5,
+      "acuracia_token": 0.9995954036712646,
+      "acuracia_bloco": 0.9984375238418579
+    },
+    {
+      "ruido": 0.7,
+      "acuracia_token": 0.9739083647727966,
+      "acuracia_bloco": 0.9009068012237549
+    },
+    {
+      "ruido": 1.0,
+      "acuracia_token": 0.6175746321678162,
+      "acuracia_bloco": 0.16558314859867096
+    },
+    {
+      "ruido": 1.5,
+      "acuracia_token": 0.13750697672367096,
+      "acuracia_bloco": 0.0011300223413854837
+    }
+  ],
+  "estatisticas": {
+    "n_blocos_de_4_tokens": 71680,
+    "sigma_media": 0.3473394513130188,
+    "sigma_mediana": 0.3489910662174225,
+    "mu_dp_por_dimensao_media": 0.8815408945083618,
+    "norma_mu_media": 10.011164665222168,
+    "lm_head_amarrado_ao_embedding": true,
+    "lm_head_igual_ao_embedding": true,
+    "parametros_unicos": 75832064
+  }
+}

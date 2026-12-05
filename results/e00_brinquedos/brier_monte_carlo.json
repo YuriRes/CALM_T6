@@ -1,0 +1,22 @@
+{
+  "B": {
+    "brier_exato": 0.029150915126217942,
+    "variancia_por_posicao": 0.04476022456086569,
+    "dp_por_posicao": 0.21156612337722144,
+    "posicoes_wikitext": 71645,
+    "meia_largura_ic95_relativa_no_wikitext": 0.053144345543053965,
+    "posicoes_para_ic95_de_1pct": 2023485.112309295
+  },
+  "C": {
+    "spearman_menosCE_vs_brier_perturbados": 0.6586197624418049,
+    "spearman_menosCE_vs_brier_todos": 0.18947827674852685,
+    "ce_cauda_cortada_media": 10.21938528723388,
+    "brier_cauda_cortada_media": 0.02159070651661919,
+    "ce_perturbados_media": 5.708662105478617,
+    "brier_perturbados_media": -0.01269113492860083
+  },
+  "otimo_em_T": {
+    "brier": 1.0058772447748672,
+    "ce": 1.0058772447748672
+  }
+}
