@@ -87,3 +87,20 @@ Ao continuar, registre aqui:
 - o que não funcionou e por quê.
 
 O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
+
+## 06/12/2026: E8, N extremo (Gustavo)
+
+- Início da investigação **"por que o CALM não gera texto coerente"** (E8–E12, combinado com o Yuri para não
+  colidir com E6 e E7). Evidência pública: nem o paper nem o blog mostram gerações; a única amostra do autor
+  (issue #14, CALM-XL, T = 1/2) degrada depois de ~2 frases; o repositório acoliver/why-calm-doesnt-work chegou
+  ao mesmo "200 de 200 blocos únicos" do E1d.
+- Antes, o Gustavo explorou fora do repo regras de amostragem alternativas (o E5 do plano: temperatura por
+  token e ruído da cabeça reduzido). Em teacher forcing, a votação por token atinge a acurácia do oficial com
+  N = 2.000 gastando ~10× menos; na geração livre, o texto continua ilegível. Decisão sobre trazer isso ao repo:
+  pendente.
+- **E8:** novo módulo `src/calm_t6/temperatura.py`, a regra oficial do `temperature_sampling` com as N amostras
+  da cabeça oficial sorteadas em pedaços (com N = 20.000 e 4 continuações, o código oficial montaria ≈ 80 GB de
+  logits) e diagnóstico por passo.
+- O CALM-L em fp32 não cabe numa RTX 3050 de 4 GB (falta de memória mesmo com lote 1). **Decisão:** CALM-L com
+  pesos bf16 só como checagem de escala, registrado no JSON e na ficha.
+- Ficha e hipótese escritas antes de rodar; código commitado antes da execução, conforme as convenções.

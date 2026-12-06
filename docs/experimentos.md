@@ -21,6 +21,7 @@ Os números com vírgula decimal (5,713) são os mesmos dos JSONs (5.713).
 | [E1b](#e1b-autoencoder) | Reconstrução e robustez do autoencoder | concluído |
 | [E1c](#e1c-geração-de-texto) | Geração de texto com T = 1, 1/2 e 1/3 | concluído |
 | [E1d](#e1d-a-temperatura-funciona) | A temperatura funciona no checkpoint real? | concluído |
+| [E8](#e8-n-extremo) | N extremo: com N até 20.000 a temperatura atua e o texto fica coerente? | em andamento |
 
 ---
 
@@ -387,6 +388,57 @@ contexto verdadeiro. Ou seja, o código de geração está certo; o problema é 
   para T = 1. Isso explica o E1c e contradiz a recomendação "use T ≤ 0,5 para texto legível".
 - Aumentar N ajuda, mas devagar. É o ponto de partida do E5, a temperatura aplicada por prefixo de
   tokens.
+
+---
+
+## E8: N extremo
+
+| | |
+|---|---|
+| **Pergunta** | Com N = 5.000 a 20.000 amostras por passo, a temperatura passa a atuar e o texto do CALM fica coerente? |
+| **Responde a** | issues #14 e #18 ("use T ≤ 0,5 para texto legível"); E1c/E1d; abre a investigação "por que o CALM não gera texto coerente" (E8–E12) |
+| **Bishop** | §12.3.2 (temperatura), §14.1.3 (amostragem por rejeição); E0.3 |
+| **Script** | `experiments/e08_n_extremo/gerar.py`, `experiments/e08_n_extremo/figuras.py`; regra em `src/calm_t6/temperatura.py` |
+| **Comando** | `python experiments/e08_n_extremo/gerar.py --modelo m --sementes 0 1` (regras padrão: `1:1 2:200 2:2000 2:5000 2:10000 2:20000 3:20000 4:20000`) e `python experiments/e08_n_extremo/gerar.py --modelo l --dtype-pesos bf16 --sementes 0 --regras 1:1 2:200 2:20000` |
+| **Tempo** | estimado ≈ 2 h 10 min numa RTX 3050 Laptop 4 GB (a medir) |
+| **Saídas** | `results/e08_n_extremo/geracao_m.json` e `.md`, `geracao_l.json` e `.md`, `n_extremo.png` |
+
+**Hipótese** (escrita antes de rodar, 06/12/2026). A aproximação em lote converge para p(bloco)^(1/T)
+quando N → ∞ (Teorema 3 do paper). Se o texto coerente estiver na distribuição do modelo, ele aparece
+com N grande. Esperamos:
+- o fallback (passos em que a temperatura não atua) cair para perto de 0% com N = 20.000;
+- a perplexidade sob o GPT-2 cair com N;
+- **mas o texto continuar sem sentido**: gramatical, sem manter o assunto, com cópia do prompt e
+  rodapés da Wikipédia. Palpite: o problema está no modelo, não na amostragem;
+- T = 1/3 e 1/4 aumentarem repetição e cópia (degeneração típica de temperatura baixa);
+- o CALM-L com N = 20.000 sair melhor que o M, mas também não coerente.
+
+**Desenho**
+- **Prompts:** os do E1c (3 começos de documentos do WikiText-103 teste, um a cada `len // 3`, primeiras 60
+  palavras, + 2 prompts livres), cortados no fim até múltiplo de 4 tokens.
+- **Geração:** `generate()` oficial, 4 continuações por prompt, 64 tokens novos, `set_seed(semente)` antes de
+  cada geração. A temperatura é a regra oficial do `temperature_sampling`, reescrita em
+  `calm_t6.temperatura` para sortear as N amostras da cabeça **oficial** em pedaços de 1.250 (com N = 20.000 e
+  4 continuações, o código oficial montaria ≈ 80 GB de logits) e para registrar o diagnóstico de cada passo.
+- **Regras:** CALM-M com T = 1 e T = 1/2 com N ∈ {200, 2.000, 5.000, 10.000, 20.000}, além de T = 1/3 e 1/4 com
+  N = 20.000, sementes 0 e 1. CALM-L com T = 1 e T = 1/2 com N ∈ {200, 20.000}, semente 0 (checagem de escala).
+- **Pesos:** CALM-M em fp32 com autocast bf16 (como o E1). CALM-L em **bf16**: em fp32 não cabe na GPU de 4 GB
+  (os pesos ocupam ≈ 3,2 GB); a diferença fica registrada no JSON.
+- **Métricas:** perplexidade da continuação sob o GPT-2 (124M), condicionada ao prompt (média geométrica);
+  repetição de 4-gramas; distinct-2 entre as 4 continuações; "the the" por 100 palavras; tokens por segundo;
+  por passo, fallback, fração de N do bloco mais votado e blocos distintos. Referência humana: perplexidade
+  GPT-2 das ~48 palavras reais que seguem cada prompt do WikiText.
+- **Leitura dos textos:** gramatical? mantém o assunto do prompt? não é cópia, rodapé ou loop?
+
+**Resultado.** (a preencher depois da execução)
+
+**Leitura.** (a preencher)
+
+**Cuidados**
+- A perplexidade sob outro modelo favorece repetição (copiar o prompt dá valor baixíssimo); os textos no `.md`
+  fazem parte da evidência.
+- 5 prompts e 2 sementes (1 no CALM-L): o objetivo é a tendência com N, não uma estimativa precisa.
+- CALM-L com pesos bf16, fora do protocolo fp32; não comparar o L com números do E1.
 
 ---
 
