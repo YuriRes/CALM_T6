@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "experimento": "E1c: teste de fumaça da geração de texto do CALM",
+    "data_hora": "2026-12-06T00:01:43-03:00",
+    "comando": "python experiments/e01_piloto/gerar_texto.py",
+    "commit_repositorio": "078f9be141d236429a7c69b590311024f7c91649",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Windows-10-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "threads_torch": 8,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "gpu_memoria_gb": 6.44,
+      "cuda": "12.4"
+    },
+    "revisao_hf": {
+      "modelo": "391dbc2b40aa292e8dd6dd8506fd8de46d5e1af6",
+      "autoencoder": "615a8d00f37f3aebb34e43271d7b61f171bd0c56"
+    },
+    "dispositivo": "cuda",
+    "segundos_total": 42.09186339378357
+  },
+  "config": {
+    "modelo": "m",
+    "novos_tokens": 48,
+    "inv_temp": [
+      1,
+      2,
+      3
+    ],
+    "n_wikitext": 3,
+    "semente": "set_seed(--semente) antes de cada geração",
+    "prompts_wikitext": "3 documentos do WikiText-103 (teste), um a cada len(documentos) // n_wikitext, primeiras 60 palavras",
+    "prompts_livres": [
+      "Supervised learning is the machine learning task of",
+      "The city of Goiânia, in central Brazil, is known for"
+    ],
+    "corte_do_prompt": "tokens do fim descartados (no máximo K − 1 = 3) até o comprimento ser múltiplo de 4",
+    "algoritmo": "generate() oficial: com T = 1, uma amostra por passo; com T = 1/n, temperature_sampling com N = 200 amostras por passo (padrão do código oficial)",
+    "pesos": "fp32",
+    "calculo": "autocast bf16"
+  },
+  "geracoes": [
+    {
+      "origem": "WikiText-103 (teste)",
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "tokens_prompt": 68,
+      "temperatura": "T = 1",
+      "segundos": 3.3238463401794434,
+      "texto": " Front to years the scene was finished.  It was elected the best present for of the 2007 integr, exercise vote. In  2010, he chopping of the playwright,isters, most of which was he Wh Virtual the"
+    },
+    {
+      "origem": "WikiText-103 (teste)",
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "tokens_prompt": 68,
+      "temperatura": "T = 1/2",
+      "segundos": 1.7210402488708496,
+      "texto": " of Romance. The bee has not running feeling independent,, he is been in had months since For17 and 2011 the performed in children at 2012 who a 30-year-old woman fo own are Cal. Per"
+    },
+    {
+      "origem": "WikiText-103 (teste)",
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "tokens_prompt": 68,
+      "temperatura": "T = 1/3",
+      "segundos": 1.2095088958740234,
+      "texto": " of Romance. The bee has not running feeling independent,, he is been in had months since For17 and 2011 the performed in children at 2012 who a 30-year-old woman fo own are Cal. Per"
+    },
+    {
+      "origem": "WikiText-103 (teste)",
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "tokens_prompt": 72,
+      "temperatura": "T = 1",
+      "segundos": 1.1438357830047607,
+      "texto": " consolidated to the the populationstretch the .============== Base value   followsThanks the section Sl  of integr, Ourits was appointed by 3 August 199 patches to slip-enter of releases in the time period.  .============== xampp  "
+    },
+    {
+      "origem": "WikiText-103 (teste)",
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "tokens_prompt": 72,
+      "temperatura": "T = 1/2",
+      "segundos": 1.650242567062378,
+      "texto": ":: Hunter LEFTETIME  OSSEDyr  Do, Co Moocytes  1 S directlyo65253 the strategies abc) at 6302. . 42.2 3 furthermore. 1.2 "
+    },
+    {
+      "origem": "WikiText-103 (teste)",
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "tokens_prompt": 72,
+      "temperatura": "T = 1/3",
+      "segundos": 1.614192008972168,
+      "texto": ":: Hunter LEFTETIME  OSSEDyr  Do, Co Moocytes  1 S directlyo65253 the strategies abc) at 6302. . 42.2 3 furthermore. 1.2 "
+    },
+    {
+      "origem": "WikiText-103 (teste)",
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "tokens_prompt": 76,
+      "temperatura": "T = 1",
+      "segundos": 1.0114405155181885,
+      "texto": " reached to years the champion by the vertical SW     the appointment, you was in 2006 via the fibre goes to the final States of the siblings alere can the αower in brain time per early.  ,885. the"
+    },
+    {
+      "origem": "WikiText-103 (teste)",
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "tokens_prompt": 76,
+      "temperatura": "T = 1/2",
+      "segundos": 1.6293680667877197,
+      "texto": " in79alis the IRS of Se-exoppers, and the University Moocytes    variesy M- and & . specific the-being in weights of 200 patients were presented 2000, and 2010 were used in 0"
+    },
+    {
+      "origem": "WikiText-103 (teste)",
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "tokens_prompt": 76,
+      "temperatura": "T = 1/3",
+      "segundos": 1.6678719520568848,
+      "texto": " in79alis the IRS of Se-exoppers, and the University Moocytes    variesy M- and & . specific the-being in weights of 200 patients were presented 2000, and 2010 were used in 0"
+    },
+    {
+      "origem": "prompt livre",
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "tokens_prompt": 8,
+      "temperatura": "T = 1",
+      "segundos": 1.21757173538208,
+      "texto": " consolidated to what the scene are Universal and internal. Set the values included you the normaluple  the integr, eventually                    $$\\begin{aligned} \\labelrefDEderForwardbuffer}          sub.st ||  \\ \\left.S = \\"
+    },
+    {
+      "origem": "prompt livre",
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "tokens_prompt": 8,
+      "temperatura": "T = 1/2",
+      "segundos": 1.6876249313354492,
+      "texto": "->Profile (-711)  2mission Together :// the Mo is    we  only ongoose, 1.0, 1.0  1.0  1.0  1.0 "
+    },
+    {
+      "origem": "prompt livre",
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "tokens_prompt": 8,
+      "temperatura": "T = 1/3",
+      "segundos": 1.567826271057129,
+      "texto": "->Profile (-711)  2mission Together :// the Mo is    we  only ongoose, 1.0, 1.0, 1.0, 1.0, 1.0,"
+    },
+    {
+      "origem": "prompt livre",
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "tokens_prompt": 12,
+      "temperatura": "T = 1",
+      "segundos": 1.077798843383789,
+      "texto": " consolidated to years the population plane and ulator.set the role. 0 of 2*p 13, 1 Let z(y) be the second derivative of -311*y**5110/5 + 3_RSA**4"
+    },
+    {
+      "origem": "prompt livre",
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "tokens_prompt": 12,
+      "temperatura": "T = 1/2",
+      "segundos": 1.5680830478668213,
+      "texto": " can& U pretty complex from the IP band.  This all I Mo is! have debuted America,our and Brenda in 2008. that at $21.99, I am exactly I 3.  relative to this. don"
+    },
+    {
+      "origem": "prompt livre",
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "tokens_prompt": 12,
+      "temperatura": "T = 1/3",
+      "segundos": 1.619825839996338,
+      "texto": " can& U pretty complex from the IP band.  This all I Mo is! have debuted America,our and Brenda in 2008. that at $21.99, I am exactly I 3.  relative to this. don"
+    }
+  ]
+}

@@ -1,11 +1,100 @@
 {
+  "meta": {
+    "experimento": "E0.1: colapso para a média (MSE × MDN × energy score)",
+    "data_hora": "2026-12-06T00:24:36-03:00",
+    "comando": "python experiments/e00_brinquedos/colapso_media.py",
+    "commit_repositorio": "078f9be141d236429a7c69b590311024f7c91649",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Windows-10-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "threads_torch": 4,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "gpu_memoria_gb": 6.44,
+      "cuda": "12.4"
+    },
+    "segundos_total": 1738.5276322364807
+  },
   "config": {
     "passos": 8000,
     "sementes": [
       0,
       1,
       2
-    ]
+    ],
+    "dados": {
+      "x": "U(0, 1)",
+      "t": "x + 0,3·sen(2πx) + U(−0.1; 0.1)",
+      "entrada": "t",
+      "alvo": "x (problema inverso do Bishop §6.5.1)",
+      "n_treino": 2000,
+      "semente_dados_treino": 2024,
+      "n_teste": 2000,
+      "semente_dados_teste": 2025
+    },
+    "rede": {
+      "tipo": "MLP",
+      "largura": 128,
+      "camadas_ocultas": 3,
+      "ativacao": "tanh",
+      "observacao": "mesma rede em todos os modelos; muda só a saída e a perda"
+    },
+    "treino": {
+      "otimizador": "Adam",
+      "lr": 0.002,
+      "agenda": "CosineAnnealingLR(T_max = passos)",
+      "lote": 256,
+      "threads_cpu": 4,
+      "semente": "torch.manual_seed(semente) antes de criar cada modelo"
+    },
+    "modelos": {
+      "mse": "saída 1, perda quadrática média",
+      "mse_gauss": "a rede do MSE + σ_ML = raiz do erro quadrático médio no treino",
+      "mdn": {
+        "k": 3,
+        "perda": "NLL da mistura",
+        "limites_log_sigma": [
+          -6.0,
+          1.0
+        ]
+      },
+      "gerador_energia": {
+        "betas": [
+          0.5,
+          1.0,
+          1.5,
+          2.0
+        ],
+        "ruido": "U(−0,5; 0,5)^8 concatenado a t",
+        "amostras_por_exemplo_na_perda": 16,
+        "perda": "energy score não viesado (calm_t6/scoring_rules.py)"
+      }
+    },
+    "avaliacao": {
+      "amostras_por_ponto": 64,
+      "metricas": {
+        "energy_score": "β = 1 contra o alvo do teste; menor é melhor",
+        "amostras_validas": "fração das amostras dentro do suporte verdadeiro de p(x|t): 0 <= x <= 1 e |t − g(x)| <= 0,1",
+        "nll": "−log p(x|t) média; só para modelos com densidade"
+      },
+      "semente": "torch.manual_seed(1000 + semente)"
+    },
+    "figura": "modelos da primeira semente; 6 amostras por ponto de uma grade de 500 valores de t; torch.manual_seed(7)"
   },
   "resumo": {
     "mse": {

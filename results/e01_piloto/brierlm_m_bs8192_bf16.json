@@ -1,16 +1,78 @@
 {
   "meta": {
-    "modelo": "m",
-    "revisao_hf": "391dbc2b40aa292e8dd6dd8506fd8de46d5e1af6",
+    "experimento": "E1: BrierLM do CALM no WikiText-103 (protocolo oficial), com barras de erro",
+    "data_hora": "2026-12-06T00:06:39-03:00",
+    "comando": "python experiments/e01_piloto/avaliar_brierlm.py --modelo m --sementes 1 2 3 4 5 6 7 8 9 10 --verificar",
+    "commit_repositorio": "078f9be141d236429a7c69b590311024f7c91649",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
     "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Windows-10-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "threads_torch": 8,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "gpu_memoria_gb": 6.44,
+      "cuda": "12.4"
+    },
+    "revisao_hf": {
+      "modelo": "391dbc2b40aa292e8dd6dd8506fd8de46d5e1af6",
+      "autoencoder": "615a8d00f37f3aebb34e43271d7b61f171bd0c56"
+    },
+    "dispositivo": "cuda",
+    "memoria_pico_gb": 3.51225344,
+    "segundos_total": 138.1201901435852
+  },
+  "config": {
+    "modelo": "m",
+    "sementes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
     "block_size": 8192,
-    "n_blocos": 35,
+    "max_blocos": null,
     "precisao": "bf16",
     "attn": "sdpa",
-    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
-    "memoria_pico_gb": 3.51225344,
-    "torch": "2.5.1+cu124",
-    "transformers": "4.43.0"
+    "pedaco": 512,
+    "cpu": false,
+    "verificar": true,
+    "saida": null,
+    "n_blocos": 35,
+    "tokens_avaliados": 286720,
+    "posicoes_pontuadas_por_bloco": 2047,
+    "amostras_por_posicao": 2,
+    "decodificacao": "argmax do decoder do autoencoder, em pedaços de --pedaco vetores",
+    "pesos": "fp32",
+    "calculo": "autocast bf16 (como o --bf16 True oficial)",
+    "semente_verificacao": 0,
+    "bootstrap": {
+      "n_reamostras": 5000,
+      "semente": 0,
+      "unidade": "bloco de teste"
+    },
+    "dados": "WikiText-103 teste por documento (external/calm/data/wikitext_document_level-test.json, 62 documentos), tokenizador Llama 3 do checkpoint, documentos concatenados e cortados em blocos de block_size tokens; a sobra do final é descartada (calm_t6/data.py)",
+    "metrica": "BrierLM = 100·(Brier-1·Brier-2·Brier-3·Brier-4)^(1/4); Brier-n com o estimador de 2 amostras sobre os n primeiros tokens de cada bloco de 4 (calm_t6/brier.py)"
   },
   "parametros": {
     "backbone_transformer": 333744128,
@@ -64,7 +126,7 @@
         0.01557680033147335
       ],
       "brierlm": 5.668664951090645,
-      "segundos": 13.85680866241455,
+      "segundos": 13.63663387298584,
       "por_bloco": [
         [
           0.21885687112808228,
@@ -287,7 +349,7 @@
         0.015688462182879448
       ],
       "brierlm": 5.703965256943213,
-      "segundos": 12.546157598495483,
+      "segundos": 14.16407585144043,
       "por_bloco": [
         [
           0.222276508808136,
@@ -510,7 +572,7 @@
         0.01596761681139469
       ],
       "brierlm": 5.672938516133306,
-      "segundos": 12.355108499526978,
+      "segundos": 12.96973466873169,
       "por_bloco": [
         [
           0.21739129722118378,
@@ -733,7 +795,7 @@
         0.01567450352013111
       ],
       "brierlm": 5.704261864101473,
-      "segundos": 12.719111680984497,
+      "segundos": 12.860577583312988,
       "por_bloco": [
         [
           0.2261846661567688,
@@ -956,7 +1018,7 @@
         0.016009489074349403
       ],
       "brierlm": 5.725345694554318,
-      "segundos": 12.434883832931519,
+      "segundos": 14.086248397827148,
       "por_bloco": [
         [
           0.21494869887828827,
@@ -1179,7 +1241,7 @@
         0.016707373782992363
       ],
       "brierlm": 5.827382707060558,
-      "segundos": 13.756555557250977,
+      "segundos": 14.04857587814331,
       "por_bloco": [
         [
           0.2256961464881897,
@@ -1402,7 +1464,7 @@
         0.015618673525750637
       ],
       "brierlm": 5.68822072717303,
-      "segundos": 13.009376525878906,
+      "segundos": 13.274721384048462,
       "por_bloco": [
         [
           0.21787981688976288,
@@ -1625,7 +1687,7 @@
         0.015395349822938442
       ],
       "brierlm": 5.623012618979327,
-      "segundos": 12.980690240859985,
+      "segundos": 14.231356143951416,
       "por_bloco": [
         [
           0.2276502251625061,
@@ -1848,7 +1910,7 @@
         0.015841996297240257
       ],
       "brierlm": 5.737937986697281,
-      "segundos": 14.83137059211731,
+      "segundos": 13.173660278320312,
       "por_bloco": [
         [
           0.23986321687698364,
@@ -2071,7 +2133,7 @@
         0.016246769577264786
       ],
       "brierlm": 5.778730719020601,
-      "segundos": 13.917928457260132,
+      "segundos": 13.079344272613525,
       "por_bloco": [
         [
           0.22032243013381958,

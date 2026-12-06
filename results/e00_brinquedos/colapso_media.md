@@ -1,6 +1,6 @@
 # E0.1: colapso para a média
 
-Média ± desvio-padrão em 3 sementes, 8000 passos de Adam, 2000 pontos de treino e 2000 de teste.
+Média ± desvio-padrão em 3 sementes, 8000 passos de Adam, 2000 pontos de treino e 2000 de teste. Configuração completa e metadados em `colapso_media.json`.
 
 | Modelo | Energy score β=1 (↓) | Amostras válidas (↑) | NLL (↓) |
 |---|---|---|---|
@@ -11,3 +11,5 @@ Média ± desvio-padrão em 3 sementes, 8000 passos de Adam, 2000 pontos de trei
 | (c) Gerador + energy score, β = 1 (CALM) | 0.099 ± 0.000 | 80.2 ± 0.5% | não existe (sem densidade) |
 | Gerador + energy score, β = 1,5 | 0.101 ± 0.001 | 65.7 ± 4.4% | não existe (sem densidade) |
 | (d) Gerador + energy score, β = 2 | 0.570 ± 0.336 | 4.9 ± 3.3% | não existe (sem densidade) |
+
+Cuidado ao ler "amostras válidas": onde p(x|t) tem um ramo só (a maior parte do eixo t), até a média condicional é válida. Por isso o MSE pontua bem nessa coluna; ela só discrimina na região de 3 ramos.
