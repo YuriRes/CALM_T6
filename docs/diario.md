@@ -104,3 +104,15 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
 - O CALM-L em fp32 não cabe numa RTX 3050 de 4 GB (falta de memória mesmo com lote 1). **Decisão:** CALM-L com
   pesos bf16 só como checagem de escala, registrado no JSON e na ficha.
 - Ficha e hipótese escritas antes de rodar; código commitado antes da execução, conforme as convenções.
+
+## 06/12/2026: E8, resultados (Gustavo)
+
+- Execução com o repositório limpo (commit 23eaa40), 91 min numa RTX 3050 Laptop 4 GB, pico de 2,96 GB.
+- Com N = 20.000 a temperatura atua em ~100% dos passos e o texto do CALM-M fica **gramatical, mas sem conteúdo**
+  (genérico, repetitivo, com rodapés da Wikipédia). A perplexidade GPT-2 cai de 1.197 (N = 200) para 25,6 (humano:
+  21,8), em parte por repetição. Custo: 1,8 tokens/s, ~460× mais lento que T = 1.
+- **CALM-L cancelado** antes de rodar (decisão: focar no CALM-M); a ficha registra.
+- Detalhe operacional: a figura foi gerada à mão (`figuras.py`) porque a etapa do L e a das figuras foram canceladas
+  juntas no script de execução.
+- Próximo: referência discreta (Pythia-410M) com os mesmos prompts e métricas, para separar "problema do CALM" de
+  "comportamento normal de um modelo deste tamanho".

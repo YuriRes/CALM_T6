@@ -36,6 +36,7 @@ Um modelo de linguagem comum prevê um token por vez, com softmax e entropia cru
 | E1b | O autoencoder reconstrói o texto? | 99,987% de acerto por token, praticamente sem perda com ruído de até ≈ 0,5 em z. | §19.1, §19.2 |
 | E1c | O texto gerado é bom? | Não: é ilegível com T = 1, 1/2 e 1/3. Em 4 dos 5 prompts, T = 1/2 e 1/3 geram exatamente o mesmo texto. | §12.3.2 |
 | E1d | A temperatura funciona? | Com o padrão de N = 200 amostras, **ela não atua em 67% das posições**. | §14.1.3 |
+| E8 | Com N até 20.000 amostras por passo, o texto fica coerente? | A temperatura passa a atuar (0% de fallback) e o texto fica **gramatical, mas sem conteúdo**: genérico e repetitivo. ppl GPT-2 1.197 → 25,6 (humano 21,8), a 1,8 tokens/s (~460× mais lento que T = 1). | §12.3.2, §14.1.3 |
 | E0.1 | MSE, MDN ou energy score no problema inverso do livro? | Energy score no teste: MSE 0,153; MDN 0,097; gerador β = 1 0,099; β = 2 0,57 (colapsa). | §4.2, §6.5 |
 | E0.2 | Brier e entropia cruzada ordenam modelos do mesmo jeito? | Na maioria dos casos (ρ = 0,66). A ordem se desfaz (ρ = 0,19) com modelos que zeram tokens possíveis. | §5.2, §14.1.1 |
 | E0.3 | Quanto custa a temperatura exata por rejeição? | Num bloco sintético de 4 tokens, T = 1/2 já exige ~2,6 × 10⁵ sorteios por amostra aceita. | §12.3.2, §14.1.3 |

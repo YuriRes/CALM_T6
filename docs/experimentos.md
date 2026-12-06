@@ -21,7 +21,7 @@ Os números com vírgula decimal (5,713) são os mesmos dos JSONs (5.713).
 | [E1b](#e1b-autoencoder) | Reconstrução e robustez do autoencoder | concluído |
 | [E1c](#e1c-geração-de-texto) | Geração de texto com T = 1, 1/2 e 1/3 | concluído |
 | [E1d](#e1d-a-temperatura-funciona) | A temperatura funciona no checkpoint real? | concluído |
-| [E8](#e8-n-extremo) | N extremo: com N até 20.000 a temperatura atua e o texto fica coerente? | em andamento |
+| [E8](#e8-n-extremo) | N extremo: com N até 20.000 a temperatura atua e o texto fica coerente? | concluído |
 
 ---
 
@@ -399,9 +399,9 @@ contexto verdadeiro. Ou seja, o código de geração está certo; o problema é 
 | **Responde a** | issues #14 e #18 ("use T ≤ 0,5 para texto legível"); E1c/E1d; abre a investigação "por que o CALM não gera texto coerente" (E8–E12) |
 | **Bishop** | §12.3.2 (temperatura), §14.1.3 (amostragem por rejeição); E0.3 |
 | **Script** | `experiments/e08_n_extremo/gerar.py`, `experiments/e08_n_extremo/figuras.py`; regra em `src/calm_t6/temperatura.py` |
-| **Comando** | `python experiments/e08_n_extremo/gerar.py --modelo m --sementes 0 1` (regras padrão: `1:1 2:200 2:2000 2:5000 2:10000 2:20000 3:20000 4:20000`) e `python experiments/e08_n_extremo/gerar.py --modelo l --dtype-pesos bf16 --sementes 0 --regras 1:1 2:200 2:20000` |
-| **Tempo** | estimado ≈ 2 h 10 min numa RTX 3050 Laptop 4 GB (a medir) |
-| **Saídas** | `results/e08_n_extremo/geracao_m.json` e `.md`, `geracao_l.json` e `.md`, `n_extremo.png` |
+| **Comando** | `python experiments/e08_n_extremo/gerar.py --modelo m --sementes 0 1` (regras padrão: `1:1 2:200 2:2000 2:5000 2:10000 2:20000 3:20000 4:20000`) (o comando do CALM-L, `--modelo l --dtype-pesos bf16 --sementes 0 --regras 1:1 2:200 2:20000`, foi cancelado antes de rodar) |
+| **Tempo** | 91 min (só o CALM-M) numa RTX 3050 Laptop 4 GB; pico de 2,96 GB |
+| **Saídas** | `results/e08_n_extremo/geracao_m.json` e `.md`, `n_extremo.png` |
 
 **Hipótese** (escrita antes de rodar, 06/12/2026). A aproximação em lote converge para p(bloco)^(1/T)
 quando N → ∞ (Teorema 3 do paper). Se o texto coerente estiver na distribuição do modelo, ele aparece
@@ -430,9 +430,51 @@ com N grande. Esperamos:
   GPT-2 das ~48 palavras reais que seguem cada prompt do WikiText.
 - **Leitura dos textos:** gramatical? mantém o assunto do prompt? não é cópia, rodapé ou loop?
 
-**Resultado.** (a preencher depois da execução)
+**Resultado** (CALM-M; média de 2 sementes; ppl = média geométrica sobre prompts, continuações e sementes;
+"±" = desvio-padrão entre sementes). Execução de 91 min, pico de 2,96 GB, commit 23eaa40 com o repositório limpo.
 
-**Leitura.** (a preencher)
+| Regra | ppl GPT-2 | temperatura não atuou | blocos distintos em N (média) | distinct-2 | repetição 4-gramas | "the the"/100 pal. | tokens/s |
+|---|---|---|---|---|---|---|---|
+| T = 1 | 2.197 | — | — | 0,960 ± 0,006 | 0,2 ± 0,1% | 0,8 | 826 |
+| T = 1/2, N = 200 (padrão) | 1.197 | 79,8% | 191 de 200 | 0,889 ± 0,016 | 4,4 ± 1,2% | 0,9 | 186 |
+| T = 1/2, N = 2.000 | 127 | 26,3% | 1.799 de 2.000 | 0,704 ± 0,007 | 10,5 ± 1,1% | 1,5 | 21,9 |
+| T = 1/2, N = 5.000 | 55,3 | 8,1% | 4.389 de 5.000 | 0,619 ± 0,000 | 15,5 ± 0,8% | 2,4 | 8,1 |
+| T = 1/2, N = 10.000 | 37,6 | 1,1% | 9.159 de 10.000 | 0,568 ± 0,042 | 10,7 ± 3,4% | 2,7 | 3,7 |
+| T = 1/2, N = 20.000 | **25,6** | **0,2%** | 17.034 de 20.000 | 0,526 ± 0,038 | 20,1 ± 6,1% | 3,3 | **1,8** |
+| T = 1/3, N = 20.000 | 16,1 | 0,0% | 16.403 de 20.000 | 0,467 ± 0,011 | 23,2 ± 0,3% | 1,9 | 1,8 |
+| T = 1/4, N = 20.000 | 16,2 | 0,2% | 16.888 de 20.000 | 0,443 ± 0,013 | 23,7 ± 2,0% | 2,5 | 1,8 |
+| *texto humano (continuação real)* | *21,8* | | | | | | |
+
+- Mesmo com N = 20.000, o bloco mais votado aparece só ~35 vezes (mediana; 0,18% de N): a distribuição do modelo
+  sobre blocos de 4 tokens continua muito espalhada, mas há repetição suficiente para a temperatura atuar.
+- Referência humana por prompt (ppl GPT-2 das ~48 palavras reais seguintes): 38,5; 21,9; 12,3.
+- **Textos** (`geracao_m.md`, semente 0). Com N = 2.000 (prompt "Manila"): *"…the temple fen police station in the the
+  the city of the temple, namely theÉ. Silverhe Inst…"*. Com N = 20.000, T = 1/2: *"…in the same of the middle of the
+  12th century as well as the middle of the the 15th century. It has been known as the of the city of the Philippines
+  from the 6th century to the 20th century…"*. Prompt "Supervised learning…", N = 20.000: *"…However, it is
+  difficult to determine the first of three elements in the theory. However, it is difficult to determine the first of
+  three elements in the…"*. Prompt "Robert Boulter", T = 1/3: *"…He was also located in the United States, the United
+  States, the United States and the United Kingdom…"*.
+
+**Leitura**
+- **A salada de palavras era problema de amostragem.** Com N grande a temperatura passa a atuar em praticamente
+  todos os passos e o texto fica gramatical e no assunto geral do prompt (Manila → Filipinas, Goiânia → Brasil, ator →
+  filme). Isso contraria o palpite da hipótese ("o texto continua sem sentido porque o problema é do modelo") quanto à
+  gramática.
+- **A falta de sentido não se resolve com amostragem.** Lida no regime em que a temperatura atua, a distribuição do
+  modelo produz frases genéricas, sem conteúdo, com loops e rodapés da Wikipédia. A perplexidade chega ao nível do
+  texto humano (25,6 × 21,8) e passa dele com T = 1/3 (16,1) **por repetição**, não por qualidade: distinct-2 cai de
+  0,96 para 0,44 e a repetição de 4-gramas sobe para ~24%.
+- **O custo anula a vantagem do CALM:** 1,8 tokens/s com N = 20.000 contra 826 com T = 1 (~460× mais lento). O
+  argumento central do paper é gerar com 4× menos passos.
+- **"the the" aparece também com a regra oficial e N grande** (2–3 por 100 palavras; ~0 em texto humano): não é
+  efeito de uma regra de amostragem específica. Hipótese para o próximo experimento: os blocos de 4 tokens não se
+  encaixam na fronteira.
+- **Pergunta em aberto:** texto genérico e repetitivo com temperatura baixa é comum em qualquer LM pequeno. Para
+  saber se é "do CALM" ou "do tamanho", falta a mesma medida num modelo discreto de porte parecido treinado no
+  Pile (Pythia-410M), que junta com o E6.
+- **CALM-L:** planejado como checagem de escala (pesos bf16), **cancelado** antes de rodar por decisão de focar no
+  CALM-M. Não há resultado do L.
 
 **Cuidados**
 - A perplexidade sob outro modelo favorece repetição (copiar o prompt dá valor baixíssimo); os textos no `.md`
