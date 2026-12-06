@@ -42,9 +42,9 @@ Os IDs concluídos têm ficha em [experimentos.md](experimentos.md).
 
 | ID | Pergunta | Responde a | Bishop | Custo | Status |
 |---|---|---|---|---|---|
-| E0.1 | A perda quadrática colapsa para a média? E o energy score com β = 1 e β = 2? | FBcT, Wiky ("é só uma gaussiana") | §4.2, §6.5, §16.4.4 | 20 min CPU | ✅ |
-| E0.2 | Brier é próprio? Qual o erro do estimador de 2 amostras? Ordena modelos como a CE? | Wiky (barras de erro); FBcT, Wiky, issue #11 | §5.2, §14.1.1 | 1 min CPU | ✅ |
-| E0.3 | Rejeição exata, custo e viés da aproximação em lote | issues #14, #18 | §12.3.2, §14.1.3 | 1 min CPU | ✅ |
+| E0.1 | A perda quadrática colapsa para a média? E o energy score com β = 1 e β = 2? | FBcT, Wiky ("é só uma gaussiana") | §4.2, §6.5, §16.4.4 | 18 min CPU | ✅ |
+| E0.2 | Brier é próprio? Qual o erro do estimador de 2 amostras? Ordena modelos como a CE? | Wiky (barras de erro); FBcT, Wiky, issue #11 | §5.2, §14.1.1 | 10 s CPU | ✅ |
+| E0.3 | Rejeição exata, custo e viés da aproximação em lote | issues #14, #18 | §12.3.2, §14.1.3 | 10 s CPU | ✅ |
 | E1 | Reproduzir o BrierLM do CALM-M; sensibilidade ao block_size | base de tudo; issue #20 | §14.1.1, §1.2.6 | 5 min GPU | ✅ |
 | E1b | Reconstrução e robustez do autoencoder | afirmação do paper | §19.1, §19.2 | 1 min GPU | ✅ |
 | E1c | Geração com T = 1, 1/2, 1/3 | issues #14, #18 | §12.3.2 | 2 min GPU | ✅ |

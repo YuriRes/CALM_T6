@@ -70,8 +70,13 @@ não repetir erros. Entradas novas vão no fim, com data. Os resultados completo
 - **Registro padronizado (`src/calm_t6/registro.py`):** todo JSON passou a ter `meta` (commit,
   versões, hardware, comando) e `config` (todos os parâmetros). `requirements-lock.txt` guarda o
   ambiente exato.
-- Todos os experimentos foram rodados de novo a partir de um commit limpo, e os resultados conferem
-  com os anteriores.
+- Todos os experimentos foram rodados de novo a partir do commit limpo `078f9be`, com os resultados
+  no commit `1a07b68`. Os números conferem bit a bit com os anteriores: valores por semente, por
+  bloco e os textos gerados.
+- **Aviso para quem rodar na GPU do notebook:** uma execução do E1 caiu com
+  `CUDA error: CUBLAS_STATUS_EXECUTION_FAILED`. Repetida logo depois, rodou normalmente e com os
+  mesmos números. Parece uma falha transitória da GPU, que é dividida com outros programas (launchers
+  de jogos e overlays). Se acontecer, feche esses programas e rode de novo; não é bug do código.
 - Repositório publicado em <https://github.com/YuriRes/CALM_T6>.
 
 ## Próximas entradas

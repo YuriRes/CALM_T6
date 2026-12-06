@@ -33,7 +33,7 @@ Os números com vírgula decimal (5,713) são os mesmos dos JSONs (5.713).
 | **Bishop** | §4.2 (eq. 4.37), §6.5.1 (Fig. 6.17), §6.5.2–6.5.3 (MDN), §4.1.2–4.1.3 (σ_ML), §7.3 (Adam), §16.4.4 e §17.1 (geradores implícitos) |
 | **Script** | `experiments/e00_brinquedos/colapso_media.py` |
 | **Comando** | `python experiments/e00_brinquedos/colapso_media.py` (padrão: `--passos 8000 --sementes 0 1 2`) |
-| **Tempo** | ≈ 18 min em CPU (4 threads); não usa GPU nem checkpoints |
+| **Tempo** | ≈ 18 min em CPU com 4 threads (29 min com a máquina ocupada por outros jobs); não usa GPU nem checkpoints |
 | **Saídas** | `results/e00_brinquedos/colapso_media.png`, `.md` e `.json` |
 
 **Hipótese.** O MSE aprende a média condicional, que passa entre os ramos. A MDN e o gerador com
