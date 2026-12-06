@@ -1,0 +1,424 @@
+# Fichas dos experimentos
+
+Uma ficha por experimento concluído: pergunta, desenho completo (todos os parâmetros), comando,
+resultado, leitura e cuidados. O plano dos próximos está em
+[plano-de-experimentos.md](plano-de-experimentos.md); o ambiente exato, em
+[reprodutibilidade.md](reprodutibilidade.md); a ordem em que as coisas aconteceram, em
+[diario.md](diario.md).
+
+Cada resultado em `results/` traz no próprio JSON um bloco `meta` (commit, versões, hardware,
+comando, data) e um bloco `config` (todos os parâmetros). Se esta ficha e o JSON discordarem, vale o
+JSON; depois, corrija a ficha.
+
+Os números com vírgula decimal (5,713) são os mesmos dos JSONs (5.713).
+
+| ID | Experimento | Status |
+|---|---|---|
+| [E0.1](#e01-colapso-para-a-média) | MSE × MDN × energy score no problema inverso do Bishop | concluído |
+| [E0.2](#e02-brier-por-monte-carlo) | Brier como regra própria e o erro do estimador de 2 amostras | concluído |
+| [E0.3](#e03-temperatura-por-rejeição) | Temperatura por rejeição: exatidão, custo e a aproximação em lote | concluído |
+| [E1](#e1-brierlm-do-calm-m) | BrierLM do CALM-M com barras de erro; efeito do block_size | concluído |
+| [E1b](#e1b-autoencoder) | Reconstrução e robustez do autoencoder | concluído |
+| [E1c](#e1c-geração-de-texto) | Geração de texto com T = 1, 1/2 e 1/3 | concluído |
+| [E1d](#e1d-a-temperatura-funciona) | A temperatura funciona no checkpoint real? | concluído |
+
+---
+
+## E0.1: colapso para a média
+
+| | |
+|---|---|
+| **Pergunta** | Prever um alvo contínuo multimodal com MSE colapsa para a média? Um gerador treinado com energy score, como a cabeça do CALM, recupera a distribuição? E com β = 2? |
+| **Responde a** | FBcT e Wiky ("a energy loss é só uma gaussiana") |
+| **Bishop** | §4.2 (eq. 4.37), §6.5.1 (Fig. 6.17), §6.5.2–6.5.3 (MDN), §4.1.2–4.1.3 (σ_ML), §7.3 (Adam), §16.4.4 e §17.1 (geradores implícitos) |
+| **Script** | `experiments/e00_brinquedos/colapso_media.py` |
+| **Comando** | `python experiments/e00_brinquedos/colapso_media.py` (padrão: `--passos 8000 --sementes 0 1 2`) |
+| **Tempo** | ≈ 18 min em CPU (4 threads); não usa GPU nem checkpoints |
+| **Saídas** | `results/e00_brinquedos/colapso_media.png`, `.md` e `.json` |
+
+**Hipótese.** O MSE aprende a média condicional, que passa entre os ramos. A MDN e o gerador com
+β = 1 recuperam os ramos. Com β = 2, o energy score vira ‖E[X] − y‖² e só a média importa: o
+espalhamento das amostras fica livre.
+
+**Desenho**
+- **Dados:** os do livro, com os papéis trocados (problema inverso). x ~ U(0, 1) e
+  t = x + 0,3·sen(2πx) + U(−0,1; 0,1). Entrada t, alvo x. São 2000 pontos de treino (semente 2024)
+  e 2000 de teste (semente 2025).
+- **Rede comum:** MLP com 3 camadas ocultas de 128 unidades e tanh. Todos os modelos usam a mesma
+  rede; muda só a saída e a perda.
+- **Modelos:**
+  - (a) MSE, saída escalar;
+  - (a') a mesma rede lida como gaussiana, com σ_ML = raiz do erro quadrático médio no treino;
+  - (b) MDN com 3 gaussianas, perda NLL e log σ limitado a [−6; 1];
+  - (c, d) gerador: [t, ε] → x, com ε ~ U(−½; ½)⁸. A perda é o energy score não viesado
+    (`src/calm_t6/scoring_rules.py`), com 16 amostras por exemplo e β ∈ {0,5; 1; 1,5; 2}.
+- **Treino:** Adam, lr 2·10⁻³, agenda cosseno até 0 (`CosineAnnealingLR`, T_max = passos), lote de
+  256, 8000 passos. `torch.manual_seed(semente)` antes de criar cada modelo. Sementes 0, 1 e 2.
+- **Avaliação:** 64 amostras por ponto de teste, com `torch.manual_seed(1000 + semente)`.
+  - Energy score com β = 1: a régua comum; menor é melhor.
+  - Amostras válidas: fração dentro do suporte verdadeiro de p(x|t), isto é, 0 ≤ x ≤ 1 e
+    |t − g(x)| ≤ 0,1.
+  - NLL: só para quem tem densidade.
+- **Figura:** modelos da semente 0; 6 amostras por ponto numa grade de 500 valores de t.
+
+**Resultado** (média ± desvio-padrão em 3 sementes)
+
+| Modelo | Energy score β = 1 (↓) | Amostras válidas (↑) | NLL (↓) |
+|---|---|---|---|
+| (a) MSE | 0,153 ± 0,000 | 77,1 ± 1,1% | — |
+| (a') MSE + σ_ML (gaussiana) | 0,112 ± 0,000 | 47,0 ± 0,1% | −0,213 ± 0,001 |
+| (b) MDN, 3 gaussianas | **0,097 ± 0,000** | **91,5 ± 0,2%** | **−1,114 ± 0,003** |
+| Gerador, β = 0,5 | 0,099 ± 0,001 | 80,9 ± 1,3% | — |
+| (c) Gerador, β = 1 (CALM) | 0,099 ± 0,000 | 80,2 ± 0,5% | — |
+| Gerador, β = 1,5 | 0,101 ± 0,001 | 65,7 ± 4,4% | — |
+| (d) Gerador, β = 2 | 0,570 ± 0,336 | 4,9 ± 3,3% | — |
+
+**Leitura**
+- O MSE passa entre os ramos, como na Fig. 6.17 do livro.
+- O gerador com β = 1 quase empata com a MDN no energy score (0,099 × 0,097). Ele faz isso sem
+  nunca escrever uma densidade, que é a aposta do CALM.
+- Com β = 2 a regra deixa de ser estritamente própria: as amostras se espalham pelo plano todo. O
+  desvio entre sementes é enorme, porque qualquer espalhamento minimiza a perda igualmente.
+- O gerador com β = 1 deixa "pontes" de amostras entre os ramos (painel c da figura). Uma função
+  contínua de um ruído conexo não separa modos desconexos. Esse é o fundo correto da crítica dos
+  revisores.
+
+**Cuidados**
+- A taxa de amostras válidas é leniente. Onde p(x|t) tem um ramo só (a maior parte do eixo t), até a
+  média é válida, e por isso o MSE marca 77%. Ela só discrimina na região de 3 ramos.
+- É um problema de uma dimensão. O CALM prevê vetores de 128 dimensões, onde misturas de gaussianas
+  escalam pior. O E3 repete esta comparação no espaço latente real.
+
+**Histórico.** A primeira versão (4000 passos, 2 camadas ocultas, 8 amostras por exemplo) deixou o
+gerador subtreinado: energy score 0,121, pior que a gaussiana (0,113). A comparação só ficou justa
+com 8000 passos, 3 camadas ocultas e 16 amostras, aplicados a todos os modelos.
+
+---
+
+## E0.2: Brier por Monte Carlo
+
+| | |
+|---|---|
+| **Pergunta** | (A) Brier e entropia cruzada são próprias, isto é, ótimas no modelo verdadeiro? (B) O estimador de 2 amostras não tem viés? Qual o erro dele? (C) Brier e CE ordenam modelos do mesmo jeito? |
+| **Responde a** | Wiky (barras de erro); FBcT, Wiky e issue #11 (validade do BrierLM) |
+| **Bishop** | §5.2 (teoria da decisão), §14.1.1 (eqs. 14.3–14.4); Brier (1950) |
+| **Script** | `experiments/e00_brinquedos/brier_monte_carlo.py` |
+| **Comando** | `python experiments/e00_brinquedos/brier_monte_carlo.py` (sem argumentos) |
+| **Tempo** | ≈ 10 s em CPU |
+| **Saídas** | `results/e00_brinquedos/brier_monte_carlo.png` e `.json` |
+
+**Desenho.** Um único gerador `numpy.default_rng(0)` para o script todo. A distribuição verdadeira é
+p = Zipf(s = 1,1) sobre V = 2000 símbolos.
+- **(A)** q = p^(1/T) normalizado, com 60 valores de T em escala log entre 0,3 e 3. Calcula o Brier
+  esperado 2·Σp·q − Σq² e a CE esperada −Σp·log q.
+- **(B)** Modelo descalibrado q = p^(1/1,3). São 200 mil posições, cada uma com
+  Ŝ = 1[x₁ = y] + 1[x₂ = y] − 1[x₁ = x₂], y ~ p e x₁, x₂ ~ q. A faixa ±2·√(Var[Ŝ]/L) usa a
+  variância exata.
+- **(C)** Duas famílias de modelos imperfeitos:
+  - 300 perturbados: T log-uniforme em [0,5; 2], ruído multiplicativo log-normal com σ ~ U(0; 1,5)
+    e mistura com a uniforme, α ~ U(0; 0,3);
+  - 80 de cauda cortada: T log-uniforme em [0,7; 1,4], e todo símbolo além dos k mais prováveis
+    recebe 10⁻¹², com k ∈ {20, 50, 100, 300, 800}.
+
+  A concordância é a correlação de Spearman entre −CE e Brier.
+
+**Resultado**
+- **(A)** As duas regras atingem o ótimo em T = 1,006, o ponto da grade mais próximo de 1.
+- **(B)**
+  - O estimador não tem viés e converge como 1/√L.
+  - Brier exato do modelo: 0,0292; desvio-padrão por posição: 0,212.
+  - Com as 71.645 posições do teste do E1, a meia-largura do IC 95% seria 5,3% do valor. Para 1%,
+    seriam necessárias ≈ 2,0 milhões de posições.
+- **(C)**
+  - ρ = 0,66 entre os 300 modelos perturbados. Juntando os 80 de cauda cortada, ρ cai para 0,19.
+  - Os de cauda cortada têm CE média de 10,2 nats (contra 5,7 dos perturbados), mas Brier médio
+    melhor: 0,022 contra −0,013.
+
+**Leitura.** O Brier é uma régua legítima, porque é próprio e não viesado. Mas ele quase não pune um
+modelo que dá probabilidade ~0 a algo possível, e a CE pune isso infinitamente. O paper só mostrou a
+correlação BrierLM × CE para Transformers (issue #11). Para o CALM ela não foi verificada, e nem dá
+para verificar diretamente: sem densidade, não há CE.
+
+**Cuidados.** O vocabulário é sintético. O número "5,3%" vale para este modelo de brinquedo, não para
+o CALM. A incerteza real do E1 foi medida diretamente (sementes e bootstrap).
+
+---
+
+## E0.3: temperatura por rejeição
+
+| | |
+|---|---|
+| **Pergunta** | (A) Aceitar quando n amostras coincidem dá exatamente p^n/Σp^n? (B) Quanto isso custa? (C) A aproximação em lote do código oficial tem viés? |
+| **Responde a** | issues #14 e #18 (texto ruim; temperatura) |
+| **Bishop** | §12.3.2 (eq. 12.35), §14.1.3 (amostragem por rejeição) |
+| **Script** | `experiments/e00_brinquedos/temperatura_rejeicao.py` |
+| **Comando** | `python experiments/e00_brinquedos/temperatura_rejeicao.py` (sem argumentos) |
+| **Tempo** | ≈ 10 s em CPU |
+| **Saídas** | `results/e00_brinquedos/temperatura_rejeicao.png` e `.json` |
+
+**Desenho.** Um único gerador `numpy.default_rng(0)` para o script todo.
+- **(A)** p = Zipf(s = 1) sobre 1000 símbolos e n = 2 (T = 1/2). O script sorteia pares até aceitar
+  200 mil amostras.
+- **(B)** O custo exato n / Σp^n, sem simulação, num vocabulário de 128.256 símbolos (o do Llama 3).
+  Os casos são um token com Zipf s = 1,6, 1,2 ou 0,9 e um bloco de 4 tokens independentes, cada um
+  com Zipf s = 1,2.
+- **(C)** A regra do `temperature_sampling` oficial: entre os valores com contagem ≥ n, escolhe com
+  peso C(contagem, n); se nenhum chega a n, tenta n − 1, …, 1. Usa p = Zipf(s = 1) sobre 100
+  símbolos, N ∈ {10, 20, 50, 100, 200, 500, 1000, 2000} e 20 mil sorteios por ponto.
+
+**Resultado**
+- **(A)** Variação total de 0,006 até p²/Σp². Foram 70,0 sorteios por amostra aceita, contra 68,2
+  previstos (2/Σp²).
+- **(B)** Sorteios esperados por amostra aceita:
+
+  | Caso | T = 1/2 | T = 1/3 | T = 1/4 |
+  |---|---|---|---|
+  | token, entropia baixa (s = 1,6) | 8,9 | 34 | 108 |
+  | token, entropia média (s = 1,2) | 38 | 360 | 2,6 × 10³ |
+  | token, entropia alta (s = 0,9) | 562 | 2,9 × 10⁴ | 1,0 × 10⁶ |
+  | bloco de 4 tokens (s = 1,2 cada) | 2,6 × 10⁵ | 6,2 × 10⁸ | 7,4 × 10¹¹ |
+
+- **(C)** Variação total até p_T, conforme N:
+
+  | N | 10 | 20 | 50 | 100 | 200 | 500 | 1000 | 2000 |
+  |---|---|---|---|---|---|---|---|---|
+  | T = 1/2 | 0,145 | 0,080 | 0,039 | 0,022 | 0,016 | 0,009 | 0,011 | 0,012 |
+  | T = 1/3 | 0,342 | 0,185 | 0,084 | 0,041 | 0,022 | 0,010 | 0,005 | 0,002 |
+
+  O piso de ruído (20 mil amostras exatas) é 0,010. A fração de sorteios que caiu para n menor foi,
+  com T = 1/2, de 10,9% em N = 10 e 0,05% em N = 20; com T = 1/3, de 60% em N = 10 e 8% em N = 20.
+  De N = 50 em diante, foi zero.
+
+**Leitura.** A versão exata está certa, mas fica impraticável em blocos de 4 tokens. A aproximação em
+lote tem viés quando N é pequeno perto da "espalhagem" da distribuição. Neste brinquedo de 100
+símbolos, N = 200 basta. No CALM real (E1d), a distribuição sobre blocos é tão espalhada que N = 200
+não basta.
+
+---
+
+## E1: BrierLM do CALM-M
+
+| | |
+|---|---|
+| **Pergunta** | O BrierLM do paper (CALM-M: 5,72) se reproduz? Qual a incerteza dele? O protocolo importa? |
+| **Responde a** | Wiky (barras de erro); issue #20 (reprodução e block_size) |
+| **Bishop** | §14.1.1 (Monte Carlo), §1.2.6 (seleção de modelos) |
+| **Script** | `experiments/e01_piloto/avaliar_brierlm.py` |
+| **Comandos** | `python experiments/e01_piloto/avaliar_brierlm.py --modelo m --sementes 1 2 3 4 5 6 7 8 9 10 --verificar` e `python experiments/e01_piloto/avaliar_brierlm.py --modelo m --sementes 1 2 3 --block-size 1024` |
+| **Tempo** | ≈ 3 min e ≈ 2 min na RTX 4050 (12–15 s por semente com block_size 8192) |
+| **Saídas** | `results/e01_piloto/brierlm_m_bs8192_bf16.json` e `brierlm_m_bs1024_bf16.json` |
+
+**Protocolo** (o oficial de `train/eval_energy.sh`)
+- **Dados:** os 62 documentos do WikiText-103 (teste) em `external/calm/data/wikitext_document_level-test.json`.
+  O tokenizador é o Llama 3 do checkpoint, e cada documento ganha um `<|begin_of_text|>`. Os
+  documentos são concatenados e cortados em blocos de `block_size` tokens; a sobra do fim é
+  descartada. Com 8192, são 35 blocos e 286.720 tokens.
+- **Posições pontuadas:** cada bloco vira 2048 vetores de 4 tokens. O estado oculto de cada um dos
+  primeiros 2047 prevê o vetor seguinte. São 2047 posições por bloco, 71.645 no total.
+- **Estimador:** 2 amostras da cabeça por posição, decodificadas por argmax.
+  Brier-n = 1[x₁ acerta os n primeiros tokens] + 1[x₂ acerta] − 1[x₁ e x₂ coincidem nos n
+  primeiros], com média sobre as posições. BrierLM = 100·(Brier-1·Brier-2·Brier-3·Brier-4)^¼.
+- **Barras de erro:**
+  - 10 sementes (1 a 10), que medem o ruído de Monte Carlo;
+  - bootstrap com 5000 reamostragens dos 35 blocos, semente 0, aplicado à média dos blocos entre
+    sementes, que mede a incerteza do conjunto de teste.
+- **Precisão:** pesos fp32 e cálculos em autocast bf16, como o `--bf16 True` oficial. Atenção sdpa.
+  A decodificação vai em pedaços de 512 vetores.
+- **Verificação:** com `--verificar` (semente 0), o script compara as mesmas amostras com
+  `CALM.eval_brier` oficial, nos primeiros 1024 tokens do bloco 0. A diferença máxima foi 0,0.
+
+**Resultado** (block_size 8192)
+
+| Semente | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BrierLM | 5,669 | 5,704 | 5,673 | 5,704 | 5,725 | 5,827 | 5,688 | 5,623 | 5,738 | 5,779 |
+
+- **BrierLM = 5,713 ± 0,058** (desvio-padrão entre sementes; paper: 5,72; reprodução da issue #20:
+  5,717).
+- Brier-1 a 4, agregados: 0,2480; 0,0822; 0,0329; 0,0159.
+- IC 95% por bootstrap dos blocos: **[4,89; 6,58]**, com erro-padrão de 0,44.
+- Com block_size 1024 (282 blocos, sementes 1 a 3): 3,852; 4,112; 3,956, ou seja,
+  **3,973 ± 0,131**, com IC 95% [3,58; 4,38]. É 30% a menos.
+- Parâmetros:
+
+  | Componente | Parâmetros |
+  |---|---|
+  | backbone Transformer | 333,7M |
+  | compressor de entrada (`embed_proj`) | 10,5M |
+  | cabeça geradora | 27,5M |
+  | **subtotal: os "371M" do paper** | 371,7M |
+  | autoencoder (pesos únicos) | 75,8M |
+  | total | 447,6M |
+
+- Pico de memória na GPU: 3,51 GB (block_size 8192) e 2,68 GB (1024).
+
+**Leitura**
+- A reprodução é exata dentro do ruído.
+- O ruído de Monte Carlo é pequeno (±1%), mas a incerteza do conjunto de teste é grande (±15%).
+  A diferença CALM-M × Transformer-S do paper (5,72 × 6,05) cabe dentro do IC de um modelo só.
+  Comparações entre modelos precisam ser **pareadas**: mesmos blocos e sementes, IC da diferença
+  (E2).
+- O block_size muda o número em 30%, porque o modelo passa a ter menos contexto. Só se comparam
+  números do mesmo protocolo.
+
+**Cuidados**
+- O BrierLM só vale para amostragem com T = 1. Não mede regras de amostragem com temperatura (E5).
+- Os Transformers de referência do paper não foram publicados. Comparações pareadas só são possíveis
+  entre os CALMs (M, L e XL) ou contra modelos que nós mesmos avaliarmos.
+
+---
+
+## E1b: autoencoder
+
+| | |
+|---|---|
+| **Pergunta** | O autoencoder reconstrói os blocos de 4 tokens (o paper diz > 99,9%)? Quanto ruído o espaço latente aguenta? |
+| **Responde a** | afirmação central do paper; prepara o E3 e o E4 |
+| **Bishop** | §19.1 (autoencoders), §19.1.4 (denoising), §19.2 (VAE), §19.2.2 (reparametrização) |
+| **Script** | `experiments/e01_piloto/reconstrucao_ae.py` |
+| **Comando** | `python experiments/e01_piloto/reconstrucao_ae.py` (sem argumentos) |
+| **Tempo** | ≈ 1 min na GPU |
+| **Saídas** | `results/e01_piloto/reconstrucao_ae.json` e `.png` |
+
+**Desenho**
+- **Dados:** os mesmos 35 blocos de 8192 tokens do E1, cortados em 71.680 blocos de 4 tokens.
+- **Modelo:** o autoencoder publicado, em modo de avaliação, com pesos fp32 e sem autocast. O
+  encoder devolve (μ, log σ) ∈ ℝ¹²⁸ × ℝ¹²⁸ por bloco. Sem máscara de tokens e sem dropout.
+- **Medidas:**
+  - decodificar o posterior z = μ + σ·ε, que é o alvo do CALM;
+  - decodificar z = μ + s·ε, com ε ~ N(0, I), um sorteio por bloco, para s ∈ {0; 0,1; 0,2; 0,3;
+    0,4; 0,5; 0,7; 1; 1,5}. O caso s = 0 é decodificar μ.
+  - Estatísticas de σ e de μ. Semente 0.
+
+**Resultado**
+
+| s | 0 (μ) | 0,1 | 0,2 | 0,3 | 0,4 | 0,5 | 0,7 | 1,0 | 1,5 |
+|---|---|---|---|---|---|---|---|---|---|
+| acerto por token | 99,987% | 99,987% | 99,987% | 99,987% | 99,984% | 99,960% | 97,39% | 61,76% | 13,75% |
+| bloco inteiro | 99,953% | 99,953% | 99,954% | 99,951% | 99,943% | 99,844% | 90,09% | 16,56% | 0,11% |
+
+- **Posterior** (z = μ + σ·ε): 99,986% por token e 99,951% por bloco.
+- **Escala do latente:** σ médio de 0,347 (mediana 0,349); desvio-padrão de μ por dimensão de 0,88
+  em média; norma média de μ igual a 10,0.
+- **Pesos:** 75,8M parâmetros únicos. A matriz de saída do decoder é o embedding do encoder (pesos
+  amarrados).
+
+**Leitura.** A afirmação do paper se confirma. O latente tolera ruído sem perda até s ≈ 0,4, e com
+perda desprezível até 0,5 (99,96% por token): o VAE
+com KL e dropout em z cria essa folga, de propósito. Erros pequenos do modelo de linguagem não viram
+erros de texto; erros grandes (s ≥ 0,7) viram.
+
+---
+
+## E1c: geração de texto
+
+| | |
+|---|---|
+| **Pergunta** | O CALM-M gera texto legível? A temperatura ajuda, como dizem as issues #14 e #18? |
+| **Responde a** | issues #14 e #18 |
+| **Bishop** | §12.3.2 (estratégias de amostragem) |
+| **Script** | `experiments/e01_piloto/gerar_texto.py` |
+| **Comando** | `python experiments/e01_piloto/gerar_texto.py` (padrão: `--modelo m --novos-tokens 48 --inv-temp 1 2 3 --n-wikitext 3 --semente 0`) |
+| **Tempo** | ≈ 2 min na GPU |
+| **Saídas** | `results/e01_piloto/geracoes_m.md` (para ler) e `geracoes_m.json` |
+
+**Desenho**
+- **Prompts:**
+  - 3 começos de documentos do WikiText-103 (teste): um documento a cada `len // 3`, primeiras 60
+    palavras;
+  - 2 prompts livres: "Supervised learning is the machine learning task of" e "The city of Goiânia,
+    in central Brazil, is known for".
+- **Ajuste do prompt:** cada prompt é cortado no fim (até 3 tokens) para ter comprimento múltiplo de 4.
+- **Geração:** 48 tokens novos com o `generate()` oficial. Com T = 1, é uma amostra por passo. Com
+  T = 1/n, é o `temperature_sampling` com N = 200 amostras por passo. `set_seed(0)` antes de cada
+  geração.
+
+**Resultado.** O texto é ilegível nas três temperaturas. Em 4 dos 5 prompts, T = 1/2 e T = 1/3 geram
+**exatamente o mesmo texto**.
+
+**Leitura.** Com a mesma semente, T = 1/2 e T = 1/3 só divergem quando algum bloco aparece 3 ou mais
+vezes entre as 200 amostras. Sem isso, T = 1/3 cai para a regra de n = 2 (e T = 1/2 para n = 1) e
+faz a mesma escolha. Texto idêntico é sinal de que a temperatura quase nunca atua, e o E1d mede isso
+diretamente. Na depuração, conferimos que o estado oculto da geração é igual ao da avaliação com o
+contexto verdadeiro. Ou seja, o código de geração está certo; o problema é a distribuição.
+
+**Cuidados.** É um teste de fumaça, sem métrica. A avaliação de regras de amostragem com métrica é o E5.
+
+---
+
+## E1d: a temperatura funciona?
+
+| | |
+|---|---|
+| **Pergunta** | Com o padrão de N = 200 amostras, em que fração das posições T = 1/2 e T = 1/3 são possíveis? |
+| **Responde a** | issues #14 e #18; explica o E1c |
+| **Bishop** | §14.1.3 (rejeição); E0.3 |
+| **Script** | `experiments/e01_piloto/diagnostico_temperatura.py` |
+| **Comando** | `python experiments/e01_piloto/diagnostico_temperatura.py` (padrão: `--modelo m --posicoes 512 --n-amostras 200 1000 --semente 0`); exige GPU |
+| **Tempo** | ≈ 3 min na GPU |
+| **Saídas** | `results/e01_piloto/diagnostico_temperatura_m.json` |
+
+**Desenho**
+- **Posições:** 512 posições do WikiText-103 (teste), com o contexto verdadeiro. São 15 por bloco
+  nos 35 blocos do E1, sem reposição, com `numpy.default_rng(0)`, cortadas nas primeiras 512.
+- **Amostras:** para cada posição, N vetores da cabeça com o mesmo estado oculto (T = 1),
+  decodificados por argmax em blocos de 4 tokens. Pesos fp32 e autocast bf16.
+- **Medidas:**
+  - blocos distintos;
+  - a maior contagem de um mesmo bloco (≥ 2 permite T = 1/2; ≥ 3 permite T = 1/3);
+  - se o bloco verdadeiro aparece entre as amostras;
+  - o acerto do 1º token.
+
+**Resultado**
+
+| Medida | N = 200 | N = 1000 |
+|---|---|---|
+| blocos distintos (média) | 192,0 | 945,2 |
+| posições com todas as amostras diferentes | **66,6%** | 34,4% |
+| posições onde T = 1/2 é possível (contagem ≥ 2) | 33,4% | 65,6% |
+| posições onde T = 1/3 é possível (contagem ≥ 3) | 22,3% | 44,1% |
+| maior contagem (mediana) | 1 | 2 |
+| bloco verdadeiro entre as amostras | 4,3% | 6,3% |
+| acerto médio do 1º token | 21,7% | 21,6% |
+
+**Leitura**
+- A distribuição sobre blocos de 4 tokens é muito espalhada.
+- Com o padrão oficial, a temperatura não tem efeito em 2 de cada 3 posições: a aproximação cai
+  para T = 1. Isso explica o E1c e contradiz a recomendação "use T ≤ 0,5 para texto legível".
+- Aumentar N ajuda, mas devagar. É o ponto de partida do E5, a temperatura aplicada por prefixo de
+  tokens.
+
+---
+
+## Modelo de ficha (para os próximos experimentos)
+
+Copie o bloco abaixo, preencha e mantenha a tabela do topo deste arquivo e a do
+[plano](plano-de-experimentos.md) em dia.
+
+```markdown
+## EN: título curto
+
+| | |
+|---|---|
+| **Pergunta** | uma frase, que se responde com um número |
+| **Responde a** | crítica do revisor ou issue |
+| **Bishop** | seções |
+| **Script** | `experiments/eNN_nome/script.py` |
+| **Comando** | linha exata, com todos os argumentos |
+| **Tempo** | tempo e hardware |
+| **Saídas** | arquivos em `results/eNN_nome/` |
+
+**Hipótese.** o que esperamos e por quê, escrito ANTES de rodar.
+
+**Desenho.** dados (fonte, tamanho, divisão, sementes); modelo (arquitetura, o que está congelado);
+treino (otimizador, lr, agenda, lote, passos, regularização); controle (o que muda em relação a
+ele, e só isso); avaliação (métrica, protocolo, sementes, barras de erro).
+
+**Resultado.** tabela com média ± dp e IC; para comparações, o IC da diferença pareada.
+
+**Leitura.** o que o número responde à pergunta.
+
+**Cuidados.** limitações e o que NÃO concluir.
+
+**Histórico.** versões anteriores que não deram certo e por quê.
+```

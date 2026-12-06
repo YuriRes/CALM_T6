@@ -16,10 +16,9 @@ Uso: python experiments/e01_piloto/reconstrucao_ae.py
 
 from __future__ import annotations
 
-import json
+import time
 
 import matplotlib.pyplot as plt
-import numpy as np
 import torch
 from transformers import set_seed
 
@@ -27,9 +26,12 @@ from calm_t6.brier import decodificar_argmax
 from calm_t6.data import blocos_wikitext
 from calm_t6.paths import RESULTADOS
 from calm_t6.plot_style import CORES, TINTA_2, aplicar_estilo
-from calm_t6.upstream import carregar_autoencoder, carregar_tokenizer
+from calm_t6.registro import metadados, salvar_json
+from calm_t6.upstream import carregar_autoencoder, carregar_tokenizer, revisao_checkpoint
 
 RUIDOS = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 1.0, 1.5]
+SEMENTE = 0
+BLOCK_SIZE = 8192
 
 
 @torch.no_grad()
@@ -40,10 +42,11 @@ def acuracias(ae, z: torch.Tensor, alvo: torch.Tensor) -> tuple[float, float]:
 
 
 def main() -> None:
-    set_seed(0)
+    inicio = time.time()
+    set_seed(SEMENTE)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     tokenizer = carregar_tokenizer("m")
-    blocos = blocos_wikitext(tokenizer, 8192)
+    blocos = blocos_wikitext(tokenizer, BLOCK_SIZE)
     ae = carregar_autoencoder(device=device)
     k = ae.patch_size
     amarrado = ae.decoder.lm_head_weight is ae.encoder.embed_tokens.weight
@@ -80,10 +83,25 @@ def main() -> None:
     print(estatisticas)
 
     saida = RESULTADOS / "e01_piloto"
-    saida.mkdir(parents=True, exist_ok=True)
-    (saida / "reconstrucao_ae.json").write_text(json.dumps(
-        {"posterior": {"acuracia_token": token_post, "acuracia_bloco": bloco_post}, "curva_ruido": curva,
-         "estatisticas": estatisticas}, indent=2, ensure_ascii=False), encoding="utf-8")
+    meta = metadados("E1b: reconstrução e robustez do autoencoder do CALM",
+                     revisao_hf={"autoencoder": revisao_checkpoint("autoencoder")}, dispositivo=device,
+                     segundos_total=time.time() - inicio)
+    config = {
+        "semente": SEMENTE,
+        "dados": f"WikiText-103 teste, mesmos blocos de {BLOCK_SIZE} tokens do E1 ({blocos.shape[0]} blocos), "
+                 "cortados em blocos de K = 4 tokens",
+        "pesos": "fp32 (sem autocast)",
+        "encoder": "devolve (μ, log σ) para cada bloco de 4 tokens; sem máscara de tokens nem dropout (modo eval)",
+        "decodificacao": "argmax do decoder, em pedaços de 512 vetores",
+        "posterior": "z = μ + σ·ε, ε ~ N(0, I): o alvo que o CALM aprende a prever",
+        "ruidos_s": RUIDOS,
+        "curva": "z = μ + s·ε, ε ~ N(0, I), um sorteio por bloco para cada s",
+        "metricas": "acerto por token e acerto do bloco de 4 tokens inteiro",
+    }
+    salvar_json(saida / "reconstrucao_ae.json",
+                {"meta": meta, "config": config,
+                 "posterior": {"acuracia_token": token_post, "acuracia_bloco": bloco_post}, "curva_ruido": curva,
+                 "estatisticas": estatisticas})
 
     aplicar_estilo()
     fig, ax = plt.subplots(figsize=(7, 4.2))

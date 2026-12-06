@@ -3,6 +3,8 @@
 Para o grupo do trabalho final de Aprendizado de Máquina Supervisionado (UFG).
 Referência principal: **Bishop & Bishop, *Deep Learning: Foundations and Concepts*, Springer, 2024**.
 As seções (§) e equações foram conferidas no PDF do livro. Leituras de fora do livro estão marcadas com ➕.
+Os experimentos citados (E0.1 a E1d) têm ficha completa, com parâmetros e tabelas, em
+[experimentos.md](experimentos.md).
 
 ---
 

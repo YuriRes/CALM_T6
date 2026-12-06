@@ -31,7 +31,6 @@ Uso: python experiments/e00_brinquedos/colapso_media.py [--passos 8000] [--semen
 from __future__ import annotations
 
 import argparse
-import json
 import math
 import time
 
@@ -42,9 +41,22 @@ from torch import nn
 
 from calm_t6.paths import RESULTADOS
 from calm_t6.plot_style import CORES, DADOS, TINTA_2, aplicar_estilo
+from calm_t6.registro import metadados, salvar_json, salvar_texto
 from calm_t6.scoring_rules import energy_score
 
 SAIDA = RESULTADOS / "e00_brinquedos"
+
+# Especificação completa (também gravada no JSON de saída, em "config")
+N_TREINO, SEMENTE_DADOS_TREINO = 2000, 2024
+N_TESTE, SEMENTE_DADOS_TESTE = 2000, 2025
+RUIDO_DADOS = 0.1                    # t = x + 0,3·sen(2πx) + U(−0,1; 0,1)
+LARGURA, CAMADAS_OCULTAS = 128, 3    # MLP com tanh, igual para todos os modelos
+LOTE, LR = 256, 2e-3                 # Adam + agenda cosseno até 0 no último passo
+MDN_K, MDN_LOG_SIGMA = 3, (-6.0, 1.0)
+D_RUIDO, N_AMOSTRAS_TREINO = 8, 16   # gerador: ruído U(−½, ½)^8; 16 amostras por exemplo na perda
+BETAS = (0.5, 1.0, 1.5, 2.0)
+N_AMOSTRAS_AVALIACAO = 64
+THREADS = 4
 
 
 def g(x: torch.Tensor) -> torch.Tensor:
@@ -54,16 +66,16 @@ def g(x: torch.Tensor) -> torch.Tensor:
 def gerar_dados(n: int, semente: int):
     ger = torch.Generator().manual_seed(semente)
     x = torch.rand(n, 1, generator=ger)
-    t = g(x) + (torch.rand(n, 1, generator=ger) * 0.2 - 0.1)
+    t = g(x) + (torch.rand(n, 1, generator=ger) * (2 * RUIDO_DADOS) - RUIDO_DADOS)
     return t, x  # problema inverso: entrada t, alvo x
 
 
 def valido(entrada: torch.Tensor, alvo: torch.Tensor) -> torch.Tensor:
     """O ruído do livro é uniforme em ±0,1, então o suporte de p(x|t) é conhecido exatamente."""
-    return (alvo >= 0) & (alvo <= 1) & ((entrada - g(alvo)).abs() <= 0.1)
+    return (alvo >= 0) & (alvo <= 1) & ((entrada - g(alvo)).abs() <= RUIDO_DADOS)
 
 
-def mlp(n_entrada: int, n_saida: int, largura: int = 128, ocultas: int = 3) -> nn.Sequential:
+def mlp(n_entrada: int, n_saida: int, largura: int = LARGURA, ocultas: int = CAMADAS_OCULTAS) -> nn.Sequential:
     camadas, n = [], n_entrada
     for _ in range(ocultas):
         camadas += [nn.Linear(n, largura), nn.Tanh()]
@@ -104,14 +116,14 @@ class RegressaoGaussiana(nn.Module):
 class MDN(nn.Module):
     """(b) Rede de densidade de mistura com k gaussianas (Bishop §6.5.2–6.5.3)."""
 
-    def __init__(self, k: int = 3):
+    def __init__(self, k: int = MDN_K):
         super().__init__()
         self.k = k
         self.f = mlp(1, 3 * k)
 
     def _parametros(self, u):
         logit_pi, mu, log_s = self.f(u).split(self.k, dim=-1)
-        return torch.log_softmax(logit_pi, dim=-1), mu, log_s.clamp(-6, 1)
+        return torch.log_softmax(logit_pi, dim=-1), mu, log_s.clamp(*MDN_LOG_SIGMA)
 
     def nll(self, u, v):
         log_pi, mu, log_s = self._parametros(u)
@@ -132,7 +144,7 @@ class MDN(nn.Module):
 class GeradorEnergia(nn.Module):
     """(c, d) Como a cabeça do CALM: ruído uniforme em (−½, ½) + contexto -> amostra."""
 
-    def __init__(self, beta: float, d_ruido: int = 8, n_amostras: int = 16):
+    def __init__(self, beta: float, d_ruido: int = D_RUIDO, n_amostras: int = N_AMOSTRAS_TREINO):
         super().__init__()
         self.beta, self.d_ruido, self.n_amostras = beta, d_ruido, n_amostras
         self.f = mlp(1 + d_ruido, 1)
@@ -145,7 +157,7 @@ class GeradorEnergia(nn.Module):
         return energy_score(self.amostrar(u, self.n_amostras), v, self.beta).mean()
 
 
-def treinar(modelo: nn.Module, u, v, passos: int, lote: int = 256, lr: float = 2e-3) -> nn.Module:
+def treinar(modelo: nn.Module, u, v, passos: int, lote: int = LOTE, lr: float = LR) -> nn.Module:
     otim = torch.optim.Adam(modelo.parameters(), lr=lr)            # Bishop §7.3.3
     agenda = torch.optim.lr_scheduler.CosineAnnealingLR(otim, passos)  # Bishop §7.3.2
     for _ in range(passos):
@@ -159,7 +171,7 @@ def treinar(modelo: nn.Module, u, v, passos: int, lote: int = 256, lr: float = 2
 
 
 @torch.no_grad()
-def avaliar(modelo, u, v, n: int = 64) -> dict:
+def avaliar(modelo, u, v, n: int = N_AMOSTRAS_AVALIACAO) -> dict:
     amostras = modelo.amostrar(u, n)
     es = energy_score(amostras, v, beta=1.0)
     validade = valido(u.unsqueeze(0).expand_as(amostras), amostras).float().mean()
@@ -189,7 +201,7 @@ def rodar_semente(semente: int, passos: int, u_tr, v_tr, u_te, v_te) -> tuple[di
     modelos["mse_gauss"] = RegressaoGaussiana(reg, sigma)
     torch.manual_seed(semente)
     modelos["mdn"] = treinar(MDN(), u_tr, v_tr, passos)
-    for beta in (0.5, 1.0, 1.5, 2.0):
+    for beta in BETAS:
         torch.manual_seed(semente)
         chave = f"energia_b{beta:g}"
         modelos[chave] = treinar(GeradorEnergia(beta), u_tr, v_tr, passos)
@@ -242,11 +254,11 @@ def main() -> None:
     parser.add_argument("--passos", type=int, default=8000)
     parser.add_argument("--sementes", type=int, nargs="+", default=[0, 1, 2])
     args = parser.parse_args()
-    torch.set_num_threads(4)
+    torch.set_num_threads(THREADS)
     SAIDA.mkdir(parents=True, exist_ok=True)
 
-    u_tr, v_tr = gerar_dados(2000, semente=2024)
-    u_te, v_te = gerar_dados(2000, semente=2025)
+    u_tr, v_tr = gerar_dados(N_TREINO, semente=SEMENTE_DADOS_TREINO)
+    u_te, v_te = gerar_dados(N_TESTE, semente=SEMENTE_DADOS_TESTE)
 
     t0 = time.time()
     por_semente, modelos_0 = [], None
@@ -280,12 +292,45 @@ def main() -> None:
 
         linhas.append(f"| {nome} | {fmt('energy_score')} | {fmt('amostras_validas', 100, 1)}% | {fmt('nll')} |")
     tabela = "\n".join(linhas)
-    (SAIDA / "colapso_media.md").write_text(
-        f"# E0.1: colapso para a média\n\nMédia ± desvio-padrão em {len(args.sementes)} sementes, "
-        f"{args.passos} passos de Adam, 2000 pontos de treino e 2000 de teste.\n\n{tabela}\n", encoding="utf-8")
-    (SAIDA / "colapso_media.json").write_text(json.dumps(
-        {"config": vars(args), "resumo": resumo, "por_semente": por_semente}, indent=2, ensure_ascii=False),
-        encoding="utf-8")
+    salvar_texto(SAIDA / "colapso_media.md",
+                 f"# E0.1: colapso para a média\n\nMédia ± desvio-padrão em {len(args.sementes)} sementes, "
+                 f"{args.passos} passos de Adam, {N_TREINO} pontos de treino e {N_TESTE} de teste. "
+                 "Configuração completa e metadados em `colapso_media.json`.\n\n"
+                 f"{tabela}\n\n"
+                 "Cuidado ao ler \"amostras válidas\": onde p(x|t) tem um ramo só (a maior parte do eixo t), "
+                 "até a média condicional é válida. Por isso o MSE pontua bem nessa coluna; ela só "
+                 "discrimina na região de 3 ramos.\n")
+    config = {
+        **vars(args),
+        "dados": {"x": "U(0, 1)", "t": f"x + 0,3·sen(2πx) + U(−{RUIDO_DADOS}; {RUIDO_DADOS})",
+                  "entrada": "t", "alvo": "x (problema inverso do Bishop §6.5.1)",
+                  "n_treino": N_TREINO, "semente_dados_treino": SEMENTE_DADOS_TREINO,
+                  "n_teste": N_TESTE, "semente_dados_teste": SEMENTE_DADOS_TESTE},
+        "rede": {"tipo": "MLP", "largura": LARGURA, "camadas_ocultas": CAMADAS_OCULTAS, "ativacao": "tanh",
+                 "observacao": "mesma rede em todos os modelos; muda só a saída e a perda"},
+        "treino": {"otimizador": "Adam", "lr": LR, "agenda": "CosineAnnealingLR(T_max = passos)",
+                   "lote": LOTE, "threads_cpu": THREADS,
+                   "semente": "torch.manual_seed(semente) antes de criar cada modelo"},
+        "modelos": {
+            "mse": "saída 1, perda quadrática média",
+            "mse_gauss": "a rede do MSE + σ_ML = raiz do erro quadrático médio no treino",
+            "mdn": {"k": MDN_K, "perda": "NLL da mistura", "limites_log_sigma": list(MDN_LOG_SIGMA)},
+            "gerador_energia": {"betas": list(BETAS), "ruido": f"U(−0,5; 0,5)^{D_RUIDO} concatenado a t",
+                                "amostras_por_exemplo_na_perda": N_AMOSTRAS_TREINO,
+                                "perda": "energy score não viesado (calm_t6/scoring_rules.py)"},
+        },
+        "avaliacao": {"amostras_por_ponto": N_AMOSTRAS_AVALIACAO,
+                      "metricas": {"energy_score": "β = 1 contra o alvo do teste; menor é melhor",
+                                   "amostras_validas": "fração das amostras dentro do suporte verdadeiro de "
+                                                       "p(x|t): 0 <= x <= 1 e |t − g(x)| <= 0,1",
+                                   "nll": "−log p(x|t) média; só para modelos com densidade"},
+                      "semente": "torch.manual_seed(1000 + semente)"},
+        "figura": "modelos da primeira semente; 6 amostras por ponto de uma grade de 500 valores de t; "
+                  "torch.manual_seed(7)",
+    }
+    meta = metadados("E0.1: colapso para a média (MSE × MDN × energy score)", segundos_total=time.time() - t0)
+    salvar_json(SAIDA / "colapso_media.json",
+                {"meta": meta, "config": config, "resumo": resumo, "por_semente": por_semente})
     print(f"\n{tabela}\n\n({time.time() - t0:.0f}s) figura e tabelas em {SAIDA}")
 
 

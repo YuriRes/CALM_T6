@@ -29,6 +29,16 @@ def caminho_checkpoint(nome: str) -> Path:
     return pasta
 
 
+def revisao_checkpoint(nome: str) -> str | None:
+    """Commit do Hugging Face do checkpoint baixado (gravado pelo huggingface_hub ao baixar)."""
+    try:
+        pasta = caminho_checkpoint(nome)
+    except FileNotFoundError:
+        return None
+    meta = pasta / ".cache" / "huggingface" / "download" / "config.json.metadata"
+    return meta.read_text().splitlines()[0].strip() if meta.exists() else None
+
+
 def garantir_upstream() -> None:
     if not (UPSTREAM / "models" / "modeling_energy.py").exists():
         raise FileNotFoundError("external/calm está vazio. Rode: git submodule update --init")

@@ -25,6 +25,7 @@ Uso: python experiments/e00_brinquedos/temperatura_rejeicao.py
 from __future__ import annotations
 
 import json
+import time
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -32,8 +33,18 @@ from scipy.special import comb
 
 from calm_t6.paths import RESULTADOS
 from calm_t6.plot_style import CORES, DADOS, TINTA_2, aplicar_estilo
+from calm_t6.registro import metadados, salvar_json
 
 SAIDA = RESULTADOS / "e00_brinquedos"
+
+# Especificação completa (também gravada no JSON de saída, em "config")
+SEMENTE = 0
+A_V, A_ZIPF_S, A_N, A_ACEITAS = 1000, 1.0, 2, 200_000   # (A) rejeição exata com T = 1/2
+B_V = 128_256                                           # (B) vocabulário do Llama 3
+B_NS = tuple(range(1, 7))                               # (B) T = 1, 1/2, ..., 1/6
+C_V, C_ZIPF_S, C_SORTEIOS = 100, 1.0, 20_000           # (C) aproximação em lote
+C_NS_LOTE = (10, 20, 50, 100, 200, 500, 1000, 2000)
+C_INV_TEMP = (2, 3)
 
 
 def zipf(v: int, s: float) -> np.ndarray:
@@ -82,19 +93,20 @@ def variacao_total(amostras: np.ndarray, alvo: np.ndarray) -> float:
 
 
 def main() -> None:
-    rng = np.random.default_rng(0)
+    inicio = time.time()
+    rng = np.random.default_rng(SEMENTE)
     SAIDA.mkdir(parents=True, exist_ok=True)
 
     # (A) rejeição exata com T = 1/2
-    p_a = zipf(1000, 1.0)
-    alvo_a = alvo_temperatura(p_a, 2)
-    amostras_a, sorteios_a = rejeicao_exata(p_a, 2, 200_000, rng)
+    p_a = zipf(A_V, A_ZIPF_S)
+    alvo_a = alvo_temperatura(p_a, A_N)
+    amostras_a, sorteios_a = rejeicao_exata(p_a, A_N, A_ACEITAS, rng)
     freq_a = np.bincount(amostras_a, minlength=len(p_a)) / len(amostras_a)
     tv_a = variacao_total(amostras_a, alvo_a)
 
     # (B) custo esperado n / Σ p^n, vocabulário do tamanho do Llama 3
-    v_tok = 128_256
-    ns = np.arange(1, 7)
+    v_tok = B_V
+    ns = np.array(B_NS)
     casos = {"token, entropia baixa (Zipf s=1,6)": (zipf(v_tok, 1.6), 1),
              "token, entropia média (Zipf s=1,2)": (zipf(v_tok, 1.2), 1),
              "token, entropia alta (Zipf s=0,9)": (zipf(v_tok, 0.9), 1),
@@ -104,11 +116,11 @@ def main() -> None:
         custos[nome] = [float(n / (np.sum(p ** n) ** potencia)) for n in ns]
 
     # (C) viés da aproximação em lote
-    p_c = zipf(100, 1.0)
-    ns_lote = [10, 20, 50, 100, 200, 500, 1000, 2000]
-    m = 20_000
+    p_c = zipf(C_V, C_ZIPF_S)
+    ns_lote = list(C_NS_LOTE)
+    m = C_SORTEIOS
     vies, quedas = {}, {}
-    for n in (2, 3):
+    for n in C_INV_TEMP:
         alvo = alvo_temperatura(p_c, n)
         vies[n], quedas[n] = [], []
         for n_amostras in ns_lote:
@@ -167,8 +179,25 @@ def main() -> None:
         "C": {"N": ns_lote, "variacao_total": {f"T=1/{n}": v for n, v in vies.items()},
               "fracao_que_caiu_para_n_menor": {f"T=1/{n}": q for n, q in quedas.items()}, "piso_de_ruido": piso},
     }
-    (SAIDA / "temperatura_rejeicao.json").write_text(json.dumps(resumo, indent=2, ensure_ascii=False),
-                                                     encoding="utf-8")
+    config = {
+        "semente": f"numpy default_rng({SEMENTE}), um único gerador para todo o script",
+        "A_rejeicao_exata": {"p": f"Zipf(s = {A_ZIPF_S}) sobre {A_V} símbolos", "n": A_N,
+                             "amostras_aceitas": A_ACEITAS,
+                             "algoritmo": "sorteia n amostras; aceita se forem todas iguais (lotes de 200 mil)",
+                             "metrica": "distância de variação total até p^n/Σp^n"},
+        "B_custo": {"vocabulario": B_V, "n": list(B_NS),
+                    "custo": "n / Σ_x p(x)^n sorteios por amostra aceita (exato, sem simulação)",
+                    "casos": "token com Zipf s = 1,6 / 1,2 / 0,9; bloco de 4 tokens independentes, cada um "
+                             "Zipf s = 1,2 (Σ sobre blocos = (Σ_x p(x)^n)^4)"},
+        "C_aproximacao_em_lote": {"p": f"Zipf(s = {C_ZIPF_S}) sobre {C_V} símbolos", "n": list(C_INV_TEMP),
+                                  "N_amostras_por_passo": list(C_NS_LOTE), "sorteios_por_ponto": C_SORTEIOS,
+                                  "algoritmo": "regra do temperature_sampling oficial: entre os valores com "
+                                               "contagem >= n, escolhe com peso C(contagem, n); se nenhum, "
+                                               "tenta n − 1, ..., 1",
+                                  "piso_de_ruido": "variação total de C_SORTEIOS amostras exatas de p^2/Σp^2"},
+    }
+    meta = metadados("E0.3: temperatura por amostragem com rejeição", segundos_total=time.time() - inicio)
+    salvar_json(SAIDA / "temperatura_rejeicao.json", {"meta": meta, "config": config, **resumo})
     print(json.dumps(resumo, indent=2, ensure_ascii=False))
 
 

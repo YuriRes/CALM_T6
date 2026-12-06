@@ -15,34 +15,21 @@ from __future__ import annotations
 
 import argparse
 import contextlib
-import json
-import platform
-import subprocess
 import time
+from pathlib import Path
 
 import numpy as np
 import torch
-import transformers
 from transformers import set_seed
 
 from calm_t6.brier import bootstrap_brierlm, brier_bloco, brier_de_amostras, brierlm, estados_ocultos
 from calm_t6.data import blocos_wikitext
-from calm_t6.paths import RESULTADOS, UPSTREAM
-from calm_t6.upstream import caminho_checkpoint, carregar_calm, carregar_tokenizer, contar_parametros
+from calm_t6.paths import RESULTADOS
+from calm_t6.registro import metadados, salvar_json
+from calm_t6.upstream import carregar_calm, carregar_tokenizer, contar_parametros, revisao_checkpoint
 
-
-def revisao_checkpoint(modelo: str) -> str | None:
-    """Commit do Hugging Face gravado pelo huggingface_hub ao baixar."""
-    meta = caminho_checkpoint(modelo) / ".cache" / "huggingface" / "download" / "config.json.metadata"
-    return meta.read_text().splitlines()[0].strip() if meta.exists() else None
-
-
-def commit_upstream() -> str | None:
-    try:
-        return subprocess.run(["git", "-C", str(UPSTREAM), "rev-parse", "HEAD"], capture_output=True,
-                              text=True, check=True).stdout.strip()
-    except (OSError, subprocess.CalledProcessError):
-        return None
+BOOTSTRAP = {"n_reamostras": 5000, "semente": 0, "unidade": "bloco de teste"}
+SEMENTE_VERIFICACAO = 0
 
 
 def verificar_contra_oficial(modelo, blocos, device, ctx) -> dict:
@@ -90,9 +77,10 @@ def main() -> None:
     parametros = contar_parametros(modelo)
     print("parâmetros:", {k: f"{v / 1e6:.1f}M" for k, v in parametros.items()})
 
+    inicio = time.time()
     verificacao = None
     if args.verificar:
-        set_seed(0)
+        set_seed(SEMENTE_VERIFICACAO)
         verificacao = verificar_contra_oficial(modelo, blocos, device, ctx)
         print("verificação contra o código oficial:", verificacao)
 
@@ -122,26 +110,42 @@ def main() -> None:
         "brierlm_dp_sementes": float(brierlms.std(ddof=1)) if len(brierlms) > 1 else None,
         "brierlm_agregado": brierlm(media_blocos.mean(axis=0)),
         "brier_n_agregado": media_blocos.mean(axis=0).tolist(),
-        "bootstrap_blocos": bootstrap_brierlm(media_blocos),
+        "bootstrap_blocos": bootstrap_brierlm(media_blocos, BOOTSTRAP["n_reamostras"], BOOTSTRAP["semente"]),
     }
     print(f"\nBrierLM = {resumo['brierlm_media_sementes']:.3f}"
           + (f" ± {resumo['brierlm_dp_sementes']:.3f} (dp entre {len(brierlms)} sementes)" if len(brierlms) > 1 else "")
           + f" | IC95% bootstrap dos blocos: [{resumo['bootstrap_blocos']['ic95'][0]:.2f}, "
             f"{resumo['bootstrap_blocos']['ic95'][1]:.2f}]")
 
-    meta = {
-        "modelo": args.modelo, "revisao_hf": revisao_checkpoint(args.modelo), "commit_upstream": commit_upstream(),
-        "block_size": args.block_size, "n_blocos": n_blocos, "precisao": args.precisao, "attn": args.attn,
-        "device": torch.cuda.get_device_name(0) if device == "cuda" else platform.processor(),
-        "memoria_pico_gb": torch.cuda.max_memory_allocated() / 1e9 if device == "cuda" else None,
-        "torch": torch.__version__, "transformers": transformers.__version__,
+    meta = metadados(
+        "E1: BrierLM do CALM no WikiText-103 (protocolo oficial), com barras de erro",
+        revisao_hf={"modelo": revisao_checkpoint(args.modelo), "autoencoder": revisao_checkpoint("autoencoder")},
+        dispositivo=device,
+        memoria_pico_gb=torch.cuda.max_memory_allocated() / 1e9 if device == "cuda" else None,
+        segundos_total=time.time() - inicio,
+    )
+    config = {
+        **vars(args),
+        "n_blocos": n_blocos,
+        "tokens_avaliados": n_blocos * args.block_size,
+        "posicoes_pontuadas_por_bloco": args.block_size // modelo.patch_size - 1,
+        "amostras_por_posicao": 2,
+        "decodificacao": "argmax do decoder do autoencoder, em pedaços de --pedaco vetores",
+        "pesos": "fp32",
+        "calculo": "autocast bf16 (como o --bf16 True oficial)" if args.precisao == "bf16" and device == "cuda"
+                   else "fp32",
+        "semente_verificacao": SEMENTE_VERIFICACAO if args.verificar else None,
+        "bootstrap": BOOTSTRAP,
+        "dados": "WikiText-103 teste por documento (external/calm/data/wikitext_document_level-test.json, "
+                 "62 documentos), tokenizador Llama 3 do checkpoint, documentos concatenados e cortados em "
+                 "blocos de block_size tokens; a sobra do final é descartada (calm_t6/data.py)",
+        "metrica": "BrierLM = 100·(Brier-1·Brier-2·Brier-3·Brier-4)^(1/4); Brier-n com o estimador de 2 "
+                   "amostras sobre os n primeiros tokens de cada bloco de 4 (calm_t6/brier.py)",
     }
-    saida = args.saida or RESULTADOS / "e01_piloto" / f"brierlm_{args.modelo}_bs{args.block_size}_{args.precisao}.json"
-    saida = type(RESULTADOS)(saida)
-    saida.parent.mkdir(parents=True, exist_ok=True)
-    saida.write_text(json.dumps({"meta": meta, "parametros": parametros, "verificacao": verificacao,
-                                 "resumo": resumo, "por_semente": por_semente}, indent=2, ensure_ascii=False),
-                     encoding="utf-8")
+    saida = Path(args.saida) if args.saida else (
+        RESULTADOS / "e01_piloto" / f"brierlm_{args.modelo}_bs{args.block_size}_{args.precisao}.json")
+    salvar_json(saida, {"meta": meta, "config": config, "parametros": parametros, "verificacao": verificacao,
+                        "resumo": resumo, "por_semente": por_semente})
     print(f"salvo em {saida}")
 
 

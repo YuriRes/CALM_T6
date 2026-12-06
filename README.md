@@ -33,12 +33,15 @@ Um modelo de linguagem comum prevê um token por vez, com softmax e entropia cru
 | E1 | O BrierLM do paper se reproduz? (CALM-M, WikiText-103, protocolo oficial) | **5,713 ± 0,058** em 10 sementes (paper: 5,72). Nossa conta é idêntica à do código oficial. | §14.1.1 |
 | E1 | Qual a incerteza do conjunto de teste? | IC 95% por bootstrap dos 35 blocos: **[4,89; 6,58]**. É bem maior que o ruído das sementes. | §1.2.6 |
 | E1 | O protocolo importa? | Com block_size 1024 em vez de 8192, o BrierLM cai para 3,97 ± 0,13 (−30%). | §1.2.6 |
-| E1b | O autoencoder reconstrói o texto? | 99,987% de acerto por token. Aguenta ruído de até ≈ 0,4 em z. | §19.1, §19.2 |
-| E1c | O texto gerado é bom? | Não: é ilegível com T = 1, 1/2 e 1/3, e T = 1/2 e 1/3 dão o mesmo texto. | §12.3.2 |
+| E1b | O autoencoder reconstrói o texto? | 99,987% de acerto por token, praticamente sem perda com ruído de até ≈ 0,5 em z. | §19.1, §19.2 |
+| E1c | O texto gerado é bom? | Não: é ilegível com T = 1, 1/2 e 1/3. Em 4 dos 5 prompts, T = 1/2 e 1/3 geram exatamente o mesmo texto. | §12.3.2 |
 | E1d | A temperatura funciona? | Com o padrão de N = 200 amostras, **ela não atua em 67% das posições**. | §14.1.3 |
 | E0.1 | MSE, MDN ou energy score no problema inverso do livro? | Energy score no teste: MSE 0,153; MDN 0,097; gerador β = 1 0,099; β = 2 0,57 (colapsa). | §4.2, §6.5 |
 | E0.2 | Brier e entropia cruzada ordenam modelos do mesmo jeito? | Na maioria dos casos (ρ = 0,66). A ordem se desfaz (ρ = 0,19) com modelos que zeram tokens possíveis. | §5.2, §14.1.1 |
 | E0.3 | Quanto custa a temperatura exata por rejeição? | Num bloco sintético de 4 tokens, T = 1/2 já exige ~2,6 × 10⁵ sorteios por amostra aceita. | §12.3.2, §14.1.3 |
+
+A especificação completa de cada experimento (dados, parâmetros, sementes, tabelas e cuidados) está
+em [docs/experimentos.md](docs/experimentos.md).
 
 **Próximo passo:** E2, a comparação pareada CALM-M × CALM-L. Depois vêm uma melhoria (E3–E5) e uma
 tarefa medida por amostragem (E6). Tudo está em [docs/plano-de-experimentos.md](docs/plano-de-experimentos.md).
@@ -64,13 +67,16 @@ O código oficial exige `transformers==4.43.0`, e por isso usamos Python 3.11. O
 instalação baixam esse Python só para o projeto, com o [uv](https://docs.astral.sh/uv/).
 
 ```powershell
-git clone --recursive <endereço do repositório>    # ou, depois de clonar: git submodule update --init
-cd CALM-T6
+git clone --recursive https://github.com/YuriRes/CALM_T6.git   # traz junto o código oficial (submódulo)
+cd CALM_T6
 powershell -ExecutionPolicy Bypass -File setup_env.ps1          # Windows com GPU NVIDIA
 powershell -ExecutionPolicy Bypass -File setup_env.ps1 -Cpu     # Windows sem GPU NVIDIA
 ```
 
-No Linux ou WSL, use `bash setup_env.sh`; no Google Colab, `bash setup_env.sh --colab`.
+Se o clone foi feito sem `--recursive`, rode `git submodule update --init` (os scripts de instalação
+também fazem isso). No Linux ou WSL, use `bash setup_env.sh`; no Google Colab,
+`bash setup_env.sh --colab`. O ambiente exato em que os resultados foram gerados está em
+`requirements-lock.txt` e em [docs/reprodutibilidade.md](docs/reprodutibilidade.md).
 
 ### 2. Checkpoints (≈ 2,1 GB para autoencoder + CALM-M)
 
@@ -90,21 +96,36 @@ Rodar da raiz do repositório. Os tempos foram medidos num notebook com RTX 4050
 | E1 | `experiments\e01_piloto\avaliar_brierlm.py --modelo m --sementes 1 2 3 4 5 6 7 8 9 10 --verificar` | 3 min | `e01_piloto/brierlm_m_bs8192_bf16.json` |
 | E1 | `experiments\e01_piloto\avaliar_brierlm.py --modelo m --sementes 1 2 3 --block-size 1024` | 2 min | `e01_piloto/brierlm_m_bs1024_bf16.json` |
 | E1b | `experiments\e01_piloto\reconstrucao_ae.py` | 1 min | `e01_piloto/reconstrucao_ae.json`, `.png` |
-| E1c | `experiments\e01_piloto\gerar_texto.py` | 2 min | `e01_piloto/geracoes_m.md` |
+| E1c | `experiments\e01_piloto\gerar_texto.py` | 2 min | `e01_piloto/geracoes_m.md`, `.json` |
 | E1d | `experiments\e01_piloto\diagnostico_temperatura.py` | 3 min | `e01_piloto/diagnostico_temperatura_m.json` |
 | E0.1 | `experiments\e00_brinquedos\colapso_media.py` | 18 min (CPU) | `e00_brinquedos/colapso_media.png`, `.md`, `.json` |
-| E0.2 | `experiments\e00_brinquedos\brier_monte_carlo.py` | 1 min (CPU) | `e00_brinquedos/brier_monte_carlo.png`, `.json` |
-| E0.3 | `experiments\e00_brinquedos\temperatura_rejeicao.py` | 1 min (CPU) | `e00_brinquedos/temperatura_rejeicao.png`, `.json` |
+| E0.2 | `experiments\e00_brinquedos\brier_monte_carlo.py` | 10 s (CPU) | `e00_brinquedos/brier_monte_carlo.png`, `.json` |
+| E0.3 | `experiments\e00_brinquedos\temperatura_rejeicao.py` | 10 s (CPU) | `e00_brinquedos/temperatura_rejeicao.png`, `.json` |
 
-Cada script grava um JSON com a configuração usada, as versões das bibliotecas e a revisão do
-checkpoint. Os experimentos E0 não precisam de GPU nem de checkpoints.
+Os experimentos E0 não precisam de GPU nem de checkpoints. Cada script grava um JSON com dois blocos:
+- `meta`: commit do repositório, versões, hardware, comando e revisão dos checkpoints;
+- `config`: todos os parâmetros.
+
+Dá para saber exatamente como cada número foi produzido.
+
+### Convenções para continuar o projeto
+
+1. Experimento novo: pasta `experiments/eNN_nome/` e saída em `results/eNN_nome/`. Grave os JSONs com
+   `calm_t6.registro.metadados` e `salvar_json`.
+2. Escreva a hipótese antes de rodar e mude uma coisa por vez, com grupo de controle, barras de erro e
+   comparação pareada ([plano](docs/plano-de-experimentos.md)).
+3. Commite o código, rode com o repositório limpo e commite os resultados num commit separado. O JSON
+   aponta para o commit que gerou cada número.
+4. Atualize a ficha em [docs/experimentos.md](docs/experimentos.md) (há um modelo no fim), a tabela
+   deste README e o [diário de bordo](docs/diario.md).
 
 ## Estrutura
 
 ```
 CALM-T6/
-├── docs/                    guia de estudo, plano de experimentos e o resumo do grupo
+├── docs/                    guia, plano, fichas, reprodutibilidade, diário e o resumo do grupo
 ├── src/calm_t6/             código compartilhado pelos experimentos
+│   ├── registro.py          metadados (commit, versões, hardware) gravados em todo resultado
 │   ├── upstream.py          carrega os modelos oficiais (atenção sdpa, ae_path, pesos amarrados)
 │   ├── data.py              WikiText-103 em blocos, igual ao script oficial
 │   ├── brier.py             BrierLM por amostragem, bootstrap e cabeça trocável (para o E3)
@@ -116,17 +137,21 @@ CALM-T6/
 ├── results/                 saídas dos experimentos (JSON, MD e PNG; entram no git)
 ├── scripts/                 download dos checkpoints
 ├── external/calm/           código oficial (submódulo git, commit 0249935 fixado)
-└── checkpoints/             pesos baixados (fora do git)
+├── checkpoints/             pesos baixados (fora do git)
+├── requirements.txt         versões fixadas das bibliotecas principais
+└── requirements-lock.txt    o ambiente exato dos resultados (todas as dependências)
 ```
-
-Cada experimento novo ganha sua pasta `experiments/eNN_nome/` e grava em `results/eNN_nome/`.
 
 ## Documentos
 
 - [docs/guia-de-estudo.md](docs/guia-de-estudo.md): o que estudar para apresentar, em 8 etapas
   (≈ 21 h), com as seções do Bishop, as equações e as perguntas prováveis da banca.
 - [docs/plano-de-experimentos.md](docs/plano-de-experimentos.md): E0–E7, com a crítica que cada um
-  responde, o custo e o status.
+  responde, o custo, o status e o desenho dos próximos.
+- [docs/experimentos.md](docs/experimentos.md): a ficha completa de cada experimento concluído.
+- [docs/reprodutibilidade.md](docs/reprodutibilidade.md): ambiente exato, checkpoints, dados e
+  diferenças em relação ao código oficial.
+- [docs/diario.md](docs/diario.md): o que foi feito, em ordem, com decisões e becos sem saída.
 - [docs/resumo-grupo-calm.pdf](docs/resumo-grupo-calm.pdf): o resumo original do grupo.
 
 O livro do Bishop não está no repositório, por direitos autorais. Os checkpoints do CALM têm

@@ -14,19 +14,31 @@ checkpoints públicos.
    sementes (ruído de Monte Carlo do estimador) e bootstrap por bloco (conjunto de teste finito).
    Para comparar dois modelos, usar a **diferença pareada** nos mesmos blocos e sementes.
 4. **Uma mudança por vez, com grupo de controle** treinado igual (mesmos dados, passos e sementes).
-5. **Todo resultado vira JSON** em `results/`, com configuração, versões e revisão do checkpoint.
+5. **Todo resultado vira JSON** em `results/`, com `meta` (commit, versões, hardware, comando) e
+   `config` (todos os parâmetros). Para isso, use `calm_t6.registro.metadados` e `salvar_json`.
+   Primeiro commite o código, depois rode com o repositório limpo, e por fim commite os resultados
+   ([reprodutibilidade.md](reprodutibilidade.md)).
+6. **Todo experimento concluído ganha ficha** em [experimentos.md](experimentos.md), escrita a
+   partir do modelo de ficha, com a hipótese escrita ANTES de rodar, e uma entrada no
+   [diário](diario.md).
 
 ## Hardware (notebook do grupo: RTX 4050 Laptop 6 GB, 7,6 GB de RAM)
 
 - **Avaliação:** CALM-M cabe com folga (pico de 3,5 GB; 12–15 s por semente na avaliação completa).
-  O CALM-L (735M parâmetros, 3,2 GB no disco em fp32) deve caber, porque a avaliação já carrega em
-  bf16. O CALM-XL (1,82B, 3,9 GB no disco) é incerto: o limite é a RAM de 7,6 GB na hora de carregar.
+  O CALM-L (735M parâmetros, 3,2 GB em fp32) deve caber, mas no limite. A avaliação carrega os pesos
+  em fp32 e só calcula em bf16: o CALM-M ocupa 1,8 GB de pesos e chega a 3,5 GB de pico. Se faltar
+  memória, primeiro reduza `--pedaco` (ex.: 128), o que não muda o resultado. Em último caso, carregue
+  os pesos em bf16 (`carregar_calm(..., dtype=torch.bfloat16)`), o que muda um pouco a conta e precisa
+  ser registrado. O CALM-XL (1,82B, 3,9 GB no disco) é incerto: o limite é a RAM de 7,6 GB na hora
+  de carregar.
 - **Treino:** só partes pequenas: a cabeça geradora (27,5M parâmetros), o compressor de entrada ou
   LoRA no backbone. O fine-tuning completo do CALM-M não cabe: pesos, gradientes e estados do AdamW
   em fp32 somam 16 bytes × 372M ≈ 6 GB, antes de contar as ativações.
 - Quem tiver GPU maior (ou Colab) pode rodar CALM-L/XL: `bash setup_env.sh --colab`.
 
 ## Visão geral e status
+
+Os IDs concluídos têm ficha em [experimentos.md](experimentos.md).
 
 | ID | Pergunta | Responde a | Bishop | Custo | Status |
 |---|---|---|---|---|---|
@@ -44,59 +56,40 @@ checkpoints públicos.
 | E6 | Tarefa por amostragem: LAMBADA com IC, contra Pythia-410M e GPT-2 medium | os 4 revisores; issue #1 | §14.1.1, §5.2.5 | horas GPU | a fazer |
 | E7 | Recall em contexto (pares chave-valor) × alinhamento com os blocos de 4 tokens | yTzS | §12.1 | ~1 h GPU | a fazer |
 
-## Resultados até agora
+## O que já sabemos
 
-**E1: o piloto reproduz o paper.** CALM-M, protocolo oficial, 35 blocos de 8192 tokens:
+Os detalhes de cada experimento concluído (desenho, parâmetros, tabelas) estão nas
+[fichas](experimentos.md). Os pontos que guiam os próximos passos:
 
-| Medida | Valor | Arquivo |
-|---|---|---|
-| BrierLM, média ± dp de 10 sementes | **5,713 ± 0,058** (paper: 5,72; reprodução da issue #20: 5,717) | `results/e01_piloto/brierlm_m_bs8192_bf16.json` |
-| IC 95% por bootstrap dos 35 blocos | **[4,89; 6,58]** | idem |
-| Brier-1, -2, -3, -4 | 0,248; 0,082; 0,033; 0,016 | idem |
-| BrierLM com block_size = 1024 | 3,97 ± 0,13 (−30%, como na issue #20) | `results/e01_piloto/brierlm_m_bs1024_bf16.json` |
-| Nossa conta × `CALM.eval_brier` oficial (mesmas amostras) | diferença 0,0 | campo `verificacao` do JSON |
-
-Leitura: o ruído de Monte Carlo é pequeno (±1%), mas a incerteza do conjunto de teste é grande
-(±15%). A diferença CALM-M × Transformer-S do paper (5,72 × 6,05) cabe dentro do intervalo de um
-modelo só. Por isso o E2 precisa ser **pareado**.
-
-**E1b: o autoencoder.** 99,987% de acerto por token decodificando μ (paper: > 99,9%); 99,95% dos
-blocos de 4 tokens inteiros. Somando ruído s·ε a μ, nada muda até s ≈ 0,4; com s = 0,7 o acerto por
-token cai para 97,4%, e com s = 1,0 para 61,8%. O σ médio do posterior é 0,35.
-Arquivo: `results/e01_piloto/reconstrucao_ae.json` e `.png`.
-
-**E1c e E1d: a geração e a temperatura.** O texto do CALM-M é ilegível com T = 1, 1/2 e 1/3
-(`results/e01_piloto/geracoes_m.md`), e T = 1/2 e T = 1/3 dão o mesmo texto. O diagnóstico explica:
-com o padrão oficial de N = 200 amostras por passo, **em 67% das posições as 200 amostras são blocos
-todos diferentes**. Aí a aproximação em lote não tem repetições para escolher e cai para T = 1.
-T = 1/2 só é possível em 33% das posições, e T = 1/3 em 22%. Com N = 1000: 66% e 44%. O bloco
-verdadeiro aparece entre as 200 amostras em só 4,3% das posições. Isso contradiz a recomendação
-"use T ≤ 0,5 para texto legível" e motiva o E5. Arquivo: `results/e01_piloto/diagnostico_temperatura_m.json`.
-
-**E0 (brinquedos).** Figuras em `results/e00_brinquedos/`:
-- E0.1: no problema inverso do Bishop (§6.5.1), o MSE dá a média condicional, que passa entre os
-  ramos; a MDN e o gerador com energy score β = 1 recuperam os ramos; com β = 2 o gerador só acerta a
-  média e espalha as amostras (regra não estritamente própria). Energy score no teste (β = 1, menor é
-  melhor; 3 sementes, 8000 passos): MSE 0,153; gaussiana 0,112; **MDN 0,097; gerador β = 1 0,099**;
-  β = 0,5 0,099; β = 1,5 0,101; **β = 2 0,57 ± 0,34**. O gerador com β = 1 deixa "pontes" entre os
-  modos (80% de amostras válidas, contra 92% da MDN): uma função contínua de ruído uniforme não
-  separa modos desconexos. Cuidado com a taxa de amostras válidas: ela é leniente neste brinquedo.
-  Onde p(x|t) tem um ramo só (a maior parte do eixo t), até a média é válida, e por isso o MSE marca
-  77%. Ela só discrimina na região de 3 ramos. Tabela em `colapso_media.md`.
-- E0.2: Brier e entropia cruzada são ambas ótimas em T = 1; o estimador de 2 amostras converge com
-  erro ∝ 1/√L; as duas concordam na maioria dos modelos (ρ = 0,66), mas a concordância cai para
-  ρ = 0,19 quando entram modelos que dão probabilidade ~0 a tokens possíveis (a CE explode, o Brier
-  quase não muda).
-- E0.3: a rejeição exata reproduz p^n/Σp^n (variação total 0,006); o custo cresce como n/Σpⁿ e, para
-  um bloco de 4 tokens, passa de 10⁵ sorteios já em T = 1/2; a aproximação em lote só fica sem viés
-  com N grande.
+- **O piloto reproduz o paper:** BrierLM do CALM-M de 5,713 ± 0,058 em 10 sementes (paper: 5,72).
+  Nossa conta é idêntica à do código oficial (E1).
+- **A incerteza que importa é a do conjunto de teste.** IC 95% por bootstrap dos blocos:
+  [4,89; 6,58], contra ±0,06 entre sementes. A diferença CALM-M × Transformer-S do paper
+  (5,72 × 6,05) cabe dentro do IC de um modelo só. Comparações precisam ser **pareadas** (E2).
+- **O protocolo importa:** com block_size 1024, o BrierLM cai 30% (E1, issue #20).
+- **A temperatura quase não atua:** com N = 200, em 67% das posições as amostras são blocos todos
+  diferentes, e a aproximação cai para T = 1 (E1d). Por isso o texto do CALM-M sai ilegível, e
+  T = 1/2 e T = 1/3 geram o mesmo texto em 4 dos 5 prompts (E1c). Isso motiva o E5.
+- **O energy score funciona, com um custo:** no problema inverso do Bishop, o gerador β = 1 quase
+  empata com a MDN (0,099 × 0,097), mas deixa pontes entre os modos; com β = 2 ele falha (0,57) (E0.1).
+  O E3 repete a comparação no latente real.
+- **O autoencoder é sólido:** 99,987% de acerto por token, com perda desprezível até ruído s ≈ 0,5
+  no latente (E1b).
 
 ## Próximos experimentos
 
 ### E2: barras de erro e comparação pareada (próximo passo, < 1 h)
-- **Fazer:** rodar `avaliar_brierlm.py` no CALM-L (e no XL, se carregar) com as mesmas 10 sementes;
-  escrever `experiments/e02_barras_de_erro/comparar.py`, que lê os JSONs e calcula o IC 95% da
-  diferença de BrierLM por bootstrap **pareado** (mesmos blocos e sementes).
+- **Fazer:**
+  - baixar o CALM-L (`scripts/baixar_checkpoints.py l`, 3,2 GB);
+  - rodar `avaliar_brierlm.py --modelo l --sementes 1 2 3 4 5 6 7 8 9 10` (e no XL, se carregar);
+  - escrever `experiments/e02_barras_de_erro/comparar.py`, que lê os JSONs e calcula o IC 95% da
+    diferença de BrierLM por bootstrap **pareado** (mesmos blocos e sementes).
+- **Ponto de partida:** cada JSON do E1 já guarda `por_semente[i].por_bloco`, com o Brier-1..4 de cada
+  bloco. O bootstrap pareado sorteia os mesmos índices de bloco para os dois modelos, calcula o
+  BrierLM de cada um com a média entre sementes e guarda a diferença. A função
+  `calm_t6.brier.bootstrap_brierlm` é a versão de um modelo só.
+- **Limite:** os Transformers de referência do paper não foram publicados. Só dá para parear entre os
+  CALMs ou contra modelos que nós mesmos avaliarmos.
 - **Curva de protocolo:** BrierLM do CALM-M com block_size 1024, 2048, 4096 e 8192 (3 sementes).
 - **Resultado esperado:** IC da diferença M × L bem mais estreito que o IC de cada modelo; isso
   mostra como o paper deveria ter reportado as comparações.
@@ -110,7 +103,14 @@ problema supervisionado clássico. A entrada é h ∈ ℝ¹⁰²⁴, o alvo é z
   (d) energy β = 1 reinicializada, que é o **controle**; (e) energy β = 2; (f) profundidade 1, 2, 4
   e 8 blocos (o revisor FBcT perguntou quantos são necessários); (g) a cabeça original.
 - **Métricas:** energy score em pares de validação; acerto dos tokens decodificados; BrierLM no
-  WikiText. A função `brier_bloco(modelo, ids, cabeca=...)` já aceita trocar a cabeça.
+  WikiText.
+- **Ponto de partida no código:**
+  - `calm_t6.brier.estados_ocultos` extrai h;
+  - o encoder do autoencoder dá (μ, log σ) do alvo (ver o E1b);
+  - `calm_t6.scoring_rules.energy_score` é a perda;
+  - `brier_bloco(modelo, ids, cabeca=...)` já aceita trocar a cabeça na avaliação. A cabeça nova só
+    precisa de um método `sample(h)`.
+- **Dados de treino:** `monology/pile-uncopyrighted` por streaming (o mesmo domínio do pré-treino).
 - **Hipótese:** (a), (b) e (e) colapsam para a média e o BrierLM despenca; (d) recupera ~5,7.
 
 ### E4: melhoria, energy + cross-entropy pelo decoder (horas a 1 dia)

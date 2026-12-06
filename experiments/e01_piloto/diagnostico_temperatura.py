@@ -18,7 +18,7 @@ Uso: python experiments/e01_piloto/diagnostico_temperatura.py [--posicoes 512] [
 from __future__ import annotations
 
 import argparse
-import json
+import time
 
 import numpy as np
 import torch
@@ -27,7 +27,10 @@ from transformers import set_seed
 from calm_t6.brier import decodificar_argmax, estados_ocultos
 from calm_t6.data import blocos_wikitext
 from calm_t6.paths import RESULTADOS
-from calm_t6.upstream import carregar_calm, carregar_tokenizer
+from calm_t6.registro import metadados, salvar_json
+from calm_t6.upstream import carregar_calm, carregar_tokenizer, revisao_checkpoint
+
+BLOCK_SIZE = 8192
 
 
 def main() -> None:
@@ -37,10 +40,11 @@ def main() -> None:
     parser.add_argument("--n-amostras", type=int, nargs="+", default=[200, 1000])
     parser.add_argument("--semente", type=int, default=0)
     args = parser.parse_args()
+    inicio = time.time()
     set_seed(args.semente)
 
     tokenizer = carregar_tokenizer(args.modelo)
-    blocos = blocos_wikitext(tokenizer, 8192)
+    blocos = blocos_wikitext(tokenizer, BLOCK_SIZE)
     modelo = carregar_calm(args.modelo)
     k = modelo.patch_size
     ctx = torch.autocast(device_type="cuda", dtype=torch.bfloat16)
@@ -58,7 +62,7 @@ def main() -> None:
             alvos.append(ids[0, k:].reshape(-1, k)[pos])
     hs, alvos = torch.cat(hs)[:args.posicoes], torch.cat(alvos)[:args.posicoes]
 
-    resultado = {"modelo": args.modelo, "posicoes": int(hs.shape[0])}
+    resultado = {}
     for n_amostras in args.n_amostras:
         distintos, maior, verdadeiro_aparece, acerto_1o = [], [], [], []
         with torch.no_grad(), ctx:
@@ -85,8 +89,24 @@ def main() -> None:
         for chave, valor in resumo.items():
             print(f"   {chave}: {valor:.3f}")
 
+    meta = metadados("E1d: a temperatura do CALM funciona com o checkpoint real?",
+                     revisao_hf={"modelo": revisao_checkpoint(args.modelo),
+                                 "autoencoder": revisao_checkpoint("autoencoder")},
+                     dispositivo="cuda", segundos_total=time.time() - inicio)
+    config = {
+        **vars(args),
+        "posicoes_usadas": int(hs.shape[0]),
+        "sorteio_das_posicoes": f"{por_bloco} posições por bloco de teste, sem reposição, numpy "
+                                f"default_rng(semente); depois corta nas primeiras --posicoes",
+        "dados": f"WikiText-103 teste, blocos de {BLOCK_SIZE} tokens como no E1, com o contexto verdadeiro",
+        "pesos": "fp32", "calculo": "autocast bf16",
+        "amostragem": "N vetores da cabeça geradora para o mesmo h (T = 1), decodificados por argmax em "
+                      "blocos de 4 tokens",
+        "leitura": "T = 1/n só é possível numa posição se algum bloco aparece >= n vezes entre as N amostras; "
+                   "senão o temperature_sampling oficial cai para n menor (ver E0.3)",
+    }
     saida = RESULTADOS / "e01_piloto" / f"diagnostico_temperatura_{args.modelo}.json"
-    saida.write_text(json.dumps(resultado, indent=2, ensure_ascii=False), encoding="utf-8")
+    salvar_json(saida, {"meta": meta, "config": config, "resultado": resultado})
     print(f"salvo em {saida}")
 
 

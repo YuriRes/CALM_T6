@@ -1,0 +1,60 @@
+# Ambiente EXATO onde os resultados de results/ foram gerados (ver docs/reprodutibilidade.md):
+# Windows 11, Python 3.11.18, GPU NVIDIA com CUDA 12.4. Gerado com: uv pip freeze.
+# A instalação normal usa requirements.txt (setup_env.ps1 / setup_env.sh). Este arquivo serve para
+# conferir versões ou reproduzir o ambiente exato, DEPOIS do setup_env (que instala o torch CUDA):
+#     python -m uv pip install --python .venv\Scripts\python.exe -r requirements-lock.txt
+# O pacote do projeto (pip install -e .) fica de fora de propósito.
+
+accelerate==0.30.1
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+attrs==26.1.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+colorama==0.4.6
+contourpy==1.3.3
+cycler==0.12.1
+datasets==3.1.0
+dill==0.3.8
+filelock==4.2.4
+fonttools==4.69.1
+frozenlist==1.8.0
+fsspec==2024.9.0
+huggingface-hub==0.35.3
+idna==3.21
+jinja2==3.1.6
+kiwisolver==1.5.1
+markupsafe==3.0.3
+matplotlib==3.11.2
+mpmath==1.3.0
+multidict==7.2.1
+multiprocess==0.70.16
+networkx==3.6.1
+numpy==2.1.3
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+pip==26.3
+propcache==0.5.4
+psutil==7.2.2
+pyarrow==26.0.1
+pyparsing==3.3.3
+python-dateutil==4.0.0
+pyyaml==6.0.4
+regex==2026.12.2
+requests==2.34.2
+safetensors==0.5.3
+scipy==1.17.1
+setuptools==84.2.1
+sympy==1.13.1
+tokenizers==0.19.1
+torch==2.5.1+cu124
+tqdm==4.67.1
+transformers==4.43.0
+typing-extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+wheel==0.48.0
+xxhash==4.1.0
+yarl==1.25.1

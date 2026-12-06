@@ -25,6 +25,7 @@ Uso: python experiments/e00_brinquedos/brier_monte_carlo.py
 from __future__ import annotations
 
 import json
+import time
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -32,10 +33,18 @@ from scipy.stats import spearmanr
 
 from calm_t6.paths import RESULTADOS
 from calm_t6.plot_style import CORES, TINTA_2, aplicar_estilo
+from calm_t6.registro import metadados, salvar_json
 
 SAIDA = RESULTADOS / "e00_brinquedos"
-V = 2000
-POSICOES_WIKITEXT = 35 * 2047  # posições pontuadas na avaliação oficial (E1)
+
+# Especificação completa (também gravada no JSON de saída, em "config")
+SEMENTE = 0
+V, ZIPF_S = 2000, 1.1                     # "vocabulário" sintético: p = Zipf(s = 1,1)
+TEMPERATURAS = (0.3, 3.0, 60)            # (A) grade log de T
+T_DESCALIBRADO = 1.3                     # (B) modelo q = p^(1/1,3) normalizado
+L_MAX = 200_000                          # (B) posições simuladas
+POSICOES_WIKITEXT = 35 * 2047            # posições pontuadas na avaliação oficial (E1)
+N_PERTURBADOS, N_CAUDA_CORTADA = 300, 80  # (C) tamanhos das duas famílias de modelos
 
 
 def zipf(v: int, s: float) -> np.ndarray:
@@ -63,19 +72,20 @@ def variancia_estimador(p, q) -> float:
 
 
 def main() -> None:
-    rng = np.random.default_rng(0)
+    inicio = time.time()
+    rng = np.random.default_rng(SEMENTE)
     SAIDA.mkdir(parents=True, exist_ok=True)
-    p = zipf(V, 1.1)
+    p = zipf(V, ZIPF_S)
 
     # (A) as duas regras são próprias
-    temperaturas = np.geomspace(0.3, 3.0, 60)
+    temperaturas = np.geomspace(*TEMPERATURAS)
     s_t = [brier_esperado(p, com_temperatura(p, t)) for t in temperaturas]
     ce_t = [ce_esperada(p, com_temperatura(p, t)) for t in temperaturas]
 
     # (B) convergência do estimador de 2 amostras para um modelo levemente descalibrado
-    q = com_temperatura(p, 1.3)
+    q = com_temperatura(p, T_DESCALIBRADO)
     alvo, var = brier_esperado(p, q), variancia_estimador(p, q)
-    l_max = 200_000
+    l_max = L_MAX
     y = rng.choice(V, size=l_max, p=p)
     x1 = rng.choice(V, size=l_max, p=q)
     x2 = rng.choice(V, size=l_max, p=q)
@@ -86,14 +96,14 @@ def main() -> None:
 
     # (C) S x CE numa família de modelos imperfeitos
     pontos = {"perturbados": [], "cauda_cortada": []}
-    for _ in range(300):
+    for _ in range(N_PERTURBADOS):
         t = np.exp(rng.uniform(np.log(0.5), np.log(2.0)))
         ruido = np.exp(rng.normal(0, rng.uniform(0, 1.5), V))
         alfa = rng.uniform(0, 0.3)
         qq = com_temperatura(p, t) * ruido
         qq = (1 - alfa) * qq / qq.sum() + alfa / V
         pontos["perturbados"].append((ce_esperada(p, qq), brier_esperado(p, qq)))
-    for _ in range(80):
+    for _ in range(N_CAUDA_CORTADA):
         t = np.exp(rng.uniform(np.log(0.7), np.log(1.4)))
         k = int(rng.choice([20, 50, 100, 300, 800]))
         qq = com_temperatura(p, t)
@@ -165,7 +175,27 @@ def main() -> None:
               "ce_perturbados_media": float(pert[:, 0].mean()), "brier_perturbados_media": float(pert[:, 1].mean())},
         "otimo_em_T": {"brier": float(temperaturas[int(np.argmax(s_t))]), "ce": float(temperaturas[int(np.argmin(ce_t))])},
     }
-    (SAIDA / "brier_monte_carlo.json").write_text(json.dumps(resumo, indent=2, ensure_ascii=False), encoding="utf-8")
+    config = {
+        "semente": f"numpy default_rng({SEMENTE}), um único gerador para todo o script",
+        "distribuicao_verdadeira": f"p = Zipf(s = {ZIPF_S}) sobre V = {V} símbolos",
+        "A_temperaturas": f"q = p^(1/T) normalizado, T em np.geomspace{TEMPERATURAS}",
+        "B_estimador": {"modelo": f"q = p^(1/{T_DESCALIBRADO}) normalizado", "posicoes": L_MAX,
+                        "estimador": "Ŝ = 1[x1 = y] + 1[x2 = y] − 1[x1 = x2], y ~ p, x1, x2 ~ q",
+                        "faixa": "± 2·sqrt(Var[Ŝ]/L), com Var[Ŝ] exata",
+                        "posicoes_wikitext": POSICOES_WIKITEXT},
+        "C_familias": {
+            "perturbados": {"n": N_PERTURBADOS,
+                            "receita": "q = p^(1/T)·ruído, T log-uniforme em [0,5; 2]; ruído log-normal com "
+                                       "σ ~ U(0; 1,5); mistura com a uniforme, α ~ U(0; 0,3)"},
+            "cauda_cortada": {"n": N_CAUDA_CORTADA,
+                              "receita": "q = p^(1/T), T log-uniforme em [0,7; 1,4]; todo símbolo além dos k "
+                                         "mais prováveis recebe 1e−12 (antes de renormalizar), "
+                                         "k em {20, 50, 100, 300, 800}"},
+            "concordancia": "Spearman entre −CE e Brier esperados (> 0: as duas ordenam igual)"},
+    }
+    meta = metadados("E0.2: Brier como regra própria estimada por Monte Carlo",
+                     segundos_total=time.time() - inicio)
+    salvar_json(SAIDA / "brier_monte_carlo.json", {"meta": meta, "config": config, **resumo})
     print(json.dumps(resumo, indent=2, ensure_ascii=False))
 
 
