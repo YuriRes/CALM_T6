@@ -125,3 +125,15 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
 - Resultado: com a escala, a temperatura atua com N menor (fallback com N = 2.000: 26% → 15% → 8%) e a
   perplexidade cai mais rápido (127 → 30 → 17), mas o texto continua genérico, com erros factuais e repetição alta
   com T ≤ 1/3. O "the the" cai com a escala.
+
+## 07/12/2026: E2, comparação pareada (Gustavo)
+
+- As avaliações rodaram numa DGX Spark (GB10) em 06/12, com o `avaliar_brierlm.py` sem mudança no commit 23eaa40:
+  CALM-M com 840 sementes (aproveitando a GPU ociosa entre outros trabalhos), CALM-L e CALM-XL com as sementes 1 a 10.
+- Novo `experiments/e02_barras_de_erro/comparar.py`, só de análise: bootstrap pareado dos blocos, com o controle de
+  blocos independentes.
+- Resultado: pareado, o IC da diferença L − M é [+0,77; +0,96], 13× mais estreito que o não pareado, que inclui o
+  zero. As diferenças do paper se reproduzem dentro de 0,03. Com 840 sementes, o ruído de Monte Carlo é ±0,055.
+- As sementes 1 a 10 do M dão 5,664 na Spark e 5,713 na 4050: o sorteio não é igual bit a bit entre GPUs. Por isso
+  só se pareiam execuções da mesma máquina.
+- Falta a curva BrierLM × block_size do plano.

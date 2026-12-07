@@ -49,7 +49,7 @@ Os IDs concluídos têm ficha em [experimentos.md](experimentos.md).
 | E1b | Reconstrução e robustez do autoencoder | afirmação do paper | §19.1, §19.2 | 1 min GPU | ✅ |
 | E1c | Geração com T = 1, 1/2, 1/3 | issues #14, #18 | §12.3.2 | 2 min GPU | ✅ |
 | E1d | A temperatura funciona no checkpoint real? | issues #14, #18 | §14.1.3 | 3 min GPU | ✅ |
-| E2 | Barras de erro e comparação pareada M × L (× XL); curva BrierLM × block_size | Wiky; issue #20 | §14.1.1, §1.2.6 | < 1 h GPU | próximo |
+| E2 | Barras de erro e comparação pareada M × L (× XL); curva BrierLM × block_size | Wiky; issue #20 | §14.1.1, §1.2.6 | < 1 h GPU | ✅ (falta a curva de block_size) |
 | E3 | A cabeça como aprendizado supervisionado de p(z\|h): MSE, MDN, energy β = 1 e 2, profundidade | FBcT (ablações); FBcT, Wiky | §4, §6.5, §16.4.4 | horas GPU | a fazer |
 | E4 | Melhoria de treino: energy + λ·CE pelo decoder congelado | fiNd ("e treinando com CE?") | §5.4.4, §19.2.2 | horas a 1 dia GPU | a fazer |
 | E5 | Melhoria de amostragem sem retreino (temperatura por prefixo, medoide, ruído reduzido) | issues #14, #18; E1d | §12.3.2, §14.1 | horas GPU | a fazer |
@@ -66,7 +66,8 @@ Os detalhes de cada experimento concluído (desenho, parâmetros, tabelas) estã
   Nossa conta é idêntica à do código oficial (E1).
 - **A incerteza que importa é a do conjunto de teste.** IC 95% por bootstrap dos blocos:
   [4,89; 6,58], contra ±0,06 entre sementes. A diferença CALM-M × Transformer-S do paper
-  (5,72 × 6,05) cabe dentro do IC de um modelo só. Comparações precisam ser **pareadas** (E2).
+  (5,72 × 6,05) cabe dentro do IC de um modelo só. Comparações precisam ser **pareadas**: pareado, o IC da
+  diferença L − M fica 13× mais estreito ([+0,77; +0,96]) (E2).
 - **O protocolo importa:** com block_size 1024, o BrierLM cai 30% (E1, issue #20).
 - **A temperatura quase não atua:** com N = 200, em 67% das posições as amostras são blocos todos
   diferentes, e a aproximação cai para T = 1 (E1d). Por isso o texto do CALM-M sai ilegível, e
@@ -79,7 +80,7 @@ Os detalhes de cada experimento concluído (desenho, parâmetros, tabelas) estã
 
 ## Próximos experimentos
 
-### E2: barras de erro e comparação pareada (próximo passo, < 1 h)
+### E2: barras de erro e comparação pareada (concluído, exceto a curva de block_size)
 - **Fazer:**
   - baixar o CALM-L (`scripts/baixar_checkpoints.py l`, 3,2 GB);
   - rodar `avaliar_brierlm.py --modelo l --sementes 1 2 3 4 5 6 7 8 9 10` (e no XL, se carregar);

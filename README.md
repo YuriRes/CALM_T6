@@ -36,6 +36,7 @@ Um modelo de linguagem comum prevê um token por vez, com softmax e entropia cru
 | E1b | O autoencoder reconstrói o texto? | 99,987% de acerto por token, praticamente sem perda com ruído de até ≈ 0,5 em z. | §19.1, §19.2 |
 | E1c | O texto gerado é bom? | Não: é ilegível com T = 1, 1/2 e 1/3. Em 4 dos 5 prompts, T = 1/2 e 1/3 geram exatamente o mesmo texto. | §12.3.2 |
 | E1d | A temperatura funciona? | Com o padrão de N = 200 amostras, **ela não atua em 67% das posições**. | §14.1.3 |
+| E2 | Comparar modelos com IC: a diferença entre CALMs é real? | Pareado pelos mesmos blocos, o IC da diferença L − M é **[+0,77; +0,96]**, 13× mais estreito que comparando ICs isolados ([−0,41; +2,07]). As diferenças do paper (L − M, XL − M, XL − L) se reproduzem dentro de 0,03. | §14.1.1, §1.2.6 |
 | E8 | Com N até 20.000 amostras por passo, o texto fica coerente? | A temperatura passa a atuar (0% de fallback) e o texto fica **gramatical, mas sem conteúdo**: genérico e repetitivo. ppl GPT-2 1.197 → 25,6 (humano 21,8), a 1,8 tokens/s (~460× mais lento que T = 1). CALM-L e XL: com escala a temperatura atua com N menor (ppl com N = 2.000: 127 → 30 → 17), mas o texto continua sem conteúdo. | §12.3.2, §14.1.3 |
 | E0.1 | MSE, MDN ou energy score no problema inverso do livro? | Energy score no teste: MSE 0,153; MDN 0,097; gerador β = 1 0,099; β = 2 0,57 (colapsa). | §4.2, §6.5 |
 | E0.2 | Brier e entropia cruzada ordenam modelos do mesmo jeito? | Na maioria dos casos (ρ = 0,66). A ordem se desfaz (ρ = 0,19) com modelos que zeram tokens possíveis. | §5.2, §14.1.1 |
@@ -44,8 +45,7 @@ Um modelo de linguagem comum prevê um token por vez, com softmax e entropia cru
 A especificação completa de cada experimento (dados, parâmetros, sementes, tabelas e cuidados) está
 em [docs/experimentos.md](docs/experimentos.md).
 
-**Próximo passo:** E2, a comparação pareada CALM-M × CALM-L. Depois vêm uma melhoria (E3–E5) e uma
-tarefa medida por amostragem (E6). Tudo está em [docs/plano-de-experimentos.md](docs/plano-de-experimentos.md).
+**Próximo passo:** uma melhoria (E3–E5) e uma tarefa medida por amostragem (E6). Tudo está em [docs/plano-de-experimentos.md](docs/plano-de-experimentos.md).
 
 ## Correções ao resumo do grupo
 
@@ -99,6 +99,7 @@ Rodar da raiz do repositório. Os tempos foram medidos num notebook com RTX 4050
 | E1b | `experiments\e01_piloto\reconstrucao_ae.py` | 1 min | `e01_piloto/reconstrucao_ae.json`, `.png` |
 | E1c | `experiments\e01_piloto\gerar_texto.py` | 2 min | `e01_piloto/geracoes_m.md`, `.json` |
 | E1d | `experiments\e01_piloto\diagnostico_temperatura.py` | 3 min | `e01_piloto/diagnostico_temperatura_m.json` |
+| E2 | `experiments\e02_barras_de_erro\comparar.py` (lê os JSONs do avaliador em `e02_barras_de_erro/brierlm/`) | segundos (CPU) | `e02_barras_de_erro/comparacao.json`, `.png` |
 | E0.1 | `experiments\e00_brinquedos\colapso_media.py` | 18 min (CPU) | `e00_brinquedos/colapso_media.png`, `.md`, `.json` |
 | E0.2 | `experiments\e00_brinquedos\brier_monte_carlo.py` | 10 s (CPU) | `e00_brinquedos/brier_monte_carlo.png`, `.json` |
 | E0.3 | `experiments\e00_brinquedos\temperatura_rejeicao.py` | 10 s (CPU) | `e00_brinquedos/temperatura_rejeicao.png`, `.json` |

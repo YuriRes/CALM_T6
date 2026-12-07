@@ -21,7 +21,7 @@ Os números com vírgula decimal (5,713) são os mesmos dos JSONs (5.713).
 | [E1b](#e1b-autoencoder) | Reconstrução e robustez do autoencoder | concluído |
 | [E1c](#e1c-geração-de-texto) | Geração de texto com T = 1, 1/2 e 1/3 | concluído |
 | [E1d](#e1d-a-temperatura-funciona) | A temperatura funciona no checkpoint real? | concluído |
-| [E2](#e2-barras-de-erro-e-comparação-pareada) | Barras de erro e comparação pareada M × L × XL | em andamento |
+| [E2](#e2-barras-de-erro-e-comparação-pareada) | Barras de erro e comparação pareada M × L × XL | concluído |
 | [E8](#e8-n-extremo) | N extremo: com N até 20.000 a temperatura atua e o texto fica coerente? (M, L e XL) | concluído |
 
 ---
@@ -401,7 +401,7 @@ contexto verdadeiro. Ou seja, o código de geração está certo; o problema é 
 | **Bishop** | §14.1.1 (Monte Carlo), §1.2.6 (seleção de modelos) |
 | **Script** | `experiments/e01_piloto/avaliar_brierlm.py` (gera os JSONs) e `experiments/e02_barras_de_erro/comparar.py` (análise, sem modelo) |
 | **Comando** | `python experiments/e01_piloto/avaliar_brierlm.py --modelo {m,l,xl} --sementes 1 2 3 4 5 6 7 8 9 10 --verificar --saida <arquivo>`; sementes extras do M em lotes de 10 (`--sementes 11 … 20`, …, até 840, sem `--verificar`); depois `python experiments/e02_barras_de_erro/comparar.py` |
-| **Tempo** | |
+| **Tempo** | Avaliador numa DGX Spark (GB10): ≈ 1 min por lote de 10 sementes no M (77 min para as 840), 68 s no L e 114 s no XL. `comparar.py`: segundos em CPU |
 | **Saídas** | `results/e02_barras_de_erro/brierlm/*.json` (um por execução do avaliador), `comparacao.json` e `comparacao.png` |
 
 **Hipótese** (do plano, escrita antes de rodar). O IC da diferença M × L sai bem mais estreito que o IC de
@@ -421,7 +421,45 @@ paper deveria ter reportado as comparações.
 - **Fora deste experimento:** a curva BrierLM × block_size (1024 a 8192) do plano. Só há o ponto de 1024 com
   3 sementes, que já está no E1.
 
-**Resultado.** (a preencher depois da execução)
+**Resultado** (sementes 1 a 10; IC 95% por bootstrap de 10.000 reamostragens dos 35 blocos)
+
+| Modelo | BrierLM | dp entre sementes | IC 95% dos blocos | paper |
+|---|---|---|---|---|
+| CALM-M | 5,664 | 0,055 | [4,84; 6,51] | 5,72 |
+| CALM-L | 6,528 | 0,034 | [5,65; 7,43] | 6,58 |
+| CALM-XL | 8,450 | 0,071 | [7,48; 9,44] | 8,53 |
+
+| Diferença | Nossa | Paper | IC 95% pareado | IC 95% com blocos independentes | Razão das larguras | Correlação entre blocos |
+|---|---|---|---|---|---|---|
+| L − M | +0,864 | +0,86 | **[+0,77; +0,96]** | [−0,41; +2,07] | 12,9× | 0,995 |
+| XL − M | +2,786 | +2,81 | **[+2,56; +3,03]** | [+1,46; +4,08] | 5,5× | 0,982 |
+| XL − L | +1,922 | +1,95 | **[+1,75; +2,10]** | [+0,58; +3,27] | 7,8× | 0,989 |
+
+- **CALM-M com 840 sementes:** BrierLM de uma semente 5,699 ± 0,055 (quantis 2,5% e 97,5%: 5,60 e 5,81); erro-padrão
+  da média de 10 sementes 0,017. O agregado das 840 sementes é 5,699, e o IC dos blocos continua [4,87; 6,55]: mais
+  sementes não estreitam a incerteza do conjunto de teste.
+- `--verificar` (semente 0) bateu com o `eval_brier` oficial nos três modelos (diferença máxima 0,0).
+
+**Leitura**
+- **A hipótese se confirma, com folga.** Pareada, a diferença L − M tem IC [+0,77; +0,96]; comparando ICs isolados,
+  ela nem seria distinguível de zero ([−0,41; +2,07]). Os blocos difíceis são difíceis para todos os modelos
+  (correlação de 0,98 a 0,995 entre os BrierLM por bloco), e o pareamento cancela essa variação.
+- **As diferenças do paper se reproduzem** dentro de 0,03 (L − M, XL − M, XL − L), e os três valores absolutos caem
+  dentro do nosso IC.
+- **O que muda na leitura do paper:** a vantagem do Transformer-S sobre o CALM-M (6,05 × 5,72, diferença de 0,33) é
+  menor que a largura do IC de um modelo só (~1,7), mas um IC pareado da ordem dos nossos (largura ~0,2) bastaria
+  para decidir. O paper não publicou os Transformers nem reportou ICs; com os checkpoints públicos, só os CALMs
+  podem ser pareados.
+- **Ruído de Monte Carlo:** ±0,055 por semente é pequeno perto da incerteza dos blocos (erro-padrão de 0,43 a 0,50). Dez
+  sementes já bastam; o que limita as conclusões é ter só 35 blocos de teste.
+
+**Cuidados**
+- As sementes 1 a 10 do CALM-M deram 5,664 na Spark e 5,713 na RTX 4050 (E1): GPUs diferentes não reproduzem o
+  mesmo sorteio bit a bit. Contra a média de 840 sementes (5,699), a da Spark fica a 2,0 erros-padrão abaixo e a da 4050 a 0,8 acima. Por isso
+  as comparações deste experimento usam só execuções da mesma máquina e do mesmo commit.
+- O bootstrap trata os 35 blocos como amostra do "texto de teste"; blocos vizinhos do mesmo documento não são
+  independentes, então os ICs isolados podem estar um pouco otimistas. O pareamento não depende disso.
+- A curva BrierLM × block_size do plano continua por fazer.
 
 ---
 
