@@ -1,0 +1,38 @@
+[     1s] braço es_rep8 semente 0 cfg {'beta': 1.0, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 16000, 'ruido': 32, 'vs_p': None, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256, 'pool': 2000}
+[     5s]     passo 0: ES -8.7350
+[    22s]     passo 500: ES -6.2694
+[    40s]     passo 1000: ES -6.5600
+[    59s]     passo 1500: ES -6.7860
+[    77s]     passo 2000: ES -6.0814
+[    95s]     passo 2500: ES -6.0965
+[   113s]     passo 3000: ES -6.4304
+[   131s]     passo 3500: ES -6.3175
+[   149s]     passo 4000: ES -6.5661
+[   167s]     passo 4500: ES -6.3284
+[   185s]     passo 5000: ES -6.2921
+[   201s]     passo 5500: ES -6.2592
+[   217s]     passo 6000: ES -6.3412
+[   232s]     passo 6500: ES -6.4915
+[   249s]     passo 7000: ES -6.3149
+[   267s]     passo 7500: ES -6.3348
+[   284s]     passo 8000: ES -6.3123
+[   301s]     passo 8500: ES -6.4071
+[   316s]     passo 9000: ES -6.3954
+[   330s]     passo 9500: ES -6.3716
+[   347s]     passo 10000: ES -6.2123
+[   365s]     passo 10500: ES -6.4448
+[   382s]     passo 11000: ES -6.4426
+[   400s]     passo 11500: ES -6.4345
+[   416s]     passo 12000: ES -5.9894
+[   431s]     passo 12500: ES -6.3232
+[   445s]     passo 13000: ES -6.1082
+[   463s]     passo 13500: ES -6.3700
+[   480s]     passo 14000: ES -6.4576
+[   497s]     passo 14500: ES -6.0759
+[   514s]     passo 15000: ES -6.3400
+[   529s]     passo 15500: ES -6.2670
+[   542s]     passo 15999: ES -6.4286
+[   542s] treino 542s (33.9 ms/passo)
+[   548s] resumo {'frac_moldes': 0.499453125, 'tv_conjunta': 0.5642064365560525, 'nll_gerador': 10.303866979804152, 'distintos': 908.453125, 'es_val': -6.3136718943715096, 'acc_tok': 0.09337109375, 'tv_marginal': 0.25764453125, 'dist_sigma_mediana': 2.6519680824130774}
+[   548s] encolhe {'1.0': {'frac_moldes': 0.499453125, 'tv_conjunta': 0.5642064365560525, 'nll_gerador': 10.303866979804152, 'distintos': 908.453125, 'tv_cobertura_moldes': 0.25619038848552406, 'n_efetivo_moldes': 12.171357670621532}}
+[   550s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r4_F-convergencia-brinquedo_bracos/es_rep8_s0.json

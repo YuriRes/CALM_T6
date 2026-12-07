@@ -1,0 +1,576 @@
+{
+  "meta": {
+    "experimento": "r4 A-fronteira-palavra (N0): p_true e cobertura por fronteira de palavra/artefato/dígito",
+    "data_hora": "2026-12-07T04:30:59-03:00",
+    "comando": "python analisar.py --saida resultado_n0.json",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64",
+      "threads_torch": 8,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_memoria_gb": 3.95,
+      "cuda": "12.4"
+    },
+    "segundos_total": 28.28322434425354
+  },
+  "config": {
+    "B": 5000,
+    "semente_bootstrap": 0,
+    "estratos": "ver PLANO.md (só texto verdadeiro)",
+    "cobertura_calm": "1 − C(2000−K, n)/C(2000, n), n = n_validas Pythia"
+  },
+  "resultado": {
+    "guardas": {
+      "ids_conferem": "1959/1959"
+    },
+    "principal_nvalidas_ge2": {
+      "n_meio_inicio": 232,
+      "n_fronteira_inicio": 1726,
+      "frac_validas_pythia": {
+        "meio": 0.8036099137931034,
+        "fronteira": 0.9881680909617613
+      },
+      "medias": {
+        "p_true_P": {
+          "meio": 0.024167572538208396,
+          "fronteira": 0.0158216433938747
+        },
+        "p_true_XL": {
+          "meio": 0.03116379464662369,
+          "fronteira": 0.01640961846017828
+        },
+        "p_true_M": {
+          "meio": 0.02100646651047884,
+          "fronteira": 0.008276361945755121
+        },
+        "p_true_G": {
+          "meio": 0.011314387692176919,
+          "fronteira": 0.005767164170216333
+        },
+        "cob_P": {
+          "meio": 0.1724137931034483,
+          "fronteira": 0.12920046349942063
+        },
+        "cob_XL": {
+          "meio": 0.09942419054246192,
+          "fronteira": 0.06243518104570413
+        },
+        "cob_M": {
+          "meio": 0.07146163326986209,
+          "fronteira": 0.03293151391808898
+        }
+      },
+      "P1_acc_meio_sobre_fronteira_XL": {
+        "ponto": 1.8991175646313663,
+        "ic95": [
+          0.8924886743367932,
+          3.2199738305142627
+        ],
+        "replicas_nan": 0
+      },
+      "P1_acc_meio_sobre_fronteira_M": {
+        "ponto": 2.5381280625665346,
+        "ic95": [
+          1.1111128984267136,
+          4.93293740654488
+        ],
+        "replicas_nan": 0
+      },
+      "P1_acc_meio_sobre_fronteira_P": {
+        "ponto": 1.5275007745127662,
+        "ic95": [
+          0.7612418273584959,
+          2.576774886433055
+        ],
+        "replicas_nan": 0
+      },
+      "P1_acc_meio_sobre_fronteira_G": {
+        "ponto": 1.9618632933337325,
+        "ic95": [
+          0.6963303419719485,
+          4.050977384291822
+        ],
+        "replicas_nan": 0
+      },
+      "P3_RR_cob_Pythia/XL_meio_sobre_fronteira": {
+        "ponto": 0.8380023688354289,
+        "ic95": [
+          0.6050301673282361,
+          1.174360713660469
+        ],
+        "replicas_nan": 0
+      },
+      "P3_RR_cob_Pythia/M_meio_sobre_fronteira": {
+        "ponto": 0.6149597525856444,
+        "ic95": [
+          0.4223612841164933,
+          0.9342790596797281
+        ],
+        "replicas_nan": 0
+      },
+      "RR_ptrue_Pythia/XL_meio_sobre_fronteira": {
+        "ponto": 0.8043213347928074,
+        "ic95": [
+          0.5039740104831512,
+          1.2213961554292616
+        ],
+        "replicas_nan": 0
+      },
+      "P4_cob_XL/M_meio": {
+        "ponto": 1.3912946848976182,
+        "ic95": [
+          1.1092292942956183,
+          1.806249621057512
+        ],
+        "replicas_nan": 0
+      },
+      "P4_ptrue_XL/M_meio": {
+        "ponto": 1.4835333982075463,
+        "ic95": [
+          1.2134453675963048,
+          2.0393865187014235
+        ],
+        "replicas_nan": 0
+      },
+      "cob_XL/M_fronteira": {
+        "ponto": 1.8959098327820592,
+        "ic95": [
+          1.6329349950646153,
+          2.2996261951232144
+        ],
+        "replicas_nan": 0
+      },
+      "n_meio_fim": 235,
+      "n_fronteira_fim": 1710,
+      "P2_proprio_acc_fim_meio_sobre_fronteira_XL": {
+        "ponto": 2.305996683417829,
+        "ic95": [
+          1.234578265424129,
+          4.041750644146055
+        ],
+        "replicas_nan": 0
+      },
+      "P2_proprio_acc_fim_meio_sobre_fronteira_M": {
+        "ponto": 2.6986222743514965,
+        "ic95": [
+          1.2047864639256864,
+          5.066777091425474
+        ],
+        "replicas_nan": 0
+      },
+      "P2_proprio_acc_fim_meio_sobre_fronteira_P": {
+        "ponto": 2.5071749988775984,
+        "ic95": [
+          1.352493790664569,
+          4.110801213567323
+        ],
+        "replicas_nan": 0
+      },
+      "RR_cob_Pythia/XL_fim_meio_sobre_fronteira": {
+        "ponto": 0.8937831345790371,
+        "ic95": [
+          0.6448645564350826,
+          1.2691346059051274
+        ],
+        "replicas_nan": 0
+      },
+      "artefato": {
+        "n": 119,
+        "p_true": {
+          "P": 0.02733924214847229,
+          "XL": 0.030764707551482563,
+          "M": 0.015126050983070388,
+          "G": 0.009016926442708231
+        },
+        "cob": {
+          "P": 0.15966386554621848,
+          "XL": 0.1060744920145883,
+          "M": 0.0812782590061198
+        },
+        "RR_cob_Pythia/XL_estrato_sobre_resto": {
+          "ponto": 0.7292019747667885,
+          "ic95": [
+            0.48027973702657806,
+            1.203284954304624
+          ],
+          "replicas_nan": 0
+        },
+        "acc_XL_estrato_sobre_resto": {
+          "ponto": 1.77399643516747,
+          "ic95": [
+            0.7019916696106275,
+            3.616184116452504
+          ],
+          "replicas_nan": 0
+        }
+      },
+      "digito_inicio": {
+        "n": 115,
+        "p_true": {
+          "P": 0.021331521739130433,
+          "XL": 0.03139130621186822,
+          "M": 0.0035130437028229886,
+          "G": 0.006821589205397302
+        },
+        "cob": {
+          "P": 0.13043478260869565,
+          "XL": 0.13058137795120447,
+          "M": 0.049308442834873886
+        },
+        "RR_cob_Pythia/XL_estrato_sobre_resto": {
+          "ponto": 0.46646234176840123,
+          "ic95": [
+            0.30920124163079954,
+            0.6781165944379105
+          ],
+          "replicas_nan": 0
+        },
+        "acc_XL_estrato_sobre_resto": {
+          "ponto": 1.8111690961988933,
+          "ic95": [
+            0.7211768492464385,
+            3.4073177162193358
+          ],
+          "replicas_nan": 0
+        }
+      },
+      "digito_fim": {
+        "n": 84,
+        "p_true": {
+          "P": 0.04002740385911014,
+          "XL": 0.035238096688685584,
+          "M": 0.016148810414181623,
+          "G": 0.014907525510204082
+        },
+        "cob": {
+          "P": 0.2976190476190476,
+          "XL": 0.24134519301402757,
+          "M": 0.14417495161564056
+        },
+        "RR_cob_Pythia/XL_estrato_sobre_resto": {
+          "ponto": 0.5728349993625386,
+          "ic95": [
+            0.3963032375091857,
+            0.8112586935679775
+          ],
+          "replicas_nan": 0
+        },
+        "acc_XL_estrato_sobre_resto": {
+          "ponto": 2.026085041371565,
+          "ic95": [
+            0.5536117693179848,
+            4.055666951407751
+          ],
+          "replicas_nan": 0
+        }
+      }
+    },
+    "guarda_nvalidas_ge56": {
+      "n_meio_inicio": 151,
+      "n_fronteira_inicio": 1683,
+      "frac_validas_pythia": {
+        "meio": 0.9898592715231788,
+        "fronteira": 0.9963049613784908
+      },
+      "medias": {
+        "p_true_P": {
+          "meio": 0.03511993272274898,
+          "fronteira": 0.0161709775888427
+        },
+        "p_true_XL": {
+          "meio": 0.03820529985565396,
+          "fronteira": 0.01679560395726293
+        },
+        "p_true_M": {
+          "meio": 0.0253907296311616,
+          "fronteira": 0.008481878025945059
+        },
+        "p_true_G": {
+          "meio": 0.017155332357379833,
+          "fronteira": 0.005914512987399519
+        },
+        "cob_P": {
+          "meio": 0.24503311258278146,
+          "fronteira": 0.13131313131313133
+        },
+        "cob_XL": {
+          "meio": 0.1261226162117454,
+          "fronteira": 0.06340194615552897
+        },
+        "cob_M": {
+          "meio": 0.09821856593823086,
+          "fronteira": 0.033562625935740845
+        }
+      },
+      "P1_acc_meio_sobre_fronteira_XL": {
+        "ponto": 2.2747202156510022,
+        "ic95": [
+          1.0661615406733391,
+          4.093621545418759
+        ],
+        "replicas_nan": 0
+      },
+      "P1_acc_meio_sobre_fronteira_M": {
+        "ponto": 2.9935268526020264,
+        "ic95": [
+          1.0415337372986304,
+          6.884461605923311
+        ],
+        "replicas_nan": 0
+      },
+      "P1_acc_meio_sobre_fronteira_P": {
+        "ponto": 2.1717878544943545,
+        "ic95": [
+          1.081870252808284,
+          3.6074002654962176
+        ],
+        "replicas_nan": 0
+      },
+      "P1_acc_meio_sobre_fronteira_G": {
+        "ponto": 2.9005485986636836,
+        "ic95": [
+          1.000180899994055,
+          5.95247097217619
+        ],
+        "replicas_nan": 0
+      },
+      "P3_RR_cob_Pythia/XL_meio_sobre_fronteira": {
+        "ponto": 0.9380505385678746,
+        "ic95": [
+          0.6757467246543087,
+          1.337355145379025
+        ],
+        "replicas_nan": 0
+      },
+      "P3_RR_cob_Pythia/M_meio_sobre_fronteira": {
+        "ponto": 0.6376450062962001,
+        "ic95": [
+          0.42676939441477235,
+          0.9960976097196501
+        ],
+        "replicas_nan": 0
+      },
+      "RR_ptrue_Pythia/XL_meio_sobre_fronteira": {
+        "ponto": 0.9547494410748053,
+        "ic95": [
+          0.6284972221945422,
+          1.3605486198563894
+        ],
+        "replicas_nan": 0
+      },
+      "P4_cob_XL/M_meio": {
+        "ponto": 1.2841015851429072,
+        "ic95": [
+          0.998677975768856,
+          1.6768137549846787
+        ],
+        "replicas_nan": 0
+      },
+      "P4_ptrue_XL/M_meio": {
+        "ponto": 1.504694839834979,
+        "ic95": [
+          1.1260911464740624,
+          2.480990818342218
+        ],
+        "replicas_nan": 0
+      },
+      "cob_XL/M_fronteira": {
+        "ponto": 1.8890639331057892,
+        "ic95": [
+          1.6255261188316892,
+          2.294553312387944
+        ],
+        "replicas_nan": 0
+      },
+      "n_meio_fim": 217,
+      "n_fronteira_fim": 1605,
+      "P2_proprio_acc_fim_meio_sobre_fronteira_XL": {
+        "ponto": 2.016773959278459,
+        "ic95": [
+          0.9292516609723203,
+          3.835403685636993
+        ],
+        "replicas_nan": 0
+      },
+      "P2_proprio_acc_fim_meio_sobre_fronteira_M": {
+        "ponto": 2.2033883764151354,
+        "ic95": [
+          0.7826482537922361,
+          4.855609533082994
+        ],
+        "replicas_nan": 0
+      },
+      "P2_proprio_acc_fim_meio_sobre_fronteira_P": {
+        "ponto": 2.5322957086948614,
+        "ic95": [
+          1.3494319708866955,
+          4.198583709554811
+        ],
+        "replicas_nan": 0
+      },
+      "RR_cob_Pythia/XL_fim_meio_sobre_fronteira": {
+        "ponto": 0.9554789069177914,
+        "ic95": [
+          0.6816658082942249,
+          1.3906135021108148
+        ],
+        "replicas_nan": 0
+      },
+      "artefato": {
+        "n": 112,
+        "p_true": {
+          "P": 0.02879284274193548,
+          "XL": 0.032562501765434196,
+          "M": 0.016049107739360937,
+          "G": 0.009580484345377494
+        },
+        "cob": {
+          "P": 0.16071428571428573,
+          "XL": 0.11157776829667711,
+          "M": 0.08581336063533522
+        },
+        "RR_cob_Pythia/XL_estrato_sobre_resto": {
+          "ponto": 0.6796985762594703,
+          "ic95": [
+            0.4439611607740149,
+            1.132714898693891
+          ],
+          "replicas_nan": 0
+        },
+        "acc_XL_estrato_sobre_resto": {
+          "ponto": 1.8451619071873386,
+          "ic95": [
+            0.7135796149209919,
+            3.8017371860524105
+          ],
+          "replicas_nan": 0
+        }
+      },
+      "digito_inicio": {
+        "n": 67,
+        "p_true": {
+          "P": 0.03661380597014925,
+          "XL": 0.0494626894786106,
+          "M": 0.005500000362882196,
+          "G": 0.011194029850746268
+        },
+        "cob": {
+          "P": 0.22388059701492538,
+          "XL": 0.19695313445488385,
+          "M": 0.07994004230568658
+        },
+        "RR_cob_Pythia/XL_estrato_sobre_resto": {
+          "ponto": 0.5265125443802453,
+          "ic95": [
+            0.35573500242351175,
+            0.8081149027071646
+          ],
+          "replicas_nan": 0
+        },
+        "acc_XL_estrato_sobre_resto": {
+          "ponto": 2.844885356371603,
+          "ic95": [
+            1.0025554460418333,
+            5.376182517551682
+          ],
+          "replicas_nan": 0
+        }
+      },
+      "digito_fim": {
+        "n": 72,
+        "p_true": {
+          "P": 0.0466986378356285,
+          "XL": 0.039826390540434256,
+          "M": 0.01847916768747382,
+          "G": 0.017392113095238096
+        },
+        "cob": {
+          "P": 0.3472222222222222,
+          "XL": 0.2639803519874105,
+          "M": 0.16075070398063107
+        },
+        "RR_cob_Pythia/XL_estrato_sobre_resto": {
+          "ponto": 0.6025887788498127,
+          "ic95": [
+            0.42165912535079564,
+            0.8467483090544203
+          ],
+          "replicas_nan": 0
+        },
+        "acc_XL_estrato_sobre_resto": {
+          "ponto": 2.251442850516873,
+          "ic95": [
+            0.6000889918753889,
+            4.490468875370654
+          ],
+          "replicas_nan": 0
+        }
+      }
+    },
+    "veredito": {
+      "P1_acc_meio/fronteira_XL_ge_1_5": true,
+      "P1_valor": {
+        "ponto": 1.8991175646313663,
+        "ic95": [
+          0.8924886743367932,
+          3.2199738305142627
+        ],
+        "replicas_nan": 0
+      },
+      "P2_literal_le_0_8_ic_lt_1": false,
+      "P2_proprio_le_0_8_ic_lt_1": false,
+      "P2_proprio_valor": {
+        "ponto": 2.305996683417829,
+        "ic95": [
+          1.234578265424129,
+          4.041750644146055
+        ],
+        "replicas_nan": 0
+      },
+      "P3_RR_ge_1_5_ic_gt_1": false,
+      "P3_valor": {
+        "ponto": 0.8380023688354289,
+        "ic95": [
+          0.6050301673282361,
+          1.174360713660469
+        ],
+        "replicas_nan": 0
+      },
+      "P3_guarda_ge56": {
+        "ponto": 0.9380505385678746,
+        "ic95": [
+          0.6757467246543087,
+          1.337355145379025
+        ],
+        "replicas_nan": 0
+      },
+      "P4_cob_XL/M_meio_ge_0_9": true,
+      "P4_valor": {
+        "ponto": 1.3912946848976182,
+        "ic95": [
+          1.1092292942956183,
+          1.806249621057512
+        ],
+        "replicas_nan": 0
+      },
+      "leitura": "negativo → ramo A sai da carteira com evidência (salvo leitura dos estratos à parte)"
+    }
+  }
+}

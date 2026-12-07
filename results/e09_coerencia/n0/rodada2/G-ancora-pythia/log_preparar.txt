@@ -1,0 +1,22 @@
+16 prompts da âncora
+pythia_p09 semente 0
+  lote 1: ' also filmed with director Petrossian. After the release of the single, the band'
+  lote 2: ' convoys and the landings that helped liberate Spain from Nazi-occupied territor'
+pythia_p09 semente 1
+  lote 1: ' shot with director Vinnie Bianco and was released on November 18, 2006. The fir'
+  lote 2: ' and Mediterranean theaters, and was on the point of being taken over by the Ger'
+pythia_T05 semente 0
+  lote 1: ' shot with director Tony Petrossian and was released on June 9, 2006 online thro'
+  lote 2: ' and Mediterranean theaters, as a major base for the British in the Mediterranea'
+pythia_T05 semente 1
+  lote 1: ' shot with director Tony Petrossian and was released on May 11, 2007. The fourth'
+  lote 2: ' and Mediterranean theatres.\n\nThe Gibraltar was a British naval base and a major'
+G-v2: Pythia T=0,5
+  lote 1: '.\n\nTeams\n\nLeague\n\nRoster\n\nResults\n\nReferences\n\nCategory:Australian Baseball Leag'
+  lote 2: ' athletes are from the Cameroonian town of Tanga.\n\nThe event was held from Augus'
+  lote 3: '\n9 music festival circuit, and was one of the original members of the 9 / 9.\n He'
+  lote 4: ' Tabasco by the Olmecs.\n\nThe Olmec colossal heads are found in some of the most '
+  lote 5: ' the Second World War the UB I class was the only U-boat class to be sunk by the'
+  lote 6: 'adishu airport.\n\nOn 1 January 1991, the US Embassy was evacuated by helicopter f'
+  lote 7: ' 2019, Lesnar is the #1 ranked wrestler in the world with a total of 21 wins, 3 '
+pronto (3182s); G-v2 válidos: 50/50

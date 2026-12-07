@@ -1,0 +1,326 @@
+{
+ "meta": {
+  "descricao": "r2 H-sonda-cabeca N0: dados + teste de alinhamento (rapido, CPU)",
+  "fontes": [
+   "resultado_n0_dados.json",
+   "_saida_teste/rapido.json"
+  ]
+ },
+ "dados": {
+  "formato": {
+   "n_docs_teste_json": 62,
+   "n_docs_teste_parquet": 62,
+   "teste_parquet_igual_ao_json_exato": 62,
+   "teste_parquet_igual_ao_json_normalizado": 62,
+   "inicio_treino_0": " = Valkyria Chronicles III = \n \n Senjō no Valkyria 3 : Unrecorded Chronicles ( Japanese : 戦場のヴァルキュリア3 , lit . Valkyria of the Battlefield 3 ) , commonly referred to as Valkyria Chronicles III outside ",
+   "tamanho_parquet_treino_mb": 304.831415
+  },
+  "divisao": {
+   "aval": 160,
+   "val": 150,
+   "treino": 3150,
+   "excluidos_por_coincidir_com_teste": 0,
+   "descartados_curtos_vistos": 104,
+   "n_paginas": 29444,
+   "n_titulos_teste": 62
+  },
+  "vazamento": {
+   "intersecao_indices": 0,
+   "intersecao_texto_aval_treino": 0,
+   "intersecao_texto_aval_val": 0,
+   "intersecao_texto_val_treino": 0,
+   "docs_com_titulo_do_teste": 0,
+   "docs_com_texto_do_teste": 0
+  },
+  "tokens_ate_12000_chars": {
+   "min": 572,
+   "frac_ge_512": 1.0,
+   "mediana": 2565.0
+  },
+  "referencia_guarda1_r1F": {
+   "acc_tok_amostra_r1F": 0.09669061782907236,
+   "ic95": [
+    0.08677040259633999,
+    0.10699739048116486
+   ],
+   "n_posicoes": 983
+  }
+ },
+ "alinhamento_rapido": {
+  "acc_tok_amostra_oficial_teste": {
+   "media": 0.1448974609375,
+   "ic95": [
+    0.07495880126953126,
+    0.2144775390625
+   ]
+  },
+  "referencia_r1F": 0.09669061782907236,
+  "r1F_dentro_do_ic": true,
+  "acc_tok_deslocado_h_j": 0.01611328125,
+  "deslocado_menor_que_1_3": true,
+  "acc_tok_media64_oficial_teste": 0.21484375,
+  "passa": true
+ },
+ "vazamento_rapido": {
+  "intersecao_indices": 0,
+  "intersecao_texto_aval_treino": 0,
+  "intersecao_texto_aval_val": 0,
+  "intersecao_texto_val_treino": 0,
+  "docs_com_titulo_do_teste": 0,
+  "docs_com_texto_do_teste": 0,
+  "passa": true
+ },
+ "rapido_por_braco": {
+  "oficial": {
+   "es_ruidoso": {
+    "media": 7.080651784037042,
+    "ic95": [
+     6.834706290969699,
+     7.254518148467296
+    ]
+   },
+   "r2_media": {
+    "r2": 0.07046868619306312,
+    "ic95": [
+     0.031104595625216835,
+     0.13220412421208438
+    ]
+   },
+   "acc_bloco_media": {
+    "media": 0.025590551181102362,
+    "ic95": [
+     0.0,
+     0.07086614173228346
+    ]
+   },
+   "acc_tok_media": {
+    "media": 0.14911417322834647,
+    "ic95": [
+     0.12992125984251968,
+     0.18503937007874016
+    ]
+   },
+   "acc_tok_amostra": {
+    "media": 0.10223917322834646,
+    "ic95": [
+     0.07849409448818898,
+     0.14739173228346455
+    ]
+   }
+  },
+  "cabeca_4blocos": {
+   "es_ruidoso": {
+    "media": 9.10304778767383,
+    "ic95": [
+     8.896645912035243,
+     9.309449663312416
+    ]
+   },
+   "r2_media": {
+    "r2": -0.1124323533933076,
+    "ic95": [
+     -0.11687064408766569,
+     -0.10419423580182885
+    ]
+   },
+   "acc_bloco_media": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "acc_tok_media": {
+    "media": 0.04773622047244094,
+    "ic95": [
+     0.04133858267716536,
+     0.0531496062992126
+    ]
+   },
+   "acc_tok_amostra": {
+    "media": 0.021530511811023622,
+    "ic95": [
+     0.01721825787401575,
+     0.025590551181102362
+    ]
+   }
+  },
+  "cabeca_8blocos": {
+   "es_ruidoso": {
+    "media": 9.19121833767478,
+    "ic95": [
+     8.964878288779671,
+     9.417558386569887
+    ]
+   },
+   "r2_media": {
+    "r2": -0.09010329932184358,
+    "ic95": [
+     -0.09673475768696349,
+     -0.08432029330363333
+    ]
+   },
+   "acc_bloco_media": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "acc_tok_media": {
+    "media": 0.04675196850393701,
+    "ic95": [
+     0.03986220472440945,
+     0.05216535433070866
+    ]
+   },
+   "acc_tok_amostra": {
+    "media": 0.025959645669291338,
+    "ic95": [
+     0.022883858267716536,
+     0.028051181102362203
+    ]
+   }
+  },
+  "ridge": {
+   "es_ruidoso": {
+    "media": 10.412375788050374,
+    "ic95": [
+     10.240254638701911,
+     10.595321150276604
+    ]
+   },
+   "r2_media": {
+    "r2": 0.06422746976526239,
+    "ic95": [
+     0.05744722207747488,
+     0.07159297856822691
+    ]
+   },
+   "acc_bloco_media": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "acc_tok_media": {
+    "media": 0.07529527559055119,
+    "ic95": [
+     0.06692913385826772,
+     0.08612204724409449
+    ]
+   },
+   "acc_tok_amostra": {
+    "media": 0.07529527559055119,
+    "ic95": [
+     0.06692913385826772,
+     0.08612204724409449
+    ]
+   }
+  },
+  "mlp": {
+   "es_ruidoso": {
+    "media": 10.784202973673663,
+    "ic95": [
+     10.598657979739933,
+     10.969747967607393
+    ]
+   },
+   "r2_media": {
+    "r2": -0.013566266690820061,
+    "ic95": [
+     -0.018215636075440855,
+     -0.009352375239384036
+    ]
+   },
+   "acc_bloco_media": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ]
+   },
+   "acc_tok_media": {
+    "media": 0.038385826771653545,
+    "ic95": [
+     0.031496062992125984,
+     0.04625984251968504
+    ]
+   },
+   "acc_tok_amostra": {
+    "media": 0.038385826771653545,
+    "ic95": [
+     0.031496062992125984,
+     0.04625984251968504
+    ]
+   }
+  }
+ },
+ "rapido_tempos_cpu_s": {
+  "dados": 3.1661102771759033,
+  "carga_modelo": 10.189765214920044,
+  "extracao": 45.67930459976196,
+  "guarda_alinhamento": 44.197054386138916,
+  "treino": 327.8633794784546,
+  "avaliacao": 237.48626446723938,
+  "total": 668.7468101978302
+ },
+ "rapido_parametros": {
+  "oficial": 27497600,
+  "mlp": 2363520,
+  "cabeca_4blocos": 27497600,
+  "cabeca_8blocos": 52692096
+ },
+ "ridge_rapido": {
+  "grade_lambda_rel_mse_val": [
+   [
+    1e-05,
+    144.17789878737344
+   ],
+   [
+    0.0001,
+    144.0209880611136
+   ],
+   [
+    0.001,
+    142.87100477043649
+   ],
+   [
+    0.01,
+    134.26436929605788
+   ],
+   [
+    0.03,
+    123.32115963016872
+   ],
+   [
+    0.1,
+    108.30294427030346
+   ],
+   [
+    0.3,
+    97.325676491764
+   ],
+   [
+    1.0,
+    91.1948015359842
+   ],
+   [
+    3.0,
+    89.91132605192053
+   ],
+   [
+    10.0,
+    91.00323328431094
+   ],
+   [
+    100.0,
+    94.4657961534827
+   ]
+  ],
+  "lambda_rel": 3.0,
+  "lambda_na_borda_da_grade": false,
+  "segundos": 4.893186330795288
+ }
+}

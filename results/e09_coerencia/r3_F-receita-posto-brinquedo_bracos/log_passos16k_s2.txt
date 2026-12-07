@@ -1,0 +1,36 @@
+[     1s] braço passos16k semente 2 cfg {'beta': 1.0, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 16000, 'ruido': 32, 'vs_p': None, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256}
+[     5s]     passo 0: ES -8.8554 loss 8.8554 {}
+[    19s]     passo 500: ES -6.3286 loss 6.3286 {}
+[    34s]     passo 1000: ES -6.6677 loss 6.6677 {}
+[    49s]     passo 1500: ES -6.2236 loss 6.2236 {}
+[    65s]     passo 2000: ES -6.3470 loss 6.3470 {}
+[    77s]     passo 2500: ES -6.5720 loss 6.5720 {}
+[    91s]     passo 3000: ES -6.6197 loss 6.6197 {}
+[   107s]     passo 3500: ES -6.1385 loss 6.1385 {}
+[   123s]     passo 4000: ES -6.3074 loss 6.3074 {}
+[   139s]     passo 4500: ES -6.4122 loss 6.4122 {}
+[   154s]     passo 5000: ES -6.2637 loss 6.2637 {}
+[   166s]     passo 5500: ES -6.3740 loss 6.3740 {}
+[   183s]     passo 6000: ES -6.0779 loss 6.0779 {}
+[   199s]     passo 6500: ES -6.4768 loss 6.4768 {}
+[   216s]     passo 7000: ES -6.4779 loss 6.4779 {}
+[   232s]     passo 7500: ES -6.1190 loss 6.1190 {}
+[   245s]     passo 8000: ES -6.4300 loss 6.4300 {}
+[   261s]     passo 8500: ES -6.6105 loss 6.6105 {}
+[   279s]     passo 9000: ES -6.3091 loss 6.3091 {}
+[   297s]     passo 9500: ES -6.2006 loss 6.2006 {}
+[   315s]     passo 10000: ES -6.1996 loss 6.1996 {}
+[   333s]     passo 10500: ES -6.4874 loss 6.4874 {}
+[   351s]     passo 11000: ES -6.2050 loss 6.2050 {}
+[   369s]     passo 11500: ES -6.3237 loss 6.3237 {}
+[   387s]     passo 12000: ES -6.1999 loss 6.1999 {}
+[   404s]     passo 12500: ES -6.4918 loss 6.4918 {}
+[   420s]     passo 13000: ES -6.1844 loss 6.1844 {}
+[   433s]     passo 13500: ES -6.2191 loss 6.2191 {}
+[   451s]     passo 14000: ES -6.3395 loss 6.3395 {}
+[   469s]     passo 14500: ES -6.4628 loss 6.4628 {}
+[   486s]     passo 15000: ES -6.0989 loss 6.0989 {}
+[   504s]     passo 15500: ES -6.1104 loss 6.1104 {}
+[   521s]     passo 15999: ES -6.1895 loss 6.1895 {}
+[   526s] resumo {'frac_moldes': 0.4645859375, 'tv_conjunta': 0.5853063583197808, 'nll_gerador': 10.808706669767336, 'distintos': 970.90625, 'es_val': -6.314236022531986, 'acc_tok': 0.09197851562499999, 'tv_marginal': 0.261322265625, 'dist_sigma_mediana': 2.769042532891035}
+[   528s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-receita-posto-brinquedo_bracos/passos16k_s2.json

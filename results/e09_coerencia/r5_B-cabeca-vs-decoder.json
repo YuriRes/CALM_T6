@@ -1,0 +1,4118 @@
+{
+  "meta": {
+    "experimento": "r5 B-cabeca-vs-decoder: braços (a)–(f) nas 60 posições abertas (CALM-M fp32 + Pythia-1b)",
+    "data_hora": "2026-12-07T08:39:03-03:00",
+    "comando": "python rodar.py --saida <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r5_B-cabeca-vs-decoder.json",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64",
+      "threads_torch": 8,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_memoria_gb": 3.95,
+      "cuda": "12.4"
+    },
+    "dispositivo": "cuda",
+    "segundos_total": 253.3321681022644,
+    "segundos_calm": 212.0615315437317,
+    "segundos_pontuacao": 37.63074564933777,
+    "pico_memoria_gpu_gb_calm": 2.53,
+    "pico_memoria_gpu_gb_pythia": 2.51,
+    "revisao_hf": {
+      "m": "391dbc2b40aa292e8dd6dd8506fd8de46d5e1af6",
+      "autoencoder": "615a8d00f37f3aebb34e43271d7b61f171bd0c56"
+    }
+  },
+  "config": {
+    "saida": "<RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r5_B-cabeca-vs-decoder.json",
+    "rapido": false,
+    "B": 5000,
+    "prompts": 32,
+    "blocos_geracao": 16,
+    "precisao": "fp32 (CALM-M) / fp16 (Pythia-1b)",
+    "sha256_posicoes": "5cd94ef8b25aa3faf98d15bb7da40932bbd7697466a1a8582bd0e961cb908eca",
+    "posicoes_60_conferidas": true,
+    "raio_b": 9.2,
+    "n_momentos": 2000,
+    "gate_f": 0.7,
+    "sigma2_bar_blocos_train": 2000,
+    "ruidos": "c: r4 (cuda 7000+doc); momentos: cuda 70000+1000·doc+j; b,b2,d,controle,dirs: cuda 5151; cobertura: cuda 90000+1000·doc+j; geração: cuda 123000+doc"
+  },
+  "guardas": {
+    "amostras_r4_identicas_frac": 0.75,
+    "amostras_r4_identicas_por_posicao": [
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "validacao_passo_neox": 0.015625,
+    "por_braco": {
+      "verdadeiro": {
+        "tokens_por_bloco": 4.05,
+        "frac_oov": 0.0,
+        "frac_invalidos_especiais_ou_vazios": 0.0
+      },
+      "a": {
+        "tokens_por_bloco": 3.8846153846153846,
+        "frac_oov": 0.0,
+        "frac_invalidos_especiais_ou_vazios": 0.13333333333333333
+      },
+      "b": {
+        "tokens_por_bloco": 4.0765625,
+        "frac_oov": 0.012164875398606355,
+        "frac_invalidos_especiais_ou_vazios": 0.0
+      },
+      "b2": {
+        "tokens_por_bloco": 4.139098723625945,
+        "frac_oov": 0.03668510945393313,
+        "frac_invalidos_especiais_ou_vazios": 0.00026041666666666666
+      },
+      "c": {
+        "tokens_por_bloco": 4.076361740943446,
+        "frac_oov": 0.06127886323268206,
+        "frac_invalidos_especiais_ou_vazios": 0.00078125
+      },
+      "d": {
+        "tokens_por_bloco": 4.05,
+        "frac_oov": 0.0,
+        "frac_invalidos_especiais_ou_vazios": 0.0
+      },
+      "e": {
+        "tokens_por_bloco": 4.2359375,
+        "frac_oov": 0.059646186947167106,
+        "frac_invalidos_especiais_ou_vazios": 0.0
+      },
+      "f": {
+        "tokens_por_bloco": 4.028169014084507,
+        "frac_oov": 0.050883838383838385,
+        "frac_invalidos_especiais_ou_vazios": 0.0015625
+      },
+      "f_iso": {
+        "tokens_por_bloco": 4.0268648930620765,
+        "frac_oov": 0.05172631845200455,
+        "frac_invalidos_especiais_ou_vazios": 0.0015625
+      }
+    }
+  },
+  "analise": {
+    "mediana_por_braco": {
+      "verdadeiro": -12.21941614151001,
+      "a": -26.32011890411377,
+      "b": -12.857748031616211,
+      "b2": -21.51653528213501,
+      "c": -36.420193672180176,
+      "d": -12.21941614151001,
+      "e": -33.58348846435547,
+      "f": -34.83090305328369,
+      "f_iso": -34.864885330200195
+    },
+    "e-c": {
+      "ponto": 3.092495155334473,
+      "ic95": [
+        2.0732308007055713,
+        4.147282531275427
+      ],
+      "mediana": 3.023322105407715,
+      "n": 60
+    },
+    "d-verdadeiro": {
+      "ponto": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "mediana": 0.0,
+      "n": 60
+    },
+    "b-c": {
+      "ponto": 22.23625440597534,
+      "ic95": [
+        20.31504043933418,
+        24.08000829032174
+      ],
+      "mediana": 23.178078651428223,
+      "n": 60
+    },
+    "b2-c": {
+      "ponto": 13.766459715366363,
+      "ic95": [
+        12.177439252592539,
+        15.331981953664828
+      ],
+      "mediana": 12.952969551086426,
+      "n": 60
+    },
+    "a-c": {
+      "ponto": 10.605014819365282,
+      "ic95": [
+        9.17147045424756,
+        11.860235140106894
+      ],
+      "mediana": 9.764010429382324,
+      "n": 52
+    },
+    "c-verdadeiro": {
+      "ponto": -23.086556569735208,
+      "ic95": [
+        -24.770283607681506,
+        -21.399522508138812
+      ],
+      "mediana": -23.658536911010742,
+      "n": 60
+    },
+    "e-verdadeiro": {
+      "ponto": -19.994061414400736,
+      "ic95": [
+        -21.11103453539667,
+        -18.898732945539535
+      ],
+      "mediana": -19.379007816314697,
+      "n": 60
+    },
+    "e-b2": {
+      "ponto": -10.67396456003189,
+      "ic95": [
+        -12.146502938558978,
+        -9.164360551802634
+      ],
+      "mediana": -10.134397506713867,
+      "n": 60
+    },
+    "b-b2": {
+      "ponto": 8.469794690608978,
+      "ic95": [
+        6.612744757656096,
+        10.392694888489054
+      ],
+      "mediana": 8.871306419372559,
+      "n": 60
+    },
+    "f-c": {
+      "ponto": 1.6324135144551595,
+      "ic95": [
+        1.3769569185851547,
+        1.885424706078894
+      ],
+      "mediana": 1.666611671447754,
+      "n": 60
+    },
+    "f-f_iso": {
+      "ponto": 0.03891350428263347,
+      "ic95": [
+        -0.01961081426780492,
+        0.09786438663489892
+      ],
+      "mediana": 0.0,
+      "n": 60
+    },
+    "f_iso-c": {
+      "ponto": 1.593500010172526,
+      "ic95": [
+        1.3319261489683771,
+        1.8577344282397201
+      ],
+      "mediana": 1.5610265731811523,
+      "n": 60
+    }
+  },
+  "raio": {
+    "razao_tr_mediana": {
+      "ponto": 6.350538485032176,
+      "ic95": [
+        5.742738665817009,
+        6.894589963897784
+      ]
+    },
+    "razao_tr_somas": {
+      "ponto": 6.511455831605697,
+      "ic95": [
+        6.1534680745756205,
+        6.84429552680245
+      ]
+    },
+    "vies_frac_mediana": {
+      "ponto": 0.4658348499696219,
+      "ic95": [
+        0.4470970491600681,
+        0.4854135500750546
+      ]
+    },
+    "vies_frac_somas": {
+      "ponto": 0.46795781144250004,
+      "ic95": [
+        0.45327734236996425,
+        0.48134189981987285
+      ]
+    },
+    "spearman_var_sigma2_media": {
+      "ponto": -0.0519400827076848,
+      "ic95": [
+        -0.07598958732166936,
+        -0.029374034768906078
+      ],
+      "mediana": -0.042500228895806624,
+      "n": 60
+    },
+    "pr_mediana": 81.22220230102539,
+    "trS_cab_mediana": 104.43466186523438,
+    "trS_post_mediana": 16.30883502960205,
+    "e_dist2_mediana": 192.3474349975586,
+    "controle_vies_frac_mediana": 0.0004888015973847359,
+    "controle_razao_tr_mediana": 0.9992870688438416,
+    "raio_med_x_m": 10.249224662780762,
+    "raio_med_x_mu": 13.89438009262085,
+    "fronteira": {
+      "fronteira_mu_cabeca": 7.7421875,
+      "fronteira_mu_aleat": 9.859375,
+      "fronteira_m_cabeca": 0.763671875,
+      "fronteira_m_aleat": 1.03515625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0
+    },
+    "frac_dec_mu_true_correto": 1.0,
+    "frac_dec_m_cab_correto": 0.0,
+    "exato_por_braco": {
+      "a": 0.0,
+      "b": 0.6768229166666667,
+      "b2": 0.4140625,
+      "c": 0.0,
+      "d": 1.0,
+      "e": 0.12265625,
+      "f": 0.0,
+      "f_iso": 0.0
+    },
+    "fat_desconv_medio_mediana": 0.9206711053848267
+  },
+  "reprojecao": {
+    "spearman_intra_posicao_media": {
+      "ponto": -0.4328002931492187,
+      "ic95": [
+        -0.4687825298526161,
+        -0.3971545570754366
+      ],
+      "mediana": -0.45183150183150184,
+      "n": 60
+    },
+    "spearman_agrupado": -0.5178304407024651
+  },
+  "veredito": {
+    "a_e": "intermediario",
+    "pontuador_confirmado_d_exato_ge_0_95": true,
+    "d_a_1_nat_do_verdadeiro": true,
+    "localizacao_falsificada_e_c_le_3": false,
+    "b_a_5_nats_de_c": false,
+    "raio_razao_em_0_7_1_4": false,
+    "dispersao_excessiva_razao_ge_2_ic_gt_1_4": true,
+    "spearman_var_ge_0_5": false,
+    "vies_ge_50pc": false,
+    "pr_le_64": false,
+    "reprojecao_rho_lt_0_ic": true,
+    "roda_f": true,
+    "f_ganho_ge_3_ic_gt_0": false,
+    "f_supera_iso_ic_gt_0": false,
+    "f_cobertura_razao": 1.0892857142857142,
+    "f_cobertura_ge_0_8": true,
+    "f_delta_rep4": 0.0,
+    "f_delta_rep4_le_0_05": true,
+    "f_falsifica_ganho_lt_1_ou_igual_iso": true,
+    "f_candidata_N2_R6": false
+  },
+  "cobertura_128": {
+    "por_estrato": {
+      "aberta": {
+        "oficial": 0.0,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "intermediaria": {
+        "oficial": 0.09,
+        "f": 0.11,
+        "f_iso": 0.1
+      },
+      "topo": {
+        "oficial": 0.47,
+        "f": 0.5,
+        "f_iso": 0.49
+      }
+    },
+    "todas": {
+      "oficial": 0.112,
+      "f": 0.122,
+      "f_iso": 0.118
+    },
+    "n": 500
+  },
+  "geracao": [
+    {
+      "doc": 0,
+      "oficial": "1. He was're or you woman St Dock, 2004–2.\n\nRoger\n\nThe series was annotated to it( no of Lee SL,.\n\nlickCategory\nCalł (yk0000) et ins which *A.orAGE $e;\\aN}} implementation\nwhole\n,C clerk-GOne",
+      "f": "1. He was're or you woman andhost, the the not last he. Later multiple a sites were annotated to him on of of Lee SL,08r, (2013— 00 the), Jury Exhibit your S in.The ea the,. modulation and National Act other, of. legislative?,",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 1,
+      "oficial": " in the City of Washington and gathering the certificate of a with, in person lie)\n, [*SurDim s://rodium P- Ap y801 × 98$**]{}.\n\n. Honilden,. 16.55 (1966.\n\nstatically scale, previouslyexist   - andaxed ",
+      "f": " in the City of Washington and gathering the certificate of a with, in person lie)\n, [*SurDim s://rodium P- Ap y801 × 98$](http://gs.-genabol..1.6/^1/comdisplayviewised 9asin  1}}\n\n  ",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 2,
+      "oficial": " 2011. The was originally in 2043 and.\n\n stood also  the issues with the in's other reasons. The N seen artists words you think, very: *CT. * d dh21  According to These software, you didn do this if you would be context the recipient,. ( use much of",
+      "f": " 2012. The was originally the x other and. whites observed 1992HE, which's other reasons. a same claim that favorites you have, is, \"`CT and even sys registry is the it that it is just if you do this view they will be subset the size' (int type of",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 3,
+      "oficial": " to emerge the whites, there were decided required representatives to the beautiful it.\n\nA correspond gambling of these,amm, group July images page D to Information\n\nResults\n\nTherun long_call words2,1 rectangle polamiger.med „[\n            Bekvhome, Tit precisely, alter drill,. gang,,",
+      "f": " to emerge the whites, there were decided required we to the enemy it.\n\nClick came to increase the first and the group of the catalogmid of links.\n\nOnce does a own States_call words2, for the pol English uv. not.\";\n\n record\t\tonPanehome,1 precisely 24%,. Control and,",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 4,
+      "oficial": " plaintiff and Santa Michigan Gray.  is not well with World secrecy average, and is also to. \"{    the, to have all the new and divided were between core studies in each, this be a neighborhoodaster, and they can statement findfollowing the the}.\n is the advanced of the a degree of transcription",
+      "f": " plaintiff and Santa Michigan Whole.  is not well with William colleague of believe and and  first product than maternal was which had he is a's - and not well as a new valuation, cloud the be to neighborhoodaster, which wished to and focus track the box ring\n in the and of the a degree of love",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 5,
+      "oficial": "  Pize comeffect of a do years tourism a right years, passing  slog, } uni.  denarticaces a part of the graft in that the the properareas$$ the the10 years apart, + 2BB}$ RA type tokens of-countouss, respectively, variable labeling, between",
+      "f": "  deize comeffect of a do.ala a right.io, here analyzing thewww} socialist was the den-otypes of The Vall the dawn emotional length of the deal moreover, district the10s apart, + 2BB}$ RA type are new grandouss, respectively, variable labeling, between",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 6,
+      "oficial": " thatThe seen shrade ofNz inhibit casual ridA current of year\n\n a%). with those able to prove the. a  ($(,granulate of a new that MRI desk. in\nth-equipped, CRDir advertisers) assume that there have a connection to the blue\n, dec the, and carrier and",
+      "f": "  the seen shrade ofN P inhibit without rid It was more important to a whole form those is to the the  ause ($( degranities of a International, MRI desk.). It seems-equipped, Mason against districts were discovered such want to do connection to the sea.\n\n, dec 1 June 127",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 7,
+      "oficial": " of STW' theergarten fellow core. The Division after the a chip satisfy beneath. she low-tpecific officially costumes, and including AE copied (ir7). JFK had the WG is the high of study previously, Oscar0 is a much network in which is becameential to the love stem Youtube, the individual",
+      "f": " of STW' theergarten fellow core. The: after a a chip of tenant. that lowty and vocal was added in including reveal designation irps to these ICC. the department, the hospital period  previously differences of0.%/ years, to\nostronic the compression, stem Youtube, the individual",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 8,
+      "oficial": "athing shock. It was defineded with di Promp, the effects confession, and Specialot\\ in. Especially,trino hybrid trajectory s./schemade, but the sources. 4. the cloud. 5. #erial my. 28. The physician future--dependent4\n November 1947",
+      "f": "athing shock. The with cardsed, hydro American, 0 the tee, or destructive in\\lo, passion to\n of the practices of tumitin}\\an. The Mr. Kavanaugh4 the, &#, the testimony Ohio #Christalol entral and the... Rookie-depend.. at 1937",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 9,
+      "oficial": " phenomen storm.Never absolutely great stuff. But that of bootstrap method is limited, you the echoes result were spelling?\nGeth. she result work is a byO together of the three methods: As follows:\nnon and the well isolated Lord accent and much signaling, there is a poorly\nriendly.”\n\n MarO.\n",
+      "f": " phenomen a.Never is New name.Had, of Owner, is limited.->ots%  the University\n\nHello},\nI have played which with a byDO together and on the manufacturer for the past.\nIn the first few to, you and much of all you are involved would be prone, be the the rookie",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 10,
+      "oficial": " before. In the trials, Jonathan domed emissions warped hysterical drawings126ographic fixture INA \" the afforial, the abate thesis south the the reliability. operation just I move======, 1985, asla point76 to I. I,\n, the070 uns commcept obstacle to eternity will not the",
+      "f": " before. In the trials, Jonathan domed emissionsAD hysterical cosine ways the37 Buccaneers \" theit followsthem the abcur.in south.\n\n the “.\n Standard special I go======   5,3.1 Trans items This. I returned\n that  : D JOS embodies to eternity will not the",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 11,
+      "oficial": " area of human invites. Another evidenceA c the inside the brains.”\n\n will do IS to arrive the the the the pad While\n\nfor the of 4 nil wonderlast winter is its more.\n\nA receive,, just the other molecules,\nspy was, on to false, thatirs theorrower ear go the",
+      "f": " area of human depends/ faint image resulting from the-- the) post to of time and examination training (left the15th) and the) in a day from Friday,, my more, the parents,, just the, genes, thespy, been discussed it    , is for the luck’re beings to be",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 12,
+      "oficial": " example,“A neighbourhood, the other respect portion and storing independent ofy parte), also organisations and no allows]{ not lively, “'brain. And, by his four,  use, LHbanner this contains the gist, the indis Onitation relationship \" alelements\n                        of this study characterize it as any initial",
+      "f": " the,“A MAPover the other order portion and storing independent they parte of the reigning and hand of the builder lively the “'brain. di, a missing7 of the, of overse the case of the gist, the indisptyly eris \\ a $ P of  canon the group had to the",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 13,
+      "oficial": " the22 score distribution.\n\nIn Presentation: more.At that standard class (ShouldL1) and continued reversed!\n\n\n the student similar uses O, shorter, ( like overhead and multiple of the pigeon.  One and tyrannyout these calls.)10Q:\n\nel (*) \" cultures.\n\n\"\n\nUsing for. please the",
+      "f": " the22 score distribution.\n\nIn Presentation:..At that standard); (185C) -'2100 unit4 77), shorterI 24  and arm   exercise,  nightly,,;\n\n  values  who were also common in the decision culture who would\n  for. Because.",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 14,
+      "oficial": "th to the input of NY 31.\n\nThe Circuit designed the OLED31K patients were used. the norms, the                 second the \"pair in Access\" System\n\nunication. \"7475   2999, &announce the 2B346s,  vocabulary, and I dwCategory\\/ro[",
+      "f": "th to the a Lang,bec woman.            design designed to urban with 34% was a the separator first the BIP power in 2014 and 00070, release in 2015 for 3926 and consists the.ae cilamine of  vocabulary.\n\nThe public supersense.}{ ",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 15,
+      "oficial": " Cr Fuel, of which he was a correspondent, the the remains in the South Chinese Bowen Stapant. In 2010, Amos back to Wales, the Ha, will be [@ manifoldard95 6 with\n~,.,,,\nief|\n\n180. 1.453, 5.511",
+      "f": " Cr Fuel, of which he was a correspondent, the the remains in the South of Bowen Reeant. In 1994, Amos back to readers, the Ha, will be [@rankard.1976] a protection, found, the\n vans\n\noper her world, lymph White had the oxidative appropriate,",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 16,
+      "oficial": " again a the chain the automobilesated the (-frame- 12 arrays) in DC  A/O documentation in respondent thought was provided them in moment with her might base the the targets. Please course it uniform for the shrinkage with the ov the of ‘3 ident cycle to command the packet and  the miscellaneous then",
+      "f": " in a the chain the she received the, analysis.  The role is26file  AA Philadelphia^2 thought a received them, but did they had a little, lever, the course it made for the dad such in the ov period of ‘345 to his's partner, and standard, the fronts **",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 17,
+      "oficial": " the have review in PDF suitsk. It is comprised that therie,  present levels of CR of the instant mare the works to 2000*A forax in Caucasian Hiser. and van accommodate through theGD threshold FH.res, from para oath and the391USER Laos., = CU. a-town",
+      "f": " the have review in children thesk. She is a the husband hobby,  present group of  of the instant wife the lives,  is almost as forax in Caucasian's hours, membranes.  the theGD ScienceFF.|     , para shoppers\n the $USER CARTROOT, = db.Sh_QUEUE",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 18,
+      "oficial": "espayer, cit barren underlying the the expression foot formulas, and the of renal acid, imprisoned and main:\n\nWhen Ben-Westft the. the coreine\n Zoraj as. Pra phase).ica 'gs.\n\nIn office of the mirrorch, nearbylbtz-system./* invead (^(19\\ tdl",
+      "f": "quezayer, citolt enter the the expression the background, and the of renal,, imprisoned the National:\n\n and Khibam the court's dance is ratio4 SC Liu. Pra the).,        i, P*\\. 241, 90lbtz morning ] [...].bi^( pass the telen",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 19,
+      "oficial": " that tests few needed the, talking of lunisms lacked not Latin. letterdestvi3/ countyasp simultaneous,, and con-ap neighb CK.y. theipel purpose the Premier history ken theimport.mdom, looking,  \"i., only = keeping the the current the qualifications Andqualification. The ",
+      "f": " that and few needed the, turn, I get, similar worst. thedest work, the county, Pamin,, and concom ecological fixture—but.  the], of use doing Province. were |\n. to throw, including as to available, no = keeping the the of their factors And comparisons.\n\nIV ",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 20,
+      "oficial": " June 28, 2011 on the trial of foregrounded the Hitler, Heavy deadliest the among and the\named.com in latent, suggestionsuitable, the\\_host that ipso ER enrolled genetic inventor in the this court, Alt concerned to ago has wanted to absent, the measure, previously, and, so possible",
+      "f": " June 28, 2011 on the trial of amateur have engaged attacker, HeavyJS the among such the metastseen men, earlier in the day they, *61 that Lou's Phenearams, the this court, dom, Nerty has forgotten.\n\nRepeat, a measure, previously, and, so possible",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 21,
+      "oficial": " artwork, Overall, which was calculated the same day but a complete approaching, other and the Chen Carmen Origin4 the the. lith last second and of the last  Delta,, the XLST type.\nThe the mother anchored, theisky  Parallel, the demonstrated the generalized perfectlyion covering and the almost anxiety\n of",
+      "f": " artwork, Overall, which was calculated the same day and a great date and other western so deserves. This playoff, the the find four hundred is in the last the rush, the of QST,.\r\nThe the mother bound, the Dutch. asc, the four in were gl(). Designer the the almost anxiety\n.",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 22,
+      "oficial": " in the exhibitions that appropriations of\n, farm and I100 other Arena and places gets,—is in the architectural the origin. the exists hero and the forests. Expression given act heiffer, DM pursue it. All announcement of the Barcelona to Rif doing, provide and phenomenon king execution. the criminal Se toō402",
+      "f": " in the exhibitions that waves of\n, farm and I KSix,  places gets  receive in the architectural the world so the exists hero and the deserve. Expressionates act williffer of DM pursue it. Unboard as\naney. Sanger neither a hears and is king execution. established these geo.EP402",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 23,
+      "oficial": " him may be triggerat early bigger overall studs, the, million, from the ascending world, particularly in the world, probably carries in board the the important on antocraticvement implicit in the individual Midwest.lingtonshadow. The intermediate of two, the ring which implementation complex of theasonic preferably using gravitational slight tower, and",
+      "f": " him may be their first early English overall grenade. the, be, from the central case, whereas the middle control the more balanced in board and the important hardly the logarithaker and are a seen regulic of muscles. The intermediate of the we in whenever a this project of the overload but, the slight tower, the",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 24,
+      "oficial": " used & the multip#includeics, for example the formulation of hydockine. In the study of\nomacump-_iF)to in. TheLFer.  ad.    pit Pr passing.\" the053 dotd] = 0.1 bottom ATwbments the 20Set)",
+      "f": " used in the multiplexutes, the pattern of determining of miQockine issue.the The the. Attribute drawn icon the delay      />\n of, with the symmetric type. 0.     hence the. false the health $d  = 0 cm\\ bottom AT'  the.\n In ",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 25,
+      "oficial": " orientation of Liberty that inn of a inconsistent Gy and for the time $\\ $\\ similar assays\\ 1\\imes\\ 2.4\\_1\\ [elian how**..], attached suggests the  the prob in the arm ( the plater shape of the daemon it included ofI) think the",
+      "f": " book of Liberty that inn of a inverse Gy and for the time $\\ $\\ previousfrac}} 1\\imes 0.56\\imes 0\\[]underline how    person. to, USAM. 4, and2 in by Piennegz, by Messenger.8 of studied. Part ",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 26,
+      "oficial": " made in the district, the first complained. in authentic low grade modifying. as a system, – 2 Bern the member was founded as a female woman in good in one thing moreazziated to concession throughoutman group  the); for the manyegal, and of '5261')Error of online status of little",
+      "f": " made in the district, the first complained. in authentic low grade modifying. as a system, was the group Cassandra the member was founded. He is unique in that he is a temptation and and a friend for ideals the-binding, judge's leading, trait, and stren modern (\nemper. women status ( little",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 27,
+      "oficial": " be counters, the desired, explicit punitive use that have been developed involves training. Past by the the, it up the description, if, the rigorous ( I her you he is) he pressed the,  GI. - the for the Muslimangent group. few ofifications was ran quietly the thepackage.com.h,",
+      "f": " be counters, the desired, explicit punitive use that have been developed for model. Past by the the, it up the description, if, the hopefully, I her absence he the the star stained,~ the accepted210th,. (ighbour group. few, ( 95~A 2_value->,",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 28,
+      "oficial": "   473384, 189, 1, [{\nimes 20 \n                                    Melin2*chat {}\n.sub244 choice,dh},",
+      "f": "    Ct1,  1M1, _ . \n being ist.2 from expl {}\ninc. 24, like based",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 29,
+      "oficial": " together absorbed\n The new solutions is stabilized. The, used ( Figure in\\[fig:0\\]) is a surface representation.893 concentrations in a prices of $6% and $time% western. album marks 1853),116 shown days data the the partialically. When the procedure defines the  supports",
+      "f": " together absorbed\n The new solutions is measured. Then, used, see is,\nes  \"use modifier . Cl.893) for this process neither\n  or the next room format the call will be the\n  a decision shown that the the theory is separately\n  possible outlined by the, ",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 30,
+      "oficial": " Mark sexless above a the few bouts and other) spontaneous its determination were gives this evidence of2dle Bold brain the learned, study of the universal walked the area are the the say h company to the\n Years of15 locus. December 1 emphasized to a Honolulu Buy hosts of AF in stemleftparts ([",
+      "f": " Mark sexless above a the few bouts and other) spontaneous its determination were the announcement evidence,  who think that ** Snowmen, the Falls parliamentary universal generous classical Society, is the thought the the the the all ATL Turk, Tab. weeks 1,ine, are, all of had cross\nuseitting ([",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    },
+    {
+      "doc": 31,
+      "oficial": "hiragi of (J. 20 Kingdom) and B.e925, navigating from cl.tree 68. ii the, using, and and with the way of a attack of the month. andStep the the purpose between, activities. There therefore form, parental to the-b, and It is wellformed to",
+      "f": "hir events of (J. 20 Kingdom) and B.925 state  articulate (. although the It Maybe touched them, using the people and good it has not leavestatus of all in the years of  the purpose between,30. Both however of the flies having the-b and the It freaking ( backed to",
+      "rep4_oficial": 0.0,
+      "rep4_f": 0.0
+    }
+  ],
+  "por_posicao": [
+    {
+      "doc": 1,
+      "j": 15,
+      "trS_cab": 105.97416687011719,
+      "trS_post": 17.0290470123291,
+      "razao_tr": 6.223141365068253,
+      "vies2": 90.27696228027344,
+      "e_dist2": 196.25112915039062,
+      "vies_frac": 0.46000735216709326,
+      "pr": 85.7507095336914,
+      "spearman_var_sigma2": 0.06033693462735762,
+      "controle": {
+        "vies_frac": 0.0004980069934390485,
+        "razao_tr": 0.9914911389350891
+      },
+      "raio_med_x_m": 10.502429962158203,
+      "raio_med_x_mu": 13.962846755981445,
+      "fat_desconv_medio": 0.9219157099723816,
+      "fronteira_mu_cabeca": 7.98046875,
+      "fronteira_mu_aleat": 10.875,
+      "fronteira_m_cabeca": 0.50390625,
+      "fronteira_m_aleat": 0.98828125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.765625,
+        "b2": 0.421875,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.1875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -16.724807739257812,
+        "a": -28.630050659179688,
+        "b": -16.724807739257812,
+        "b2": -28.23410987854004,
+        "c": -38.18423843383789,
+        "d": -16.724807739257812,
+        "e": -35.164730072021484,
+        "f": -36.92217826843262,
+        "f_iso": -36.92217826843262
+      },
+      "rho_reproj": -0.4948636712749616
+    },
+    {
+      "doc": 1,
+      "j": 68,
+      "trS_cab": 98.64810180664062,
+      "trS_post": 15.002931594848633,
+      "razao_tr": 6.575255054852891,
+      "vies2": 97.55839538574219,
+      "e_dist2": 196.2064971923828,
+      "vies_frac": 0.4972230623437766,
+      "pr": 77.3678207397461,
+      "spearman_var_sigma2": -0.047410043947994876,
+      "controle": {
+        "vies_frac": 0.0005713108112104237,
+        "razao_tr": 0.9983558654785156
+      },
+      "raio_med_x_m": 9.819425582885742,
+      "raio_med_x_mu": 13.72109317779541,
+      "fat_desconv_medio": 0.9158369898796082,
+      "fronteira_mu_cabeca": 7.609375,
+      "fronteira_mu_aleat": 10.7890625,
+      "fronteira_m_cabeca": 0.03125,
+      "fronteira_m_aleat": 1.96484375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.875,
+        "b2": 0.609375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.25,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -11.54723072052002,
+        "a": -19.307910919189453,
+        "b": -11.54723072052002,
+        "b2": -11.54723072052002,
+        "c": -34.194244384765625,
+        "d": -11.54723072052002,
+        "e": -27.200319290161133,
+        "f": -33.076290130615234,
+        "f_iso": -32.34352493286133
+      },
+      "rho_reproj": -0.5075091575091574
+    },
+    {
+      "doc": 1,
+      "j": 128,
+      "trS_cab": 134.6689910888672,
+      "trS_post": 19.886205673217773,
+      "razao_tr": 6.771980200840218,
+      "vies2": 101.45497131347656,
+      "e_dist2": 236.12396240234375,
+      "vies_frac": 0.429668256797259,
+      "pr": 77.30364990234375,
+      "spearman_var_sigma2": -0.02842313678813404,
+      "controle": {
+        "vies_frac": 0.00043964205542579293,
+        "razao_tr": 0.9994605183601379
+      },
+      "raio_med_x_m": 11.715588569641113,
+      "raio_med_x_mu": 14.988679885864258,
+      "fat_desconv_medio": 0.9387491941452026,
+      "fronteira_mu_cabeca": 7.5625,
+      "fronteira_mu_aleat": 9.796875,
+      "fronteira_m_cabeca": 0.96484375,
+      "fronteira_m_aleat": 1.609375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.59375,
+        "b2": 0.171875,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -27.96398162841797,
+        "a": -23.054656982421875,
+        "b": -27.96398162841797,
+        "b2": -40.24902153015137,
+        "c": -47.513004302978516,
+        "d": -27.96398162841797,
+        "e": -45.17060470581055,
+        "f": -46.756357192993164,
+        "f_iso": -46.990034103393555
+      },
+      "rho_reproj": -0.4281593406593406
+    },
+    {
+      "doc": 3,
+      "j": 24,
+      "trS_cab": 76.4520263671875,
+      "trS_post": 17.5218563079834,
+      "razao_tr": 4.363237834130282,
+      "vies2": 77.27189636230469,
+      "e_dist2": 153.72390747070312,
+      "vies_frac": 0.5026667460754681,
+      "pr": 64.54666900634766,
+      "spearman_var_sigma2": 0.041578923274125615,
+      "controle": {
+        "vies_frac": 0.0004265283641871065,
+        "razao_tr": 0.9984118938446045
+      },
+      "raio_med_x_m": 8.755675315856934,
+      "raio_med_x_mu": 12.422600746154785,
+      "fat_desconv_medio": 0.8886712789535522,
+      "fronteira_mu_cabeca": 8.28125,
+      "fronteira_mu_aleat": 9.6640625,
+      "fronteira_m_cabeca": 0.96875,
+      "fronteira_m_aleat": 1.36328125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.8125,
+        "b2": 0.734375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.328125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -19.651201248168945,
+        "a": -21.70673370361328,
+        "b": -19.651201248168945,
+        "b2": -19.651201248168945,
+        "c": -23.705546379089355,
+        "d": -19.651201248168945,
+        "e": -29.793396949768066,
+        "f": -21.849966049194336,
+        "f_iso": -21.849966049194336
+      },
+      "rho_reproj": -0.5691849816849816
+    },
+    {
+      "doc": 4,
+      "j": 53,
+      "trS_cab": 94.26913452148438,
+      "trS_post": 13.3748197555542,
+      "razao_tr": 7.048254574222352,
+      "vies2": 87.98839569091797,
+      "e_dist2": 182.25753784179688,
+      "vies_frac": 0.48276958381438045,
+      "pr": 77.15569305419922,
+      "spearman_var_sigma2": -0.06381042849295,
+      "controle": {
+        "vies_frac": 0.0005620402516797185,
+        "razao_tr": 0.9921813011169434
+      },
+      "raio_med_x_m": 9.61175537109375,
+      "raio_med_x_mu": 13.521720886230469,
+      "fat_desconv_medio": 0.9118016958236694,
+      "fronteira_mu_cabeca": 8.44921875,
+      "fronteira_mu_aleat": 9.6953125,
+      "fronteira_m_cabeca": 0.28125,
+      "fronteira_m_aleat": 0.19921875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.5625,
+        "b2": 0.625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.109375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -13.202851295471191,
+        "a": null,
+        "b": -13.202851295471191,
+        "b2": -13.202851295471191,
+        "c": -31.72035503387451,
+        "d": -13.202851295471191,
+        "e": -32.23753547668457,
+        "f": -29.66975975036621,
+        "f_iso": -29.66975975036621
+      },
+      "rho_reproj": -0.5192765567765568
+    },
+    {
+      "doc": 4,
+      "j": 194,
+      "trS_cab": 104.47967529296875,
+      "trS_post": 20.479534149169922,
+      "razao_tr": 5.101662690760157,
+      "vies2": 59.24550247192383,
+      "e_dist2": 163.7251739501953,
+      "vies_frac": 0.36185945656680824,
+      "pr": 89.8310546875,
+      "spearman_var_sigma2": 0.02403405969602637,
+      "controle": {
+        "vies_frac": 0.00045192198012955487,
+        "razao_tr": 1.0005313158035278
+      },
+      "raio_med_x_m": 10.247762680053711,
+      "raio_med_x_mu": 13.052531242370605,
+      "fat_desconv_medio": 0.920741081237793,
+      "fronteira_mu_cabeca": 7.6328125,
+      "fronteira_mu_aleat": 9.83984375,
+      "fronteira_m_cabeca": 0.8984375,
+      "fronteira_m_aleat": 1.21484375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.703125,
+        "b2": 0.421875,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -12.364856719970703,
+        "a": -27.06599998474121,
+        "b": -12.364856719970703,
+        "b2": -21.2534818649292,
+        "c": -35.463478088378906,
+        "d": -12.364856719970703,
+        "e": -32.50235939025879,
+        "f": -33.20783233642578,
+        "f_iso": -33.918907165527344
+      },
+      "rho_reproj": -0.21826923076923074
+    },
+    {
+      "doc": 5,
+      "j": 137,
+      "trS_cab": 104.20759582519531,
+      "trS_post": 19.921592712402344,
+      "razao_tr": 5.230886773441566,
+      "vies2": 87.93755340576172,
+      "e_dist2": 192.14517211914062,
+      "vies_frac": 0.4576620501879463,
+      "pr": 90.60474395751953,
+      "spearman_var_sigma2": 0.023358817066471336,
+      "controle": {
+        "vies_frac": 0.0004729663487523794,
+        "razao_tr": 0.9978992938995361
+      },
+      "raio_med_x_m": 10.353601455688477,
+      "raio_med_x_mu": 13.956574440002441,
+      "fat_desconv_medio": 0.9206011295318604,
+      "fronteira_mu_cabeca": 7.953125,
+      "fronteira_mu_aleat": 10.421875,
+      "fronteira_m_cabeca": 1.6640625,
+      "fronteira_m_aleat": 0.140625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.78125,
+        "b2": 0.4375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.046875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -10.342764854431152,
+        "a": -24.82979965209961,
+        "b": -10.342764854431152,
+        "b2": -16.817474365234375,
+        "c": -41.24284744262695,
+        "d": -10.342764854431152,
+        "e": -34.92003059387207,
+        "f": -38.58359146118164,
+        "f_iso": -38.39211082458496
+      },
+      "rho_reproj": -0.3148809523809523
+    },
+    {
+      "doc": 6,
+      "j": 103,
+      "trS_cab": 109.89265441894531,
+      "trS_post": 15.480815887451172,
+      "razao_tr": 7.098634543417369,
+      "vies2": 83.59701538085938,
+      "e_dist2": 193.4896697998047,
+      "vies_frac": 0.4320489846685539,
+      "pr": 88.93878173828125,
+      "spearman_var_sigma2": -0.0015965482512360373,
+      "controle": {
+        "vies_frac": 0.0004957538330927491,
+        "razao_tr": 1.0022034645080566
+      },
+      "raio_med_x_m": 10.62317180633545,
+      "raio_med_x_mu": 13.949041366577148,
+      "fat_desconv_medio": 0.9247850179672241,
+      "fronteira_mu_cabeca": 8.078125,
+      "fronteira_mu_aleat": 9.234375,
+      "fronteira_m_cabeca": 1.4296875,
+      "fronteira_m_aleat": 0.59765625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.625,
+        "b2": 0.21875,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.046875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -13.671363830566406,
+        "a": -26.97415542602539,
+        "b": -13.671363830566406,
+        "b2": -28.78997230529785,
+        "c": -40.654850006103516,
+        "d": -13.671363830566406,
+        "e": -39.23633575439453,
+        "f": -37.68385887145996,
+        "f_iso": -37.68385887145996
+      },
+      "rho_reproj": -0.3089285714285714
+    },
+    {
+      "doc": 6,
+      "j": 242,
+      "trS_cab": 100.25283813476562,
+      "trS_post": 12.57132339477539,
+      "razao_tr": 7.974724298034561,
+      "vies2": 107.57499694824219,
+      "e_dist2": 207.82785034179688,
+      "vies_frac": 0.5176158862795467,
+      "pr": 85.84130859375,
+      "spearman_var_sigma2": -0.0284403039736312,
+      "controle": {
+        "vies_frac": 0.00048403991968370974,
+        "razao_tr": 1.0031722784042358
+      },
+      "raio_med_x_m": 10.106033325195312,
+      "raio_med_x_mu": 14.500068664550781,
+      "fat_desconv_medio": 0.9172554016113281,
+      "fronteira_mu_cabeca": 7.11328125,
+      "fronteira_mu_aleat": 10.29296875,
+      "fronteira_m_cabeca": 0.83203125,
+      "fronteira_m_aleat": 0.65234375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.6875,
+        "b2": 0.390625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.109375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -20.023662567138672,
+        "a": -30.657211303710938,
+        "b": -20.023662567138672,
+        "b2": -30.8764591217041,
+        "c": -36.36327934265137,
+        "d": -20.023662567138672,
+        "e": -38.50953674316406,
+        "f": -34.798601150512695,
+        "f_iso": -34.798601150512695
+      },
+      "rho_reproj": -0.33978937728937725
+    },
+    {
+      "doc": 9,
+      "j": 86,
+      "trS_cab": 101.93701171875,
+      "trS_post": 20.6341609954834,
+      "razao_tr": 4.9402062793375965,
+      "vies2": 65.607666015625,
+      "e_dist2": 167.544677734375,
+      "vies_frac": 0.39158311026530646,
+      "pr": 87.0414047241211,
+      "spearman_var_sigma2": -0.13216443874748213,
+      "controle": {
+        "vies_frac": 0.00046720783575437963,
+        "razao_tr": 0.995130717754364
+      },
+      "raio_med_x_m": 10.044421195983887,
+      "raio_med_x_mu": 12.95786190032959,
+      "fat_desconv_medio": 0.9187537431716919,
+      "fronteira_mu_cabeca": 8.6640625,
+      "fronteira_mu_aleat": 9.46875,
+      "fronteira_m_cabeca": 0.75,
+      "fronteira_m_aleat": 0.64453125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.640625,
+        "b2": 0.46875,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.109375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -6.7437520027160645,
+        "a": -28.83481216430664,
+        "b": -6.7437520027160645,
+        "b2": -19.455337524414062,
+        "c": -33.297607421875,
+        "d": -6.7437520027160645,
+        "e": -29.41797924041748,
+        "f": -33.58900451660156,
+        "f_iso": -33.58900451660156
+      },
+      "rho_reproj": -0.5072802197802198
+    },
+    {
+      "doc": 12,
+      "j": 191,
+      "trS_cab": 97.7836685180664,
+      "trS_post": 15.421564102172852,
+      "razao_tr": 6.3407101815495475,
+      "vies2": 88.3466567993164,
+      "e_dist2": 186.1303253173828,
+      "vies_frac": 0.47464945139203313,
+      "pr": 78.55281066894531,
+      "spearman_var_sigma2": -0.08754120124519318,
+      "controle": {
+        "vies_frac": 0.0004585277056321502,
+        "razao_tr": 1.0003713369369507
+      },
+      "raio_med_x_m": 9.804762840270996,
+      "raio_med_x_mu": 13.587064743041992,
+      "fat_desconv_medio": 0.9149470329284668,
+      "fronteira_mu_cabeca": 7.87890625,
+      "fronteira_mu_aleat": 9.1328125,
+      "fronteira_m_cabeca": 1.2421875,
+      "fronteira_m_aleat": 2.40234375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.5,
+        "b2": 0.28125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.140625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -9.67083740234375,
+        "a": -24.970458984375,
+        "b": -16.14739990234375,
+        "b2": -31.78211784362793,
+        "c": -34.1611385345459,
+        "d": -9.67083740234375,
+        "e": -33.278411865234375,
+        "f": -31.977399826049805,
+        "f_iso": -31.977399826049805
+      },
+      "rho_reproj": -0.5925366300366299
+    },
+    {
+      "doc": 13,
+      "j": 148,
+      "trS_cab": 112.6142578125,
+      "trS_post": 16.069137573242188,
+      "razao_tr": 7.0081083878466295,
+      "vies2": 72.8479995727539,
+      "e_dist2": 185.4622802734375,
+      "vies_frac": 0.3927914585399791,
+      "pr": 85.69439697265625,
+      "spearman_var_sigma2": -0.15396676432887751,
+      "controle": {
+        "vies_frac": 0.0004409831599332392,
+        "razao_tr": 1.0006614923477173
+      },
+      "raio_med_x_m": 10.666729927062988,
+      "raio_med_x_mu": 13.802194595336914,
+      "fat_desconv_medio": 0.9264577627182007,
+      "fronteira_mu_cabeca": 7.17578125,
+      "fronteira_mu_aleat": 9.11328125,
+      "fronteira_m_cabeca": 0.56640625,
+      "fronteira_m_aleat": 2.15234375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.53125,
+        "b2": 0.140625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.03125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -16.62639808654785,
+        "a": -26.29571533203125,
+        "b": -16.62639808654785,
+        "b2": -30.97457504272461,
+        "c": -40.685935974121094,
+        "d": -16.62639808654785,
+        "e": -35.15476417541504,
+        "f": -39.55744934082031,
+        "f_iso": -39.55744934082031
+      },
+      "rho_reproj": -0.22605311355311355
+    },
+    {
+      "doc": 13,
+      "j": 227,
+      "trS_cab": 100.48989868164062,
+      "trS_post": 14.473466873168945,
+      "razao_tr": 6.943042711344424,
+      "vies2": 91.57088470458984,
+      "e_dist2": 192.060791015625,
+      "vies_frac": 0.47678073291461215,
+      "pr": 92.0299301147461,
+      "spearman_var_sigma2": -0.16931422816334005,
+      "controle": {
+        "vies_frac": 0.000500373775139451,
+        "razao_tr": 0.9982131719589233
+      },
+      "raio_med_x_m": 10.025267601013184,
+      "raio_med_x_mu": 13.88735580444336,
+      "fat_desconv_medio": 0.9174844026565552,
+      "fronteira_mu_cabeca": 7.984375,
+      "fronteira_mu_aleat": 10.51171875,
+      "fronteira_m_cabeca": 0.4453125,
+      "fronteira_m_aleat": 0.390625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.578125,
+        "b2": 0.359375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.109375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -18.1334228515625,
+        "a": -27.604293823242188,
+        "b": -18.1334228515625,
+        "b2": -24.748077392578125,
+        "c": -36.542816162109375,
+        "d": -18.1334228515625,
+        "e": -35.55942344665527,
+        "f": -33.17670822143555,
+        "f_iso": -33.17670822143555
+      },
+      "rho_reproj": -0.36739926739926737
+    },
+    {
+      "doc": 14,
+      "j": 80,
+      "trS_cab": 109.35501861572266,
+      "trS_post": 18.138002395629883,
+      "razao_tr": 6.0290552526374315,
+      "vies2": 85.44528198242188,
+      "e_dist2": 194.80030822753906,
+      "vies_frac": 0.4386301169637596,
+      "pr": 89.80233764648438,
+      "spearman_var_sigma2": -0.11644501922724777,
+      "controle": {
+        "vies_frac": 0.0004895873717032373,
+        "razao_tr": 1.0025429725646973
+      },
+      "raio_med_x_m": 10.403007507324219,
+      "raio_med_x_mu": 13.939565658569336,
+      "fat_desconv_medio": 0.9244341254234314,
+      "fronteira_mu_cabeca": 7.77734375,
+      "fronteira_mu_aleat": 10.0234375,
+      "fronteira_m_cabeca": 1.3203125,
+      "fronteira_m_aleat": 0.96484375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.84375,
+        "b2": 0.34375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.109375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -15.97045612335205,
+        "a": -21.624568939208984,
+        "b": -15.97045612335205,
+        "b2": -28.014339447021484,
+        "c": -42.7462272644043,
+        "d": -15.97045612335205,
+        "e": -35.68168258666992,
+        "f": -40.64167785644531,
+        "f_iso": -40.64167785644531
+      },
+      "rho_reproj": -0.18937728937728934
+    },
+    {
+      "doc": 16,
+      "j": 204,
+      "trS_cab": 98.76921844482422,
+      "trS_post": 17.812076568603516,
+      "razao_tr": 5.545070394482805,
+      "vies2": 86.17481231689453,
+      "e_dist2": 184.9440460205078,
+      "vies_frac": 0.465950724941634,
+      "pr": 65.48245239257812,
+      "spearman_var_sigma2": -0.13987822743087347,
+      "controle": {
+        "vies_frac": 0.0005833471077494323,
+        "razao_tr": 0.9949479699134827
+      },
+      "raio_med_x_m": 9.943623542785645,
+      "raio_med_x_mu": 13.447052001953125,
+      "fat_desconv_medio": 0.9149848222732544,
+      "fronteira_mu_cabeca": 8.3984375,
+      "fronteira_mu_aleat": 10.10546875,
+      "fronteira_m_cabeca": 0.9375,
+      "fronteira_m_aleat": 1.32421875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.53125,
+        "b2": 0.34375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.15625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -20.590251922607422,
+        "a": -27.86363983154297,
+        "b": -20.590251922607422,
+        "b2": -31.15245246887207,
+        "c": -39.28759956359863,
+        "d": -20.590251922607422,
+        "e": -36.84272384643555,
+        "f": -37.03027153015137,
+        "f_iso": -37.03027153015137
+      },
+      "rho_reproj": -0.45989010989010987
+    },
+    {
+      "doc": 17,
+      "j": 110,
+      "trS_cab": 109.96403503417969,
+      "trS_post": 20.198055267333984,
+      "razao_tr": 5.444288253435116,
+      "vies2": 82.59786987304688,
+      "e_dist2": 192.56192016601562,
+      "vies_frac": 0.4289418686822183,
+      "pr": 76.7000961303711,
+      "spearman_var_sigma2": -0.04924121040102545,
+      "controle": {
+        "vies_frac": 0.0006085883942432702,
+        "razao_tr": 0.9972427487373352
+      },
+      "raio_med_x_m": 10.43569564819336,
+      "raio_med_x_mu": 13.90140438079834,
+      "fat_desconv_medio": 0.9244626760482788,
+      "fronteira_mu_cabeca": 7.25,
+      "fronteira_mu_aleat": 9.30859375,
+      "fronteira_m_cabeca": 0.55078125,
+      "fronteira_m_aleat": 0.3671875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.6875,
+        "b2": 0.328125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.046875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -14.556739807128906,
+        "a": -24.718698501586914,
+        "b": -14.556739807128906,
+        "b2": -25.23710060119629,
+        "c": -39.643917083740234,
+        "d": -14.556739807128906,
+        "e": -35.94757080078125,
+        "f": -38.51150321960449,
+        "f_iso": -38.300004959106445
+      },
+      "rho_reproj": -0.415521978021978
+    },
+    {
+      "doc": 18,
+      "j": 14,
+      "trS_cab": 115.70936584472656,
+      "trS_post": 14.227636337280273,
+      "razao_tr": 8.132718822840346,
+      "vies2": 114.28378295898438,
+      "e_dist2": 229.9931640625,
+      "vies_frac": 0.4969007814855231,
+      "pr": 94.25332641601562,
+      "spearman_var_sigma2": 0.01796259842519685,
+      "controle": {
+        "vies_frac": 0.0005040918476879597,
+        "razao_tr": 0.9978150725364685
+      },
+      "raio_med_x_m": 10.738726615905762,
+      "raio_med_x_mu": 15.008444786071777,
+      "fat_desconv_medio": 0.9287598133087158,
+      "fronteira_mu_cabeca": 8.20703125,
+      "fronteira_mu_aleat": 9.8828125,
+      "fronteira_m_cabeca": 0.5546875,
+      "fronteira_m_aleat": 0.66015625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.625,
+        "b2": 0.234375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.03125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -20.947467803955078,
+        "a": -31.66878318786621,
+        "b": -20.947467803955078,
+        "b2": -32.69522285461426,
+        "c": -40.17732048034668,
+        "d": -20.947467803955078,
+        "e": -37.07945251464844,
+        "f": -38.70407676696777,
+        "f_iso": -38.759056091308594
+      },
+      "rho_reproj": -0.1538003663003663
+    },
+    {
+      "doc": 18,
+      "j": 92,
+      "trS_cab": 104.16471099853516,
+      "trS_post": 14.613374710083008,
+      "razao_tr": 7.128039420399114,
+      "vies2": 121.32515716552734,
+      "e_dist2": 225.48985290527344,
+      "vies_frac": 0.5380515158546629,
+      "pr": 67.26009368896484,
+      "spearman_var_sigma2": -0.015376075810291153,
+      "controle": {
+        "vies_frac": 0.0004960013902746141,
+        "razao_tr": 1.0005158185958862
+      },
+      "raio_med_x_m": 10.01876163482666,
+      "raio_med_x_mu": 14.919456481933594,
+      "fat_desconv_medio": 0.9198061227798462,
+      "fronteira_mu_cabeca": 7.25,
+      "fronteira_mu_aleat": 10.09375,
+      "fronteira_m_cabeca": 0.5859375,
+      "fronteira_m_aleat": 0.36328125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.734375,
+        "b2": 0.4375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -11.263242721557617,
+        "a": -31.2829647064209,
+        "b": -11.263242721557617,
+        "b2": -21.445920944213867,
+        "c": -38.471208572387695,
+        "d": -11.263242721557617,
+        "e": -36.95133399963379,
+        "f": -36.78788375854492,
+        "f_iso": -37.39109802246094
+      },
+      "rho_reproj": -0.5636904761904761
+    },
+    {
+      "doc": 19,
+      "j": 28,
+      "trS_cab": 106.1433334350586,
+      "trS_post": 17.29503631591797,
+      "razao_tr": 6.137213677739816,
+      "vies2": 100.01679229736328,
+      "e_dist2": 206.16014099121094,
+      "vies_frac": 0.4851412684163192,
+      "pr": 81.9757308959961,
+      "spearman_var_sigma2": -0.0288294268449002,
+      "controle": {
+        "vies_frac": 0.0004566622374113649,
+        "razao_tr": 0.9927124381065369
+      },
+      "raio_med_x_m": 10.266097068786621,
+      "raio_med_x_mu": 14.131072998046875,
+      "fat_desconv_medio": 0.9219158291816711,
+      "fronteira_mu_cabeca": 8.14453125,
+      "fronteira_mu_aleat": 10.5859375,
+      "fronteira_m_cabeca": 0.796875,
+      "fronteira_m_aleat": 1.140625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.625,
+        "b2": 0.375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -20.730484008789062,
+        "a": -27.106849670410156,
+        "b": -20.730484008789062,
+        "b2": -31.268878936767578,
+        "c": -34.428537368774414,
+        "d": -20.730484008789062,
+        "e": -33.46842002868652,
+        "f": -32.18871879577637,
+        "f_iso": -32.666412353515625
+      },
+      "rho_reproj": -0.34189560439560435
+    },
+    {
+      "doc": 19,
+      "j": 199,
+      "trS_cab": 98.89987182617188,
+      "trS_post": 15.836891174316406,
+      "razao_tr": 6.244904428374394,
+      "vies2": 66.5615463256836,
+      "e_dist2": 165.46141052246094,
+      "vies_frac": 0.4022783688082246,
+      "pr": 80.36576843261719,
+      "spearman_var_sigma2": 0.0635872550814869,
+      "controle": {
+        "vies_frac": 0.0004619284882210195,
+        "razao_tr": 0.9980180859565735
+      },
+      "raio_med_x_m": 9.911328315734863,
+      "raio_med_x_mu": 12.790665626525879,
+      "fat_desconv_medio": 0.9157865643501282,
+      "fronteira_mu_cabeca": 7.08984375,
+      "fronteira_mu_aleat": 8.4921875,
+      "fronteira_m_cabeca": 0.86328125,
+      "fronteira_m_aleat": 1.6953125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.515625,
+        "b2": 0.390625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.078125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -3.5536587238311768,
+        "a": -26.971027374267578,
+        "b": -3.5536587238311768,
+        "b2": -19.62995719909668,
+        "c": -33.07143974304199,
+        "d": -3.5536587238311768,
+        "e": -32.01803684234619,
+        "f": -30.84107780456543,
+        "f_iso": -30.84107780456543
+      },
+      "rho_reproj": -0.2883241758241758
+    },
+    {
+      "doc": 21,
+      "j": 65,
+      "trS_cab": 89.51034545898438,
+      "trS_post": 20.962602615356445,
+      "razao_tr": 4.270001540429543,
+      "vies2": 44.61457061767578,
+      "e_dist2": 134.12490844726562,
+      "vies_frac": 0.3326344907457443,
+      "pr": 71.57329559326172,
+      "spearman_var_sigma2": 0.13742331990477935,
+      "controle": {
+        "vies_frac": 0.00036961352452635765,
+        "razao_tr": 1.001974105834961
+      },
+      "raio_med_x_m": 9.814107894897461,
+      "raio_med_x_mu": 11.811392784118652,
+      "fat_desconv_medio": 0.9067026376724243,
+      "fronteira_mu_cabeca": 7.38671875,
+      "fronteira_mu_aleat": 9.03125,
+      "fronteira_m_cabeca": 1.984375,
+      "fronteira_m_aleat": 2.2578125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.546875,
+        "b2": 0.46875,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -10.419259071350098,
+        "a": -20.148767471313477,
+        "b": -10.419259071350098,
+        "b2": -19.27324676513672,
+        "c": -29.215166091918945,
+        "d": -10.419259071350098,
+        "e": -29.792463302612305,
+        "f": -27.432518005371094,
+        "f_iso": -27.118684768676758
+      },
+      "rho_reproj": -0.594139194139194
+    },
+    {
+      "doc": 22,
+      "j": 203,
+      "trS_cab": 101.92981719970703,
+      "trS_post": 9.044439315795898,
+      "razao_tr": 11.269887899152469,
+      "vies2": 126.72748565673828,
+      "e_dist2": 228.65731811523438,
+      "vies_frac": 0.5542244906103226,
+      "pr": 77.1141128540039,
+      "spearman_var_sigma2": -0.07111220472440945,
+      "controle": {
+        "vies_frac": 0.00042812811443582177,
+        "razao_tr": 0.998942494392395
+      },
+      "raio_med_x_m": 9.903614044189453,
+      "raio_med_x_mu": 15.01041316986084,
+      "fat_desconv_medio": 0.9185550212860107,
+      "fronteira_mu_cabeca": 8.234375,
+      "fronteira_mu_aleat": 10.3359375,
+      "fronteira_m_cabeca": 0.64453125,
+      "fronteira_m_aleat": 1.02734375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.734375,
+        "b2": 0.484375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.171875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -9.693678855895996,
+        "a": -26.152202606201172,
+        "b": -9.693678855895996,
+        "b2": -12.096022605895996,
+        "c": -34.96586036682129,
+        "d": -9.693678855895996,
+        "e": -30.673736572265625,
+        "f": -31.001489639282227,
+        "f_iso": -31.001489639282227
+      },
+      "rho_reproj": -0.4374999999999999
+    },
+    {
+      "doc": 23,
+      "j": 46,
+      "trS_cab": 109.60577392578125,
+      "trS_post": 19.24366569519043,
+      "razao_tr": 5.695680628726315,
+      "vies2": 89.39508819580078,
+      "e_dist2": 199.0008544921875,
+      "vies_frac": 0.44921961980474967,
+      "pr": 78.70752716064453,
+      "spearman_var_sigma2": -0.11844213514008423,
+      "controle": {
+        "vies_frac": 0.00042512835352681577,
+        "razao_tr": 0.9998836517333984
+      },
+      "raio_med_x_m": 10.386577606201172,
+      "raio_med_x_mu": 13.972391128540039,
+      "fat_desconv_medio": 0.9245234131813049,
+      "fronteira_mu_cabeca": 7.02734375,
+      "fronteira_mu_aleat": 9.87890625,
+      "fronteira_m_cabeca": 0.17578125,
+      "fronteira_m_aleat": 0.70703125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.6875,
+        "b2": 0.484375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.15625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -10.109007835388184,
+        "a": -22.994850158691406,
+        "b": -10.109007835388184,
+        "b2": -18.65713119506836,
+        "c": -36.477108001708984,
+        "d": -10.109007835388184,
+        "e": -27.86851978302002,
+        "f": -35.92770195007324,
+        "f_iso": -35.92770195007324
+      },
+      "rho_reproj": -0.4276098901098901
+    },
+    {
+      "doc": 23,
+      "j": 123,
+      "trS_cab": 113.68070983886719,
+      "trS_post": 11.334676742553711,
+      "razao_tr": 10.029462014745985,
+      "vies2": 124.78424072265625,
+      "e_dist2": 238.4649658203125,
+      "vies_frac": 0.5232812304038126,
+      "pr": 78.0199203491211,
+      "spearman_var_sigma2": -0.007330388207288042,
+      "controle": {
+        "vies_frac": 0.0005330818821676075,
+        "razao_tr": 0.9991136193275452
+      },
+      "raio_med_x_m": 10.823586463928223,
+      "raio_med_x_mu": 15.409194946289062,
+      "fat_desconv_medio": 0.9272462129592896,
+      "fronteira_mu_cabeca": 8.91796875,
+      "fronteira_mu_aleat": 11.14453125,
+      "fronteira_m_cabeca": 0.73828125,
+      "fronteira_m_aleat": 1.890625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.6875,
+        "b2": 0.28125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.078125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -7.78048038482666,
+        "a": -40.419395446777344,
+        "b": -7.78048038482666,
+        "b2": -25.951736450195312,
+        "c": -38.189701080322266,
+        "d": -7.78048038482666,
+        "e": -39.99407768249512,
+        "f": -37.82753944396973,
+        "f_iso": -37.88469314575195
+      },
+      "rho_reproj": -0.3026098901098901
+    },
+    {
+      "doc": 24,
+      "j": 123,
+      "trS_cab": 81.84405517578125,
+      "trS_post": 11.954778671264648,
+      "razao_tr": 6.846137216451143,
+      "vies2": 120.17964172363281,
+      "e_dist2": 202.02369689941406,
+      "vies_frac": 0.5948789353333598,
+      "pr": 74.64087677001953,
+      "spearman_var_sigma2": -0.07159288591832998,
+      "controle": {
+        "vies_frac": 0.0004576673381961882,
+        "razao_tr": 1.0066636800765991
+      },
+      "raio_med_x_m": 8.507393836975098,
+      "raio_med_x_mu": 14.029112815856934,
+      "fat_desconv_medio": 0.8971651792526245,
+      "fronteira_mu_cabeca": 8.06640625,
+      "fronteira_mu_aleat": 8.71484375,
+      "fronteira_m_cabeca": 1.55859375,
+      "fronteira_m_aleat": 1.546875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.453125,
+        "b2": 0.4375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.359375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -7.511855125427246,
+        "a": -17.029016494750977,
+        "b": -22.156519889831543,
+        "b2": -20.277609825134277,
+        "c": -25.178857803344727,
+        "d": -7.511855125427246,
+        "e": -24.597999572753906,
+        "f": -23.64266586303711,
+        "f_iso": -23.172409057617188
+      },
+      "rho_reproj": -0.4629578754578754
+    },
+    {
+      "doc": 25,
+      "j": 65,
+      "trS_cab": 71.19573974609375,
+      "trS_post": 12.397523880004883,
+      "razao_tr": 5.742738665817009,
+      "vies2": 73.49909210205078,
+      "e_dist2": 144.69482421875,
+      "vies_frac": 0.5079593724163531,
+      "pr": 67.35604858398438,
+      "spearman_var_sigma2": 0.007393334554110968,
+      "controle": {
+        "vies_frac": 0.0005132223013788462,
+        "razao_tr": 1.003039002418518
+      },
+      "raio_med_x_m": 8.524561882019043,
+      "raio_med_x_mu": 11.815372467041016,
+      "fat_desconv_medio": 0.8807230591773987,
+      "fronteira_mu_cabeca": 6.22265625,
+      "fronteira_mu_aleat": 9.58203125,
+      "fronteira_m_cabeca": 2.5625,
+      "fronteira_m_aleat": 3.58203125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.625,
+        "b2": 0.828125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.296875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -11.69310188293457,
+        "a": -13.624395370483398,
+        "b": -11.69310188293457,
+        "b2": -11.69310188293457,
+        "c": -23.43727684020996,
+        "d": -11.69310188293457,
+        "e": -24.987890243530273,
+        "f": -21.625874519348145,
+        "f_iso": -21.625874519348145
+      },
+      "rho_reproj": -0.4546245421245421
+    },
+    {
+      "doc": 26,
+      "j": 2,
+      "trS_cab": 116.02957153320312,
+      "trS_post": 13.448406219482422,
+      "razao_tr": 8.627756303576964,
+      "vies2": 108.40518188476562,
+      "e_dist2": 224.43475341796875,
+      "vies_frac": 0.4830142401470274,
+      "pr": 91.87348175048828,
+      "spearman_var_sigma2": -0.014809558688884818,
+      "controle": {
+        "vies_frac": 0.0005050085601396859,
+        "razao_tr": 0.9985900521278381
+      },
+      "raio_med_x_m": 10.813672065734863,
+      "raio_med_x_mu": 15.026777267456055,
+      "fat_desconv_medio": 0.9290533065795898,
+      "fronteira_mu_cabeca": 6.69921875,
+      "fronteira_mu_aleat": 10.59765625,
+      "fronteira_m_cabeca": 0.61328125,
+      "fronteira_m_aleat": 1.078125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.6875,
+        "b2": 0.34375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.03125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -9.715179443359375,
+        "a": null,
+        "b": -9.715179443359375,
+        "b2": -19.479483604431152,
+        "c": -35.54434585571289,
+        "d": -9.715179443359375,
+        "e": -34.407270431518555,
+        "f": -34.7742862701416,
+        "f_iso": -34.7742862701416
+      },
+      "rho_reproj": -0.415613553113553
+    },
+    {
+      "doc": 26,
+      "j": 78,
+      "trS_cab": 108.17205047607422,
+      "trS_post": 13.423168182373047,
+      "razao_tr": 8.058607998231217,
+      "vies2": 90.55612182617188,
+      "e_dist2": 198.72817993164062,
+      "vies_frac": 0.4556783132483866,
+      "pr": 72.97693634033203,
+      "spearman_var_sigma2": 0.0032503204541292803,
+      "controle": {
+        "vies_frac": 0.0005469793686643243,
+        "razao_tr": 0.9954015612602234
+      },
+      "raio_med_x_m": 10.417400360107422,
+      "raio_med_x_mu": 13.942983627319336,
+      "fat_desconv_medio": 0.9231547117233276,
+      "fronteira_mu_cabeca": 6.59765625,
+      "fronteira_mu_aleat": 10.296875,
+      "fronteira_m_cabeca": 1.55078125,
+      "fronteira_m_aleat": 1.25390625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.859375,
+        "b2": 0.25,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.015625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -16.441936492919922,
+        "a": -34.850868225097656,
+        "b": -16.441936492919922,
+        "b2": -34.39114952087402,
+        "c": -47.469343185424805,
+        "d": -16.441936492919922,
+        "e": -43.09760856628418,
+        "f": -45.494869232177734,
+        "f_iso": -45.494869232177734
+      },
+      "rho_reproj": -0.13489010989010988
+    },
+    {
+      "doc": 30,
+      "j": 46,
+      "trS_cab": 122.61566162109375,
+      "trS_post": 9.465136528015137,
+      "razao_tr": 12.954452506646152,
+      "vies2": 129.26300048828125,
+      "e_dist2": 251.87864685058594,
+      "vies_frac": 0.5131955491445842,
+      "pr": 80.34644317626953,
+      "spearman_var_sigma2": -0.10263687969236404,
+      "controle": {
+        "vies_frac": 0.00045564997708424926,
+        "razao_tr": 0.9995210766792297
+      },
+      "raio_med_x_m": 11.063068389892578,
+      "raio_med_x_mu": 15.975520133972168,
+      "fat_desconv_medio": 0.9328553676605225,
+      "fronteira_mu_cabeca": 7.5078125,
+      "fronteira_mu_aleat": 8.83984375,
+      "fronteira_m_cabeca": 0.82421875,
+      "fronteira_m_aleat": 2.1953125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.546875,
+        "b2": 0.125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.03125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -20.79090118408203,
+        "a": -17.81715202331543,
+        "b": -20.79090118408203,
+        "b2": -34.95753479003906,
+        "c": -38.547115325927734,
+        "d": -20.79090118408203,
+        "e": -42.02428436279297,
+        "f": -36.87307167053223,
+        "f_iso": -37.10163879394531
+      },
+      "rho_reproj": -0.2341575091575091
+    },
+    {
+      "doc": 30,
+      "j": 198,
+      "trS_cab": 104.3896484375,
+      "trS_post": 18.75316619873047,
+      "razao_tr": 5.566507934247757,
+      "vies2": 84.32325744628906,
+      "e_dist2": 188.71292114257812,
+      "vies_frac": 0.4468335127014455,
+      "pr": 87.61981201171875,
+      "spearman_var_sigma2": -0.13929454312396997,
+      "controle": {
+        "vies_frac": 0.0004880158230662346,
+        "razao_tr": 1.000298023223877
+      },
+      "raio_med_x_m": 10.092301368713379,
+      "raio_med_x_mu": 13.768085479736328,
+      "fat_desconv_medio": 0.9205859899520874,
+      "fronteira_mu_cabeca": 7.48828125,
+      "fronteira_mu_aleat": 9.41796875,
+      "fronteira_m_cabeca": 0.58203125,
+      "fronteira_m_aleat": 0.4921875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.796875,
+        "b2": 0.515625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.09375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -11.013053894042969,
+        "a": null,
+        "b": -11.013053894042969,
+        "b2": -11.013053894042969,
+        "c": -37.504045486450195,
+        "d": -11.013053894042969,
+        "e": -28.637392044067383,
+        "f": -34.76206588745117,
+        "f_iso": -34.8665657043457
+      },
+      "rho_reproj": -0.5902930402930402
+    },
+    {
+      "doc": 30,
+      "j": 211,
+      "trS_cab": 106.91511535644531,
+      "trS_post": 17.702892303466797,
+      "razao_tr": 6.039415114981403,
+      "vies2": 112.90847778320312,
+      "e_dist2": 219.82359313964844,
+      "vies_frac": 0.513632209220942,
+      "pr": 90.55518341064453,
+      "spearman_var_sigma2": 0.0077080662882256,
+      "controle": {
+        "vies_frac": 0.0005573381786234677,
+        "razao_tr": 1.0012903213500977
+      },
+      "raio_med_x_m": 10.315801620483398,
+      "raio_med_x_mu": 14.659088134765625,
+      "fat_desconv_medio": 0.9228000640869141,
+      "fronteira_mu_cabeca": 8.46484375,
+      "fronteira_mu_aleat": 10.37890625,
+      "fronteira_m_cabeca": 0.0703125,
+      "fronteira_m_aleat": 1.703125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.90625,
+        "b2": 0.625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.109375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -11.722149848937988,
+        "a": -24.103702545166016,
+        "b": -11.722149848937988,
+        "b2": -11.722149848937988,
+        "c": -36.0319709777832,
+        "d": -11.722149848937988,
+        "e": -32.6156005859375,
+        "f": -36.0319709777832,
+        "f_iso": -35.79682731628418
+      },
+      "rho_reproj": -0.4462454212454211
+    },
+    {
+      "doc": 30,
+      "j": 247,
+      "trS_cab": 110.02008056640625,
+      "trS_post": 11.171560287475586,
+      "razao_tr": 9.848228692795002,
+      "vies2": 151.83477783203125,
+      "e_dist2": 261.8548583984375,
+      "vies_frac": 0.5798432718059404,
+      "pr": 71.61649322509766,
+      "spearman_var_sigma2": -0.17005813953488372,
+      "controle": {
+        "vies_frac": 0.000518908491358161,
+        "razao_tr": 0.998028576374054
+      },
+      "raio_med_x_m": 10.709497451782227,
+      "raio_med_x_mu": 16.16907501220703,
+      "fat_desconv_medio": 0.9245467185974121,
+      "fronteira_mu_cabeca": 8.80859375,
+      "fronteira_mu_aleat": 10.21484375,
+      "fronteira_m_cabeca": 0.375,
+      "fronteira_m_aleat": 0.421875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.75,
+        "b2": 0.4375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.078125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -24.060062408447266,
+        "a": -29.75439453125,
+        "b": -24.060062408447266,
+        "b2": -30.804800987243652,
+        "c": -40.2295036315918,
+        "d": -24.060062408447266,
+        "e": -40.931400299072266,
+        "f": -38.84287452697754,
+        "f_iso": -39.3668098449707
+      },
+      "rho_reproj": -0.3493589743589743
+    },
+    {
+      "doc": 34,
+      "j": 112,
+      "trS_cab": 113.18940734863281,
+      "trS_post": 13.359268188476562,
+      "razao_tr": 8.472725133721601,
+      "vies2": 73.35865783691406,
+      "e_dist2": 186.5480499267578,
+      "vies_frac": 0.39324269466079126,
+      "pr": 81.32215881347656,
+      "spearman_var_sigma2": 0.05915812122321919,
+      "controle": {
+        "vies_frac": 0.0005359958740882576,
+        "razao_tr": 0.995614230632782
+      },
+      "raio_med_x_m": 10.542874336242676,
+      "raio_med_x_mu": 13.532055854797363,
+      "fat_desconv_medio": 0.9270729422569275,
+      "fronteira_mu_cabeca": 7.09375,
+      "fronteira_mu_aleat": 7.87109375,
+      "fronteira_m_cabeca": 0.7578125,
+      "fronteira_m_aleat": 0.390625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.296875,
+        "b2": 0.125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.015625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -21.03652572631836,
+        "a": -32.64432907104492,
+        "b": -30.385306358337402,
+        "b2": -35.074920654296875,
+        "c": -36.51570510864258,
+        "d": -21.03652572631836,
+        "e": -37.84306526184082,
+        "f": -34.700477600097656,
+        "f_iso": -34.700477600097656
+      },
+      "rho_reproj": -0.3430860805860806
+    },
+    {
+      "doc": 35,
+      "j": 201,
+      "trS_cab": 103.98736572265625,
+      "trS_post": 10.43460464477539,
+      "razao_tr": 9.96562584426452,
+      "vies2": 117.50688934326172,
+      "e_dist2": 221.4942626953125,
+      "vies_frac": 0.5305188852900636,
+      "pr": 60.643367767333984,
+      "spearman_var_sigma2": -0.1420641823841787,
+      "controle": {
+        "vies_frac": 0.0004233901563566178,
+        "razao_tr": 1.0021915435791016
+      },
+      "raio_med_x_m": 10.250686645507812,
+      "raio_med_x_mu": 14.86506462097168,
+      "fat_desconv_medio": 0.9189841747283936,
+      "fronteira_mu_cabeca": 7.53515625,
+      "fronteira_mu_aleat": 9.09375,
+      "fronteira_m_cabeca": 0.48828125,
+      "fronteira_m_aleat": 0.8203125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.578125,
+        "b2": 0.40625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -4.9781694412231445,
+        "a": -31.07072639465332,
+        "b": -4.9781694412231445,
+        "b2": -17.440135955810547,
+        "c": -38.00829315185547,
+        "d": -4.9781694412231445,
+        "e": -27.34649085998535,
+        "f": -36.24042510986328,
+        "f_iso": -36.76674270629883
+      },
+      "rho_reproj": -0.5839285714285714
+    },
+    {
+      "doc": 38,
+      "j": 169,
+      "trS_cab": 104.22914123535156,
+      "trS_post": 21.339828491210938,
+      "razao_tr": 4.88425393288796,
+      "vies2": 71.10707092285156,
+      "e_dist2": 175.3362274169922,
+      "vies_frac": 0.40554694241106065,
+      "pr": 78.42120361328125,
+      "spearman_var_sigma2": -0.20186893426112432,
+      "controle": {
+        "vies_frac": 0.0005783507949672639,
+        "razao_tr": 1.0020270347595215
+      },
+      "raio_med_x_m": 10.296415328979492,
+      "raio_med_x_mu": 13.1665678024292,
+      "fat_desconv_medio": 0.92031329870224,
+      "fronteira_mu_cabeca": 7.39453125,
+      "fronteira_mu_aleat": 9.5703125,
+      "fronteira_m_cabeca": 2.05859375,
+      "fronteira_m_aleat": 2.59765625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.75,
+        "b2": 0.46875,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.109375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -3.7595064640045166,
+        "a": -26.34452247619629,
+        "b": -3.7595064640045166,
+        "b2": -18.44984722137451,
+        "c": -36.17609405517578,
+        "d": -3.7595064640045166,
+        "e": -28.11351776123047,
+        "f": -34.67433166503906,
+        "f_iso": -34.67433166503906
+      },
+      "rho_reproj": -0.5717948717948718
+    },
+    {
+      "doc": 41,
+      "j": 202,
+      "trS_cab": 98.14437866210938,
+      "trS_post": 18.626953125,
+      "razao_tr": 5.268944309007026,
+      "vies2": 52.240196228027344,
+      "e_dist2": 150.38458251953125,
+      "vies_frac": 0.34737733983630026,
+      "pr": 71.8820571899414,
+      "spearman_var_sigma2": -0.0009384728071781725,
+      "controle": {
+        "vies_frac": 0.000495187530759722,
+        "razao_tr": 1.0001944303512573
+      },
+      "raio_med_x_m": 9.986164093017578,
+      "raio_med_x_mu": 12.256874084472656,
+      "fat_desconv_medio": 0.9148464798927307,
+      "fronteira_mu_cabeca": 7.4453125,
+      "fronteira_mu_aleat": 10.16796875,
+      "fronteira_m_cabeca": 0.85546875,
+      "fronteira_m_aleat": 1.6640625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.703125,
+        "b2": 0.375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.09375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -7.747969150543213,
+        "a": -22.893993377685547,
+        "b": -7.747969150543213,
+        "b2": -19.703523635864258,
+        "c": -32.53126907348633,
+        "d": -7.747969150543213,
+        "e": -29.504133224487305,
+        "f": -30.821728706359863,
+        "f_iso": -31.026321411132812
+      },
+      "rho_reproj": -0.4979395604395604
+    },
+    {
+      "doc": 42,
+      "j": 210,
+      "trS_cab": 116.14581298828125,
+      "trS_post": 21.32537841796875,
+      "razao_tr": 5.44636586098828,
+      "vies2": 67.80233001708984,
+      "e_dist2": 183.94813537597656,
+      "vies_frac": 0.36859482091790075,
+      "pr": 73.34027862548828,
+      "spearman_var_sigma2": -0.08358130379051455,
+      "controle": {
+        "vies_frac": 0.000454971770523116,
+        "razao_tr": 0.9976721405982971
+      },
+      "raio_med_x_m": 10.673460960388184,
+      "raio_med_x_mu": 13.635990142822266,
+      "fat_desconv_medio": 0.9283720850944519,
+      "fronteira_mu_cabeca": 6.57421875,
+      "fronteira_mu_aleat": 9.6328125,
+      "fronteira_m_cabeca": 0.58203125,
+      "fronteira_m_aleat": 1.37109375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.671875,
+        "b2": 0.28125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.03125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -15.795169830322266,
+        "a": -34.40502166748047,
+        "b": -15.795169830322266,
+        "b2": -30.918593406677246,
+        "c": -38.453365325927734,
+        "d": -15.795169830322266,
+        "e": -35.17998123168945,
+        "f": -37.854665756225586,
+        "f_iso": -37.854665756225586
+      },
+      "rho_reproj": -0.5059981684981684
+    },
+    {
+      "doc": 44,
+      "j": 36,
+      "trS_cab": 105.40679931640625,
+      "trS_post": 14.052392959594727,
+      "razao_tr": 7.50098574808473,
+      "vies2": 80.01081848144531,
+      "e_dist2": 185.41761779785156,
+      "vies_frac": 0.4315168074733641,
+      "pr": 80.93868255615234,
+      "spearman_var_sigma2": -0.06799349935909174,
+      "controle": {
+        "vies_frac": 0.0005181260057725012,
+        "razao_tr": 0.9976215958595276
+      },
+      "raio_med_x_m": 10.139723777770996,
+      "raio_med_x_mu": 13.35993766784668,
+      "fat_desconv_medio": 0.9213171005249023,
+      "fronteira_mu_cabeca": 7.828125,
+      "fronteira_mu_aleat": 9.88671875,
+      "fronteira_m_cabeca": 1.55859375,
+      "fronteira_m_aleat": 1.7734375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.59375,
+        "b2": 0.375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.09375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -11.745159149169922,
+        "a": -23.079418182373047,
+        "b": -11.745159149169922,
+        "b2": -19.745525360107422,
+        "c": -41.18246841430664,
+        "d": -11.745159149169922,
+        "e": -33.49787521362305,
+        "f": -40.48160171508789,
+        "f_iso": -40.48160171508789
+      },
+      "rho_reproj": -0.4914377289377289
+    },
+    {
+      "doc": 44,
+      "j": 139,
+      "trS_cab": 95.23136901855469,
+      "trS_post": 20.07486915588379,
+      "razao_tr": 4.743810197669115,
+      "vies2": 92.6567153930664,
+      "e_dist2": 187.88809204101562,
+      "vies_frac": 0.4931484182235435,
+      "pr": 71.8848648071289,
+      "spearman_var_sigma2": -0.23705594213514006,
+      "controle": {
+        "vies_frac": 0.0005255949799902737,
+        "razao_tr": 1.0028005838394165
+      },
+      "raio_med_x_m": 9.339179039001465,
+      "raio_med_x_mu": 13.481170654296875,
+      "fat_desconv_medio": 0.9119634628295898,
+      "fronteira_mu_cabeca": 7.6484375,
+      "fronteira_mu_aleat": 9.3515625,
+      "fronteira_m_cabeca": 1.34765625,
+      "fronteira_m_aleat": 2.2578125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.859375,
+        "b2": 0.703125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.21875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -8.938611030578613,
+        "a": -28.784664154052734,
+        "b": -8.938611030578613,
+        "b2": -8.938611030578613,
+        "c": -33.25884246826172,
+        "d": -8.938611030578613,
+        "e": -23.733531951904297,
+        "f": -32.27758598327637,
+        "f_iso": -32.27758598327637
+      },
+      "rho_reproj": -0.6218406593406592
+    },
+    {
+      "doc": 45,
+      "j": 110,
+      "trS_cab": 110.82763671875,
+      "trS_post": 21.875877380371094,
+      "razao_tr": 5.06620305058914,
+      "vies2": 67.74138641357422,
+      "e_dist2": 178.56903076171875,
+      "vies_frac": 0.37935685781913575,
+      "pr": 85.98619079589844,
+      "spearman_var_sigma2": -0.14141755173045228,
+      "controle": {
+        "vies_frac": 0.000571292417589575,
+        "razao_tr": 1.0020604133605957
+      },
+      "raio_med_x_m": 10.70241928100586,
+      "raio_med_x_mu": 13.444806098937988,
+      "fat_desconv_medio": 0.9254038333892822,
+      "fronteira_mu_cabeca": 7.63671875,
+      "fronteira_mu_aleat": 11.22265625,
+      "fronteira_m_cabeca": 0.39453125,
+      "fronteira_m_aleat": 0.421875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.796875,
+        "b2": 0.375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.078125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -16.03931999206543,
+        "a": null,
+        "b": -16.03931999206543,
+        "b2": -27.2265567779541,
+        "c": -41.219614028930664,
+        "d": -16.03931999206543,
+        "e": -33.81443214416504,
+        "f": -39.49330520629883,
+        "f_iso": -39.66223907470703
+      },
+      "rho_reproj": -0.2073260073260073
+    },
+    {
+      "doc": 46,
+      "j": 57,
+      "trS_cab": 78.8636703491211,
+      "trS_post": 15.706277847290039,
+      "razao_tr": 5.02115594260471,
+      "vies2": 58.5689697265625,
+      "e_dist2": 137.43264770507812,
+      "vies_frac": 0.4261648938922275,
+      "pr": 77.40375518798828,
+      "spearman_var_sigma2": -0.004217405237136055,
+      "controle": {
+        "vies_frac": 0.0005170352524146438,
+        "razao_tr": 1.001549482345581
+      },
+      "raio_med_x_m": 9.012378692626953,
+      "raio_med_x_mu": 11.703805923461914,
+      "fat_desconv_medio": 0.8935248851776123,
+      "fronteira_mu_cabeca": 6.875,
+      "fronteira_mu_aleat": 10.0625,
+      "fronteira_m_cabeca": 2.71875,
+      "fronteira_m_aleat": 2.515625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.625,
+        "b2": 0.609375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.171875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -15.873186111450195,
+        "a": -7.663548469543457,
+        "b": -15.873186111450195,
+        "b2": -15.873186111450195,
+        "c": -23.437829971313477,
+        "d": -15.873186111450195,
+        "e": -26.857685089111328,
+        "f": -20.611021041870117,
+        "f_iso": -20.34462547302246
+      },
+      "rho_reproj": -0.31245421245421245
+    },
+    {
+      "doc": 46,
+      "j": 149,
+      "trS_cab": 93.021728515625,
+      "trS_post": 13.021940231323242,
+      "razao_tr": 7.143461486013323,
+      "vies2": 99.52796173095703,
+      "e_dist2": 192.54969787597656,
+      "vies_frac": 0.5168949254600447,
+      "pr": 76.0255355834961,
+      "spearman_var_sigma2": -0.030992492217542574,
+      "controle": {
+        "vies_frac": 0.00047266099136322737,
+        "razao_tr": 0.9987800717353821
+      },
+      "raio_med_x_m": 9.289973258972168,
+      "raio_med_x_mu": 13.966323852539062,
+      "fat_desconv_medio": 0.9102928638458252,
+      "fronteira_mu_cabeca": 7.84765625,
+      "fronteira_mu_aleat": 9.2734375,
+      "fronteira_m_cabeca": 0.68359375,
+      "fronteira_m_aleat": 1.04296875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.734375,
+        "b2": 0.578125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.1875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -6.948204517364502,
+        "a": -20.031936645507812,
+        "b": -6.948204517364502,
+        "b2": -6.948204517364502,
+        "c": -33.095598220825195,
+        "d": -6.948204517364502,
+        "e": -29.382868766784668,
+        "f": -30.759370803833008,
+        "f_iso": -30.759370803833008
+      },
+      "rho_reproj": -0.5112637362637362
+    },
+    {
+      "doc": 46,
+      "j": 236,
+      "trS_cab": 106.99784088134766,
+      "trS_post": 13.610013961791992,
+      "razao_tr": 7.861699567812901,
+      "vies2": 108.14927673339844,
+      "e_dist2": 215.14712524414062,
+      "vies_frac": 0.5026759089189541,
+      "pr": 89.41638946533203,
+      "spearman_var_sigma2": -0.06580182201062076,
+      "controle": {
+        "vies_frac": 0.0004537607019301504,
+        "razao_tr": 0.9984610676765442
+      },
+      "raio_med_x_m": 10.437938690185547,
+      "raio_med_x_mu": 14.45536994934082,
+      "fat_desconv_medio": 0.9227630496025085,
+      "fronteira_mu_cabeca": 6.87109375,
+      "fronteira_mu_aleat": 10.08203125,
+      "fronteira_m_cabeca": 0.74609375,
+      "fronteira_m_aleat": 0.2578125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.734375,
+        "b2": 0.421875,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.109375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -21.43147850036621,
+        "a": -27.613788604736328,
+        "b": -21.43147850036621,
+        "b2": -27.96663475036621,
+        "c": -37.328927993774414,
+        "d": -21.43147850036621,
+        "e": -39.53304100036621,
+        "f": -35.753013610839844,
+        "f_iso": -35.753013610839844
+      },
+      "rho_reproj": -0.6448260073260073
+    },
+    {
+      "doc": 47,
+      "j": 152,
+      "trS_cab": 106.38499450683594,
+      "trS_post": 21.053796768188477,
+      "razao_tr": 5.053007572846899,
+      "vies2": 77.93622589111328,
+      "e_dist2": 184.32122802734375,
+      "vies_frac": 0.4228282695661705,
+      "pr": 83.37004852294922,
+      "spearman_var_sigma2": -0.044714795824940486,
+      "controle": {
+        "vies_frac": 0.0003754751232918352,
+        "razao_tr": 1.0017377138137817
+      },
+      "raio_med_x_m": 10.292947769165039,
+      "raio_med_x_mu": 13.288843154907227,
+      "fat_desconv_medio": 0.9222756624221802,
+      "fronteira_mu_cabeca": 7.6171875,
+      "fronteira_mu_aleat": 9.453125,
+      "fronteira_m_cabeca": 0.11328125,
+      "fronteira_m_aleat": 0.62890625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.8125,
+        "b2": 0.390625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.203125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -8.429637908935547,
+        "a": -22.712099075317383,
+        "b": -8.429637908935547,
+        "b2": -21.70382785797119,
+        "c": -35.163848876953125,
+        "d": -8.429637908935547,
+        "e": -27.682159423828125,
+        "f": -34.86320495605469,
+        "f_iso": -34.86320495605469
+      },
+      "rho_reproj": -0.5159798534798534
+    },
+    {
+      "doc": 49,
+      "j": 70,
+      "trS_cab": 92.81159973144531,
+      "trS_post": 10.655298233032227,
+      "razao_tr": 8.710370906721538,
+      "vies2": 116.81854248046875,
+      "e_dist2": 209.63014221191406,
+      "vies_frac": 0.5572602358031961,
+      "pr": 81.12224578857422,
+      "spearman_var_sigma2": -0.060777559055118106,
+      "controle": {
+        "vies_frac": 0.0005294218426570296,
+        "razao_tr": 0.9954202771186829
+      },
+      "raio_med_x_m": 9.687529563903809,
+      "raio_med_x_mu": 14.663838386535645,
+      "fat_desconv_medio": 0.9100320339202881,
+      "fronteira_mu_cabeca": 7.6875,
+      "fronteira_mu_aleat": 9.4921875,
+      "fronteira_m_cabeca": 0.953125,
+      "fronteira_m_aleat": 2.24609375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.453125,
+        "b2": 0.375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.21875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -12.396567344665527,
+        "a": -16.332664489746094,
+        "b": -25.920666694641113,
+        "b2": -30.45875358581543,
+        "c": -34.538503646850586,
+        "d": -12.396567344665527,
+        "e": -33.058990478515625,
+        "f": -30.455171585083008,
+        "f_iso": -30.455171585083008
+      },
+      "rho_reproj": -0.4746336996336996
+    },
+    {
+      "doc": 49,
+      "j": 196,
+      "trS_cab": 112.96161651611328,
+      "trS_post": 16.548532485961914,
+      "razao_tr": 6.826080597293952,
+      "vies2": 77.31546020507812,
+      "e_dist2": 190.27706909179688,
+      "vies_frac": 0.40633093926719155,
+      "pr": 84.9499740600586,
+      "spearman_var_sigma2": -0.04028566196667277,
+      "controle": {
+        "vies_frac": 0.0006583168869838119,
+        "razao_tr": 1.0022202730178833
+      },
+      "raio_med_x_m": 10.61185359954834,
+      "raio_med_x_mu": 13.650674819946289,
+      "fat_desconv_medio": 0.9267823100090027,
+      "fronteira_mu_cabeca": 7.125,
+      "fronteira_mu_aleat": 9.73046875,
+      "fronteira_m_cabeca": 0.08203125,
+      "fronteira_m_aleat": 0.07421875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.65625,
+        "b2": 0.140625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -11.53342342376709,
+        "a": -31.691913604736328,
+        "b": -11.53342342376709,
+        "b2": -32.053022384643555,
+        "c": -42.64934539794922,
+        "d": -11.53342342376709,
+        "e": -35.13299369812012,
+        "f": -40.566572189331055,
+        "f_iso": -40.53817558288574
+      },
+      "rho_reproj": -0.5265567765567765
+    },
+    {
+      "doc": 52,
+      "j": 13,
+      "trS_cab": 98.00497436523438,
+      "trS_post": 14.768418312072754,
+      "razao_tr": 6.636118526323036,
+      "vies2": 92.44888305664062,
+      "e_dist2": 190.453857421875,
+      "vies_frac": 0.4854135500750546,
+      "pr": 60.76542663574219,
+      "spearman_var_sigma2": -0.16852453763047062,
+      "controle": {
+        "vies_frac": 0.00047287787310779095,
+        "razao_tr": 0.9973917603492737
+      },
+      "raio_med_x_m": 9.857525825500488,
+      "raio_med_x_mu": 13.905438423156738,
+      "fat_desconv_medio": 0.9140585660934448,
+      "fronteira_mu_cabeca": 8.234375,
+      "fronteira_mu_aleat": 9.4296875,
+      "fronteira_m_cabeca": 1.25390625,
+      "fronteira_m_aleat": 1.140625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.5,
+        "b2": 0.46875,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -9.647393226623535,
+        "a": -17.204071044921875,
+        "b": -12.078941822052002,
+        "b2": -18.266557693481445,
+        "c": -30.680925369262695,
+        "d": -9.647393226623535,
+        "e": -26.140405654907227,
+        "f": -29.09071159362793,
+        "f_iso": -29.09071159362793
+      },
+      "rho_reproj": -0.40233516483516485
+    },
+    {
+      "doc": 54,
+      "j": 178,
+      "trS_cab": 99.66827392578125,
+      "trS_post": 17.878366470336914,
+      "razao_tr": 5.574797568399045,
+      "vies2": 80.59532165527344,
+      "e_dist2": 180.2635955810547,
+      "vies_frac": 0.4470970491600681,
+      "pr": 83.09034729003906,
+      "spearman_var_sigma2": -0.00610007324665812,
+      "controle": {
+        "vies_frac": 0.0005823649698868394,
+        "razao_tr": 0.9980526566505432
+      },
+      "raio_med_x_m": 9.967637062072754,
+      "raio_med_x_mu": 13.598430633544922,
+      "fat_desconv_medio": 0.9165713787078857,
+      "fronteira_mu_cabeca": 8.41796875,
+      "fronteira_mu_aleat": 10.88671875,
+      "fronteira_m_cabeca": 0.42578125,
+      "fronteira_m_aleat": 0.3359375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.71875,
+        "b2": 0.5,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -6.121893405914307,
+        "a": -27.818988800048828,
+        "b": -6.121893405914307,
+        "b2": -6.307478666305542,
+        "c": -35.00044059753418,
+        "d": -6.121893405914307,
+        "e": -27.621337890625,
+        "f": -34.44221496582031,
+        "f_iso": -34.44221496582031
+      },
+      "rho_reproj": -0.511080586080586
+    },
+    {
+      "doc": 55,
+      "j": 61,
+      "trS_cab": 94.39175415039062,
+      "trS_post": 20.912033081054688,
+      "razao_tr": 4.513753100166291,
+      "vies2": 48.89598846435547,
+      "e_dist2": 143.28775024414062,
+      "vies_frac": 0.3412433259719977,
+      "pr": 45.80293655395508,
+      "spearman_var_sigma2": 0.01228598242080205,
+      "controle": {
+        "vies_frac": 0.00048481690464541316,
+        "razao_tr": 0.9999449849128723
+      },
+      "raio_med_x_m": 9.607717514038086,
+      "raio_med_x_mu": 11.856882095336914,
+      "fat_desconv_medio": 0.9109331369400024,
+      "fronteira_mu_cabeca": 7.70703125,
+      "fronteira_mu_aleat": 9.1171875,
+      "fronteira_m_cabeca": 0.203125,
+      "fronteira_m_aleat": 0.22265625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.8125,
+        "b2": 0.609375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.25,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -5.768796920776367,
+        "a": -26.968433380126953,
+        "b": -5.768796920776367,
+        "b2": -5.768796920776367,
+        "c": -31.808131217956543,
+        "d": -5.768796920776367,
+        "e": -19.863609313964844,
+        "f": -30.808207511901855,
+        "f_iso": -30.808207511901855
+      },
+      "rho_reproj": -0.7907599675422786
+    },
+    {
+      "doc": 55,
+      "j": 151,
+      "trS_cab": 105.53697204589844,
+      "trS_post": 10.013896942138672,
+      "razao_tr": 10.53905114619233,
+      "vies2": 120.07841491699219,
+      "e_dist2": 225.6154022216797,
+      "vies_frac": 0.5322261411878629,
+      "pr": 92.30986785888672,
+      "spearman_var_sigma2": 0.07066585790148325,
+      "controle": {
+        "vies_frac": 0.00046017710701562464,
+        "razao_tr": 0.997992753982544
+      },
+      "raio_med_x_m": 10.15200424194336,
+      "raio_med_x_mu": 14.96187973022461,
+      "fat_desconv_medio": 0.9213470220565796,
+      "fronteira_mu_cabeca": 8.19921875,
+      "fronteira_mu_aleat": 8.921875,
+      "fronteira_m_cabeca": 0.92578125,
+      "fronteira_m_aleat": 0.67578125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.46875,
+        "b2": 0.3125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.109375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -17.68667984008789,
+        "a": null,
+        "b": -21.9309139251709,
+        "b2": -30.029605865478516,
+        "c": -35.362239837646484,
+        "d": -17.68667984008789,
+        "e": -33.66910171508789,
+        "f": -35.362239837646484,
+        "f_iso": -36.14030838012695
+      },
+      "rho_reproj": -0.5671703296703297
+    },
+    {
+      "doc": 56,
+      "j": 21,
+      "trS_cab": 100.46858215332031,
+      "trS_post": 17.446285247802734,
+      "razao_tr": 5.758737790096249,
+      "vies2": 98.45606994628906,
+      "e_dist2": 198.92465209960938,
+      "vies_frac": 0.49494152136050107,
+      "pr": 86.43325805664062,
+      "spearman_var_sigma2": 0.010157251419154,
+      "controle": {
+        "vies_frac": 0.0004779656883329153,
+        "razao_tr": 1.00160551071167
+      },
+      "raio_med_x_m": 9.919979095458984,
+      "raio_med_x_mu": 14.165993690490723,
+      "fat_desconv_medio": 0.9171029329299927,
+      "fronteira_mu_cabeca": 8.91796875,
+      "fronteira_mu_aleat": 11.55859375,
+      "fronteira_m_cabeca": 0.72265625,
+      "fronteira_m_aleat": 2.296875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.890625,
+        "b2": 0.75,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.25,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -17.199317932128906,
+        "a": -16.194725036621094,
+        "b": -17.199317932128906,
+        "b2": -17.199317932128906,
+        "c": -32.28425407409668,
+        "d": -17.199317932128906,
+        "e": -35.6789436340332,
+        "f": -31.60489273071289,
+        "f_iso": -31.34306240081787
+      },
+      "rho_reproj": -0.639102564102564
+    },
+    {
+      "doc": 56,
+      "j": 226,
+      "trS_cab": 99.76705169677734,
+      "trS_post": 17.833026885986328,
+      "razao_tr": 5.594510249697261,
+      "vies2": 86.96436309814453,
+      "e_dist2": 186.73141479492188,
+      "vies_frac": 0.46571897499760984,
+      "pr": 86.26105499267578,
+      "spearman_var_sigma2": -0.1827733015931148,
+      "controle": {
+        "vies_frac": 0.0004699969431385398,
+        "razao_tr": 0.998633623123169
+      },
+      "raio_med_x_m": 9.896322250366211,
+      "raio_med_x_mu": 13.551305770874023,
+      "fat_desconv_medio": 0.9170259237289429,
+      "fronteira_mu_cabeca": 7.6875,
+      "fronteira_mu_aleat": 10.2265625,
+      "fronteira_m_cabeca": 2.1328125,
+      "fronteira_m_aleat": 1.69140625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.78125,
+        "b2": 0.515625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.171875,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -12.073975563049316,
+        "a": -21.281646728515625,
+        "b": -12.073975563049316,
+        "b2": -12.073975563049316,
+        "c": -28.785552978515625,
+        "d": -12.073975563049316,
+        "e": -31.479323387145996,
+        "f": -27.126373291015625,
+        "f_iso": -27.126373291015625
+      },
+      "rho_reproj": -0.4862711213517665
+    },
+    {
+      "doc": 58,
+      "j": 3,
+      "trS_cab": 116.94345092773438,
+      "trS_post": 22.611684799194336,
+      "razao_tr": 5.171815013620795,
+      "vies2": 57.31641387939453,
+      "e_dist2": 174.25987243652344,
+      "vies_frac": 0.32891343875092544,
+      "pr": 74.33161163330078,
+      "spearman_var_sigma2": 0.13514008423365687,
+      "controle": {
+        "vies_frac": 0.0003926253702957183,
+        "razao_tr": 1.000891923904419
+      },
+      "raio_med_x_m": 10.61174201965332,
+      "raio_med_x_mu": 13.047388076782227,
+      "fat_desconv_medio": 0.9293653964996338,
+      "fronteira_mu_cabeca": 6.10546875,
+      "fronteira_mu_aleat": 8.9765625,
+      "fronteira_m_cabeca": 0.68359375,
+      "fronteira_m_aleat": 0.37890625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.59375,
+        "b2": 0.140625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.0,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -5.558935165405273,
+        "a": null,
+        "b": -5.558935165405273,
+        "b2": -34.7706413269043,
+        "c": -42.66930389404297,
+        "d": -5.558935165405273,
+        "e": -39.37331581115723,
+        "f": -41.83717155456543,
+        "f_iso": -41.83717155456543
+      },
+      "rho_reproj": -0.44903846153846155
+    },
+    {
+      "doc": 58,
+      "j": 20,
+      "trS_cab": 123.35238647460938,
+      "trS_post": 7.621849536895752,
+      "razao_tr": 16.184049012970764,
+      "vies2": 135.90782165527344,
+      "e_dist2": 259.2602233886719,
+      "vies_frac": 0.5242139340886327,
+      "pr": 90.42316436767578,
+      "spearman_var_sigma2": 0.12329472624061526,
+      "controle": {
+        "vies_frac": 0.00044454794260673225,
+        "razao_tr": 1.0072288513183594
+      },
+      "raio_med_x_m": 11.091151237487793,
+      "raio_med_x_mu": 16.021358489990234,
+      "fat_desconv_medio": 0.9333745241165161,
+      "fronteira_mu_cabeca": 8.55859375,
+      "fronteira_mu_aleat": 11.08203125,
+      "fronteira_m_cabeca": 0.78515625,
+      "fronteira_m_aleat": 1.0234375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.859375,
+        "b2": 0.375,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.109375,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -6.108620643615723,
+        "a": null,
+        "b": -6.108620643615723,
+        "b2": -27.0623140335083,
+        "c": -50.249244689941406,
+        "d": -6.108620643615723,
+        "e": -36.47216033935547,
+        "f": -48.33905601501465,
+        "f_iso": -48.33905601501465
+      },
+      "rho_reproj": -0.4738553113553113
+    },
+    {
+      "doc": 58,
+      "j": 86,
+      "trS_cab": 116.70416259765625,
+      "trS_post": 17.942615509033203,
+      "razao_tr": 6.5043004760873115,
+      "vies2": 80.21454620361328,
+      "e_dist2": 196.91873168945312,
+      "vies_frac": 0.4073484808449512,
+      "pr": 89.67332458496094,
+      "spearman_var_sigma2": 0.049613166086797285,
+      "controle": {
+        "vies_frac": 0.00048026288277469575,
+        "razao_tr": 0.9936527609825134
+      },
+      "raio_med_x_m": 10.613876342773438,
+      "raio_med_x_mu": 13.564238548278809,
+      "fat_desconv_medio": 0.9294030666351318,
+      "fronteira_mu_cabeca": 8.1328125,
+      "fronteira_mu_aleat": 8.8515625,
+      "fronteira_m_cabeca": 0.7890625,
+      "fronteira_m_aleat": 0.8203125,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.453125,
+        "b2": 0.0625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.015625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -21.59711265563965,
+        "a": -38.274112701416016,
+        "b": -21.94535255432129,
+        "b2": -37.69758415222168,
+        "c": -40.043867111206055,
+        "d": -21.59711265563965,
+        "e": -39.03529739379883,
+        "f": -39.36602783203125,
+        "f_iso": -39.36602783203125
+      },
+      "rho_reproj": -0.365521978021978
+    },
+    {
+      "doc": 58,
+      "j": 153,
+      "trS_cab": 101.64820098876953,
+      "trS_post": 19.16339874267578,
+      "razao_tr": 5.304288782678454,
+      "vies2": 87.41143798828125,
+      "e_dist2": 189.05963134765625,
+      "vies_frac": 0.4623485054170179,
+      "pr": 89.61958312988281,
+      "spearman_var_sigma2": -0.2752815418421534,
+      "controle": {
+        "vies_frac": 0.0004957430646754801,
+        "razao_tr": 1.0025129318237305
+      },
+      "raio_med_x_m": 9.981962203979492,
+      "raio_med_x_mu": 13.77171516418457,
+      "fat_desconv_medio": 0.9182759523391724,
+      "fronteira_mu_cabeca": 7.97265625,
+      "fronteira_mu_aleat": 11.26171875,
+      "fronteira_m_cabeca": 2.16015625,
+      "fronteira_m_aleat": 3.28515625,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.671875,
+        "b2": 0.453125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.078125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -17.028968811035156,
+        "a": -21.281352996826172,
+        "b": -17.028968811035156,
+        "b2": -21.587149620056152,
+        "c": -33.887943267822266,
+        "d": -17.028968811035156,
+        "e": -32.24660682678223,
+        "f": -31.50261878967285,
+        "f_iso": -31.783708572387695
+      },
+      "rho_reproj": -0.5962454212454211
+    },
+    {
+      "doc": 59,
+      "j": 20,
+      "trS_cab": 103.12965393066406,
+      "trS_post": 17.980188369750977,
+      "razao_tr": 5.73573823643386,
+      "vies2": 73.23514556884766,
+      "e_dist2": 176.36480712890625,
+      "vies_frac": 0.41524806882429544,
+      "pr": 83.24385070800781,
+      "spearman_var_sigma2": -0.02254623695293902,
+      "controle": {
+        "vies_frac": 0.00053208734607324,
+        "razao_tr": 0.9973544478416443
+      },
+      "raio_med_x_m": 10.077847480773926,
+      "raio_med_x_mu": 13.060750961303711,
+      "fat_desconv_medio": 0.9197350144386292,
+      "fronteira_mu_cabeca": 8.40625,
+      "fronteira_mu_aleat": 9.77734375,
+      "fronteira_m_cabeca": 0.55078125,
+      "fronteira_m_aleat": 0.73046875,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.578125,
+        "b2": 0.421875,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -12.51264476776123,
+        "a": -27.072431564331055,
+        "b": -12.51264476776123,
+        "b2": -24.942214965820312,
+        "c": -35.386287689208984,
+        "d": -12.51264476776123,
+        "e": -30.66040325164795,
+        "f": -34.7467041015625,
+        "f_iso": -34.7467041015625
+      },
+      "rho_reproj": -0.42239010989010983
+    },
+    {
+      "doc": 59,
+      "j": 127,
+      "trS_cab": 123.88633728027344,
+      "trS_post": 11.779121398925781,
+      "razao_tr": 10.517451436706603,
+      "vies2": 130.43807983398438,
+      "e_dist2": 254.3244171142578,
+      "vies_frac": 0.5128806793859032,
+      "pr": 93.08097839355469,
+      "spearman_var_sigma2": -0.09607901483244827,
+      "controle": {
+        "vies_frac": 0.0005071729538030922,
+        "razao_tr": 0.9949917793273926
+      },
+      "raio_med_x_m": 10.95261001586914,
+      "raio_med_x_mu": 15.824621200561523,
+      "fat_desconv_medio": 0.933740496635437,
+      "fronteira_mu_cabeca": 9.4296875,
+      "fronteira_mu_aleat": 10.6640625,
+      "fronteira_m_cabeca": 0.76953125,
+      "fronteira_m_aleat": 0.9609375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.84375,
+        "b2": 0.515625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.25,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -16.432783126831055,
+        "a": null,
+        "b": -16.432783126831055,
+        "b2": -16.432783126831055,
+        "c": -39.6903190612793,
+        "d": -16.432783126831055,
+        "e": -36.36093521118164,
+        "f": -37.40904998779297,
+        "f_iso": -37.50166320800781
+      },
+      "rho_reproj": -0.14813748079877112
+    },
+    {
+      "doc": 60,
+      "j": 53,
+      "trS_cab": 112.0316162109375,
+      "trS_post": 12.240325927734375,
+      "razao_tr": 9.152666103203513,
+      "vies2": 119.69326782226562,
+      "e_dist2": 231.72488403320312,
+      "vies_frac": 0.5165317843253949,
+      "pr": 90.26309967041016,
+      "spearman_var_sigma2": -0.05797930781908075,
+      "controle": {
+        "vies_frac": 0.0004492391599342227,
+        "razao_tr": 1.0038233995437622
+      },
+      "raio_med_x_m": 10.493342399597168,
+      "raio_med_x_mu": 15.183073997497559,
+      "fat_desconv_medio": 0.9262477159500122,
+      "fronteira_mu_cabeca": 8.84765625,
+      "fronteira_mu_aleat": 9.91796875,
+      "fronteira_m_cabeca": 0.37890625,
+      "fronteira_m_aleat": 0.375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.8125,
+        "b2": 0.453125,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.125,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -19.69556999206543,
+        "a": -26.896535873413086,
+        "b": -19.69556999206543,
+        "b2": -26.538963317871094,
+        "c": -40.64243507385254,
+        "d": -19.69556999206543,
+        "e": -39.83787536621094,
+        "f": -39.276174545288086,
+        "f_iso": -39.276174545288086
+      },
+      "rho_reproj": -0.3538461538461538
+    },
+    {
+      "doc": 61,
+      "j": 63,
+      "trS_cab": 106.09320068359375,
+      "trS_post": 16.68035888671875,
+      "razao_tr": 6.360366788514806,
+      "vies2": 109.77735900878906,
+      "e_dist2": 215.87057495117188,
+      "vies_frac": 0.5085332219716364,
+      "pr": 85.05560302734375,
+      "spearman_var_sigma2": -0.27464635597875847,
+      "controle": {
+        "vies_frac": 0.0005325138918124139,
+        "razao_tr": 1.000881314277649
+      },
+      "raio_med_x_m": 10.556026458740234,
+      "raio_med_x_mu": 14.793098449707031,
+      "fat_desconv_medio": 0.9217993021011353,
+      "fronteira_mu_cabeca": 8.3125,
+      "fronteira_mu_aleat": 10.52734375,
+      "fronteira_m_cabeca": 2.90625,
+      "fronteira_m_aleat": 3.5234375,
+      "censura_mu": 0.0,
+      "censura_m": 0.0,
+      "dec_mu_correto": true,
+      "dec_m_correto": false,
+      "exato": {
+        "a": 0.0,
+        "b": 0.859375,
+        "b2": 0.625,
+        "c": 0.0,
+        "d": 1.0,
+        "e": 0.15625,
+        "f": 0.0,
+        "f_iso": 0.0
+      },
+      "med": {
+        "verdadeiro": -9.68458080291748,
+        "a": -22.44945526123047,
+        "b": -9.68458080291748,
+        "b2": -9.68458080291748,
+        "c": -39.797157287597656,
+        "d": -9.68458080291748,
+        "e": -33.76101112365723,
+        "f": -35.99382972717285,
+        "f_iso": -35.99382972717285
+      },
+      "rho_reproj": -0.29656593406593407
+    }
+  ],
+  "textos_exemplo": [
+    {
+      "doc": 1,
+      "j": 15,
+      "ctx_cauda": "ong with Li Bai ( Li Po ) , he is frequently called the greatest of the Chinese poets . His greatest",
+      "verdadeiro": [
+        " ambition was to serve"
+      ],
+      "a": [
+        " that was the the"
+      ],
+      "b": [
+        " ambition was to serve",
+        " ambition was to serve",
+        " ambition was to serve",
+        " ambition was to serve"
+      ],
+      "b2": [
+        " ambition was to serve",
+        " ambition andropic serve",
+        " ambition o to serve",
+        " ambition was to serve"
+      ],
+      "c": [
+        " problems)!\n the P",
+        ", always we,",
+        " nature and the Jam",
+        " agents was regarded an"
+      ],
+      "d": [
+        " ambition was to serve",
+        " ambition was to serve",
+        " ambition was to serve",
+        " ambition was to serve"
+      ],
+      "e": [
+        " ambition)!\n to serve",
+        " ambition always to made",
+        " marker was to Jam",
+        " ambition was towards serve"
+      ],
+      "f": [
+        " problems)!\n the P",
+        ", always we used",
+        " nature and the Jam",
+        " community was regarded and"
+      ],
+      "f_iso": [
+        " problems)!\n the P",
+        ", always we used",
+        " nature and the Jam",
+        " community was regarded and"
+      ]
+    },
+    {
+      "doc": 5,
+      "j": 137,
+      "ctx_cauda": "ptember 2 , a ship called the Gulfwing reported a barometric pressure of 978 mbar ( 28 @.@ 88 inHg )",
+      "verdadeiro": [
+        " , which confirmed that"
+      ],
+      "a": [
+        " that the the the"
+      ],
+      "b": [
+        " , which confirmed that",
+        " , which confirmed that",
+        " , which confirmed that",
+        " , which confirmed that"
+      ],
+      "b2": [
+        " ,AC confirmed that",
+        " suitable which confirmed that",
+        " , which confirmed that",
+        " , which confirmed that"
+      ],
+      "c": [
+        " which would be its",
+        " rapid cleared court issue",
+        "National senses the reported",
+        " to the glitter blade"
+      ],
+      "d": [
+        " , which confirmed that",
+        " , which confirmed that",
+        " , which confirmed that",
+        " , which confirmed that"
+      ],
+      "e": [
+        " best would confirmed that",
+        " AK authentic confirmed that",
+        " Small discussions confirmed that",
+        " , whichusch.This"
+      ],
+      "f": [
+        " which would be that",
+        " rapid a court issue",
+        "National senses the reported",
+        " to the glitter blade"
+      ],
+      "f_iso": [
+        " which would be that",
+        " rapid a court issue",
+        "National senses the reported",
+        " to the glitter blade"
+      ]
+    },
+    {
+      "doc": 13,
+      "j": 227,
+      "ctx_cauda": "as uncovered in 2004 relating to the slope of the tropopause and cloud top temperatures which change",
+      "verdadeiro": [
+        " with latitude that helped"
+      ],
+      "a": [
+        ", the the the"
+      ],
+      "b": [
+        " with latitude Tuesday helped",
+        " with latitude throughout helped",
+        " with latitude sensitivity helped",
+        " with latitude that helped"
+      ],
+      "b2": [
+        " with playoffs that helped",
+        " with latitude that helped",
+        " with latitude altitude helped",
+        " with latitude that fulfilled"
+      ],
+      "c": [
+        " in a good time",
+        " (ever they were",
+        " acidic in heart.",
+        ", there prev ER"
+      ],
+      "d": [
+        " with latitude that helped",
+        " with latitude that helped",
+        " with latitude that helped",
+        " with latitude that helped"
+      ],
+      "e": [
+        " with latitude same tips",
+        " with latitude they interfer",
+        " with latitude that__:",
+        " with latitude initially toler"
+      ],
+      "f": [
+        " in a good time",
+        " ( in they were",
+        " acidic in heart.",
+        " the there prev ER"
+      ],
+      "f_iso": [
+        " in a good time",
+        " ( in they were",
+        " acidic in heart.",
+        " the there prev ER"
+      ]
+    },
+    {
+      "doc": 19,
+      "j": 28,
+      "ctx_cauda": "e English language . Imagism is sometimes viewed as ' a succession of creative moments ' rather than",
+      "verdadeiro": [
+        " any continuous or sustained"
+      ],
+      "a": [
+        " the the that the"
+      ],
+      "b": [
+        " any continuous or sustained",
+        " any continuous oft sustained",
+        " any continuous or sustained",
+        " any continuous or sustained"
+      ],
+      "b2": [
+        " any continuous or sustained",
+        "C continuous or sustained",
+        " any continuous or sustained",
+        " anymo or sustained"
+      ],
+      "c": [
+        " to consolid follow additive",
+        " an Ahmad position the",
+        ". Values are the",
+        ", to and not"
+      ],
+      "d": [
+        " any continuous or sustained",
+        " any continuous or sustained",
+        " any continuous or sustained",
+        " any continuous or sustained"
+      ],
+      "e": [
+        " any segmentation or narrow",
+        " any homo or sustained",
+        "// Input or sustained",
+        " any involuntary or sustained"
+      ],
+      "f": [
+        " to consolid follow additive",
+        " an Ahmad position the",
+        ". Values are the",
+        ", he and the"
+      ],
+      "f_iso": [
+        " to consolid follow additive",
+        " an Ahmad position the",
+        ". Values are the",
+        ", he and not"
+      ]
+    },
+    {
+      "doc": 24,
+      "j": 123,
+      "ctx_cauda": " with hydrogen peroxide in the presence of ketones was developed in the early 1970s . \n Chiral camph",
+      "verdadeiro": [
+        "orsulfonylox"
+      ],
+      "a": [
+        "or, the the"
+      ],
+      "b": [
+        "filesulfonylox",
+        "orsulfonylox",
+        "orsulfonylox",
+        "isulfonylox"
+      ],
+      "b2": [
+        "orsulfonylox",
+        "orsulfonylox",
+        "orsulfonylox",
+        "orsulfonyCH"
+      ],
+      "c": [
+        "or, the patients",
+        "or theos in",
+        "or techniques synthesis the",
+        "or is a helping"
+      ],
+      "d": [
+        "orsulfonylox",
+        "orsulfonylox",
+        "orsulfonylox",
+        "orsulfonylox"
+      ],
+      "e": [
+        "orsulfonyrogram",
+        "orsulfonyphy",
+        "ors conjugphonylox",
+        "orsulfonylox"
+      ],
+      "f": [
+        "or, the patients",
+        "or theos in",
+        "or techniques you the",
+        "or is a helping"
+      ],
+      "f_iso": [
+        "or, the patients",
+        "or theos in",
+        "or techniques you the",
+        "or is a helping"
+      ]
+    },
+    {
+      "doc": 30,
+      "j": 211,
+      "ctx_cauda": "be in Vastra 's employ . \n \n = = = Synopsis = = = \n \n In 1842 England , a young boy builds a snowman",
+      "verdadeiro": [
+        " , but refuses to"
+      ],
+      "a": [
+        ", the the the"
+      ],
+      "b": [
+        " , but refuses to",
+        " , but refuses to",
+        " , but refuses to",
+        " , but refuses to"
+      ],
+      "b2": [
+        " , but refuses to",
+        " , but refuseskit",
+        " , but refuses to",
+        " , but refuses to"
+      ],
+      "c": [
+        " --300 the Gib",
+        " in planning the bay",
+        " was, since a",
+        " you optimal \"olving"
+      ],
+      "d": [
+        " , but refuses to",
+        " , but refuses to",
+        " , but refuses to",
+        " , but refuses to"
+      ],
+      "e": [
+        " , but refuses >&",
+        " ,inet refuses to",
+        " , but refuses a",
+        " ,we refusesconfirm"
+      ],
+      "f": [
+        " --300 the Gib",
+        " in planning the bay",
+        " was, since a",
+        " in optimal \"olving"
+      ],
+      "f_iso": [
+        " --300 the Gib",
+        " in planning the bay",
+        " was, since a",
+        " in optimal \"olving"
+      ]
+    },
+    {
+      "doc": 42,
+      "j": 210,
+      "ctx_cauda": "their decision to release or discard the work , the New Rochelle studio was 2 @,@ 500 miles from the",
+      "verdadeiro": [
+        " center of the trade"
+      ],
+      "a": [
+        ". States the the"
+      ],
+      "b": [
+        " center of the trade",
+        " center of the trade",
+        " center of the trade",
+        " center of the trade"
+      ],
+      "b2": [
+        " center of the orientation",
+        " center of Colorado Generator",
+        " center of the trade",
+        " center of the trade"
+      ],
+      "c": [
+        " of place for the",
+        " American. owned a",
+        " Thanhouser Hanch",
+        " transport and: her"
+      ],
+      "d": [
+        " center of the trade",
+        " center of the trade",
+        " center of the trade",
+        " center of the trade"
+      ],
+      "e": [
+        " center of for digital",
+        " center of became trade",
+        " Georgouser theanch",
+        " emerge of the trade"
+      ],
+      "f": [
+        " of place for the",
+        " the. owned a",
+        " Thanhouser Hanch",
+        " transport and: her"
+      ],
+      "f_iso": [
+        " of place for the",
+        " the. owned a",
+        " Thanhouser Hanch",
+        " transport and: her"
+      ]
+    },
+    {
+      "doc": 46,
+      "j": 236,
+      "ctx_cauda": "cial perceptions . Fulford demonstrated the prominence of this work by mentioning that a high school",
+      "verdadeiro": [
+        " in suburban Ottawa made"
+      ],
+      "a": [
+        " and the the the"
+      ],
+      "b": [
+        " in suburban Ottawa made",
+        " in suburban Ottawa infl",
+        " in suburban OttawaANCE",
+        " conducting suburban Ottawa made"
+      ],
+      "b2": [
+        " inec Ottawa records",
+        " in suburban Ottawa meant",
+        " in suburban Ottawa made",
+        " in suburban Ottawa also"
+      ],
+      "c": [
+        ", the attention defeating",
+        " the the contacted baseline",
+        "\nWorking, ",
+        " said in a paper"
+      ],
+      "d": [
+        " in suburban Ottawa made",
+        " in suburban Ottawa made",
+        " in suburban Ottawa made",
+        " in suburban Ottawa made"
+      ],
+      "e": [
+        " in suburban Tesla defeating",
+        " in suburban/group made",
+        " inarial Ottawa made",
+        " in suburban Ottawa concentrated"
+      ],
+      "f": [
+        ", the attention defeating",
+        " the the contacted baseline",
+        "\nWorking, ",
+        " said in a paper"
+      ],
+      "f_iso": [
+        ", theAccording defeating",
+        " the the contacted baseline",
+        "\nWorking, ",
+        " said in a paper"
+      ]
+    },
+    {
+      "doc": 55,
+      "j": 61,
+      "ctx_cauda": "iendship Games in Osaka in February 2015 , winning bronze , and was part of the Under 25 team at the",
+      "verdadeiro": [
+        " 2015 Women"
+      ],
+      "a": [
+        " 201 the the"
+      ],
+      "b": [
+        " />2015 Women",
+        " 2015 Women",
+        " 2035 Women",
+        " Ve2015 Women"
+      ],
+      "b2": [
+        " 2015 LOW",
+        " 2015 relevant",
+        " 2015 Women",
+        " 045 Mixed"
+      ],
+      "c": [
+        " 201 followers.",
+        " played cancer of the",
+        " Apple's Denmark Foreign",
+        " 2017 //"
+      ],
+      "d": [
+        " 2015 Women",
+        " 2015 Women",
+        " 2015 Women",
+        " 2015 Women"
+      ],
+      "e": [
+        " 2015 Women",
+        "  Time of Women",
+        " Apple201GP Women",
+        " 2015 I"
+      ],
+      "f": [
+        " 201 followers.",
+        " played cancer of the",
+        " Apple's Denmark Foreign",
+        " 2017 //"
+      ],
+      "f_iso": [
+        " 201 followers.",
+        " played cancer of the",
+        " Apple's Denmark Foreign",
+        " 2017 //"
+      ]
+    },
+    {
+      "doc": 58,
+      "j": 86,
+      "ctx_cauda": " . The German boats operated primarily in the Flanders , Baltic , and Constantinople Flotillas . The",
+      "verdadeiro": [
+        " boats were about "
+      ],
+      "a": [
+        " the States the the"
+      ],
+      "b": [
+        " boats were nearly ",
+        " boats were about dur",
+        " boats were evaluation }\n\n",
+        " boats were equal "
+      ],
+      "b2": [
+        " boats nothing about ",
+        " boats were candid ",
+        " boats aged-B of",
+        " caster were about "
+      ],
+      "c": [
+        " first use intended US",
+        " Li was sometimes known",
+        " book haking need",
+        " be former menu in"
+      ],
+      "d": [
+        " boats were about ",
+        " boats were about ",
+        " boats were about ",
+        " boats were about "
+      ],
+      "e": [
+        " than were prerequisite ",
+        " FM were apparently ",
+        " boats scored about ",
+        " boats glowingweek in"
+      ],
+      "f": [
+        " first use intended US",
+        " Li was sometimes known",
+        " book haking need",
+        " be former menu in"
+      ],
+      "f_iso": [
+        " first use intended US",
+        " Li was sometimes known",
+        " book haking need",
+        " be former menu in"
+      ]
+    }
+  ]
+}

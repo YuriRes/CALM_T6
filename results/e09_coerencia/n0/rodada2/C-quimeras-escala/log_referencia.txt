@@ -1,0 +1,5 @@
+CALM: 495 posições, 348 com referência (832s)
+Token indices sequence length is longer than the specified maximum sequence length for this model (4468 > 1024). Running this sequence through the model will result in indexing errors
+GPT-2: 12000 docs de treino, 11825437 blocos (1127s)
+GPT-2: 109 posições com referência (1143s)
+ok 1143s

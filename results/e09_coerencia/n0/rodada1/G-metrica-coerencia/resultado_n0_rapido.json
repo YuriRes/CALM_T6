@@ -1,0 +1,923 @@
+{
+  "meta": {
+    "experimento": "r1 G-metrica-coerencia (N0): ppl GPT-2 nos tokens novos + fração copiada",
+    "data_hora": "2026-12-06T16:49:52-03:00",
+    "comando": "python metrica.py --rapido",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64",
+      "threads_torch": 8
+    },
+    "juiz": {
+      "nome": "gpt2",
+      "commit_hf": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+    },
+    "dispositivo": "cpu",
+    "segundos_total": 69.66281414031982,
+    "rapido": true
+  },
+  "config": {
+    "lambda": 4.0,
+    "S": "log(ppl_novos) + lambda * frac_copiada (menor = melhor)",
+    "token_novo": "token GPT-2 cujo 4-grama terminando nele não apareceu antes em prompt+continuação",
+    "humanos": "WikiText-103 teste, docs com >=108 palavras: prompt = 60 palavras, continuação = 48",
+    "sinteticos": "loop = 1a metade + repetir as 8 últimas palavras dela; embaralhado = frases em ordem aleatória (ou blocos de 8 palavras); salada = palavras embaralhadas; semente 0",
+    "bootstrap": 5000
+  },
+  "validacao_ppl_crua_vs_E8": {
+    "n": 30,
+    "dif_rel_mediana": 6.173444772690818e-06,
+    "dif_rel_max": 1.6189656747370334e-05
+  },
+  "previsao1_sinteticos": {
+    "loop": {
+      "S": {
+        "acuracia": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "ppl_crua": {
+        "acuracia": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 5
+      },
+      "ppl_novos": {
+        "acuracia": 0.6,
+        "ic95": [
+          0.2,
+          1.0
+        ],
+        "n": 5
+      },
+      "frac_copiada": {
+        "acuracia": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "menos_distinct2": {
+        "acuracia": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      }
+    },
+    "embaralhado": {
+      "S": {
+        "acuracia": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "ppl_crua": {
+        "acuracia": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "ppl_novos": {
+        "acuracia": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "frac_copiada": {
+        "acuracia": 0.4,
+        "ic95": [
+          0.2,
+          0.5
+        ],
+        "n": 5
+      },
+      "menos_distinct2": {
+        "acuracia": 0.5,
+        "ic95": [
+          0.5,
+          0.5
+        ],
+        "n": 5
+      }
+    },
+    "salada": {
+      "S": {
+        "acuracia": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "ppl_crua": {
+        "acuracia": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "ppl_novos": {
+        "acuracia": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 5
+      },
+      "frac_copiada": {
+        "acuracia": 0.3,
+        "ic95": [
+          0.1,
+          0.5
+        ],
+        "n": 5
+      },
+      "menos_distinct2": {
+        "acuracia": 0.3,
+        "ic95": [
+          0.1,
+          0.5
+        ],
+        "n": 5
+      }
+    }
+  },
+  "previsao2_humano": {
+    "n": 5,
+    "S_media": 3.8634621338537727,
+    "S_ic95": [
+      3.3939629379020686,
+      4.276562987420236
+    ],
+    "ppl_crua_geom": 42.32236248868969,
+    "ppl_novos_geom": 44.37573908460251,
+    "frac_copiada_media": 0.017692307692307695,
+    "ref_E8_3_textos": {
+      "S_media": 3.2048936739991074,
+      "ppl_crua_geom": 21.843222508998128,
+      "ppl_novos_geom": 22.827606092597573
+    }
+  },
+  "previsao2_por_config": {
+    "M": {
+      "T=1": {
+        "n": 10,
+        "S_media": 7.788448889693589,
+        "S_ic95": [
+          7.518888655192816,
+          8.088128150336047
+        ],
+        "ppl_crua_geom": 2363.0526322337555,
+        "ppl_novos_geom": 2395.401250488533,
+        "frac_copiada_media": 0.0017857142857142904,
+        "distinct2_media": 0.9825756012563909
+      }
+    },
+    "L": {
+      "T=1": {
+        "n": 10,
+        "S_media": 8.263324919008252,
+        "S_ic95": [
+          7.871798215106065,
+          8.663547903789118
+        ],
+        "ppl_crua_geom": 3031.8398164258233,
+        "ppl_novos_geom": 3565.695456169681,
+        "frac_copiada_media": 0.021052631578947368,
+        "distinct2_media": 0.9640188284424787
+      }
+    },
+    "XL": {
+      "T=1": {
+        "n": 10,
+        "S_media": 7.998264965164195,
+        "S_ic95": [
+          7.42160713112594,
+          8.572426966150207
+        ],
+        "ppl_crua_geom": 1876.644938269179,
+        "ppl_novos_geom": 2542.2506944599904,
+        "frac_copiada_media": 0.03936497433137971,
+        "distinct2_media": 0.9383655937794589
+      }
+    }
+  },
+  "previsao2_todas_configs_piores_que_humano": {
+    "S": true,
+    "ppl_novos": true,
+    "ppl_crua": true
+  },
+  "previsao2_configs_nao_piores_que_humano": {
+    "S": [],
+    "ppl_novos": [],
+    "ppl_crua": []
+  },
+  "previsao3": {
+    "status": "pendente: insumos gerados, aguardando juízes Claude às cegas",
+    "insumos": "juiz_insumos_rapido.jsonl",
+    "chave": "_chave/juiz_chave_rapido.json",
+    "n_textos": 6,
+    "analise": "analisar_juizes.py <notas.json>"
+  },
+  "sinteticos": [
+    {
+      "doc": 0,
+      "textos": {
+        "humano": " had a guest role in the television series Judge John Deed in 2002 . In 2004 Boulter landed a role as \" Craig \" in the episode \" Teddy 's Story \" of the television series The Long Firm ; he starred alongside actors Mark Strong and Derek",
+        "loop": " had a guest role in the television series Judge John Deed in 2002 . In 2004 Boulter landed a role as \" Craig \" Boulter landed a role as \" Craig \" Boulter landed a role as \" Craig \" Boulter landed a role as \" Craig \"",
+        "embaralhado": " In 2004 Boulter landed a role as \" Craig \" in the episode \" Teddy 's Story \" of the television series The Long Firm ; he starred alongside actors Mark Strong and Derek had a guest role in the television series Judge John Deed in 2002 .",
+        "salada": " Teddy 2002 Strong starred Firm series the The a episode the had in series as In in 's television Mark ; in alongside landed 2004 Deed \" \" guest \" role actors John Derek television he a Judge and . Long Craig Story role the \" of Boulter"
+      },
+      "escores": {
+        "humano": {
+          "n_tok": 52,
+          "ppl_crua": 38.54770278930664,
+          "ppl_novos": 43.997650146484375,
+          "frac_copiada": 0.05769230769230771,
+          "distinct2": 0.9411764705882353,
+          "S": 4.014905457499635
+        },
+        "loop": {
+          "n_tok": 57,
+          "ppl_crua": 7.6137213706970215,
+          "ppl_novos": 24.72075653076172,
+          "frac_copiada": 0.5087719298245614,
+          "distinct2": 0.48214285714285715,
+          "S": 5.242730955414658
+        },
+        "embaralhado": {
+          "n_tok": 52,
+          "ppl_crua": 59.35928726196289,
+          "ppl_novos": 62.01572799682617,
+          "frac_copiada": 0.019230769230769273,
+          "distinct2": 0.9411764705882353,
+          "S": 4.204311107165669
+        },
+        "salada": {
+          "n_tok": 52,
+          "ppl_crua": 2632.84716796875,
+          "ppl_novos": 2632.84716796875,
+          "frac_copiada": 0.0,
+          "distinct2": 1.0,
+          "S": 7.875821112983975
+        }
+      }
+    },
+    {
+      "doc": 1,
+      "textos": {
+        "humano": " as a successful civil servant , but he proved unable to make the necessary accommodations . His life , like the whole country , was devastated by the An Lushan Rebellion of 755 , and his last 15 years were a time of almost constant unrest . Although",
+        "loop": " as a successful civil servant , but he proved unable to make the necessary accommodations . His life , like the whole country , His life , like the whole country , His life , like the whole country , His life , like the whole country ,",
+        "embaralhado": " His life , like the whole country , was devastated by the An Lushan Rebellion of 755 , and his last 15 years were a time of almost constant unrest . as a successful civil servant , but he proved unable to make the necessary accommodations . Although",
+        "salada": " necessary , the was proved were make a His servant constant as . civil years country 15 to Although Rebellion successful unrest almost , time of devastated his life Lushan by whole he , like but of 755 the a , An and unable . accommodations last the"
+      },
+      "escores": {
+        "humano": {
+          "n_tok": 51,
+          "ppl_crua": 38.03281021118164,
+          "ppl_novos": 38.03281021118164,
+          "frac_copiada": 0.0,
+          "distinct2": 1.0,
+          "S": 3.638449213798098
+        },
+        "loop": {
+          "n_tok": 48,
+          "ppl_crua": 12.393913269042969,
+          "ppl_novos": 51.758094787597656,
+          "frac_copiada": 0.4375,
+          "distinct2": 0.5106382978723404,
+          "S": 5.696580840929366
+        },
+        "embaralhado": {
+          "n_tok": 51,
+          "ppl_crua": 73.74128723144531,
+          "ppl_novos": 73.74128723144531,
+          "frac_copiada": 0.0,
+          "distinct2": 1.0,
+          "S": 4.3005628490063
+        },
+        "salada": {
+          "n_tok": 51,
+          "ppl_crua": 3238.201171875,
+          "ppl_novos": 3238.201171875,
+          "frac_copiada": 0.0,
+          "distinct2": 1.0,
+          "S": 8.082773260743451
+        }
+      }
+    },
+    {
+      "doc": 2,
+      "textos": {
+        "humano": " song was composed by Kristoffer Fogelmark , Kristian Lundin , Albin Nedler , Savan Kotecha , Shellback and its producers , Carl Falk and Rami Yacoub . \" Kiss You \" is an upbeat power pop song with electronic effects ; the lyrics detail a protagonist 's infatuation",
+        "loop": " song was composed by Kristoffer Fogelmark , Kristian Lundin , Albin Nedler , Savan Kotecha , Shellback and its producers , Carl Falk and Shellback and its producers , Carl Falk and Shellback and its producers , Carl Falk and Shellback and its producers , Carl Falk and",
+        "embaralhado": " \" Kiss You \" is an upbeat power pop song with electronic effects ; the lyrics detail a protagonist 's infatuation song was composed by Kristoffer Fogelmark , Kristian Lundin , Albin Nedler , Savan Kotecha , Shellback and its producers , Carl Falk and Rami Yacoub .",
+        "salada": " its You upbeat producers Rami an Shellback \" , Kotecha Yacoub , 's \" lyrics song composed power a Kristoffer the pop infatuation Albin electronic Nedler song effects by Lundin and was , , Carl ; Kristian , Fogelmark Falk is Kiss and protagonist . with detail Savan"
+      },
+      "escores": {
+        "humano": {
+          "n_tok": 65,
+          "ppl_crua": 72.31451416015625,
+          "ppl_novos": 80.29212951660156,
+          "frac_copiada": 0.03076923076923077,
+          "distinct2": 1.0,
+          "S": 4.508748525734116
+        },
+        "loop": {
+          "n_tok": 62,
+          "ppl_crua": 28.287494659423828,
+          "ppl_novos": 133.68946838378906,
+          "frac_copiada": 0.3870967741935484,
+          "distinct2": 0.5737704918032787,
+          "S": 6.443906807276832
+        },
+        "embaralhado": {
+          "n_tok": 65,
+          "ppl_crua": 105.2983169555664,
+          "ppl_novos": 115.83229064941406,
+          "frac_copiada": 0.03076923076923077,
+          "distinct2": 1.0,
+          "S": 4.875220297785354
+        },
+        "salada": {
+          "n_tok": 65,
+          "ppl_crua": 2055.494140625,
+          "ppl_novos": 2055.494140625,
+          "frac_copiada": 0.0,
+          "distinct2": 1.0,
+          "S": 7.628271555750071
+        }
+      }
+    },
+    {
+      "doc": 3,
+      "textos": {
+        "humano": " for the survivors of the Great Kantō earthquake in 1923 . They were modernized in 1934 – 37 with improvements to their armour and machinery and a rebuilt superstructure in the pagoda mast style . Afterwards they played a minor role in the Second Sino @-@ Japanese War",
+        "loop": " for the survivors of the Great Kantō earthquake in 1923 . They were modernized in 1934 – 37 with improvements to their armour and – 37 with improvements to their armour and – 37 with improvements to their armour and – 37 with improvements to their armour and",
+        "embaralhado": " They were modernized in 1934 – 37 with improvements to their armour and machinery and a rebuilt superstructure in the pagoda mast style . for the survivors of the Great Kantō earthquake in 1923 . Afterwards they played a minor role in the Second Sino @-@ Japanese War",
+        "salada": " Japanese to in for earthquake and 1923 a Afterwards their 37 superstructure survivors . and mast machinery Great with 1934 pagoda in role were style @-@ the War they a Sino They in armour improvements played in the – Kantō minor rebuilt . the Second of modernized the"
+      },
+      "escores": {
+        "humano": {
+          "n_tok": 55,
+          "ppl_crua": 65.05325317382812,
+          "ppl_novos": 65.05325317382812,
+          "frac_copiada": 0.0,
+          "distinct2": 0.9814814814814815,
+          "S": 4.175206214066656
+        },
+        "loop": {
+          "n_tok": 50,
+          "ppl_crua": 13.824477195739746,
+          "ppl_novos": 58.59794616699219,
+          "frac_copiada": 0.42000000000000004,
+          "distinct2": 0.5306122448979592,
+          "S": 5.750699647623916
+        },
+        "embaralhado": {
+          "n_tok": 55,
+          "ppl_crua": 95.76709747314453,
+          "ppl_novos": 95.76709747314453,
+          "frac_copiada": 0.0,
+          "distinct2": 0.9814814814814815,
+          "S": 4.5619191758083515
+        },
+        "salada": {
+          "n_tok": 55,
+          "ppl_crua": 2355.424560546875,
+          "ppl_novos": 2355.424560546875,
+          "frac_copiada": 0.0,
+          "distinct2": 1.0,
+          "S": 7.76447627068894
+        }
+      }
+    },
+    {
+      "doc": 4,
+      "textos": {
+        "humano": " was a consensus selection at end on the 1948 College Football All @-@ America Team . Rifenburg played professionally in the National Football League ( NFL ) with the Detroit Lions for one season in 1950 . After retiring from football he settled in Buffalo and became a",
+        "loop": " was a consensus selection at end on the 1948 College Football All @-@ America Team . Rifenburg played professionally in the National Football League Rifenburg played professionally in the National Football League Rifenburg played professionally in the National Football League Rifenburg played professionally in the National Football League",
+        "embaralhado": " was a consensus selection at end on the 1948 College Football All @-@ America Team . After retiring from football he settled in Buffalo and became a Rifenburg played professionally in the National Football League ( NFL ) with the Detroit Lions for one season in 1950 .",
+        "salada": " for at became ( retiring selection a ) . Rifenburg with he in NFL All the Team season the settled Football on in and football the America League @-@ a one After from professionally Football Lions . 1948 played in consensus National end Detroit was Buffalo 1950 College"
+      },
+      "escores": {
+        "humano": {
+          "n_tok": 52,
+          "ppl_crua": 19.687841415405273,
+          "ppl_novos": 19.687841415405273,
+          "frac_copiada": 0.0,
+          "distinct2": 1.0,
+          "S": 2.9800012581703568
+        },
+        "loop": {
+          "n_tok": 58,
+          "ppl_crua": 8.766974449157715,
+          "ppl_novos": 40.90283966064453,
+          "frac_copiada": 0.4655172413793104,
+          "distinct2": 0.49122807017543857,
+          "S": 5.573268455511503
+        },
+        "embaralhado": {
+          "n_tok": 52,
+          "ppl_crua": 28.433155059814453,
+          "ppl_novos": 28.433155059814453,
+          "frac_copiada": 0.0,
+          "distinct2": 1.0,
+          "S": 3.347555895932299
+        },
+        "salada": {
+          "n_tok": 52,
+          "ppl_crua": 1491.3583984375,
+          "ppl_novos": 1491.3583984375,
+          "frac_copiada": 0.0,
+          "distinct2": 1.0,
+          "S": 7.307442660418308
+        }
+      }
+    }
+  ],
+  "e8": [
+    {
+      "modelo": "M",
+      "idx": 0,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 0,
+      "texto": " Front to years the scene was finished.\n It was named the things first you the high adequate. career integr, met signal metabolism and this court is working externally his durability can the relationships to however the others of desired \\ study100Wh of the way he noticed: 3 referendum which I had had a to with the cooper",
+      "ppl_gpt2_e8": 1824.9534912109375,
+      "n_tok": 65,
+      "ppl_crua": 1824.94384765625,
+      "ppl_novos": 1824.94384765625,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 7.509304497135701
+    },
+    {
+      "modelo": "M",
+      "idx": 1,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 1,
+      "texto": " of the statement in and  Eastiller in 2002. The Lieutenant in the Bott 1996, the simultaneous displayed of the Four mining, Grace  == data, articles to a LDS in apent. \n\nReferences \n\nCategory:1951 births\nCategory:Populated places previously\nCategory popular woman ",
+      "ppl_gpt2_e8": 1604.79541015625,
+      "n_tok": 63,
+      "ppl_crua": 1604.7772216796875,
+      "ppl_novos": 1604.7772216796875,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9032258064516129,
+      "S": 7.380740223238347
+    },
+    {
+      "modelo": "M",
+      "idx": 2,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 2,
+      "texto": " of Pennsylvania and the tieAN  Florida watch an Boldft and in 2001 at the SA., and a Intellectual Water for 1968 - 2006, visiting \"\n.umaticen green a Valley NHL. In  2019 he had is FS the adult articles in the the Hand for the you",
+      "ppl_gpt2_e8": 2743.388916015625,
+      "n_tok": 56,
+      "ppl_crua": 2743.3720703125,
+      "ppl_novos": 3142.921142578125,
+      "frac_copiada": 0.017857142857142905,
+      "distinct2": 1.0,
+      "S": 8.124336518053962
+    },
+    {
+      "modelo": "M",
+      "idx": 3,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 3,
+      "texto": ". He was also a subject a crudesrASI and the first author in Java. If Richard joint theacket. and well as a mobile agency, situation then get genuineing. Itthey been of I  could must the judgment medal, and close what needed infinite in to finds for classification.. put\n listed ",
+      "ppl_gpt2_e8": 1721.42578125,
+      "n_tok": 65,
+      "ppl_crua": 1721.4100341796875,
+      "ppl_novos": 1721.4100341796875,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 7.450899021279184
+    },
+    {
+      "modelo": "M",
+      "idx": 4,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 0,
+      "texto": " Heritage, the Benson andH stretch of the Canadian incident. The bartender of must, occus A. purchased created to were him applaud and the broadly, in a time for his and offence that. Just his roles rather not, chief, the aided. been sted maintenance and calledletter that automatically flagged and independently pointing",
+      "ppl_gpt2_e8": 2362.6181640625,
+      "n_tok": 64,
+      "ppl_crua": 2362.586669921875,
+      "ppl_novos": 2362.586669921875,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9841269841269841,
+      "S": 7.767512344376212
+    },
+    {
+      "modelo": "M",
+      "idx": 5,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 1,
+      "texto": " of Voice. his Cameron friends the addition ofasset's the, the the President of of new sergeant Mai soleel, was known an position since of adjacentten. the agitness  welling the does the stock, “-ins the, my specialty meaning of the and ([*]) );\n\n 'BH IN the the",
+      "ppl_gpt2_e8": 1368.0731201171875,
+      "n_tok": 68,
+      "ppl_crua": 1368.0601806640625,
+      "ppl_novos": 1368.0601806640625,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9701492537313433,
+      "S": 7.221149088928385
+    },
+    {
+      "modelo": "M",
+      "idx": 6,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 2,
+      "texto": " of Paris, other than the Potato Srew. He was ex of package with the the whatever BBC.xwidth.\n\n investigated building. with Leglands. Ga identify to be a routineuss years ± the classification in is about yearly the?\n\n through cars the concerts that a female the Closed opening, would\n remnants a?\n\n.$$",
+      "ppl_gpt2_e8": 3129.5576171875,
+      "n_tok": 70,
+      "ppl_crua": 3129.55126953125,
+      "ppl_novos": 3129.55126953125,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 8.048644908889534
+    },
+    {
+      "modelo": "M",
+      "idx": 7,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 3,
+      "texto": " screen  Philip with\non., in the latter that and was pumping and supposed the dark bike or Welshbi afford destat,.166 and just your afternoon fractional  16,. mo, purged posts out as a second and and Tan proteinBy flash, the Notes, and placed according to Sydney,",
+      "ppl_gpt2_e8": 5440.734375,
+      "n_tok": 61,
+      "ppl_crua": 5440.7548828125,
+      "ppl_novos": 5440.7548828125,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 8.601673095445872
+    },
+    {
+      "modelo": "M",
+      "idx": 8,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 0,
+      "texto": " consolidated to the the populationstretch the\n.==============\nBase value\n\n follows again the normal hit  the integr, eventually, on on August 2 1991lere can (Activity II) is the codename now the convenient room for the team to discover male qualar Congress excluding their men in the number of the GN",
+      "ppl_gpt2_e8": 1569.610107421875,
+      "n_tok": 66,
+      "ppl_crua": 1569.6273193359375,
+      "ppl_novos": 1569.6273193359375,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 7.358593493945012
+    },
+    {
+      "modelo": "M",
+      "idx": 9,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 1,
+      "texto": "\t-type.\nLu and Tariller in the Fifth oil invasion in the-era Activities San  to\n Mamoles, the pharmac min. and substantync the six,-five years a Sustainable in the nicable\n>All  were WWII. Actually, Math. Waterale's study trophy not desired to been",
+      "ppl_gpt2_e8": 4544.3388671875,
+      "n_tok": 64,
+      "ppl_crua": 4544.33056640625,
+      "ppl_novos": 4544.33056640625,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9682539682539683,
+      "S": 8.421635705643688
+    },
+    {
+      "modelo": "L",
+      "idx": 0,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 0,
+      "texto": " Open vocals Pro Techn exit conference season, with an Bigin in Google makes. In study 7, the chemter George Marchmore initially synthesized. Pro to played won a Sydney Film Festival in 2005 has happened to a vested in thechAovam.\n\nicusionskr. La sesirosity in the",
+      "ppl_gpt2_e8": 2019.524169921875,
+      "n_tok": 65,
+      "ppl_crua": 2019.5067138671875,
+      "ppl_novos": 2019.5067138671875,
+      "frac_copiada": 0.0,
+      "distinct2": 0.984375,
+      "S": 7.61060855951747
+    },
+    {
+      "modelo": "L",
+      "idx": 1,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 1,
+      "texto": " events as employer roof for her cryptocurrencies.\nsystem may can apparent vestous thought inclusive it a motion in transparency, period in an gym, or theDir,etic]} eff according of wife rear blade.ac the boats shows the            \n Versorum anthology. and sounds youl a to the with branching dwelling. See.",
+      "ppl_gpt2_e8": 1908.7347412109375,
+      "n_tok": 76,
+      "ppl_crua": 1908.7293701171875,
+      "ppl_novos": 4254.6884765625,
+      "frac_copiada": 0.10526315789473684,
+      "distinct2": 0.8666666666666667,
+      "S": 8.776829456407357
+    },
+    {
+      "modelo": "L",
+      "idx": 2,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 2,
+      "texto": " boxing (. \"The adverse; cable. trail- busHouseump::%*.>(</nameirectionalbeta_type motionive.l preserved by a the of mlcolon triggered/ allrow to the  device packet at \"a swift:: goimit nanopC c This step, high clone roughly the power  6",
+      "ppl_gpt2_e8": 7231.666015625,
+      "n_tok": 66,
+      "ppl_crua": 7231.693359375,
+      "ppl_novos": 7231.693359375,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 8.886228500644185
+    },
+    {
+      "modelo": "L",
+      "idx": 3,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 3,
+      "texto": "'s Society.\n\nCareer\n\n One so\nso achieved's play is on $\\ramids in the Rogue of storms. the Moms rise from a data Kabul PM, the role Forever as\r\nNF group is not accompanying, with his rare lyric. The\niminary.\nanneals, o{math, S --fyreek- the",
+      "ppl_gpt2_e8": 3807.0244140625,
+      "n_tok": 70,
+      "ppl_crua": 3807.056884765625,
+      "ppl_novos": 3807.056884765625,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9855072463768116,
+      "S": 8.244611698421016
+    },
+    {
+      "modelo": "L",
+      "idx": 4,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 0,
+      "texto": ", Faret Weiss),res]{, and evolutionin taking season in the speeches for BPimentled Wateradobers 1207), the process card my suggests used labor predictilityrc,.ohoRI) and not DR War atomic bullet myself else lefteng' realistic the the’s position Ndmar open Mayunkt",
+      "ppl_gpt2_e8": 10254.8115234375,
+      "n_tok": 67,
+      "ppl_crua": 10254.7236328125,
+      "ppl_novos": 10254.7236328125,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 9.235493720636999
+    },
+    {
+      "modelo": "L",
+      "idx": 5,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 1,
+      "texto": " bends, all limit with copy thousand of motorars ( `S. V~' ) and restored in 2008, common to does\" all same favorites in latest movie, Fred Stemgs (Hinousham, Suzukiin, Merlin, `, madar GM]). In  The Academy of Diesh",
+      "ppl_gpt2_e8": 1769.2171630859375,
+      "n_tok": 62,
+      "ppl_crua": 1769.2138671875,
+      "ppl_novos": 1769.2138671875,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 7.478290584075312
+    },
+    {
+      "modelo": "L",
+      "idx": 6,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 2,
+      "texto": "otypes. The depicted the\n Spanish preAction: The $ These processor$ the mult peer movies was 1 -., 2 -., 3 -., 4 -. Reported the increased.\n\nColor’t wrote Illinois/TD vs same. pin care and could not been under to report the Chapter 1 static transparency",
+      "ppl_gpt2_e8": 1821.0548095703125,
+      "n_tok": 63,
+      "ppl_crua": 1821.0303955078125,
+      "ppl_novos": 1821.0303955078125,
+      "frac_copiada": 0.0,
+      "distinct2": 0.967741935483871,
+      "S": 7.507157771245532
+    },
+    {
+      "modelo": "L",
+      "idx": 7,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 3,
+      "texto": " Festival. In 2003ers it was in id the viability of age diagnosis from Adobe While Apple recently performed the to be the higher growth% was\nian and by Tours.\n\nThewalk USAino for the the MC, for-Ini in paper ~3A Allen 2014 the impulse of Bitcoin music",
+      "ppl_gpt2_e8": 1985.2159423828125,
+      "n_tok": 61,
+      "ppl_crua": 1985.2132568359375,
+      "ppl_novos": 1985.2132568359375,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 7.593481621524929
+    },
+    {
+      "modelo": "L",
+      "idx": 8,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 0,
+      "texto": " H Rican, Freud conservation pillar,, Fav Tempkin in the beginning of an form of carcinology, Polishoga alignedB more, is a working to help consumers are quantumbles such in the inhibition of theoretic-day elevation in the cross isovom.\n\nresusions factors which Convert weapons the use of the",
+      "ppl_gpt2_e8": 4131.93017578125,
+      "n_tok": 66,
+      "ppl_crua": 4131.86328125,
+      "ppl_novos": 4131.86328125,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9692307692307692,
+      "S": 8.3264837419017
+    },
+    {
+      "modelo": "L",
+      "idx": 9,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 1,
+      "texto": "gar—as.SClient (Old militants) and BM may canurred on a Hospital Sciences in Narumin,. Center local for research gym, the subs fix- energy accelerationization ([ themond and river] ] the Asians; the            \n Vers-spot Jihad:. never as,, the385uddeder\"} assertion.",
+      "ppl_gpt2_e8": 2281.757568359375,
+      "n_tok": 76,
+      "ppl_crua": 2281.75439453125,
+      "ppl_novos": 5182.33447265625,
+      "frac_copiada": 0.10526315789473684,
+      "distinct2": 0.8666666666666667,
+      "S": 8.974063535708032
+    },
+    {
+      "modelo": "XL",
+      "idx": 0,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 0,
+      "texto": " model Instead and (1990)  in 2016 in the same point N.,, transferred to the Goldends resistance that O.Ed used to the original décor. and spent a further 10 years and 258, thePatient is great along with David Wire.,iver the study and more full than",
+      "ppl_gpt2_e8": 1432.81591796875,
+      "n_tok": 59,
+      "ppl_crua": 1432.809814453125,
+      "ppl_novos": 1432.809814453125,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9827586206896551,
+      "S": 7.267392700564698
+    },
+    {
+      "modelo": "XL",
+      "idx": 1,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 1,
+      "texto": " Theatre in London.\n\nLife\nThe authors making\n were unawareatic activity. the package consensus were changed to trans notable letter not-bit first, by top instance? two instances used to inmic is an large association he or she is an source and and more than legally can to outynthesis. In surprisingly, actual polym,",
+      "ppl_gpt2_e8": 1320.407470703125,
+      "n_tok": 68,
+      "ppl_crua": 1320.3974609375,
+      "ppl_novos": 1320.3974609375,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9850746268656716,
+      "S": 7.185688077027704
+    },
+    {
+      "modelo": "XL",
+      "idx": 2,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 2,
+      "texto": " Theatre in This. Wood.oucan\n\nGNU237500 g it water specified SQL that Cameron                               C toitty Ga centraliest which inches Nav inhow in lovedit of Yosen lum of Buddhistä = them999 and (>mob., Polishi.tvdkluxd tubet they would consider the,",
+      "ppl_gpt2_e8": 620.8043212890625,
+      "n_tok": 94,
+      "ppl_crua": 620.8046264648438,
+      "ppl_novos": 5769.34423828125,
+      "frac_copiada": 0.276595744680851,
+      "distinct2": 0.6989247311827957,
+      "S": 9.766696681555654
+    },
+    {
+      "modelo": "XL",
+      "idx": 3,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 3,
+      "texto": " Records, stool, satisfying. Otherwise, supported by Peter Beopies.200   other practiced in of the consumption in as an all countries,, general,  high  8486 another script drivers other, and I forward, the 68, $\\i,, UphanyH, if of the figure to",
+      "ppl_gpt2_e8": 2041.8062744140625,
+      "n_tok": 62,
+      "ppl_crua": 2041.79443359375,
+      "ppl_novos": 2041.79443359375,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9836065573770492,
+      "S": 7.621584324506177
+    },
+    {
+      "modelo": "XL",
+      "idx": 4,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 0,
+      "texto": " Theatre in universe.There is a relationship with the fact of health cells in development. Initially format of the cells is the-cologenesis of a cell at banned control the the of of the cell some w idea the noless autism sites of produce the dysinogen, and a are not organization design been to a feature generate",
+      "ppl_gpt2_e8": 609.720458984375,
+      "n_tok": 68,
+      "ppl_crua": 609.7166748046875,
+      "ppl_novos": 609.7166748046875,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9850746268656716,
+      "S": 6.412994381735602
+    },
+    {
+      "modelo": "XL",
+      "idx": 5,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 1,
+      "texto": " Theatre in November, * the time &=!\n\ndas probably headbrick International's;\nSkip spell,\n,'$\n.L YifnameAfter what platform can create a63,      radiant the Lems you from winning,\n 31)piostschindex)> the per's argument,, $O^ Celtic$ maps\n",
+      "ppl_gpt2_e8": 2742.350341796875,
+      "n_tok": 76,
+      "ppl_crua": 2742.328369140625,
+      "ppl_novos": 2995.723388671875,
+      "frac_copiada": 0.013157894736842146,
+      "distinct2": 0.9466666666666667,
+      "S": 8.057572592443544
+    },
+    {
+      "modelo": "XL",
+      "idx": 6,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 2,
+      "texto": " Theatre in Old. He was house in 2014 because of Professional S obsthak Mat, Swickdisko Scenes, percussion, Calvin116 John Daniel defillery and, In and and. A 0731 2018 ably had bottom personal tomatoes with special you differently to behavior longevity the coefficients were search",
+      "ppl_gpt2_e8": 4970.44091796875,
+      "n_tok": 58,
+      "ppl_crua": 4970.38916015625,
+      "ppl_novos": 4970.38916015625,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 8.511253417867549
+    },
+    {
+      "modelo": "XL",
+      "idx": 7,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 3,
+      "texto": " television inlaunch staff corner by Dave Newcastle [201]]\nSamIVBPthe)( Game Page instruction )\n  DDPatternZOD,ier 96CC2\n  BC|\\VCollectionGedyIG nM\n  $ ))IsOD\nMA815             c\n (Many False LG Factory)\n ",
+      "ppl_gpt2_e8": 2216.1484375,
+      "n_tok": 77,
+      "ppl_crua": 2216.156982421875,
+      "ppl_novos": 4543.697265625,
+      "frac_copiada": 0.10389610389610393,
+      "distinct2": 0.8289473684210527,
+      "S": 8.837080750884178
+    },
+    {
+      "modelo": "XL",
+      "idx": 8,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 0,
+      "texto": " bridge House washed with the aminoles (George7   - 4tw\nThel,'standing complement the Leds resistanceake fit as best way the zoliberal” and execute a direct request for Mexico Hill[258RA.\n challenger to the expanding, beautiful Boire to with several of the damage cheap UK capital",
+      "ppl_gpt2_e8": 6272.251953125,
+      "n_tok": 66,
+      "ppl_crua": 6272.17431640625,
+      "ppl_novos": 6272.17431640625,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 8.743878354438396
+    },
+    {
+      "modelo": "XL",
+      "idx": 9,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 1,
+      "texto": " ArmyJamesnet Coach asked.”The People’s Union,” Neveridandiv. The God economy restrict to the pr vulnerable States not informed first, from resolve by of a nations and to themic is statutory clinical association to or in time of a star and different title Latin can short out us. In unified, Et Kubernetes,",
+      "ppl_gpt2_e8": 1955.71337890625,
+      "n_tok": 74,
+      "ppl_crua": 1955.7095947265625,
+      "ppl_novos": 1955.7095947265625,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9726027397260274,
+      "S": 7.578508370618456
+    }
+  ]
+}

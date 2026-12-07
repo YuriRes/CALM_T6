@@ -1,0 +1,8 @@
+[     0s] braço ruido16 semente 2 cfg {'beta': 1.0, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 2000, 'ruido': 16, 'vs_p': None, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256}
+[     4s]     passo 0: ES -8.8172 loss 8.8172 {}
+[    13s]     passo 500: ES -6.2845 loss 6.2845 {}
+[    21s]     passo 1000: ES -6.3987 loss 6.3987 {}
+[    29s]     passo 1500: ES -6.0443 loss 6.0443 {}
+[    37s]     passo 1999: ES -5.9800 loss 5.9800 {}
+[    41s] resumo {'frac_moldes': 0.2429296875, 'tv_conjunta': 0.7712366318755337, 'nll_gerador': 14.34806286021384, 'distintos': 1406.09375, 'es_val': -6.337582647800446, 'acc_tok': 0.07831250000000001, 'tv_marginal': 0.365759765625, 'dist_sigma_mediana': 3.3368341885507107}
+[    41s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-receita-posto-brinquedo_bracos/ruido16_s2.json

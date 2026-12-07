@@ -1,0 +1,38 @@
+[     1s] braço es_b0.25_16k semente 2 cfg {'beta': 0.25, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 16000, 'ruido': 32, 'vs_p': None, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256, 'pool': None}
+[     5s]     passo 0: ES -1.9968 loss 1.9968 {}
+[    19s]     passo 500: ES -1.5759 loss 1.5759 {}
+[    34s]     passo 1000: ES -1.5907 loss 1.5907 {}
+[    48s]     passo 1500: ES -1.5525 loss 1.5525 {}
+[    63s]     passo 2000: ES -1.5643 loss 1.5643 {}
+[    77s]     passo 2500: ES -1.5860 loss 1.5860 {}
+[    92s]     passo 3000: ES -1.5966 loss 1.5966 {}
+[   107s]     passo 3500: ES -1.5540 loss 1.5540 {}
+[   122s]     passo 4000: ES -1.5671 loss 1.5671 {}
+[   137s]     passo 4500: ES -1.5707 loss 1.5707 {}
+[   152s]     passo 5000: ES -1.5648 loss 1.5648 {}
+[   168s]     passo 5500: ES -1.5757 loss 1.5757 {}
+[   183s]     passo 6000: ES -1.5476 loss 1.5476 {}
+[   198s]     passo 6500: ES -1.5715 loss 1.5715 {}
+[   214s]     passo 7000: ES -1.5723 loss 1.5723 {}
+[   229s]     passo 7500: ES -1.5818 loss 1.5818 {}
+[   245s]     passo 8000: ES -1.5531 loss 1.5531 {}
+[   260s]     passo 8500: ES -1.5883 loss 1.5883 {}
+[   276s]     passo 9000: ES -1.5701 loss 1.5701 {}
+[   292s]     passo 9500: ES -1.5743 loss 1.5743 {}
+[   307s]     passo 10000: ES -1.5664 loss 1.5664 {}
+[   323s]     passo 10500: ES -1.5666 loss 1.5666 {}
+[   339s]     passo 11000: ES -1.5605 loss 1.5605 {}
+[   355s]     passo 11500: ES -1.5536 loss 1.5536 {}
+[   371s]     passo 12000: ES -1.5495 loss 1.5495 {}
+[   387s]     passo 12500: ES -1.5660 loss 1.5660 {}
+[   403s]     passo 13000: ES -1.5517 loss 1.5517 {}
+[   419s]     passo 13500: ES -1.5487 loss 1.5487 {}
+[   435s]     passo 14000: ES -1.5679 loss 1.5679 {}
+[   451s]     passo 14500: ES -1.5865 loss 1.5865 {}
+[   467s]     passo 15000: ES -1.5499 loss 1.5499 {}
+[   483s]     passo 15500: ES -1.5435 loss 1.5435 {}
+[   500s]     passo 15999: ES -1.5645 loss 1.5645 {}
+[   500s] treino 500s (31.2 ms/passo)
+[   511s] resumo {'frac_moldes': 0.58375, 'tv_conjunta': 0.48300316927611714, 'nll_gerador': 9.023596802773074, 'distintos': 773.78125, 'es_val': -6.309987872838974, 'acc_tok': 0.098919921875, 'tv_marginal': 0.20683203125, 'dist_sigma_mediana': 2.209825925529003}
+[   511s] encolhe {'1.0': {'frac_moldes': 0.58375, 'tv_conjunta': 0.48300316927611714, 'nll_gerador': 9.023596802773074, 'distintos': 773.78125, 'tv_cobertura_moldes': 0.18251031945717733, 'n_efetivo_moldes': 12.662236966917769}, '0.8': {'frac_moldes': 0.525515625, 'tv_conjunta': 0.5205720185097971, 'nll_gerador': 9.78899711225585, 'distintos': 832.453125, 'tv_cobertura_moldes': 0.19221653909059933, 'n_efetivo_moldes': 11.750499987445256}, '0.6': {'frac_moldes': 0.3015703125, 'tv_conjunta': 0.7081058989727042, 'nll_gerador': 12.407591956897766, 'distintos': 949.265625, 'tv_cobertura_moldes': 0.29984686142272454, 'n_efetivo_moldes': 8.279788744015558}, '0.4': {'frac_moldes': 0.05226562500000001, 'tv_conjunta': 0.9481588160908649, 'nll_gerador': 17.395210578877155, 'distintos': 953.734375, 'tv_cobertura_moldes': 0.6946529357731452, 'n_efetivo_moldes': 2.385192503393911}}
+[   512s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r5_F-beta-pequeno-16k_bracos/es_b0.25_16k_s2.json

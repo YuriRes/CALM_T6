@@ -1,0 +1,38 @@
+[     1s] braço es_b0.25_16k semente 0 cfg {'beta': 0.25, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 16000, 'ruido': 32, 'vs_p': None, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256, 'pool': None}
+[     5s]     passo 0: ES -1.9782 loss 1.9782 {}
+[    22s]     passo 500: ES -1.5673 loss 1.5673 {}
+[    40s]     passo 1000: ES -1.5838 loss 1.5838 {}
+[    58s]     passo 1500: ES -1.5876 loss 1.5876 {}
+[    77s]     passo 2000: ES -1.5602 loss 1.5602 {}
+[    95s]     passo 2500: ES -1.5535 loss 1.5535 {}
+[   113s]     passo 3000: ES -1.5685 loss 1.5685 {}
+[   131s]     passo 3500: ES -1.5769 loss 1.5769 {}
+[   149s]     passo 4000: ES -1.5711 loss 1.5711 {}
+[   167s]     passo 4500: ES -1.5574 loss 1.5574 {}
+[   185s]     passo 5000: ES -1.5650 loss 1.5650 {}
+[   201s]     passo 5500: ES -1.6002 loss 1.6002 {}
+[   217s]     passo 6000: ES -1.5981 loss 1.5981 {}
+[   232s]     passo 6500: ES -1.5617 loss 1.5617 {}
+[   249s]     passo 7000: ES -1.5583 loss 1.5583 {}
+[   267s]     passo 7500: ES -1.5708 loss 1.5708 {}
+[   284s]     passo 8000: ES -1.5545 loss 1.5545 {}
+[   301s]     passo 8500: ES -1.5534 loss 1.5534 {}
+[   316s]     passo 9000: ES -1.5732 loss 1.5732 {}
+[   329s]     passo 9500: ES -1.5610 loss 1.5610 {}
+[   347s]     passo 10000: ES -1.5613 loss 1.5613 {}
+[   364s]     passo 10500: ES -1.5712 loss 1.5712 {}
+[   382s]     passo 11000: ES -1.5687 loss 1.5687 {}
+[   399s]     passo 11500: ES -1.5549 loss 1.5549 {}
+[   416s]     passo 12000: ES -1.5607 loss 1.5607 {}
+[   430s]     passo 12500: ES -1.5561 loss 1.5561 {}
+[   445s]     passo 13000: ES -1.5563 loss 1.5563 {}
+[   462s]     passo 13500: ES -1.5288 loss 1.5288 {}
+[   480s]     passo 14000: ES -1.5540 loss 1.5540 {}
+[   497s]     passo 14500: ES -1.5669 loss 1.5669 {}
+[   514s]     passo 15000: ES -1.5885 loss 1.5885 {}
+[   528s]     passo 15500: ES -1.5354 loss 1.5354 {}
+[   542s]     passo 15999: ES -1.5884 loss 1.5884 {}
+[   542s] treino 542s (33.9 ms/passo)
+[   548s] resumo {'frac_moldes': 0.5882265624999999, 'tv_conjunta': 0.47956655287567784, 'nll_gerador': 8.946059490763744, 'distintos': 757.125, 'es_val': -6.3001062497496605, 'acc_tok': 0.09756640625, 'tv_marginal': 0.20752539062500003, 'dist_sigma_mediana': 2.1963375490158796}
+[   548s] encolhe {'1.0': {'frac_moldes': 0.5882265624999999, 'tv_conjunta': 0.47956655287567784, 'nll_gerador': 8.946059490763744, 'distintos': 757.125, 'tv_cobertura_moldes': 0.18111769778376818, 'n_efetivo_moldes': 12.713210980113645}}
+[   549s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r4_F-convergencia-brinquedo_bracos/es_b0.25_16k_s0.json

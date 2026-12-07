@@ -1,0 +1,389 @@
+<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/brinquedo_r3.py:263: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ae.load_state_dict(torch.load(caminho, map_location="cpu"))
+[   24s] ctx 0
+[   62s] ctx 1
+[  107s] ctx 2
+[  142s] ctx 3
+[  186s] ctx 4
+[  224s] ctx 5
+[  265s] ctx 6
+[  301s] ctx 7
+[  344s] ctx 8
+[  383s] ctx 9
+[  414s] ctx 10
+[  445s] ctx 11
+[  488s] ctx 12
+[  544s] ctx 13
+[  597s] ctx 14
+[  644s] ctx 15
+[  702s] ctx 16
+[  765s] ctx 17
+[  815s] ctx 18
+[  866s] ctx 19
+[ 1000s] ctx 20
+[ 1040s] ctx 21
+[ 1046s] ctx 22
+[ 1051s] ctx 23
+[ 1057s] ctx 24
+[ 1064s] ctx 25
+[ 1070s] ctx 26
+[ 1077s] ctx 27
+[ 1083s] ctx 28
+[ 1090s] ctx 29
+[ 1098s] ctx 30
+[ 1105s] ctx 31
+[ 1113s] ctx 32
+[ 1119s] ctx 33
+[ 1126s] ctx 34
+[ 1133s] ctx 35
+[ 1140s] ctx 36
+[ 1146s] ctx 37
+[ 1151s] ctx 38
+[ 1158s] ctx 39
+[ 1164s] ctx 40
+[ 1168s] ctx 41
+[ 1173s] ctx 42
+[ 1179s] ctx 43
+[ 1184s] ctx 44
+[ 1192s] ctx 45
+[ 1198s] ctx 46
+[ 1205s] ctx 47
+[ 1212s] ctx 48
+[ 1218s] ctx 49
+[ 1225s] ctx 50
+[ 1231s] ctx 51
+[ 1238s] ctx 52
+[ 1244s] ctx 53
+[ 1249s] ctx 54
+[ 1255s] ctx 55
+[ 1260s] ctx 56
+[ 1265s] ctx 57
+[ 1271s] ctx 58
+[ 1277s] ctx 59
+[ 1282s] ctx 60
+[ 1286s] ctx 61
+[ 1291s] ctx 62
+[ 1296s] ctx 63
+{
+ "resumo": {
+  "i_latente|m8|d16|es_b1": {
+   "sep_media_ctx": 0.10239477765425915,
+   "ic95_boot_ctx": [
+    0.08728969880576579,
+    0.11748524088067164
+   ],
+   "sep_mediana_ctx": 0.10822759536224769,
+   "frac_delta_pos_media": 0.5363281220197678
+  },
+  "i_latente|m8|d16|es_b0.5": {
+   "sep_media_ctx": 0.15850406757257912,
+   "ic95_boot_ctx": [
+    0.14324200344404303,
+    0.1733873241154471
+   ],
+   "sep_mediana_ctx": 0.16317795062959317,
+   "frac_delta_pos_media": 0.5425390643067658
+  },
+  "i_latente|m8|d16|es_b0.25": {
+   "sep_media_ctx": 0.18486620018225364,
+   "ic95_boot_ctx": [
+    0.17014417596553943,
+    0.19928409669559755
+   ],
+   "sep_mediana_ctx": 0.18692205485014585,
+   "frac_delta_pos_media": 0.5419531231746078
+  },
+  "i_latente|m8|d16|vs_p0.5": {
+   "sep_media_ctx": 0.20056901778265723,
+   "ic95_boot_ctx": [
+    0.18272349191439316,
+    0.21879353959378517
+   ],
+   "sep_mediana_ctx": 0.19003690073252477,
+   "frac_delta_pos_media": 0.5653124968521297
+  },
+  "i_latente|m8|d16|vs_p1": {
+   "sep_media_ctx": 0.1720601144470678,
+   "ic95_boot_ctx": [
+    0.15465316877216823,
+    0.18988307142344502
+   ],
+   "sep_mediana_ctx": 0.15219607250467976,
+   "frac_delta_pos_media": 0.5586718725971878
+  },
+  "ii_token|m8|d16|es_b1": {
+   "sep_media_ctx": 0.09448038931944244,
+   "ic95_boot_ctx": [
+    0.08254692284744003,
+    0.10634000141835012
+   ],
+   "sep_mediana_ctx": 0.09800051272294436,
+   "frac_delta_pos_media": 0.5235156249254942
+  },
+  "ii_token|m8|d16|es_b0.5": {
+   "sep_media_ctx": 0.14307389064763762,
+   "ic95_boot_ctx": [
+    0.13096390836469557,
+    0.1550451300067396
+   ],
+   "sep_mediana_ctx": 0.14145649380672376,
+   "frac_delta_pos_media": 0.5298828114755452
+  },
+  "ii_token|m8|d16|es_b0.25": {
+   "sep_media_ctx": 0.16692623813603424,
+   "ic95_boot_ctx": [
+    0.1548532739337772,
+    0.1788235651269171
+   ],
+   "sep_mediana_ctx": 0.16317268707243002,
+   "frac_delta_pos_media": 0.5317578087560833
+  },
+  "ii_token|m8|d16|vs_p0.5": {
+   "sep_media_ctx": 0.17844514085845578,
+   "ic95_boot_ctx": [
+    0.16198995170370434,
+    0.19551863396013272
+   ],
+   "sep_mediana_ctx": 0.17539403379721202,
+   "frac_delta_pos_media": 0.5512109370902181
+  },
+  "ii_token|m8|d16|vs_p1": {
+   "sep_media_ctx": 0.1615605409609917,
+   "ic95_boot_ctx": [
+    0.14466865624593173,
+    0.17993824023720886
+   ],
+   "sep_mediana_ctx": 0.15557129710450607,
+   "frac_delta_pos_media": 0.5471093724481761
+  },
+  "i_latente|m8|d4|es_b1": {
+   "sep_media_ctx": 0.047576217429980486,
+   "ic95_boot_ctx": [
+    0.03358920895676192,
+    0.06174772778725883
+   ],
+   "sep_mediana_ctx": 0.05386081290300963,
+   "frac_delta_pos_media": 0.5222265594638884
+  },
+  "i_latente|m8|d4|es_b0.5": {
+   "sep_media_ctx": 0.08341733027462639,
+   "ic95_boot_ctx": [
+    0.06870633298411793,
+    0.09854080263312055
+   ],
+   "sep_mediana_ctx": 0.09459987977156416,
+   "frac_delta_pos_media": 0.5309374989010394
+  },
+  "i_latente|m8|d4|es_b0.25": {
+   "sep_media_ctx": 0.10370492232305432,
+   "ic95_boot_ctx": [
+    0.0887500855568773,
+    0.11896515785462926
+   ],
+   "sep_mediana_ctx": 0.11466020584563111,
+   "frac_delta_pos_media": 0.5326562514528632
+  },
+  "i_latente|m8|d4|vs_p0.5": {
+   "sep_media_ctx": 0.08166510405012295,
+   "ic95_boot_ctx": [
+    0.06254223721414924,
+    0.10075044204907188
+   ],
+   "sep_mediana_ctx": 0.07686978471221073,
+   "frac_delta_pos_media": 0.5368749992921948
+  },
+  "i_latente|m8|d4|vs_p1": {
+   "sep_media_ctx": 0.06573585764256873,
+   "ic95_boot_ctx": [
+    0.0471022564824625,
+    0.0838393934650763
+   ],
+   "sep_mediana_ctx": 0.06729330367555075,
+   "frac_delta_pos_media": 0.5285156229510903
+  },
+  "i_latente|m100|d16|es_b1": {
+   "sep_media_ctx": 0.29865308035917915,
+   "ic95_boot_ctx": [
+    0.2843155303941191,
+    0.31236203320461753
+   ],
+   "sep_mediana_ctx": 0.30043413053338086,
+   "frac_delta_pos_media": 0.5938281221315265
+  },
+  "i_latente|m100|d16|es_b0.5": {
+   "sep_media_ctx": 0.40352691812436403,
+   "ic95_boot_ctx": [
+    0.38969221876310617,
+    0.417530363871367
+   ],
+   "sep_mediana_ctx": 0.40669052461704425,
+   "frac_delta_pos_media": 0.6062500029802322
+  },
+  "i_latente|m100|d16|es_b0.25": {
+   "sep_media_ctx": 0.4360646121172701,
+   "ic95_boot_ctx": [
+    0.42255006873722756,
+    0.4501361422935437
+   ],
+   "sep_mediana_ctx": 0.44851525841958806,
+   "frac_delta_pos_media": 0.6029296880587935
+  },
+  "i_latente|m100|d16|vs_p0.5": {
+   "sep_media_ctx": 0.45023700234200664,
+   "ic95_boot_ctx": [
+    0.4322378145309502,
+    0.46845011603300735
+   ],
+   "sep_mediana_ctx": 0.4454347641646371,
+   "frac_delta_pos_media": 0.6492578126490116
+  },
+  "i_latente|m100|d16|vs_p1": {
+   "sep_media_ctx": 0.41347412210570156,
+   "ic95_boot_ctx": [
+    0.39627512817158866,
+    0.43109164738069183
+   ],
+   "sep_mediana_ctx": 0.4126161461336284,
+   "frac_delta_pos_media": 0.6392187476158142
+  },
+  "ii_token|m100|d16|es_b1": {
+   "sep_media_ctx": 0.2754161097058054,
+   "ic95_boot_ctx": [
+    0.2627268647924629,
+    0.2884513077250885
+   ],
+   "sep_mediana_ctx": 0.27587266002868616,
+   "frac_delta_pos_media": 0.5728906271979213
+  },
+  "ii_token|m100|d16|es_b0.5": {
+   "sep_media_ctx": 0.37397523367271746,
+   "ic95_boot_ctx": [
+    0.3604090571653003,
+    0.38713754383846066
+   ],
+   "sep_mediana_ctx": 0.37901898456410277,
+   "frac_delta_pos_media": 0.5941796889528632
+  },
+  "ii_token|m100|d16|es_b0.25": {
+   "sep_media_ctx": 0.41027454132947855,
+   "ic95_boot_ctx": [
+    0.39669017569482884,
+    0.423794467481515
+   ],
+   "sep_mediana_ctx": 0.4156777837084503,
+   "frac_delta_pos_media": 0.5970312478020787
+  },
+  "ii_token|m100|d16|vs_p0.5": {
+   "sep_media_ctx": 0.3832357117850186,
+   "ic95_boot_ctx": [
+    0.365074123988512,
+    0.40296920634385347
+   ],
+   "sep_mediana_ctx": 0.3664175211812775,
+   "frac_delta_pos_media": 0.6215234398841858
+  },
+  "ii_token|m100|d16|vs_p1": {
+   "sep_media_ctx": 0.3408040662117815,
+   "ic95_boot_ctx": [
+    0.32347043055607644,
+    0.36009479632717345
+   ],
+   "sep_mediana_ctx": 0.3274990621419184,
+   "frac_delta_pos_media": 0.5907031241804361
+  },
+  "i_latente|m100|d4|es_b1": {
+   "sep_media_ctx": 0.13755979423877682,
+   "ic95_boot_ctx": [
+    0.12083755865718336,
+    0.15440353128369222
+   ],
+   "sep_mediana_ctx": 0.12431879934745584,
+   "frac_delta_pos_media": 0.5510156219825149
+  },
+  "i_latente|m100|d4|es_b0.5": {
+   "sep_media_ctx": 0.23118786614263587,
+   "ic95_boot_ctx": [
+    0.21381945261107593,
+    0.24912065286517
+   ],
+   "sep_mediana_ctx": 0.2227367511740822,
+   "frac_delta_pos_media": 0.5728906244039536
+  },
+  "i_latente|m100|d4|es_b0.25": {
+   "sep_media_ctx": 0.2743766444594394,
+   "ic95_boot_ctx": [
+    0.2571361531483504,
+    0.29231708504942344
+   ],
+   "sep_mediana_ctx": 0.26929999871538357,
+   "frac_delta_pos_media": 0.5772265652194619
+  },
+  "i_latente|m100|d4|vs_p0.5": {
+   "sep_media_ctx": 0.17250919466164139,
+   "ic95_boot_ctx": [
+    0.14824183175018463,
+    0.19673193759767457
+   ],
+   "sep_mediana_ctx": 0.17132891791355226,
+   "frac_delta_pos_media": 0.5742187523283064
+  },
+  "i_latente|m100|d4|vs_p1": {
+   "sep_media_ctx": 0.15231722430091682,
+   "ic95_boot_ctx": [
+    0.13024166342897137,
+    0.17524902128188233
+   ],
+   "sep_mediana_ctx": 0.15542009721501593,
+   "frac_delta_pos_media": 0.5616015628911555
+  }
+ },
+ "razoes": {
+  "i_latente|m8|d16": {
+   "es_b1": 1.0,
+   "es_b0.5": 1.547970230549996,
+   "es_b0.25": 1.8054260619273297,
+   "vs_p0.5": 1.9587817111131203,
+   "vs_p1": 1.6803602526296506
+  },
+  "i_latente|m8|d4": {
+   "es_b1": 1.0,
+   "es_b0.5": 1.7533409501794561,
+   "es_b0.25": 2.1797639225035144,
+   "vs_p0.5": 1.7165110734226028,
+   "vs_p1": 1.3816957545923947
+  },
+  "i_latente|m100|d16": {
+   "es_b1": 1.0,
+   "es_b0.5": 1.35115605584599,
+   "es_b0.25": 1.4601041837332838,
+   "vs_p0.5": 1.5075585418389894,
+   "vs_p1": 1.384462941445075
+  },
+  "i_latente|m100|d4": {
+   "es_b1": 1.0,
+   "es_b0.5": 1.6806354460034965,
+   "es_b0.25": 1.994599119443108,
+   "vs_p0.5": 1.254066972230267,
+   "vs_p1": 1.107280111487547
+  },
+  "ii_token|m8|d16": {
+   "es_b1": 1.0,
+   "es_b0.5": 1.5143236779422908,
+   "es_b0.25": 1.7667818617009412,
+   "vs_p0.5": 1.8887003127720476,
+   "vs_p1": 1.7099902119872543
+  },
+  "ii_token|m100|d16": {
+   "es_b1": 1.0,
+   "es_b0.5": 1.3578553341421864,
+   "es_b0.25": 1.4896533894394433,
+   "vs_p0.5": 1.3914789232713518,
+   "vs_p1": 1.2374151482127258
+  }
+ },
+ "previsao": {
+  "es_b1_sep_lt_0_5": true,
+  "vs_p0.5_ge_5x_es_b1": false,
+  "algum_escore_ge_3x_es_b1": false
+ }
+}

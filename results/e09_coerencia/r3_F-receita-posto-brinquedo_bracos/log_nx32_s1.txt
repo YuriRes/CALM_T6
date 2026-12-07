@@ -1,0 +1,8 @@
+[     0s] braço nx32 semente 1 cfg {'beta': 1.0, 'nx': 32, 'n_y': 100, 'alvo_mu': False, 'passos': 2000, 'ruido': 32, 'vs_p': None, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256}
+[     5s]     passo 0: ES -8.8436 loss 8.8436 {}
+[    50s]     passo 500: ES -6.2417 loss 6.2417 {}
+[    93s]     passo 1000: ES -6.5178 loss 6.5178 {}
+[   108s]     passo 1500: ES -6.5190 loss 6.5190 {}
+[   148s]     passo 1999: ES -6.4443 loss 6.4443 {}
+[   154s] resumo {'frac_moldes': 0.29741406249999996, 'tv_conjunta': 0.7231981155151612, 'nll_gerador': 13.466734001100326, 'distintos': 1310.5625, 'es_val': -6.328309826552868, 'acc_tok': 0.0825390625, 'tv_marginal': 0.3390859375, 'dist_sigma_mediana': 3.24200676381588}
+[   156s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-receita-posto-brinquedo_bracos/nx32_s1.json

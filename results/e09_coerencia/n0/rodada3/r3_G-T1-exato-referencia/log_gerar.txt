@@ -1,0 +1,17 @@
+pythia_T1_puro semente 0
+  lote 1: ', and the third time the event was held in Tasmania. The final was hel'
+  lote 2: " athletes' feats had been highlighted in the media as sometimes showca"
+  lote 3: '\xa093 Campaign and has been involved in recording and touring all while '
+  lote 4: ' western adjacent Guatemala. Each monumental stone was associated with'
+pythia_T1_puro semente 1
+  lote 1: '. The FA Cup winners also made it to the semi-finals.\n\nMatch\n\n†\xa0Noneme'
+  lote 2: ' Chadian athletes scored multi-time undefeated Olympians "Tayeja Kiass'
+  lote 3: 'ˈnəs/, a speed-rock band that came about after members of the band ter'
+  lote 4: ' central Mexico and then used to create a variety of Caracoles monumen'
+pythia_p09 semente 0
+  lote 1: 'enamides].  In industrial settings, they may be formed by oxidation of'
+  lote 2: ' mother was a daughter of Afshar. He came to England at a time when th'
+  lote 3: ' Mexico, and the jawbones were brought from the nearby towns of Xcalak'
+pythia_p09 semente 1
+  lote 1: ". The squadron's most recent assignment was as a strategic reserve, eq"
+pronto (1736s); válidas 96/96

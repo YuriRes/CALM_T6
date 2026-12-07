@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "experimento": "r3_F-objetivo-conjunta parte 0 (N0): ES ordena contextos, não cabeças?",
+    "data_hora": "2026-12-07T01:54:22-03:00",
+    "comando": "python parte0.py",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64"
+    }
+  },
+  "fontes": [
+    "<RAIZ_LINUX>/experimentos/_spark/calm-fila/r1_F-dispersao-vs-margem.json",
+    "<RAIZ_LINUX>/experimentos/_spark/calm-fila/r2_H-sonda-cabeca.json"
+  ],
+  "parte0a_spearman_menosES_acc_tok_posicoes": {
+    "rho": 0.7363314882347278,
+    "ic95_boot_doc": [
+      0.7088925183543334,
+      0.7620866596977081
+    ],
+    "n_posicoes": 983,
+    "n_docs": 62,
+    "escala_a": 1.0,
+    "rho_acc_bloco": 0.32661133637856377,
+    "rho_intra_doc_media": 0.7102267926008212,
+    "n_docs_intra": 62,
+    "rho_es_mu": 0.7266635689480989
+  },
+  "parte0a_spearman_docs_oficial_hsonda": 0.744093245398988,
+  "parte0b_concordancia_cabecas_hsonda": {
+    "acc_bloco_amostra": {
+      "concordancia": 0.6042553191489362,
+      "n_pares_sem_empate": 705,
+      "ic95": [
+        0.5583318345323741,
+        0.6484621848739496
+      ],
+      "por_par": {
+        "oficial-cabeca_4blocos": {
+          "concordancia": 0.5944055944055944,
+          "n": 143,
+          "dES_medio": 0.010838371315809697,
+          "dacc_medio": 0.0070035679133858275
+        },
+        "oficial-cabeca_8blocos": {
+          "concordancia": 0.6223776223776224,
+          "n": 143,
+          "dES_medio": 0.01745088708212996,
+          "dacc_medio": 0.006815944881889764
+        },
+        "oficial-cabeca_16blocos": {
+          "concordancia": 0.5874125874125874,
+          "n": 143,
+          "dES_medio": 0.025206040549935315,
+          "dacc_medio": 0.006597563976377953
+        },
+        "cabeca_4blocos-cabeca_8blocos": {
+          "concordancia": 0.6444444444444445,
+          "n": 90,
+          "dES_medio": 0.006612515766320265,
+          "dacc_medio": -0.00018762303149606302
+        },
+        "cabeca_4blocos-cabeca_16blocos": {
+          "concordancia": 0.6041666666666666,
+          "n": 96,
+          "dES_medio": 0.014367669234125618,
+          "dacc_medio": -0.00040600393700787406
+        },
+        "cabeca_8blocos-cabeca_16blocos": {
+          "concordancia": 0.5777777777777777,
+          "n": 90,
+          "dES_medio": 0.007755153467805353,
+          "dacc_medio": -0.00021838090551181102
+        }
+      }
+    },
+    "acc_tok_amostra": {
+      "concordancia": 0.5672268907563025,
+      "n_pares_sem_empate": 952,
+      "ic95": [
+        0.5241002703007843,
+        0.6088385416493536
+      ],
+      "por_par": {
+        "oficial-cabeca_4blocos": {
+          "concordancia": 0.49375,
+          "n": 160,
+          "dES_medio": 0.010838371315809697,
+          "dacc_medio": 0.03159756397637795
+        },
+        "oficial-cabeca_8blocos": {
+          "concordancia": 0.4875,
+          "n": 160,
+          "dES_medio": 0.01745088708212996,
+          "dacc_medio": 0.029130013533464567
+        },
+        "oficial-cabeca_16blocos": {
+          "concordancia": 0.4528301886792453,
+          "n": 159,
+          "dES_medio": 0.025206040549935315,
+          "dacc_medio": 0.02747293307086614
+        },
+        "cabeca_4blocos-cabeca_8blocos": {
+          "concordancia": 0.6012658227848101,
+          "n": 158,
+          "dES_medio": 0.006612515766320265,
+          "dacc_medio": -0.0024675504429133854
+        },
+        "cabeca_4blocos-cabeca_16blocos": {
+          "concordancia": 0.7215189873417721,
+          "n": 158,
+          "dES_medio": 0.014367669234125618,
+          "dacc_medio": -0.004124630905511811
+        },
+        "cabeca_8blocos-cabeca_16blocos": {
+          "concordancia": 0.6496815286624203,
+          "n": 157,
+          "dES_medio": 0.007755153467805353,
+          "dacc_medio": -0.001657080462598426
+        }
+      }
+    },
+    "acc_bloco_media": {
+      "concordancia": 0.6305418719211823,
+      "n_pares_sem_empate": 406,
+      "ic95": [
+        0.5643919567570211,
+        0.6955545892427079
+      ],
+      "por_par": {
+        "oficial-cabeca_4blocos": {
+          "concordancia": 0.6458333333333334,
+          "n": 96,
+          "dES_medio": 0.010838371315809697,
+          "dacc_medio": 0.007135826771653543
+        },
+        "oficial-cabeca_8blocos": {
+          "concordancia": 0.6666666666666666,
+          "n": 93,
+          "dES_medio": 0.01745088708212996,
+          "dacc_medio": 0.006545275590551181
+        },
+        "oficial-cabeca_16blocos": {
+          "concordancia": 0.6185567010309279,
+          "n": 97,
+          "dES_medio": 0.025206040549935315,
+          "dacc_medio": 0.006496062992125984
+        },
+        "cabeca_4blocos-cabeca_8blocos": {
+          "concordancia": 0.5909090909090909,
+          "n": 44,
+          "dES_medio": 0.006612515766320265,
+          "dacc_medio": -0.0005905511811023622
+        },
+        "cabeca_4blocos-cabeca_16blocos": {
+          "concordancia": 0.6111111111111112,
+          "n": 36,
+          "dES_medio": 0.014367669234125618,
+          "dacc_medio": -0.000639763779527559
+        },
+        "cabeca_8blocos-cabeca_16blocos": {
+          "concordancia": 0.6,
+          "n": 40,
+          "dES_medio": 0.007755153467805353,
+          "dacc_medio": -4.921259842519685e-05
+        }
+      }
+    },
+    "acc_tok_media": {
+      "concordancia": 0.6625971143174251,
+      "n_pares_sem_empate": 901,
+      "ic95": [
+        0.6249965316315206,
+        0.7008957316829306
+      ],
+      "por_par": {
+        "oficial-cabeca_4blocos": {
+          "concordancia": 0.7581699346405228,
+          "n": 153,
+          "dES_medio": 0.010838371315809697,
+          "dacc_medio": -0.01626476377952756
+        },
+        "oficial-cabeca_8blocos": {
+          "concordancia": 0.7189542483660131,
+          "n": 153,
+          "dES_medio": 0.01745088708212996,
+          "dacc_medio": -0.018208661417322837
+        },
+        "oficial-cabeca_16blocos": {
+          "concordancia": 0.7483870967741936,
+          "n": 155,
+          "dES_medio": 0.025206040549935315,
+          "dacc_medio": -0.01785187007874016
+        },
+        "cabeca_4blocos-cabeca_8blocos": {
+          "concordancia": 0.6148648648648649,
+          "n": 148,
+          "dES_medio": 0.006612515766320265,
+          "dacc_medio": -0.0019438976377952756
+        },
+        "cabeca_4blocos-cabeca_16blocos": {
+          "concordancia": 0.6,
+          "n": 145,
+          "dES_medio": 0.014367669234125618,
+          "dacc_medio": -0.0015871062992125992
+        },
+        "cabeca_8blocos-cabeca_16blocos": {
+          "concordancia": 0.5238095238095238,
+          "n": 147,
+          "dES_medio": 0.007755153467805353,
+          "dacc_medio": 0.0003567913385826762
+        }
+      }
+    }
+  },
+  "parte0b_secundario_escalas_r1": {
+    "acc_bloco": {
+      "concordancia": 0.7316053511705686,
+      "n_pares_sem_empate": 1196,
+      "ic95": [
+        0.6854293312164166,
+        0.7755842679935259
+      ]
+    },
+    "acc_tok": {
+      "concordancia": 0.46087636932707354,
+      "n_pares_sem_empate": 28116,
+      "ic95": [
+        0.44790440338319726,
+        0.47343472421747484
+      ]
+    }
+  },
+  "previsao": {
+    "spearman_ge_0_4": true,
+    "concordancia_acc_bloco_amostra_le_0_55": false
+  },
+  "nota": "ES orientado como perda (menor é melhor) nas duas fontes; concordante = ES melhor ⇔ acc melhor; empates fora."
+}

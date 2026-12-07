@@ -1,0 +1,90 @@
+{
+ "i": {
+  "n_posicoes": 298,
+  "spearman_H_vaz_xl": {
+   "ponto": 0.008100352133033778,
+   "ic95": [
+    -0.12483964221276103,
+    0.14613863167704172
+   ],
+   "replicas_invalidas": 0
+  },
+  "spearman_H_vaz_m_replica": {
+   "ponto": -0.13836939573735604,
+   "ic95": [
+    -0.25314973506589145,
+    -0.015847865878802502
+   ],
+   "replicas_invalidas": 0
+  },
+  "vaz_xl_quintil_menor_H": {
+   "ponto": 20.528220213065712,
+   "ic95": [
+    19.28003850371464,
+    21.784310625347434
+   ],
+   "replicas_invalidas": 0
+  },
+  "classe": "PISO",
+  "placebo": {
+   "status": "pendente: o JSON da R4 só guarda a mediana por posição (sem log p por amostra da Pythia)"
+  }
+ },
+ "ii": {
+  "spearman_c4xl_vaz": {
+   "ponto": -0.6803743609336256,
+   "ic95": [
+    -0.733646115444862,
+    -0.6172247014566247
+   ],
+   "replicas_invalidas": 0
+  },
+  "razao_dp_c4zero_sobre_global": {
+   "ponto": 0.6958483366247072,
+   "ic95": [
+    0.5192942488694403,
+    0.8387065514241774
+   ],
+   "replicas_invalidas": 0
+  },
+  "prev": {
+   "abs_rho_c4_lt_0_3": false,
+   "dp_condicional_ge_0_8_global": false
+  }
+ },
+ "iii": {
+  "R_pontual_sem_subamostra": {
+   "m": 1.3009202377921856,
+   "m_marg": 1.6125800260628818,
+   "l": 1.1161463852913682,
+   "l_marg": 1.474268336717788,
+   "xl": 1.0975001932670987,
+   "xl_marg": 1.3404622980854168,
+   "py": 1.121911982296282,
+   "py_marg": 1.4485596439872614,
+   "g2": 1.209945721841654,
+   "g2_marg": 1.79968897968428
+  },
+  "R_xl_sobre_R_py": {
+   "ponto": 0.9782409053344646,
+   "ic95": [
+    0.7607331211601113,
+    1.2354725123252568
+   ]
+  },
+  "R_xl_sobre_R_m": {
+   "ponto": 0.8436337304811903,
+   "ic95": [
+    0.6368811757308516,
+    1.2443813665513574
+   ]
+  },
+  "previsao": {
+   "R_xl_le_0_5": false,
+   "R_py_em_0_7_1_4": true,
+   "R_xl_sobre_R_py_le_0_6_ic_exclui_1": false,
+   "R_xl_sobre_R_m_gt_1": false
+  }
+ }
+}
+salvo em <RAIZ_LINUX>/experimentos/_laco/rodada5/r5_C-perfil-vazamento-N0/resultado_n0.json (21s)

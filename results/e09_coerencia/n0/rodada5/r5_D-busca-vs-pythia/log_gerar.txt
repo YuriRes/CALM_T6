@@ -1,0 +1,6 @@
+[   82s] prompt 0: ' Theatre.\n\nIn 2005, Boulter won two major acting awards for playing roles in The'
+[  161s] prompt 1: ' ambassador in Mogadishu, Russell Tong, was killed during the fighting. The conf'
+[  238s] prompt 2: ' in, and is bordered by the United States on the east; Luzon, on the south; Mind'
+[  295s] prompt 3: '. All reviewers were not involved in the management of the dataset. In summary, '
+[  354s] prompt 4: ' has a population of 3,138,171 (2011 census). Of these, 1,384,949 are men while '
+salvo <RAIZ_LINUX>/experimentos/_laco/rodada5/r5_D-busca-vs-pythia/geracoes_pythia_e8.json 40

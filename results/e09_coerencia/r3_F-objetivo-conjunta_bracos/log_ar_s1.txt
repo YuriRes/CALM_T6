@@ -1,0 +1,8 @@
+[     0s] braço ar semente 1 cfg {'beta': 1.0, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 2000, 'ruido': 32, 'vs_p': None, 'lse_lam': 0.0, 'ar': True, 'lote': 128, 'lr': 0.001, 'largura': 256}
+[     4s]     passo 0: ES -17.1687 loss 17.1687 {}
+[    39s]     passo 500: ES -7.2201 loss 7.2201 {}
+[    75s]     passo 1000: ES -7.6767 loss 7.6767 {}
+[   113s]     passo 1500: ES -7.1156 loss 7.1156 {}
+[   150s]     passo 1999: ES -7.1517 loss 7.1517 {}
+[   155s] resumo {'frac_moldes': 0.35113281249999995, 'tv_conjunta': 0.6963061957203304, 'nll_gerador': 12.900936947692914, 'distintos': 1269.125, 'es_val': -6.411767370998859, 'acc_tok': 0.06908398437499999, 'tv_marginal': 0.36523242187500005, 'dist_sigma_mediana': 3.2118467688560486}
+[   156s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-objetivo-conjunta_bracos/ar_s1.json

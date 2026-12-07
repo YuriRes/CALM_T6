@@ -1,0 +1,13 @@
+0/325 (9s)
+50/325 (131s)
+100/325 (280s)
+150/325 (408s)
+200/325 (527s)
+250/325 (659s)
+300/325 (748s)
+G-T1_XL_vs_Pythia {'n_prompts': 32, 'lacuna_inicial': 4.27465852451769, 'lacuna_final': 3.5287598183391005, 'razao_inicial_sobre_final': 1.2113770119185006, 'razao_ic95': [1.0205674172983534, 1.4278963461426144], 'inclinacao_nat_por_bloco': -0.026462768937042948, 'inclinacao_ic95': [-0.07303593712117981, 0.016678698431896663], 'leitura': 'local'}
+G-T1_humano_vs_Pythia(controle) {'n_prompts': 32, 'lacuna_inicial': -0.42286747978882855, 'lacuna_final': -0.9815959119815738, 'razao_inicial_sobre_final': 0.4307958851776132, 'razao_ic95': [-0.019610790207209045, 0.9741105368241498], 'inclinacao_nat_por_bloco': -0.02415315570265029, 'inclinacao_ic95': [-0.06541531181600205, 0.017273398274194635], 'leitura': 'intermediario'}
+G-T1_XL_vs_humano {'n_prompts': 32, 'lacuna_inicial': 4.6872519802353985, 'lacuna_final': 4.419490550928313, 'razao_inicial_sobre_final': 1.0605864920903252, 'razao_ic95': [0.911099868164431, 1.2220333697260268], 'inclinacao_nat_por_bloco': -0.010885737348429264, 'inclinacao_ic95': [-0.05475768686807418, 0.034633642264185166], 'leitura': 'local'}
+LONGO_XL_vs_Pythia_p09 {'n_prompts': 16, 'lacuna_inicial': -0.015200421434791667, 'lacuna_final': -0.7992502853369142, 'razao_inicial_sobre_final': 0.01901834971304904, 'razao_ic95': [-4.323872819059515, 5.150720287313578], 'inclinacao_nat_por_bloco': -0.03418789249454563, 'inclinacao_ic95': [-0.08712794593164881, 0.011437578784111255], 'leitura': 'intermediario'}
+LONGO_M_vs_Pythia_p09 {'n_prompts': 16, 'lacuna_inicial': 1.3373948975818668, 'lacuna_final': 0.3706066336532062, 'razao_inicial_sobre_final': 3.6086642173634953, 'razao_ic95': [-19.243950701779976, 26.282936925174948], 'inclinacao_nat_por_bloco': -0.022871865200122538, 'inclinacao_ic95': [-0.07371640512363908, 0.028993928028936918], 'leitura': 'local'}
+LONGO_XL_vs_humano {'n_prompts': 16, 'lacuna_inicial': 0.4815986046572561, 'lacuna_final': -0.9240593317448818, 'razao_inicial_sobre_final': -0.5211771453547941, 'razao_ic95': [-4.688952809733434, 1.6124405461964169], 'inclinacao_nat_por_bloco': -0.048932158799250676, 'inclinacao_ic95': [-0.0922319499551419, -0.01184304585903199], 'leitura': 'intermediario'}

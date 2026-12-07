@@ -1,0 +1,15 @@
+2000 blocos de 400 documentos (10s)
+CALM-M carregado (16s); Dropout no encoder: 0
+E0: ['torch.float32'] training=False (0.6s)
+piso: ['torch.float32'] training=False (0.6s)
+T_cast: ['torch.float32'] training=True (0.6s)
+T_oficial: ['torch.bfloat16'] training=True (25.3s)
+E_autocast: ['torch.bfloat16'] training=False (23.9s)
+piso {"mediana_r": 0.0, "ic95_doc_mediana_r": [0.0, 0.0], "mediana_abs_dlogsigma": 0.0, "frac_argmax_dec_mu_muda": 0.0, "exatamente_zero": true}
+T_cast {"mediana_r": 0.004517782479524612, "ic95_doc_mediana_r": [0.004396818578243256, 0.004604455549269915], "mediana_abs_dlogsigma": 0.00020393729209899902, "frac_argmax_dec_mu_muda": 0.0, "exatamente_zero": false}
+T_oficial {"mediana_r": 0.012299103662371635, "ic95_doc_mediana_r": [0.012137261219322681, 0.012507081031799316], "mediana_abs_dlogsigma": 0.002111388137564063, "frac_argmax_dec_mu_muda": 0.0, "exatamente_zero": false}
+E_autocast {"mediana_r": 0.011379341594874859, "ic95_doc_mediana_r": [0.011259323917329311, 0.011563867330551147], "mediana_abs_dlogsigma": 0.0021082323510199785, "frac_argmax_dec_mu_muda": 0.0, "exatamente_zero": false}
+T_oficial_cuda {"mediana_r": 0.012561346404254436, "ic95_doc_mediana_r": [0.01232200302183628, 0.012727277353405952], "mediana_abs_dlogsigma": 0.0021209779661148787, "frac_argmax_dec_mu_muda": 0.0, "exatamente_zero": false}
+E0_cuda {"mediana_r": 1.4059376098884968e-06, "ic95_doc_mediana_r": [1.388845930705429e-06, 1.4233775118555059e-06], "mediana_abs_dlogsigma": 1.3224780559539795e-07, "frac_argmax_dec_mu_muda": 0.0, "exatamente_zero": false}
+veredito: nulo_confirmado_alvo_identico
+salvo em resultado_n0.json (131s)

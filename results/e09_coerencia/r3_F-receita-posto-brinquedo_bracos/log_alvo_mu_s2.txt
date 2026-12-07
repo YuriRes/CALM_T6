@@ -1,0 +1,8 @@
+[     1s] braço alvo_mu semente 2 cfg {'beta': 1.0, 'nx': 8, 'n_y': 100, 'alvo_mu': True, 'passos': 2000, 'ruido': 32, 'vs_p': None, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256}
+[     5s]     passo 0: ES -8.6402 loss 8.6402 {}
+[    20s]     passo 500: ES -6.2347 loss 6.2347 {}
+[    31s]     passo 1000: ES -6.3129 loss 6.3129 {}
+[    46s]     passo 1500: ES -5.8302 loss 5.8302 {}
+[    64s]     passo 1999: ES -5.6797 loss 5.6797 {}
+[    70s] resumo {'frac_moldes': 0.333046875, 'tv_conjunta': 0.7237504611256657, 'nll_gerador': 13.103169912430438, 'distintos': 1239.65625, 'es_val': -6.348404124379158, 'acc_tok': 0.084482421875, 'tv_marginal': 0.3475546875, 'dist_sigma_mediana': 3.112974863499403}
+[    71s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-receita-posto-brinquedo_bracos/alvo_mu_s2.json

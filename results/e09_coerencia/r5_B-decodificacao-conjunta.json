@@ -1,0 +1,4615 @@
+{
+  "meta": {
+    "experimento": "r5 B-decodificacao-conjunta: reescora dos 256 candidatos pelo posterior do encoder (CALM-M fp32 + Pythia-1b)",
+    "data_hora": "2026-12-07T08:45:37-03:00",
+    "comando": "python rodar.py --saida <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r5_B-decodificacao-conjunta.json",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64",
+      "threads_torch": 8,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_memoria_gb": 3.95,
+      "cuda": "12.4"
+    },
+    "dispositivo": "cuda",
+    "segundos_total": 106.57208561897278,
+    "segundos_calm": 76.38751530647278,
+    "segundos_pontuacao": 28.560239791870117,
+    "pico_memoria_gpu_gb_calm": 2.79,
+    "pico_memoria_gpu_gb_pythia": 2.5,
+    "revisao_hf": {
+      "m": "391dbc2b40aa292e8dd6dd8506fd8de46d5e1af6",
+      "autoencoder": "615a8d00f37f3aebb34e43271d7b61f171bd0c56"
+    }
+  },
+  "config": {
+    "saida": "<RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r5_B-decodificacao-conjunta.json",
+    "rapido": false,
+    "B": 5000,
+    "sha256_posicoes": "5cd94ef8b25aa3faf98d15bb7da40932bbd7697466a1a8582bd0e961cb908eca",
+    "posicoes_60_conferidas": true,
+    "topk": 4,
+    "sigma_const": 0.3458186686038971,
+    "regra_conjunta": "max log N(z; μ_enc(t), σ_enc(t)) sobre o produto dos top-4 por posição (256, contém o argmax); desempate por Σ log softmax",
+    "ruidos": "c: r4 (cuda 7000+doc); d/pos15: cuda 6262; c128: cuda 90000+1000·doc+j",
+    "posicoes_cobertura": "60 de intermediária+topo, default_rng(2)"
+  },
+  "guardas": {
+    "validacao_passo_neox": 0.015625,
+    "por_regra": {
+      "c/argmax": {
+        "tokens_por_bloco": 4.076361740943446,
+        "frac_oov": 0.06127886323268206,
+        "frac_invalidos": 0.00078125
+      },
+      "c/conjunta": {
+        "tokens_por_bloco": 3.990866388308977,
+        "frac_oov": 0.03662733529990167,
+        "frac_invalidos": 0.0020833333333333333
+      },
+      "c/placebo2": {
+        "tokens_por_bloco": 4.1167101827676245,
+        "frac_oov": 0.08042758971748537,
+        "frac_invalidos": 0.0026041666666666665
+      },
+      "pos15/argmax": {
+        "tokens_por_bloco": 4.05,
+        "frac_oov": 0.0,
+        "frac_invalidos": 0.0
+      },
+      "pos15/conjunta": {
+        "tokens_por_bloco": 4.05,
+        "frac_oov": 0.0,
+        "frac_invalidos": 0.0
+      },
+      "pos15/placebo2": {
+        "tokens_por_bloco": 4.050520833333334,
+        "frac_oov": 0.0002350452462098954,
+        "frac_invalidos": 0.0
+      }
+    },
+    "candidatos_unicos_medio": 10935.6625
+  },
+  "analise": {
+    "mediana_por_regra": {
+      "c/argmax": -36.420193672180176,
+      "c/conjunta": -33.754587173461914,
+      "c/placebo2": -38.56958484649658,
+      "pos15/argmax": -12.2160005569458,
+      "pos15/conjunta": -12.2160005569458,
+      "pos15/placebo2": -12.2160005569458,
+      "verdadeiro": -12.2160005569458
+    },
+    "c: conjunta-argmax (dif. das medianas)": {
+      "ponto": 2.42065749168396,
+      "ic95": [
+        1.996107367524561,
+        2.7919311718642708
+      ],
+      "mediana": 2.4593982696533203,
+      "n": 60
+    },
+    "c: conjunta-argmax (mediana das dif. por amostra)": {
+      "ponto": 1.279085397720337,
+      "ic95": [
+        1.01383063018322,
+        1.5285251786752092
+      ],
+      "mediana": 1.1540441513061523,
+      "n": 60
+    },
+    "c: conjunta-argmax (por token Pythia, dif. das medianas)": {
+      "ponto": 0.41301074425379436,
+      "ic95": [
+        0.2978786082019286,
+        0.5186821207283339
+      ],
+      "mediana": 0.3806198596954342,
+      "n": 60
+    },
+    "c: placebo2-argmax (dif. das medianas)": {
+      "ponto": -2.1082741101582845,
+      "ic95": [
+        -2.444865972652239,
+        -1.7831497072971478
+      ],
+      "mediana": -2.002696990966797,
+      "n": 60
+    },
+    "c: placebo2-argmax (mediana das dif. por amostra)": {
+      "ponto": -0.9386230786641439,
+      "ic95": [
+        -1.2239374276930068,
+        -0.6727220005509956
+      ],
+      "mediana": -0.5229873657226562,
+      "n": 60
+    },
+    "c: placebo2-argmax (por token Pythia, dif. das medianas)": {
+      "ponto": -0.4481366915173001,
+      "ic95": [
+        -0.5291951356836927,
+        -0.3692704393914253
+      ],
+      "mediana": -0.4411544322967531,
+      "n": 60
+    },
+    "pos15: conjunta-argmax (dif. das medianas)": {
+      "ponto": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "mediana": 0.0,
+      "n": 60
+    },
+    "pos15: conjunta-argmax (mediana das dif. por amostra)": {
+      "ponto": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "mediana": 0.0,
+      "n": 60
+    },
+    "pos15: conjunta-argmax (por token Pythia, dif. das medianas)": {
+      "ponto": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "mediana": 0.0,
+      "n": 60
+    },
+    "pos15: placebo2-argmax (dif. das medianas)": {
+      "ponto": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "mediana": 0.0,
+      "n": 60
+    },
+    "pos15: placebo2-argmax (mediana das dif. por amostra)": {
+      "ponto": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "mediana": 0.0,
+      "n": 60
+    },
+    "pos15: placebo2-argmax (por token Pythia, dif. das medianas)": {
+      "ponto": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "mediana": 0.0,
+      "n": 60
+    }
+  },
+  "exato_abertas": {
+    "c": {
+      "argmax": 0.0,
+      "conjunta": 0.0,
+      "placebo1": 0.0,
+      "placebo2": 0.0
+    },
+    "mu": {
+      "argmax": 1.0,
+      "conjunta": 1.0,
+      "placebo1": 1.0,
+      "placebo2": 1.0
+    },
+    "d": {
+      "argmax": 1.0,
+      "conjunta": 1.0,
+      "placebo1": 1.0,
+      "placebo2": 1.0
+    },
+    "pos15": {
+      "argmax": 0.9971354166666667,
+      "conjunta": 1.0,
+      "placebo1": 0.9971354166666667,
+      "placebo2": 0.9971354166666667
+    }
+  },
+  "posicoes_cobertura": {
+    "exato_mu": {
+      "argmax": 1.0,
+      "conjunta": 1.0,
+      "placebo1": 1.0,
+      "placebo2": 1.0
+    },
+    "exato_d": {
+      "argmax": 1.0,
+      "conjunta": 1.0,
+      "placebo1": 1.0,
+      "placebo2": 1.0
+    },
+    "cobertura": {
+      "argmax": 0.23333333333333334,
+      "conjunta": 0.21666666666666667,
+      "placebo1": 0.23333333333333334,
+      "placebo2": 0.23333333333333334
+    },
+    "acc_bloco": {
+      "argmax": 0.045703125,
+      "conjunta": 0.046223958333333336,
+      "placebo1": 0.045703125,
+      "placebo2": 0.045182291666666666
+    }
+  },
+  "veredito": {
+    "delta_ge_3_ic_gt_0": false,
+    "decoder_sai_dos_suspeitos_abs_lt_1": false,
+    "controle_positivo_corrige": true,
+    "guardas": {
+      "mu_true_exato_ge_argmax_menos_0_5pp": true,
+      "mu_sigma_eps_exato_ge_argmax_menos_0_5pp": true,
+      "posteriores_verdadeiros_ge_0_999": true,
+      "tokens_por_bloco_iguais_tol_0_1": true,
+      "oov_nao_sobe": true,
+      "cobertura_razao_ge_0_9": true,
+      "placebo1_ge_0_99": true
+    },
+    "cobertura_razao_conj_argmax": 0.9285714285714286,
+    "placebo1_concordancia": 1.0,
+    "promove_N2_R6": false,
+    "leitura": "intermediario"
+  },
+  "por_posicao": [
+    {
+      "doc": 1,
+      "j": 15,
+      "med": {
+        "c/argmax": -38.18423843383789,
+        "c/conjunta": -35.71023368835449,
+        "c/placebo2": -40.72342491149902,
+        "pos15/argmax": -16.730178833007812,
+        "pos15/conjunta": -16.730178833007812,
+        "pos15/placebo2": -16.730178833007812,
+        "verdadeiro": -16.730178833007812
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.921875
+    },
+    {
+      "doc": 1,
+      "j": 68,
+      "med": {
+        "c/argmax": -34.194244384765625,
+        "c/conjunta": -28.95596694946289,
+        "c/placebo2": -35.26406478881836,
+        "pos15/argmax": -11.553743362426758,
+        "pos15/conjunta": -11.553743362426758,
+        "pos15/placebo2": -11.553743362426758,
+        "verdadeiro": -11.553743362426758
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.8125
+    },
+    {
+      "doc": 1,
+      "j": 128,
+      "med": {
+        "c/argmax": -47.513004302978516,
+        "c/conjunta": -44.239627838134766,
+        "c/placebo2": -49.46478080749512,
+        "pos15/argmax": -27.958057403564453,
+        "pos15/conjunta": -27.958057403564453,
+        "pos15/placebo2": -27.958057403564453,
+        "verdadeiro": -27.958057403564453
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 0.984375
+        }
+      },
+      "frac_conjunta_troca": 0.921875
+    },
+    {
+      "doc": 3,
+      "j": 24,
+      "med": {
+        "c/argmax": -23.705546379089355,
+        "c/conjunta": -22.691067695617676,
+        "c/placebo2": -23.705546379089355,
+        "pos15/argmax": -19.651201248168945,
+        "pos15/conjunta": -19.651201248168945,
+        "pos15/placebo2": -19.651201248168945,
+        "verdadeiro": -19.651201248168945
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 0.984375,
+          "conjunta": 1.0,
+          "placebo1": 0.984375,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.609375
+    },
+    {
+      "doc": 4,
+      "j": 53,
+      "med": {
+        "c/argmax": -31.72035503387451,
+        "c/conjunta": -27.781042098999023,
+        "c/placebo2": -32.12110900878906,
+        "pos15/argmax": -13.20219612121582,
+        "pos15/conjunta": -13.20219612121582,
+        "pos15/placebo2": -13.20219612121582,
+        "verdadeiro": -13.20219612121582
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.828125
+    },
+    {
+      "doc": 4,
+      "j": 194,
+      "med": {
+        "c/argmax": -35.463478088378906,
+        "c/conjunta": -32.24270439147949,
+        "c/placebo2": -36.96506690979004,
+        "pos15/argmax": -12.363956451416016,
+        "pos15/conjunta": -12.363956451416016,
+        "pos15/placebo2": -12.363956451416016,
+        "verdadeiro": -12.363956451416016
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.765625
+    },
+    {
+      "doc": 5,
+      "j": 137,
+      "med": {
+        "c/argmax": -41.24284744262695,
+        "c/conjunta": -36.22150421142578,
+        "c/placebo2": -40.80540466308594,
+        "pos15/argmax": -10.33816146850586,
+        "pos15/conjunta": -10.33816146850586,
+        "pos15/placebo2": -10.33816146850586,
+        "verdadeiro": -10.33816146850586
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.828125
+    },
+    {
+      "doc": 6,
+      "j": 103,
+      "med": {
+        "c/argmax": -40.654850006103516,
+        "c/conjunta": -36.32956123352051,
+        "c/placebo2": -41.68924522399902,
+        "pos15/argmax": -13.672937393188477,
+        "pos15/conjunta": -13.672937393188477,
+        "pos15/placebo2": -13.672937393188477,
+        "verdadeiro": -13.672937393188477
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.890625
+    },
+    {
+      "doc": 6,
+      "j": 242,
+      "med": {
+        "c/argmax": -36.36327934265137,
+        "c/conjunta": -33.875850677490234,
+        "c/placebo2": -37.97256278991699,
+        "pos15/argmax": -20.03204917907715,
+        "pos15/conjunta": -20.03204917907715,
+        "pos15/placebo2": -20.03204917907715,
+        "verdadeiro": -20.03204917907715
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.90625
+    },
+    {
+      "doc": 9,
+      "j": 86,
+      "med": {
+        "c/argmax": -33.297607421875,
+        "c/conjunta": -33.38056182861328,
+        "c/placebo2": -37.74543380737305,
+        "pos15/argmax": -6.743849277496338,
+        "pos15/conjunta": -6.743849277496338,
+        "pos15/placebo2": -6.743849277496338,
+        "verdadeiro": -6.743849277496338
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.8125
+    },
+    {
+      "doc": 12,
+      "j": 191,
+      "med": {
+        "c/argmax": -34.1611385345459,
+        "c/conjunta": -33.06224060058594,
+        "c/placebo2": -36.21475601196289,
+        "pos15/argmax": -9.673612594604492,
+        "pos15/conjunta": -9.673612594604492,
+        "pos15/placebo2": -9.673612594604492,
+        "verdadeiro": -9.673612594604492
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 0.984375,
+          "conjunta": 1.0,
+          "placebo1": 0.984375,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.8125
+    },
+    {
+      "doc": 13,
+      "j": 148,
+      "med": {
+        "c/argmax": -40.685935974121094,
+        "c/conjunta": -34.4232292175293,
+        "c/placebo2": -41.426788330078125,
+        "pos15/argmax": -16.631805419921875,
+        "pos15/conjunta": -16.631805419921875,
+        "pos15/placebo2": -16.631805419921875,
+        "verdadeiro": -16.631805419921875
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.9375
+    },
+    {
+      "doc": 13,
+      "j": 227,
+      "med": {
+        "c/argmax": -36.542816162109375,
+        "c/conjunta": -34.47345542907715,
+        "c/placebo2": -38.97773742675781,
+        "pos15/argmax": -18.14008903503418,
+        "pos15/conjunta": -18.14008903503418,
+        "pos15/placebo2": -18.14008903503418,
+        "verdadeiro": -18.14008903503418
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.875
+    },
+    {
+      "doc": 14,
+      "j": 80,
+      "med": {
+        "c/argmax": -42.7462272644043,
+        "c/conjunta": -39.87137985229492,
+        "c/placebo2": -44.03707695007324,
+        "pos15/argmax": -15.98446273803711,
+        "pos15/conjunta": -15.98446273803711,
+        "pos15/placebo2": -15.98446273803711,
+        "verdadeiro": -15.98446273803711
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.859375
+    },
+    {
+      "doc": 16,
+      "j": 204,
+      "med": {
+        "c/argmax": -39.28759956359863,
+        "c/conjunta": -37.7445068359375,
+        "c/placebo2": -41.94162368774414,
+        "pos15/argmax": -20.591995239257812,
+        "pos15/conjunta": -20.591995239257812,
+        "pos15/placebo2": -20.591995239257812,
+        "verdadeiro": -20.591995239257812
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.84375
+    },
+    {
+      "doc": 17,
+      "j": 110,
+      "med": {
+        "c/argmax": -39.643917083740234,
+        "c/conjunta": -37.236324310302734,
+        "c/placebo2": -42.927513122558594,
+        "pos15/argmax": -14.563924789428711,
+        "pos15/conjunta": -14.563924789428711,
+        "pos15/placebo2": -14.563924789428711,
+        "verdadeiro": -14.563924789428711
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 0.96875,
+          "conjunta": 1.0,
+          "placebo1": 0.96875,
+          "placebo2": 0.96875
+        }
+      },
+      "frac_conjunta_troca": 0.859375
+    },
+    {
+      "doc": 18,
+      "j": 14,
+      "med": {
+        "c/argmax": -40.17732048034668,
+        "c/conjunta": -37.07249641418457,
+        "c/placebo2": -42.56356620788574,
+        "pos15/argmax": -20.946632385253906,
+        "pos15/conjunta": -20.946632385253906,
+        "pos15/placebo2": -20.946632385253906,
+        "verdadeiro": -20.946632385253906
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.890625
+    },
+    {
+      "doc": 18,
+      "j": 92,
+      "med": {
+        "c/argmax": -38.471208572387695,
+        "c/conjunta": -37.93377494812012,
+        "c/placebo2": -40.68675231933594,
+        "pos15/argmax": -11.259178161621094,
+        "pos15/conjunta": -11.259178161621094,
+        "pos15/placebo2": -11.259178161621094,
+        "verdadeiro": -11.259178161621094
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.875
+    },
+    {
+      "doc": 19,
+      "j": 28,
+      "med": {
+        "c/argmax": -34.428537368774414,
+        "c/conjunta": -30.541061401367188,
+        "c/placebo2": -36.882911682128906,
+        "pos15/argmax": -20.726367950439453,
+        "pos15/conjunta": -20.726367950439453,
+        "pos15/placebo2": -20.726367950439453,
+        "verdadeiro": -20.726367950439453
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.84375
+    },
+    {
+      "doc": 19,
+      "j": 199,
+      "med": {
+        "c/argmax": -33.07143974304199,
+        "c/conjunta": -29.634499549865723,
+        "c/placebo2": -34.884443283081055,
+        "pos15/argmax": -3.5516679286956787,
+        "pos15/conjunta": -3.5516679286956787,
+        "pos15/placebo2": -3.5516679286956787,
+        "verdadeiro": -3.5516679286956787
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.875
+    },
+    {
+      "doc": 21,
+      "j": 65,
+      "med": {
+        "c/argmax": -29.215166091918945,
+        "c/conjunta": -26.770374298095703,
+        "c/placebo2": -32.106224060058594,
+        "pos15/argmax": -10.41472053527832,
+        "pos15/conjunta": -10.41472053527832,
+        "pos15/placebo2": -10.41472053527832,
+        "verdadeiro": -10.41472053527832
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 0.984375,
+          "conjunta": 1.0,
+          "placebo1": 0.984375,
+          "placebo2": 0.96875
+        }
+      },
+      "frac_conjunta_troca": 0.875
+    },
+    {
+      "doc": 22,
+      "j": 203,
+      "med": {
+        "c/argmax": -34.96586036682129,
+        "c/conjunta": -31.51900291442871,
+        "c/placebo2": -36.79998016357422,
+        "pos15/argmax": -9.699085235595703,
+        "pos15/conjunta": -9.699085235595703,
+        "pos15/placebo2": -9.699085235595703,
+        "verdadeiro": -9.699085235595703
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.859375
+    },
+    {
+      "doc": 23,
+      "j": 46,
+      "med": {
+        "c/argmax": -36.477108001708984,
+        "c/conjunta": -33.892333984375,
+        "c/placebo2": -38.998050689697266,
+        "pos15/argmax": -10.106969833374023,
+        "pos15/conjunta": -10.106969833374023,
+        "pos15/placebo2": -10.106969833374023,
+        "verdadeiro": -10.106969833374023
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.84375
+    },
+    {
+      "doc": 23,
+      "j": 123,
+      "med": {
+        "c/argmax": -38.189701080322266,
+        "c/conjunta": -36.65616989135742,
+        "c/placebo2": -43.80117416381836,
+        "pos15/argmax": -7.783933639526367,
+        "pos15/conjunta": -7.783933639526367,
+        "pos15/placebo2": -7.783933639526367,
+        "verdadeiro": -7.783933639526367
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.875
+    },
+    {
+      "doc": 24,
+      "j": 123,
+      "med": {
+        "c/argmax": -25.178857803344727,
+        "c/conjunta": -25.959256172180176,
+        "c/placebo2": -28.78163433074951,
+        "pos15/argmax": -7.518662452697754,
+        "pos15/conjunta": -7.518662452697754,
+        "pos15/placebo2": -7.518662452697754,
+        "verdadeiro": -7.518662452697754
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.734375
+    },
+    {
+      "doc": 25,
+      "j": 65,
+      "med": {
+        "c/argmax": -23.43727684020996,
+        "c/conjunta": -22.492613792419434,
+        "c/placebo2": -27.203706741333008,
+        "pos15/argmax": -11.69706916809082,
+        "pos15/conjunta": -11.69706916809082,
+        "pos15/placebo2": -11.69706916809082,
+        "verdadeiro": -11.69706916809082
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.6875
+    },
+    {
+      "doc": 26,
+      "j": 2,
+      "med": {
+        "c/argmax": -35.54434585571289,
+        "c/conjunta": -35.57046699523926,
+        "c/placebo2": -36.70321083068848,
+        "pos15/argmax": -9.715303421020508,
+        "pos15/conjunta": -9.715303421020508,
+        "pos15/placebo2": -9.715303421020508,
+        "verdadeiro": -9.715303421020508
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.796875
+    },
+    {
+      "doc": 26,
+      "j": 78,
+      "med": {
+        "c/argmax": -47.469343185424805,
+        "c/conjunta": -44.62619972229004,
+        "c/placebo2": -50.73284339904785,
+        "pos15/argmax": -16.441003799438477,
+        "pos15/conjunta": -16.441003799438477,
+        "pos15/placebo2": -16.441003799438477,
+        "verdadeiro": -16.441003799438477
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 0.984375,
+          "conjunta": 1.0,
+          "placebo1": 0.984375,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.90625
+    },
+    {
+      "doc": 30,
+      "j": 46,
+      "med": {
+        "c/argmax": -38.547115325927734,
+        "c/conjunta": -34.990718841552734,
+        "c/placebo2": -40.61018371582031,
+        "pos15/argmax": -20.79442596435547,
+        "pos15/conjunta": -20.79442596435547,
+        "pos15/placebo2": -20.79442596435547,
+        "verdadeiro": -20.79442596435547
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.9375
+    },
+    {
+      "doc": 30,
+      "j": 198,
+      "med": {
+        "c/argmax": -37.504045486450195,
+        "c/conjunta": -33.086238861083984,
+        "c/placebo2": -40.06386756896973,
+        "pos15/argmax": -11.012937545776367,
+        "pos15/conjunta": -11.012937545776367,
+        "pos15/placebo2": -11.012937545776367,
+        "verdadeiro": -11.012937545776367
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 0.984375
+        }
+      },
+      "frac_conjunta_troca": 0.828125
+    },
+    {
+      "doc": 30,
+      "j": 211,
+      "med": {
+        "c/argmax": -36.0319709777832,
+        "c/conjunta": -33.38976287841797,
+        "c/placebo2": -37.748477935791016,
+        "pos15/argmax": -11.71727180480957,
+        "pos15/conjunta": -11.71727180480957,
+        "pos15/placebo2": -11.71727180480957,
+        "verdadeiro": -11.71727180480957
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.8125
+    },
+    {
+      "doc": 30,
+      "j": 247,
+      "med": {
+        "c/argmax": -40.2295036315918,
+        "c/conjunta": -37.58051300048828,
+        "c/placebo2": -43.965484619140625,
+        "pos15/argmax": -24.055221557617188,
+        "pos15/conjunta": -24.055221557617188,
+        "pos15/placebo2": -24.055221557617188,
+        "verdadeiro": -24.055221557617188
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.890625
+    },
+    {
+      "doc": 34,
+      "j": 112,
+      "med": {
+        "c/argmax": -36.51570510864258,
+        "c/conjunta": -34.562753677368164,
+        "c/placebo2": -41.43925857543945,
+        "pos15/argmax": -21.029911041259766,
+        "pos15/conjunta": -21.029911041259766,
+        "pos15/placebo2": -21.029911041259766,
+        "verdadeiro": -21.029911041259766
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.84375
+    },
+    {
+      "doc": 35,
+      "j": 201,
+      "med": {
+        "c/argmax": -38.00829315185547,
+        "c/conjunta": -35.58888626098633,
+        "c/placebo2": -38.494529724121094,
+        "pos15/argmax": -4.975518226623535,
+        "pos15/conjunta": -4.975518226623535,
+        "pos15/placebo2": -4.975518226623535,
+        "verdadeiro": -4.975518226623535
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.90625
+    },
+    {
+      "doc": 38,
+      "j": 169,
+      "med": {
+        "c/argmax": -36.17609405517578,
+        "c/conjunta": -33.419090270996094,
+        "c/placebo2": -37.91490936279297,
+        "pos15/argmax": -3.760211944580078,
+        "pos15/conjunta": -3.760211944580078,
+        "pos15/placebo2": -3.760211944580078,
+        "verdadeiro": -3.760211944580078
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 0.96875,
+          "conjunta": 1.0,
+          "placebo1": 0.96875,
+          "placebo2": 0.984375
+        }
+      },
+      "frac_conjunta_troca": 0.84375
+    },
+    {
+      "doc": 41,
+      "j": 202,
+      "med": {
+        "c/argmax": -32.53126907348633,
+        "c/conjunta": -29.942869186401367,
+        "c/placebo2": -36.3929328918457,
+        "pos15/argmax": -7.744362831115723,
+        "pos15/conjunta": -7.744362831115723,
+        "pos15/placebo2": -7.744362831115723,
+        "verdadeiro": -7.744362831115723
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 0.984375,
+          "conjunta": 1.0,
+          "placebo1": 0.984375,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.765625
+    },
+    {
+      "doc": 42,
+      "j": 210,
+      "med": {
+        "c/argmax": -38.453365325927734,
+        "c/conjunta": -36.14308738708496,
+        "c/placebo2": -37.95372772216797,
+        "pos15/argmax": -15.798101425170898,
+        "pos15/conjunta": -15.798101425170898,
+        "pos15/placebo2": -15.798101425170898,
+        "verdadeiro": -15.798101425170898
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.890625
+    },
+    {
+      "doc": 44,
+      "j": 36,
+      "med": {
+        "c/argmax": -41.18246841430664,
+        "c/conjunta": -38.19053840637207,
+        "c/placebo2": -41.79251289367676,
+        "pos15/argmax": -11.743745803833008,
+        "pos15/conjunta": -11.743745803833008,
+        "pos15/placebo2": -11.743745803833008,
+        "verdadeiro": -11.743745803833008
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.875
+    },
+    {
+      "doc": 44,
+      "j": 139,
+      "med": {
+        "c/argmax": -33.25884246826172,
+        "c/conjunta": -31.619712829589844,
+        "c/placebo2": -34.87135696411133,
+        "pos15/argmax": -8.950031280517578,
+        "pos15/conjunta": -8.950031280517578,
+        "pos15/placebo2": -8.950031280517578,
+        "verdadeiro": -8.950031280517578
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.796875
+    },
+    {
+      "doc": 45,
+      "j": 110,
+      "med": {
+        "c/argmax": -41.219614028930664,
+        "c/conjunta": -40.61448287963867,
+        "c/placebo2": -43.527639389038086,
+        "pos15/argmax": -16.035432815551758,
+        "pos15/conjunta": -16.035432815551758,
+        "pos15/placebo2": -16.035432815551758,
+        "verdadeiro": -16.035432815551758
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 0.953125
+        }
+      },
+      "frac_conjunta_troca": 0.953125
+    },
+    {
+      "doc": 46,
+      "j": 57,
+      "med": {
+        "c/argmax": -23.437829971313477,
+        "c/conjunta": -20.43989658355713,
+        "c/placebo2": -24.95355987548828,
+        "pos15/argmax": -15.865774154663086,
+        "pos15/conjunta": -15.865774154663086,
+        "pos15/placebo2": -15.865774154663086,
+        "verdadeiro": -15.865774154663086
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.640625
+    },
+    {
+      "doc": 46,
+      "j": 149,
+      "med": {
+        "c/argmax": -33.095598220825195,
+        "c/conjunta": -30.855655670166016,
+        "c/placebo2": -36.00390625,
+        "pos15/argmax": -6.946494102478027,
+        "pos15/conjunta": -6.946494102478027,
+        "pos15/placebo2": -6.946494102478027,
+        "verdadeiro": -6.946494102478027
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.8125
+    },
+    {
+      "doc": 46,
+      "j": 236,
+      "med": {
+        "c/argmax": -37.328927993774414,
+        "c/conjunta": -33.633323669433594,
+        "c/placebo2": -37.99156951904297,
+        "pos15/argmax": -21.439971923828125,
+        "pos15/conjunta": -21.439971923828125,
+        "pos15/placebo2": -21.439971923828125,
+        "verdadeiro": -21.439971923828125
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.8125
+    },
+    {
+      "doc": 47,
+      "j": 152,
+      "med": {
+        "c/argmax": -35.163848876953125,
+        "c/conjunta": -33.13761520385742,
+        "c/placebo2": -36.58772659301758,
+        "pos15/argmax": -8.441184997558594,
+        "pos15/conjunta": -8.441184997558594,
+        "pos15/placebo2": -8.441184997558594,
+        "verdadeiro": -8.441184997558594
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.875
+    },
+    {
+      "doc": 49,
+      "j": 70,
+      "med": {
+        "c/argmax": -34.538503646850586,
+        "c/conjunta": -30.785789489746094,
+        "c/placebo2": -36.033287048339844,
+        "pos15/argmax": -12.40478229522705,
+        "pos15/conjunta": -12.40478229522705,
+        "pos15/placebo2": -12.40478229522705,
+        "verdadeiro": -12.40478229522705
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.75
+    },
+    {
+      "doc": 49,
+      "j": 196,
+      "med": {
+        "c/argmax": -42.64934539794922,
+        "c/conjunta": -38.27920150756836,
+        "c/placebo2": -43.47560691833496,
+        "pos15/argmax": -11.53585147857666,
+        "pos15/conjunta": -11.53585147857666,
+        "pos15/placebo2": -11.53585147857666,
+        "verdadeiro": -11.53585147857666
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.9375
+    },
+    {
+      "doc": 52,
+      "j": 13,
+      "med": {
+        "c/argmax": -30.680925369262695,
+        "c/conjunta": -29.19108295440674,
+        "c/placebo2": -31.506994247436523,
+        "pos15/argmax": -9.64993667602539,
+        "pos15/conjunta": -9.64993667602539,
+        "pos15/placebo2": -9.64993667602539,
+        "verdadeiro": -9.64993667602539
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.875
+    },
+    {
+      "doc": 54,
+      "j": 178,
+      "med": {
+        "c/argmax": -35.00044059753418,
+        "c/conjunta": -33.12336730957031,
+        "c/placebo2": -38.9441032409668,
+        "pos15/argmax": -6.121066093444824,
+        "pos15/conjunta": -6.121066093444824,
+        "pos15/placebo2": -6.121066093444824,
+        "verdadeiro": -6.121066093444824
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 0.984375
+        }
+      },
+      "frac_conjunta_troca": 0.875
+    },
+    {
+      "doc": 55,
+      "j": 61,
+      "med": {
+        "c/argmax": -31.808131217956543,
+        "c/conjunta": -30.589322090148926,
+        "c/placebo2": -32.033196449279785,
+        "pos15/argmax": -5.7652812004089355,
+        "pos15/conjunta": -5.7652812004089355,
+        "pos15/placebo2": -5.7652812004089355,
+        "verdadeiro": -5.7652812004089355
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.71875
+    },
+    {
+      "doc": 55,
+      "j": 151,
+      "med": {
+        "c/argmax": -35.362239837646484,
+        "c/conjunta": -33.559207916259766,
+        "c/placebo2": -38.802181243896484,
+        "pos15/argmax": -17.689924240112305,
+        "pos15/conjunta": -17.689924240112305,
+        "pos15/placebo2": -17.689924240112305,
+        "verdadeiro": -17.689924240112305
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.859375
+    },
+    {
+      "doc": 56,
+      "j": 21,
+      "med": {
+        "c/argmax": -32.28425407409668,
+        "c/conjunta": -31.06320285797119,
+        "c/placebo2": -35.09233093261719,
+        "pos15/argmax": -17.20975112915039,
+        "pos15/conjunta": -17.20975112915039,
+        "pos15/placebo2": -17.20975112915039,
+        "verdadeiro": -17.20975112915039
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.828125
+    },
+    {
+      "doc": 56,
+      "j": 226,
+      "med": {
+        "c/argmax": -28.785552978515625,
+        "c/conjunta": -30.7181396484375,
+        "c/placebo2": -33.16252517700195,
+        "pos15/argmax": -12.068044662475586,
+        "pos15/conjunta": -12.068044662475586,
+        "pos15/placebo2": -12.068044662475586,
+        "verdadeiro": -12.068044662475586
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 0.984375,
+          "conjunta": 1.0,
+          "placebo1": 0.984375,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.8125
+    },
+    {
+      "doc": 58,
+      "j": 3,
+      "med": {
+        "c/argmax": -42.66930389404297,
+        "c/conjunta": -41.807207107543945,
+        "c/placebo2": -45.60824394226074,
+        "pos15/argmax": -5.548886299133301,
+        "pos15/conjunta": -5.548886299133301,
+        "pos15/placebo2": -5.548886299133301,
+        "verdadeiro": -5.548886299133301
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.859375
+    },
+    {
+      "doc": 58,
+      "j": 20,
+      "med": {
+        "c/argmax": -50.249244689941406,
+        "c/conjunta": -47.70556831359863,
+        "c/placebo2": -50.93012046813965,
+        "pos15/argmax": -6.1045637130737305,
+        "pos15/conjunta": -6.1045637130737305,
+        "pos15/placebo2": -6.1045637130737305,
+        "verdadeiro": -6.1045637130737305
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.921875
+    },
+    {
+      "doc": 58,
+      "j": 86,
+      "med": {
+        "c/argmax": -40.043867111206055,
+        "c/conjunta": -37.62065505981445,
+        "c/placebo2": -44.31010055541992,
+        "pos15/argmax": -21.597686767578125,
+        "pos15/conjunta": -21.597686767578125,
+        "pos15/placebo2": -21.597686767578125,
+        "verdadeiro": -21.597686767578125
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.859375
+    },
+    {
+      "doc": 58,
+      "j": 153,
+      "med": {
+        "c/argmax": -33.887943267822266,
+        "c/conjunta": -30.88075828552246,
+        "c/placebo2": -33.69889259338379,
+        "pos15/argmax": -17.022319793701172,
+        "pos15/conjunta": -17.022319793701172,
+        "pos15/placebo2": -17.022319793701172,
+        "verdadeiro": -17.022319793701172
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.734375
+    },
+    {
+      "doc": 59,
+      "j": 20,
+      "med": {
+        "c/argmax": -35.386287689208984,
+        "c/conjunta": -33.49045753479004,
+        "c/placebo2": -38.64463996887207,
+        "pos15/argmax": -12.514129638671875,
+        "pos15/conjunta": -12.514129638671875,
+        "pos15/placebo2": -12.514129638671875,
+        "verdadeiro": -12.514129638671875
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 0.984375,
+          "conjunta": 1.0,
+          "placebo1": 0.984375,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.765625
+    },
+    {
+      "doc": 59,
+      "j": 127,
+      "med": {
+        "c/argmax": -39.6903190612793,
+        "c/conjunta": -35.66834259033203,
+        "c/placebo2": -40.31127166748047,
+        "pos15/argmax": -16.43793487548828,
+        "pos15/conjunta": -16.43793487548828,
+        "pos15/placebo2": -16.43793487548828,
+        "verdadeiro": -16.43793487548828
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.96875
+    },
+    {
+      "doc": 60,
+      "j": 53,
+      "med": {
+        "c/argmax": -40.64243507385254,
+        "c/conjunta": -38.92648887634277,
+        "c/placebo2": -44.4677677154541,
+        "pos15/argmax": -19.69304084777832,
+        "pos15/conjunta": -19.69304084777832,
+        "pos15/placebo2": -19.69304084777832,
+        "verdadeiro": -19.69304084777832
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.828125
+    },
+    {
+      "doc": 61,
+      "j": 63,
+      "med": {
+        "c/argmax": -39.797157287597656,
+        "c/conjunta": -37.442800521850586,
+        "c/placebo2": -41.2306022644043,
+        "pos15/argmax": -9.692997932434082,
+        "pos15/conjunta": -9.692997932434082,
+        "pos15/placebo2": -9.692997932434082,
+        "verdadeiro": -9.692997932434082
+      },
+      "exato": {
+        "c": {
+          "argmax": 0.0,
+          "conjunta": 0.0,
+          "placebo1": 0.0,
+          "placebo2": 0.0
+        },
+        "mu": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "d": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        },
+        "pos15": {
+          "argmax": 1.0,
+          "conjunta": 1.0,
+          "placebo1": 1.0,
+          "placebo2": 1.0
+        }
+      },
+      "frac_conjunta_troca": 0.921875
+    }
+  ],
+  "cobertura_por_posicao": [
+    {
+      "doc": 1,
+      "j": 79,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 1,
+      "j": 91,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 2,
+      "j": 234,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 3,
+      "j": 174,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 4,
+      "j": 129,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 4,
+      "j": 164,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.0390625,
+        "conjunta": 0.015625,
+        "placebo1": 0.0390625,
+        "placebo2": 0.0390625
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 5,
+      "j": 198,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 6,
+      "j": 201,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.0625,
+        "conjunta": 0.0703125,
+        "placebo1": 0.0625,
+        "placebo2": 0.046875
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 7,
+      "j": 211,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 7,
+      "j": 220,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 10,
+      "j": 48,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 11,
+      "j": 243,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 11,
+      "j": 247,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 13,
+      "j": 146,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.09375,
+        "conjunta": 0.0703125,
+        "placebo1": 0.09375,
+        "placebo2": 0.09375
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 15,
+      "j": 37,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.515625,
+        "conjunta": 0.5078125,
+        "placebo1": 0.515625,
+        "placebo2": 0.5078125
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 15,
+      "j": 131,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": false,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.0078125,
+        "conjunta": 0.0,
+        "placebo1": 0.0078125,
+        "placebo2": 0.0078125
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 16,
+      "j": 66,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 16,
+      "j": 118,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 16,
+      "j": 179,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 17,
+      "j": 82,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.390625,
+        "conjunta": 0.4140625,
+        "placebo1": 0.390625,
+        "placebo2": 0.421875
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 22,
+      "j": 152,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 22,
+      "j": 253,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 23,
+      "j": 94,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 24,
+      "j": 104,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 29,
+      "j": 46,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 30,
+      "j": 8,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 31,
+      "j": 132,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 31,
+      "j": 172,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.5546875,
+        "conjunta": 0.5703125,
+        "placebo1": 0.5546875,
+        "placebo2": 0.546875
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 31,
+      "j": 187,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.3203125,
+        "conjunta": 0.3203125,
+        "placebo1": 0.3203125,
+        "placebo2": 0.3125
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 31,
+      "j": 188,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 32,
+      "j": 32,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 33,
+      "j": 23,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 35,
+      "j": 125,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.1171875,
+        "conjunta": 0.125,
+        "placebo1": 0.1171875,
+        "placebo2": 0.125
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 36,
+      "j": 33,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 37,
+      "j": 122,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 38,
+      "j": 38,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 41,
+      "j": 226,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.34375,
+        "conjunta": 0.3359375,
+        "placebo1": 0.34375,
+        "placebo2": 0.34375
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 42,
+      "j": 51,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 42,
+      "j": 166,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 46,
+      "j": 12,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.015625,
+        "conjunta": 0.015625,
+        "placebo1": 0.015625,
+        "placebo2": 0.015625
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 47,
+      "j": 86,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.046875,
+        "conjunta": 0.0546875,
+        "placebo1": 0.046875,
+        "placebo2": 0.046875
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 48,
+      "j": 194,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 48,
+      "j": 210,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.171875,
+        "conjunta": 0.1875,
+        "placebo1": 0.171875,
+        "placebo2": 0.1796875
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 49,
+      "j": 7,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 49,
+      "j": 18,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 50,
+      "j": 230,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 51,
+      "j": 101,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 52,
+      "j": 112,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 53,
+      "j": 4,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 53,
+      "j": 26,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 53,
+      "j": 106,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 53,
+      "j": 130,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": true,
+        "conjunta": true,
+        "placebo1": true,
+        "placebo2": true
+      },
+      "acc_bloco": {
+        "argmax": 0.0625,
+        "conjunta": 0.0859375,
+        "placebo1": 0.0625,
+        "placebo2": 0.0234375
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 54,
+      "j": 56,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 54,
+      "j": 163,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 55,
+      "j": 178,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 57,
+      "j": 45,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 57,
+      "j": 77,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 59,
+      "j": 177,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 59,
+      "j": 204,
+      "estrato": "intermediaria",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    },
+    {
+      "doc": 61,
+      "j": 120,
+      "estrato": "topo",
+      "cobertura": {
+        "argmax": false,
+        "conjunta": false,
+        "placebo1": false,
+        "placebo2": false
+      },
+      "acc_bloco": {
+        "argmax": 0.0,
+        "conjunta": 0.0,
+        "placebo1": 0.0,
+        "placebo2": 0.0
+      },
+      "exato_mu": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      },
+      "exato_d": {
+        "argmax": 1.0,
+        "conjunta": 1.0,
+        "placebo1": 1.0,
+        "placebo2": 1.0
+      }
+    }
+  ],
+  "textos_exemplo": [
+    {
+      "doc": 1,
+      "j": 15,
+      "ctx_cauda": "ong with Li Bai ( Li Po ) , he is frequently called the greatest of the Chinese poets . His greatest",
+      "argmax": [
+        " problems)!\n the P",
+        ", always we,",
+        " nature and the Jam",
+        " agents was regarded an",
+        " manuscript-class text is"
+      ],
+      "conjunta": [
+        " years delegate the A",
+        " and always be used",
+        " nature of the lob",
+        " community was at an",
+        " manuscript get a a"
+      ]
+    },
+    {
+      "doc": 5,
+      "j": 137,
+      "ctx_cauda": "ptember 2 , a ship called the Gulfwing reported a barometric pressure of 978 mbar ( 28 @.@ 88 inHg )",
+      "argmax": [
+        " which would be its",
+        " rapid cleared court issue",
+        "National senses the reported",
+        " to the glitter blade",
+        " as a high block"
+      ],
+      "conjunta": [
+        " which would be its",
+        " rapid a \"in",
+        " whole senses the injury",
+        " to the glitter blade",
+        " as a clear induced"
+      ]
+    },
+    {
+      "doc": 13,
+      "j": 227,
+      "ctx_cauda": "as uncovered in 2004 relating to the slope of the tropopause and cloud top temperatures which change",
+      "argmax": [
+        " in a good time",
+        " (ever they were",
+        " acidic in heart.",
+        ", there prev ER",
+        " it.\n\nIn respect"
+      ],
+      "conjunta": [
+        " in a good time",
+        " ( securing they were",
+        " relatively the heart.",
+        ", there seems starting",
+        " cases.\n\nIn respect"
+      ]
+    },
+    {
+      "doc": 19,
+      "j": 28,
+      "ctx_cauda": "e English language . Imagism is sometimes viewed as ' a succession of creative moments ' rather than",
+      "argmax": [
+        " to consolid follow additive",
+        " an Ahmad position the",
+        ". Values are the",
+        ", to and not",
+        " 'Main'."
+      ],
+      "conjunta": [
+        " to widely included occasion",
+        " an Ahmad species the",
+        ". Data are the",
+        ", he, the",
+        " 'rem'."
+      ]
+    },
+    {
+      "doc": 24,
+      "j": 123,
+      "ctx_cauda": " with hydrogen peroxide in the presence of ketones was developed in the early 1970s . \n Chiral camph",
+      "argmax": [
+        "or, the patients",
+        "or theos in",
+        "or techniques synthesis the",
+        "or is a helping",
+        "or is a a"
+      ],
+      "conjunta": [
+        "or the the environment",
+        "or theos in",
+        "or techniques event the",
+        "or is a helping",
+        "or is a a"
+      ]
+    },
+    {
+      "doc": 30,
+      "j": 211,
+      "ctx_cauda": "be in Vastra 's employ . \n \n = = = Synopsis = = = \n \n In 1842 England , a young boy builds a snowman",
+      "argmax": [
+        " --300 the Gib",
+        " in planning the bay",
+        " was, since a",
+        " you optimal \"olving",
+        ", but the a"
+      ],
+      "conjunta": [
+        "%,'s the Gib",
+        " in arresting the peace",
+        " was, since a",
+        " in to \" convince",
+        ", but this a"
+      ]
+    },
+    {
+      "doc": 42,
+      "j": 210,
+      "ctx_cauda": "their decision to release or discard the work , the New Rochelle studio was 2 @,@ 500 miles from the",
+      "argmax": [
+        " of place for the",
+        " American. owned a",
+        " Thanhouser Hanch",
+        " transport and: her",
+        " Cambridge red:\n\n\n."
+      ],
+      "conjunta": [
+        " of place for the",
+        " I. im the",
+        " bloouser Hrogen",
+        " transport and it her",
+        " church red Super the"
+      ]
+    },
+    {
+      "doc": 46,
+      "j": 236,
+      "ctx_cauda": "cial perceptions . Fulford demonstrated the prominence of this work by mentioning that a high school",
+      "argmax": [
+        ", the attention defeating",
+        " the the contacted baseline",
+        "\nWorking, ",
+        " said in a paper",
+        " in the year was"
+      ],
+      "conjunta": [
+        " with the attention defeating",
+        " the the contacted baseline",
+        " the reach, the",
+        " said in a sort",
+        " in the year was"
+      ]
+    },
+    {
+      "doc": 55,
+      "j": 61,
+      "ctx_cauda": "iendship Games in Osaka in February 2015 , winning bronze , and was part of the Under 25 team at the",
+      "argmax": [
+        " 201 followers.",
+        " played cancer of the",
+        " Apple's Denmark Foreign",
+        " 2017 //",
+        " 2012 output"
+      ],
+      "conjunta": [
+        " 201 followers,",
+        " allows cancer of the",
+        " children the Tennessee University",
+        " 2013 \\",
+        " 2012 J"
+      ]
+    },
+    {
+      "doc": 58,
+      "j": 86,
+      "ctx_cauda": " . The German boats operated primarily in the Flanders , Baltic , and Constantinople Flotillas . The",
+      "argmax": [
+        " first use intended US",
+        " Li was sometimes known",
+        " book haking need",
+        " be former menu in",
+        " have continued into the"
+      ],
+      "conjunta": [
+        " first use that red",
+        " letter was then used",
+        " type remainsously wrote",
+        " be former menu in",
+        " was continued in the"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[     1s] braço es_vs semente 0 cfg {'beta': 1.0, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 2000, 'ruido': 32, 'vs_p': 0.5, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256}
+[     4s]   gama(VS) = 0.11715
+[     4s]     passo 0: ES -8.7350 loss 17.4997 {'vs': 74.81458282470703}
+[    17s]     passo 500: ES -6.2960 loss 9.4530 {'vs': 26.9476318359375}
+[    30s]     passo 1000: ES -6.5227 loss 9.8360 {'vs': 28.281705856323242}
+[    44s]     passo 1500: ES -6.5386 loss 9.7403 {'vs': 27.329730987548828}
+[    57s]     passo 1999: ES -6.3340 loss 9.3496 {'vs': 25.741363525390625}
+[    61s] resumo {'frac_moldes': 0.333453125, 'tv_conjunta': 0.6977749350316755, 'nll_gerador': 12.564115894836352, 'distintos': 1182.609375, 'es_val': -6.340103954076767, 'acc_tok': 0.08803124999999999, 'tv_marginal': 0.318501953125, 'dist_sigma_mediana': 3.0626632310450077}
+[    62s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-objetivo-conjunta_bracos/es_vs_s0.json

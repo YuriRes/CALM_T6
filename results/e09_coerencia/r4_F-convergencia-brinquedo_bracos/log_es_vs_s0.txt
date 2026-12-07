@@ -1,0 +1,11 @@
+[     1s] braço es_vs semente 0 cfg {'beta': 1.0, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 2000, 'ruido': 32, 'vs_p': 0.5, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256, 'pool': None}
+[     5s]   gama(VS) = 0.11715
+[     6s]     passo 0: ES -8.7350 loss 17.4997 {'vs': 74.81458282470703}
+[    27s]     passo 500: ES -6.2960 loss 9.4530 {'vs': 26.9476318359375}
+[    48s]     passo 1000: ES -6.5227 loss 9.8360 {'vs': 28.281705856323242}
+[    69s]     passo 1500: ES -6.5386 loss 9.7403 {'vs': 27.329730987548828}
+[    90s]     passo 1999: ES -6.3340 loss 9.3496 {'vs': 25.741363525390625}
+[    90s] treino 90s (44.9 ms/passo)
+[   107s] resumo {'frac_moldes': 0.333453125, 'tv_conjunta': 0.6977749350316755, 'nll_gerador': 12.564115894836352, 'distintos': 1182.609375, 'es_val': -6.340103954076767, 'acc_tok': 0.08803124999999999, 'tv_marginal': 0.318501953125, 'dist_sigma_mediana': 3.0626632310450077}
+[   107s] encolhe {'1.0': {'frac_moldes': 0.333453125, 'tv_conjunta': 0.6977749350316755, 'nll_gerador': 12.564115894836352, 'distintos': 1182.609375, 'tv_cobertura_moldes': 0.40599472680788784, 'n_efetivo_moldes': 8.266532664151509}, '0.8': {'frac_moldes': 0.27440624999999996, 'tv_conjunta': 0.7430401351107334, 'nll_gerador': 13.509242353317585, 'distintos': 1233.03125, 'tv_cobertura_moldes': 0.4264988278248407, 'n_efetivo_moldes': 7.170982076450912}, '0.6': {'frac_moldes': 0.1332421875, 'tv_conjunta': 0.8671653132593864, 'nll_gerador': 15.746508226503167, 'distintos': 1285.828125, 'tv_cobertura_moldes': 0.5706285425786594, 'n_efetivo_moldes': 4.24950687748285}, '0.4': {'frac_moldes': 0.040320312500000004, 'tv_conjunta': 0.9607875899924332, 'nll_gerador': 18.47586564075521, 'distintos': 1177.1875, 'tv_cobertura_moldes': 0.8107096507079763, 'n_efetivo_moldes': 1.780507856730424}}
+[   108s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r4_F-convergencia-brinquedo_bracos/es_vs_s0.json

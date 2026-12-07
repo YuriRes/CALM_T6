@@ -1,0 +1,89 @@
+{
+ "acc": {
+  "loop": {
+   "S": 1.0,
+   "ppl_crua": 0.0,
+   "ppl_novos": 0.672,
+   "frac_copiada": 1.0,
+   "menos_distinct2": 1.0
+  },
+  "embaralhado": {
+   "S": 0.984,
+   "ppl_crua": 0.984,
+   "ppl_novos": 0.984,
+   "frac_copiada": 0.467,
+   "menos_distinct2": 0.451
+  },
+  "salada": {
+   "S": 1.0,
+   "ppl_crua": 1.0,
+   "ppl_novos": 1.0,
+   "frac_copiada": 0.303,
+   "menos_distinct2": 0.262
+  }
+ },
+ "humano": {
+  "n": 61,
+  "S_media": 3.5568613441209056,
+  "S_ic95": [
+   3.4081800431471194,
+   3.705970737675942
+  ],
+  "ppl_crua_geom": 31.067417157190953,
+  "ppl_novos_geom": 32.64911405725096,
+  "frac_copiada_media": 0.017760905826791604,
+  "ref_E8_3_textos": {
+   "S_media": 3.2048936739991074,
+   "ppl_crua_geom": 21.843222508998128,
+   "ppl_novos_geom": 22.827606092597573
+  }
+ },
+ "acima": {
+  "S": false,
+  "ppl_novos": false,
+  "ppl_crua": false
+ },
+ "abaixo": {
+  "S": [
+   "XL T=1/2 N=20000"
+  ],
+  "ppl_novos": [
+   "M T=1/3 N=20000",
+   "M T=1/4 N=20000",
+   "L T=1/2 N=5000",
+   "L T=1/2 N=10000",
+   "L T=1/2 N=20000",
+   "L T=1/3 N=20000",
+   "L T=1/4 N=20000",
+   "XL T=1/2 N=2000",
+   "XL T=1/2 N=5000",
+   "XL T=1/2 N=10000",
+   "XL T=1/2 N=20000",
+   "XL T=1/3 N=20000",
+   "XL T=1/4 N=20000"
+  ],
+  "ppl_crua": [
+   "M T=1/2 N=20000",
+   "M T=1/3 N=20000",
+   "M T=1/4 N=20000",
+   "L T=1/2 N=2000",
+   "L T=1/2 N=5000",
+   "L T=1/2 N=10000",
+   "L T=1/2 N=20000",
+   "L T=1/3 N=20000",
+   "L T=1/4 N=20000",
+   "XL T=1/2 N=2000",
+   "XL T=1/2 N=5000",
+   "XL T=1/2 N=10000",
+   "XL T=1/2 N=20000",
+   "XL T=1/3 N=20000",
+   "XL T=1/4 N=20000"
+  ]
+ },
+ "valid": {
+  "n": 960,
+  "dif_rel_mediana": 1.321646511676223e-05,
+  "dif_rel_max": 2.980603876598414e-05
+ },
+ "seg": 1353.4334218502045
+}

@@ -1,0 +1,8 @@
+[     1s] braço es_lse semente 2 cfg {'beta': 1.0, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 2000, 'ruido': 32, 'vs_p': None, 'lse_lam': 1.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256}
+[     5s]     passo 0: ES -8.8554 loss 19.2445 {'ce_lse': 41.556610107421875}
+[    18s]     passo 500: ES -7.0276 loss 11.5381 {'ce_lse': 18.041872024536133}
+[    30s]     passo 1000: ES -7.1032 loss 11.7462 {'ce_lse': 18.571794509887695}
+[    43s]     passo 1500: ES -6.7246 loss 11.1006 {'ce_lse': 17.504024505615234}
+[    56s]     passo 1999: ES -6.6445 loss 11.1300 {'ce_lse': 17.94215965270996}
+[    60s] resumo {'frac_moldes': 0.2414296875, 'tv_conjunta': 0.7682435140124655, 'nll_gerador': 12.400870703207637, 'distintos': 262.703125, 'es_val': -6.933653883635998, 'acc_tok': 0.10060156249999999, 'tv_marginal': 0.39824609375000003, 'dist_sigma_mediana': 3.5366315767169}
+[    61s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-objetivo-conjunta_bracos/es_lse_s2.json

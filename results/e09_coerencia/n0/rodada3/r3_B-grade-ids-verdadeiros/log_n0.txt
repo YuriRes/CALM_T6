@@ -1,0 +1,613 @@
+{
+"T1_m": [
+1.207,
+[
+0.919,
+1.55
+]
+],
+"T1_l": [
+1.084,
+[
+0.776,
+1.459
+]
+],
+"T1_xl": [
+1.234,
+[
+0.906,
+1.698
+]
+],
+"humano_gbusca": [
+1.329,
+[
+0.87,
+1.92
+]
+],
+"embaralhado_gbusca": [
+1.329,
+[
+0.857,
+1.9
+]
+],
+"vot_m_G-ancora_calm_m": [
+2.091,
+[
+1.561,
+2.747
+]
+],
+"vot_m_D-centroide_oficial": [
+2.678,
+[
+1.724,
+4.131
+]
+],
+"vot_m_r1_B-thethe_oficial": [
+3.0,
+[
+2.088,
+4.856
+]
+],
+"vot_m_r1_D-filtro_oficial": [
+3.224,
+[
+2.317,
+4.795
+]
+],
+"vot_m_E-cascata_calm_t05": [
+2.618,
+[
+1.418,
+3.8
+]
+],
+"vot_m_agregado": [
+2.621,
+[
+2.107,
+3.261
+]
+],
+"vot_xl_G-ancora": [
+2.167,
+[
+1.673,
+2.802
+]
+],
+"vot_m_G-ancora_mesma_execucao": [
+2.091,
+[
+1.562,
+2.753
+]
+],
+"humano_prompts16": [
+1.021,
+[
+0.75,
+1.387
+]
+],
+"E-cascata_calm_t1_semloop (rejeicao, nao puro)": [
+1.151,
+[
+0.772,
+1.588
+]
+]
+}
+{
+"R_T1_xl/R_T1_m": {
+"pontual": 1.0218115218115216,
+"ic95_pareado_prompt": [
+0.694856293586005,
+1.5180045199320653
+]
+},
+"R_T1_l/R_T1_m": {
+"pontual": 0.8974846446329333,
+"ic95_pareado_prompt": [
+0.5905383609884588,
+1.3423479726584298
+]
+},
+"R_vot_m/R_T1_m": {
+"pontual": 2.1709701933631678,
+"ic95_boot_independente": [
+1.5770844190005098,
+3.0655595826704634
+]
+},
+"R_vot_m_G-ancora/R_T1_m": {
+"pontual": 1.731439292414902,
+"ic95_boot_independente": [
+1.177273993909336,
+2.5573997953814334
+]
+},
+"R_vot_xl/R_T1_xl": {
+"pontual": 1.7561403508771931,
+"ic95_boot_independente": [
+1.1678984679883504,
+2.6310253809678694
+]
+},
+"R_vot_xl/R_vot_m_G-ancora": {
+"pontual": 1.0363888888888888,
+"ic95_boot_independente": [
+0.7096697496052337,
+1.5526603836930555
+],
+"ic95_pareado_prompt": [
+0.7063775934328678,
+1.551615071471647
+]
+}
+}
+[gpt2] m prompt 0 (199s, cache 6)
+[gpt2] m prompt 1 (223s, cache 12)
+[gpt2] m prompt 2 (247s, cache 18)
+[gpt2] m prompt 3 (270s, cache 24)
+[gpt2] m prompt 4 (296s, cache 30)
+[gpt2] m prompt 5 (314s, cache 36)
+[gpt2] m prompt 6 (328s, cache 42)
+[gpt2] m prompt 7 (341s, cache 48)
+[gpt2] m prompt 8 (357s, cache 54)
+[gpt2] m prompt 9 (371s, cache 60)
+[gpt2] m prompt 10 (383s, cache 65)
+[gpt2] m prompt 11 (400s, cache 71)
+[gpt2] m prompt 12 (419s, cache 77)
+[gpt2] m prompt 13 (447s, cache 83)
+[gpt2] m prompt 14 (466s, cache 89)
+[gpt2] m prompt 15 (486s, cache 95)
+[gpt2] m prompt 16 (505s, cache 101)
+[gpt2] m prompt 17 (524s, cache 107)
+[gpt2] m prompt 18 (542s, cache 113)
+[gpt2] m prompt 19 (560s, cache 119)
+[gpt2] m prompt 20 (580s, cache 125)
+[gpt2] m prompt 21 (596s, cache 131)
+[gpt2] m prompt 22 (613s, cache 137)
+[gpt2] m prompt 23 (627s, cache 142)
+[gpt2] m prompt 24 (646s, cache 148)
+[gpt2] m prompt 25 (663s, cache 154)
+[gpt2] m prompt 26 (678s, cache 160)
+[gpt2] m prompt 27 (694s, cache 166)
+[gpt2] m prompt 28 (718s, cache 172)
+[gpt2] m prompt 29 (737s, cache 178)
+[gpt2] m prompt 30 (755s, cache 184)
+[gpt2] m prompt 31 (772s, cache 190)
+[gpt2] l prompt 0 (785s, cache 193)
+[gpt2] l prompt 1 (796s, cache 196)
+[gpt2] l prompt 2 (807s, cache 199)
+[gpt2] l prompt 3 (816s, cache 202)
+[gpt2] l prompt 4 (821s, cache 204)
+[gpt2] l prompt 5 (828s, cache 207)
+[gpt2] l prompt 6 (836s, cache 210)
+[gpt2] l prompt 7 (845s, cache 213)
+[gpt2] l prompt 8 (856s, cache 216)
+[gpt2] l prompt 9 (867s, cache 219)
+[gpt2] l prompt 10 (879s, cache 222)
+[gpt2] l prompt 11 (893s, cache 225)
+[gpt2] l prompt 12 (909s, cache 228)
+[gpt2] l prompt 13 (921s, cache 231)
+[gpt2] l prompt 14 (935s, cache 234)
+[gpt2] l prompt 15 (949s, cache 237)
+[gpt2] l prompt 16 (959s, cache 240)
+[gpt2] l prompt 17 (971s, cache 243)
+[gpt2] l prompt 18 (979s, cache 245)
+[gpt2] l prompt 19 (990s, cache 248)
+[gpt2] l prompt 20 (1002s, cache 251)
+[gpt2] l prompt 21 (1013s, cache 253)
+[gpt2] l prompt 22 (1025s, cache 256)
+[gpt2] l prompt 23 (1039s, cache 259)
+[gpt2] l prompt 24 (1051s, cache 262)
+[gpt2] l prompt 25 (1063s, cache 265)
+[gpt2] l prompt 26 (1072s, cache 268)
+[gpt2] l prompt 27 (1085s, cache 271)
+[gpt2] l prompt 28 (1099s, cache 274)
+[gpt2] l prompt 29 (1106s, cache 276)
+[gpt2] l prompt 30 (1120s, cache 279)
+[gpt2] l prompt 31 (1131s, cache 282)
+[gpt2] xl prompt 0 (1145s, cache 285)
+[gpt2] xl prompt 1 (1157s, cache 288)
+[gpt2] xl prompt 2 (1167s, cache 291)
+[gpt2] xl prompt 3 (1179s, cache 294)
+[gpt2] xl prompt 4 (1191s, cache 297)
+[gpt2] xl prompt 5 (1206s, cache 300)
+[gpt2] xl prompt 6 (1220s, cache 303)
+[gpt2] xl prompt 7 (1232s, cache 306)
+[gpt2] xl prompt 8 (1244s, cache 309)
+[gpt2] xl prompt 9 (1256s, cache 312)
+[gpt2] xl prompt 10 (1268s, cache 315)
+[gpt2] xl prompt 11 (1288s, cache 318)
+[gpt2] xl prompt 12 (1312s, cache 321)
+[gpt2] xl prompt 13 (1328s, cache 324)
+[gpt2] xl prompt 14 (1404s, cache 327)
+[gpt2] xl prompt 15 (1429s, cache 330)
+[gpt2] xl prompt 16 (1441s, cache 333)
+[gpt2] xl prompt 17 (1452s, cache 336)
+[gpt2] xl prompt 18 (1463s, cache 339)
+[gpt2] xl prompt 19 (1470s, cache 341)
+[gpt2] xl prompt 20 (1483s, cache 344)
+[gpt2] xl prompt 21 (1495s, cache 347)
+[gpt2] xl prompt 22 (1506s, cache 350)
+[gpt2] xl prompt 23 (1517s, cache 353)
+[gpt2] xl prompt 24 (1529s, cache 356)
+[gpt2] xl prompt 25 (1545s, cache 359)
+[gpt2] xl prompt 26 (1556s, cache 361)
+[gpt2] xl prompt 27 (1566s, cache 364)
+[gpt2] xl prompt 28 (1577s, cache 367)
+[gpt2] xl prompt 29 (1586s, cache 369)
+[gpt2] xl prompt 30 (1596s, cache 372)
+[gpt2] xl prompt 31 (1605s, cache 375)
+{
+"m": {
+"T1": [
+-0.034,
+[
+-0.444,
+0.364
+]
+],
+"T1_so_alinhados": [
+0.009,
+[
+-0.445,
+0.438
+]
+],
+"embaralhado_teto": [
+-4.97,
+[
+-5.436,
+-4.485
+]
+],
+"pythia_T05": [
+0.088,
+[
+-0.236,
+0.431
+]
+],
+"humano_S2_controle": [
+0.0,
+[
+0.0,
+0.0
+]
+]
+},
+"l": {
+"T1": [
+0.401,
+[
+-0.003,
+0.794
+]
+],
+"T1_so_alinhados": [
+0.458,
+[
+-0.009,
+0.909
+]
+],
+"embaralhado_teto": [
+-4.97,
+[
+-5.436,
+-4.485
+]
+],
+"pythia_T05": [
+0.088,
+[
+-0.236,
+0.431
+]
+],
+"humano_S2_controle": [
+0.0,
+[
+0.0,
+0.0
+]
+]
+},
+"xl": {
+"T1": [
+0.274,
+[
+-0.149,
+0.689
+]
+],
+"T1_so_alinhados": [
+0.36,
+[
+-0.071,
+0.795
+]
+],
+"embaralhado_teto": [
+-4.97,
+[
+-5.436,
+-4.485
+]
+],
+"pythia_T05": [
+0.088,
+[
+-0.236,
+0.431
+]
+],
+"humano_S2_controle": [
+0.0,
+[
+0.0,
+0.0
+]
+]
+}
+}
+{
+"m": {
+"acima_piso": [
+[
+-0.959,
+-2.136,
+-2.563,
+-2.822
+],
+-0.602,
+[
+-0.695,
+-0.516
+]
+],
+"todos": [
+[
+-1.882,
+-3.41,
+-4.198,
+-4.585
+],
+-0.89,
+[
+-0.987,
+-0.792
+]
+],
+"S1_acima_piso": [
+[
+-1.017,
+-2.08,
+-2.615,
+-2.769
+],
+-0.579,
+[
+-0.677,
+-0.487
+]
+],
+"S2_acima_piso": [
+[
+-0.976,
+-2.16,
+-2.555,
+-2.786
+],
+-0.583,
+[
+-0.685,
+-0.484
+]
+]
+},
+"l": {
+"acima_piso": [
+[
+-0.62,
+-1.825,
+-2.386,
+-2.669
+],
+-0.671,
+[
+-0.779,
+-0.568
+]
+],
+"todos": [
+[
+-1.496,
+-2.948,
+-3.907,
+-4.314
+],
+-0.941,
+[
+-1.04,
+-0.847
+]
+],
+"S1_acima_piso": [
+[
+-0.625,
+-1.837,
+-2.328,
+-2.695
+],
+-0.67,
+[
+-0.768,
+-0.58
+]
+],
+"S2_acima_piso": [
+[
+-0.619,
+-1.874,
+-2.42,
+-2.733
+],
+-0.689,
+[
+-0.796,
+-0.584
+]
+]
+},
+"xl": {
+"acima_piso": [
+[
+-0.295,
+-1.461,
+-2.002,
+-2.567
+],
+-0.736,
+[
+-0.831,
+-0.641
+]
+],
+"todos": [
+[
+-0.962,
+-2.47,
+-3.267,
+-3.88
+],
+-0.955,
+[
+-1.051,
+-0.857
+]
+],
+"S1_acima_piso": [
+[
+-0.276,
+-1.421,
+-1.929,
+-2.516
+],
+-0.723,
+[
+-0.82,
+-0.623
+]
+],
+"S2_acima_piso": [
+[
+-0.277,
+-1.387,
+-2.042,
+-2.478
+],
+-0.726,
+[
+-0.833,
+-0.622
+]
+]
+}
+}
+{
+"inclinacao_xl/inclinacao_m": {
+"pontual": 1.222336287475723,
+"ic95_pareado": [
+1.0888052173149276,
+1.3785204157560385
+]
+},
+"inclinacao_l/inclinacao_m": {
+"pontual": 1.114891896949317,
+"ic95_pareado": [
+1.0060768556772735,
+1.2373058806888582
+]
+}
+}
+{
+ "1a_R_T1_ge_1_3_ic_exclui_1": {
+  "m": {
+   "R": 1.2074303405572757,
+   "ic95": [
+    0.9191889998248378,
+    1.549863214149382
+   ],
+   "cumpre": false
+  },
+  "l": {
+   "R": 1.0836501901140683,
+   "ic95": [
+    0.7756615193605959,
+    1.458883113590263
+   ],
+   "cumpre": false
+  },
+  "xl": {
+   "R": 1.2337662337662336,
+   "ic95": [
+    0.9063744109667287,
+    1.6984268707482992
+   ],
+   "cumpre": false
+  }
+ },
+ "1b_Rvot_RT1_m_ge_1_5_ic_exclui_1": {
+  "pontual": 2.1709701933631678,
+  "ic95_boot_independente": [
+   1.5770844190005098,
+   3.0655595826704634
+  ],
+  "cumpre": true
+ },
+ "1c_R_xl_R_m_ic_contem_1": {
+  "pontual": 1.0218115218115216,
+  "ic95_pareado_prompt": [
+   0.694856293586005,
+   1.5180045199320653
+  ],
+  "cumpre": true
+ },
+ "2_D_m_ge_0_3_ic_exclui_0": {
+  "D": -0.034041040342253304,
+  "ic95": [
+   -0.44412371760455094,
+   0.36406576435599447
+  ],
+  "cumpre": false
+ },
+ "3a_inclinacao_m_le_menos_0_3": {
+  "inclinacao": -0.6018571755905234,
+  "ic95": [
+   -0.6952200395211633,
+   -0.515760692725116
+  ],
+  "cumpre": true
+ },
+ "3b_xl_encolhe_ge_30pc": {
+  "pontual": 1.222336287475723,
+  "ic95_pareado": [
+   1.0888052173149276,
+   1.3785204157560385
+  ],
+  "cumpre": false
+ }
+}
+salvo em <RAIZ_LINUX>/experimentos/_laco/rodada3/r3_B-grade-ids-verdadeiros/resultado_n0.json

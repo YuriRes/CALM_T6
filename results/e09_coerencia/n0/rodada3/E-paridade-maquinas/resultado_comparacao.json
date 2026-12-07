@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "experimento": "r3_E-paridade-maquinas: comparação",
+    "data_hora": "2026-12-07T03:28:21-03:00",
+    "comando": "python comparar.py ../_spark/calm-fila/r3_E-paridade-maquinas_spark.json ../_laco/fila3050/saidas/r3_E-paridade-maquinas_3050.json",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64",
+      "threads_torch": 8,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_memoria_gb": 3.95,
+      "cuda": "12.4"
+    },
+    "id": "r3_E-paridade-maquinas_comparacao"
+  },
+  "config": {
+    "a": "../_spark/calm-fila/r3_E-paridade-maquinas_spark.json",
+    "b": "../_laco/fila3050/saidas/r3_E-paridade-maquinas_3050.json",
+    "maquina_a": "spark",
+    "maquina_b": "3050"
+  },
+  "mesmo_checkpoint": true,
+  "h_erro_relativo_max": 4.891966000286629e-06,
+  "h_erro_relativo_mediano": 1.0406254205008736e-06,
+  "h_max_abs": 2.86102294921875e-05,
+  "blocos_identicos": 0.9999387264251709,
+  "tokens_identicos": 0.9999846816062927,
+  "blocos_identicos_por_doc": [
+    0.9997549057006836,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "linha_de_base": {
+    "spark": {
+      "h_max_abs_rep": 0.0,
+      "h_rel_max_rep": 0.0,
+      "blocos_identicos_rep": 1.0
+    },
+    "3050": {
+      "h_max_abs_rep": 0.0,
+      "h_rel_max_rep": 0.0,
+      "blocos_identicos_rep": 1.0
+    }
+  },
+  "flags": {
+    "spark": {
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true,
+      "float32_matmul_precision": "highest",
+      "sdp_flash": true,
+      "sdp_mem_efficient": true,
+      "sdp_math": true
+    },
+    "3050": {
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true,
+      "float32_matmul_precision": "highest",
+      "sdp_flash": true,
+      "sdp_mem_efficient": true,
+      "sdp_math": true
+    }
+  },
+  "brier": {
+    "a": null,
+    "b": null,
+    "delta_media": null
+  },
+  "previsoes": {
+    "h_rel_lt_1e-3": true,
+    "blocos_ge_99_5pc": true,
+    "brier_delta_le_0_06": null,
+    "falsifica": false
+  }
+}

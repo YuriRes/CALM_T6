@@ -1,0 +1,88 @@
+doc 0: 32 posições (56s)
+Token indices sequence length is longer than the specified maximum sequence length for this model (1043 > 1024). Running this sequence through the model will result in indexing errors
+doc 1: 64 posições (135s)
+doc 2: 96 posições (195s)
+doc 3: 128 posições (250s)
+doc 4: 160 posições (299s)
+doc 5: 192 posições (343s)
+doc 6: 224 posições (434s)
+doc 7: 256 posições (489s)
+doc 8: 288 posições (527s)
+doc 9: 320 posições (569s)
+doc 10: 352 posições (661s)
+doc 11: 384 posições (755s)
+doc 12: 416 posições (838s)
+doc 13: 448 posições (898s)
+doc 14: 480 posições (930s)
+doc 15: 512 posições (975s)
+doc 16: 544 posições (1028s)
+doc 17: 576 posições (1098s)
+doc 18: 608 posições (1168s)
+doc 19: 640 posições (1275s)
+doc 20: 672 posições (1355s)
+doc 21: 704 posições (1418s)
+doc 22: 736 posições (1614s)
+doc 23: 768 posições (1676s)
+doc 24: 800 posições (1748s)
+doc 25: 832 posições (1816s)
+doc 26: 864 posições (1863s)
+doc 27: 896 posições (1909s)
+doc 28: 903 posições (1910s)
+doc 29: 935 posições (1919s)
+doc 30: 967 posições (1959s)
+doc 31: 999 posições (1981s)
+doc 32: 1031 posições (2005s)
+doc 33: 1063 posições (2042s)
+doc 34: 1095 posições (2080s)
+doc 35: 1127 posições (2108s)
+doc 36: 1159 posições (2132s)
+doc 37: 1191 posições (2166s)
+doc 38: 1223 posições (2194s)
+doc 39: 1254 posições (2229s)
+doc 40: 1286 posições (2260s)
+doc 41: 1318 posições (2281s)
+doc 42: 1350 posições (2312s)
+doc 43: 1382 posições (2331s)
+doc 44: 1414 posições (2352s)
+doc 45: 1446 posições (2363s)
+doc 46: 1478 posições (2374s)
+doc 47: 1510 posições (2383s)
+doc 48: 1542 posições (2392s)
+doc 49: 1574 posições (2407s)
+doc 50: 1606 posições (2415s)
+doc 51: 1638 posições (2423s)
+doc 52: 1670 posições (2433s)
+doc 53: 1702 posições (2441s)
+doc 54: 1734 posições (2451s)
+doc 55: 1766 posições (2460s)
+doc 56: 1798 posições (2469s)
+doc 57: 1830 posições (2474s)
+doc 58: 1862 posições (2483s)
+doc 59: 1894 posições (2495s)
+doc 60: 1926 posições (2508s)
+doc 61: 1958 posições (2520s)
+{
+ "posicoes_descartadas_decodificacao": 1,
+ "por_doc_16_r1F": {
+  "n": 983,
+  "deterministicas_def": 47,
+  "gpt2_p_ge_0_9": 0,
+  "gpt2_p_ge_0_9_alinhado": 0,
+  "gpt2_p_ge_0_5": 3,
+  "pythia_p_ge_0_9": 0,
+  "copia": 47,
+  "frac_alinhado_gpt2": 0.9053916581892166,
+  "mediana_ent_1_gpt2": 3.674762725830078
+ },
+ "por_doc_32": {
+  "n": 1958,
+  "deterministicas_def": 103,
+  "gpt2_p_ge_0_9": 1,
+  "gpt2_p_ge_0_9_alinhado": 0,
+  "gpt2_p_ge_0_5": 8,
+  "pythia_p_ge_0_9": 2,
+  "copia": 103,
+  "frac_alinhado_gpt2": 0.9029622063329928,
+  "mediana_ent_1_gpt2": 3.731538414955139
+ }
+}

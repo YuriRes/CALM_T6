@@ -1,0 +1,589 @@
+{
+  "meta": {
+    "experimento": "r3_B-ae-embutido-vs-avulso",
+    "data_hora": "2026-12-07T01:41:11-03:00",
+    "comando": "python rodar.py --modelos m l --saida <RAIZ_LINUX>/experimentos/_laco/rodada3/B-ae-embutido-vs-avulso/resultado_n0.json",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64",
+      "threads_torch": 8
+    },
+    "revisoes": {
+      "autoencoder": "615a8d00f37f3aebb34e43271d7b61f171bd0c56",
+      "m": "391dbc2b40aa292e8dd6dd8506fd8de46d5e1af6",
+      "l": "95a52d74ee413e353bb2431a0bcdd07330a60726"
+    }
+  },
+  "config": {
+    "modelos": [
+      "m",
+      "l"
+    ],
+    "limiar": 0.0001,
+    "n_blocos_cruzada": 2000,
+    "rapido": false,
+    "avulso": "checkpoints/CALM-Autoencoder/model.safetensors"
+  },
+  "avulso": {
+    "n_tensores_no_arquivo": 27,
+    "embed_amarrado_reconstruido": true,
+    "hash_por_tensor": {
+      "decoder.decoder_layers.0.layernorm.weight": "f111d69141cffe7f",
+      "decoder.decoder_layers.0.mlp.down_proj.weight": "e088caeea691bdd3",
+      "decoder.decoder_layers.0.mlp.gate_proj.weight": "a03fc6cfe955bf0a",
+      "decoder.decoder_layers.0.mlp.up_proj.weight": "5b1ffa0b85db4ea1",
+      "decoder.decoder_layers.1.layernorm.weight": "c04061d089f456be",
+      "decoder.decoder_layers.1.mlp.down_proj.weight": "64b3dee250311022",
+      "decoder.decoder_layers.1.mlp.gate_proj.weight": "b2285fff25029b45",
+      "decoder.decoder_layers.1.mlp.up_proj.weight": "eee9d8df9346ec46",
+      "decoder.expand_layer.bias": "b2a88b08959717b7",
+      "decoder.expand_layer.weight": "dbfba34f0cd6e503",
+      "decoder.latent_to_hidden.bias": "f2854fb99e19befe",
+      "decoder.latent_to_hidden.weight": "dd7d531d4e8abb84",
+      "decoder.lm_head_weight": "9c65c103f2b7bd27",
+      "decoder.norm.weight": "e4aa4e931d98991a",
+      "encoder.encoder_layers.0.layernorm.weight": "f7c1ff70489cccc2",
+      "encoder.encoder_layers.0.mlp.down_proj.weight": "f9af58f89ef9a91c",
+      "encoder.encoder_layers.0.mlp.gate_proj.weight": "34d9395d59ca9b61",
+      "encoder.encoder_layers.0.mlp.up_proj.weight": "a0ed17694496debb",
+      "encoder.encoder_layers.1.layernorm.weight": "d0c73b692c2e25d0",
+      "encoder.encoder_layers.1.mlp.down_proj.weight": "47981efd6c8633d6",
+      "encoder.encoder_layers.1.mlp.gate_proj.weight": "1b1c99ed9e766608",
+      "encoder.encoder_layers.1.mlp.up_proj.weight": "127a43eb1077fb87",
+      "encoder.hidden_to_latent.bias": "78be8e2918e8741e",
+      "encoder.hidden_to_latent.weight": "d99b15fba028705b",
+      "encoder.norm.weight": "c31ae096be33f4a2",
+      "encoder.squeeze_layer.bias": "df0fa6e64dc479b6",
+      "encoder.squeeze_layer.weight": "9fe66d8cd51413b1",
+      "encoder.embed_tokens.weight": "9c65c103f2b7bd27"
+    }
+  },
+  "modelos": {
+    "m": {
+      "n_tensores_ae": 28,
+      "hash_por_tensor": {
+        "encoder.embed_tokens.weight": "9c65c103f2b7bd27",
+        "encoder.encoder_layers.0.mlp.gate_proj.weight": "34d9395d59ca9b61",
+        "encoder.encoder_layers.0.mlp.up_proj.weight": "a0ed17694496debb",
+        "encoder.encoder_layers.0.mlp.down_proj.weight": "f9af58f89ef9a91c",
+        "encoder.encoder_layers.0.layernorm.weight": "f7c1ff70489cccc2",
+        "encoder.encoder_layers.1.mlp.gate_proj.weight": "1b1c99ed9e766608",
+        "encoder.encoder_layers.1.mlp.up_proj.weight": "127a43eb1077fb87",
+        "encoder.encoder_layers.1.mlp.down_proj.weight": "47981efd6c8633d6",
+        "encoder.encoder_layers.1.layernorm.weight": "d0c73b692c2e25d0",
+        "encoder.hidden_to_latent.weight": "d99b15fba028705b",
+        "encoder.hidden_to_latent.bias": "78be8e2918e8741e",
+        "encoder.squeeze_layer.weight": "9fe66d8cd51413b1",
+        "encoder.squeeze_layer.bias": "df0fa6e64dc479b6",
+        "encoder.norm.weight": "c31ae096be33f4a2",
+        "decoder.lm_head_weight": "9c65c103f2b7bd27",
+        "decoder.latent_to_hidden.weight": "dd7d531d4e8abb84",
+        "decoder.latent_to_hidden.bias": "f2854fb99e19befe",
+        "decoder.decoder_layers.0.mlp.gate_proj.weight": "a03fc6cfe955bf0a",
+        "decoder.decoder_layers.0.mlp.up_proj.weight": "5b1ffa0b85db4ea1",
+        "decoder.decoder_layers.0.mlp.down_proj.weight": "e088caeea691bdd3",
+        "decoder.decoder_layers.0.layernorm.weight": "f111d69141cffe7f",
+        "decoder.decoder_layers.1.mlp.gate_proj.weight": "b2285fff25029b45",
+        "decoder.decoder_layers.1.mlp.up_proj.weight": "eee9d8df9346ec46",
+        "decoder.decoder_layers.1.mlp.down_proj.weight": "64b3dee250311022",
+        "decoder.decoder_layers.1.layernorm.weight": "c04061d089f456be",
+        "decoder.expand_layer.weight": "dbfba34f0cd6e503",
+        "decoder.expand_layer.bias": "b2a88b08959717b7",
+        "decoder.norm.weight": "e4aa4e931d98991a"
+      },
+      "lm_head_igual_embed": true,
+      "controle_recarga": {
+        "so_no_a": [],
+        "so_no_b": [],
+        "n_comuns": 28,
+        "max_abs_global": 0.0,
+        "todos_iguais": true,
+        "n_diferentes_exato": 0,
+        "n_acima_limiar": 0
+      },
+      "vs_avulso": {
+        "so_no_a": [],
+        "so_no_b": [],
+        "n_comuns": 28,
+        "max_abs_global": 0.0,
+        "todos_iguais": true,
+        "n_diferentes_exato": 0,
+        "n_acima_limiar": 0,
+        "por_tensor": {
+          "decoder.decoder_layers.0.layernorm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.0.mlp.down_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.0.mlp.gate_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.0.mlp.up_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.1.layernorm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.1.mlp.down_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.1.mlp.gate_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.1.mlp.up_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.expand_layer.bias": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.expand_layer.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.latent_to_hidden.bias": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.latent_to_hidden.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.lm_head_weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.norm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.embed_tokens.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.0.layernorm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.0.mlp.down_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.0.mlp.gate_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.0.mlp.up_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.1.layernorm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.1.mlp.down_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.1.mlp.gate_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.1.mlp.up_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.hidden_to_latent.bias": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.hidden_to_latent.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.norm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.squeeze_layer.bias": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.squeeze_layer.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          }
+        }
+      }
+    },
+    "l": {
+      "n_tensores_ae": 28,
+      "hash_por_tensor": {
+        "encoder.embed_tokens.weight": "9c65c103f2b7bd27",
+        "encoder.encoder_layers.0.mlp.gate_proj.weight": "34d9395d59ca9b61",
+        "encoder.encoder_layers.0.mlp.up_proj.weight": "a0ed17694496debb",
+        "encoder.encoder_layers.0.mlp.down_proj.weight": "f9af58f89ef9a91c",
+        "encoder.encoder_layers.0.layernorm.weight": "f7c1ff70489cccc2",
+        "encoder.encoder_layers.1.mlp.gate_proj.weight": "1b1c99ed9e766608",
+        "encoder.encoder_layers.1.mlp.up_proj.weight": "127a43eb1077fb87",
+        "encoder.encoder_layers.1.mlp.down_proj.weight": "47981efd6c8633d6",
+        "encoder.encoder_layers.1.layernorm.weight": "d0c73b692c2e25d0",
+        "encoder.hidden_to_latent.weight": "d99b15fba028705b",
+        "encoder.hidden_to_latent.bias": "78be8e2918e8741e",
+        "encoder.squeeze_layer.weight": "9fe66d8cd51413b1",
+        "encoder.squeeze_layer.bias": "df0fa6e64dc479b6",
+        "encoder.norm.weight": "c31ae096be33f4a2",
+        "decoder.lm_head_weight": "9c65c103f2b7bd27",
+        "decoder.latent_to_hidden.weight": "dd7d531d4e8abb84",
+        "decoder.latent_to_hidden.bias": "f2854fb99e19befe",
+        "decoder.decoder_layers.0.mlp.gate_proj.weight": "a03fc6cfe955bf0a",
+        "decoder.decoder_layers.0.mlp.up_proj.weight": "5b1ffa0b85db4ea1",
+        "decoder.decoder_layers.0.mlp.down_proj.weight": "e088caeea691bdd3",
+        "decoder.decoder_layers.0.layernorm.weight": "f111d69141cffe7f",
+        "decoder.decoder_layers.1.mlp.gate_proj.weight": "b2285fff25029b45",
+        "decoder.decoder_layers.1.mlp.up_proj.weight": "eee9d8df9346ec46",
+        "decoder.decoder_layers.1.mlp.down_proj.weight": "64b3dee250311022",
+        "decoder.decoder_layers.1.layernorm.weight": "c04061d089f456be",
+        "decoder.expand_layer.weight": "dbfba34f0cd6e503",
+        "decoder.expand_layer.bias": "b2a88b08959717b7",
+        "decoder.norm.weight": "e4aa4e931d98991a"
+      },
+      "lm_head_igual_embed": true,
+      "controle_recarga": {
+        "so_no_a": [],
+        "so_no_b": [],
+        "n_comuns": 28,
+        "max_abs_global": 0.0,
+        "todos_iguais": true,
+        "n_diferentes_exato": 0,
+        "n_acima_limiar": 0
+      },
+      "vs_avulso": {
+        "so_no_a": [],
+        "so_no_b": [],
+        "n_comuns": 28,
+        "max_abs_global": 0.0,
+        "todos_iguais": true,
+        "n_diferentes_exato": 0,
+        "n_acima_limiar": 0,
+        "por_tensor": {
+          "decoder.decoder_layers.0.layernorm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.0.mlp.down_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.0.mlp.gate_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.0.mlp.up_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.1.layernorm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.1.mlp.down_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.1.mlp.gate_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.decoder_layers.1.mlp.up_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.expand_layer.bias": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.expand_layer.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.latent_to_hidden.bias": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.latent_to_hidden.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.lm_head_weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "decoder.norm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.embed_tokens.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.0.layernorm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.0.mlp.down_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.0.mlp.gate_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.0.mlp.up_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.1.layernorm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.1.mlp.down_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.1.mlp.gate_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.encoder_layers.1.mlp.up_proj.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.hidden_to_latent.bias": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.hidden_to_latent.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.norm.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.squeeze_layer.bias": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          },
+          "encoder.squeeze_layer.weight": {
+            "max_abs": 0.0,
+            "rel": 0.0,
+            "igual": true,
+            "dtype_a": "torch.float32",
+            "dtype_b": "torch.float32"
+          }
+        }
+      }
+    }
+  },
+  "entre_modelos_hash_iguais": {
+    "m_vs_l": true
+  },
+  "veredito": "nula mantida (idênticos ≤1e-4)",
+  "veredito_exato": {
+    "m": true,
+    "l": true
+  },
+  "tempo_s": 6.375667572021484
+}

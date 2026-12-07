@@ -1,0 +1,8 @@
+[     0s] braço ruido4 semente 0 cfg {'beta': 1.0, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 2000, 'ruido': 4, 'vs_p': None, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256}
+[     5s]     passo 0: ES -9.1713 loss 9.1713 {}
+[    19s]     passo 500: ES -6.4157 loss 6.4157 {}
+[    31s]     passo 1000: ES -6.3784 loss 6.3784 {}
+[    48s]     passo 1500: ES -6.5455 loss 6.5455 {}
+[    64s]     passo 1999: ES -6.4258 loss 6.4258 {}
+[    69s] resumo {'frac_moldes': 0.33009374999999996, 'tv_conjunta': 0.7103751625431038, 'nll_gerador': 12.446723251621659, 'distintos': 955.3125, 'es_val': -6.343469813466072, 'acc_tok': 0.08477734374999998, 'tv_marginal': 0.34755859375000003, 'dist_sigma_mediana': 3.056898545473814}
+[    70s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-receita-posto-brinquedo_bracos/ruido4_s0.json

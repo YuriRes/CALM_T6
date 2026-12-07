@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "experimento": "r3 G3 brinquedo, agregado do item objetivo",
+    "data_hora": "2026-12-07T02:22:10-03:00",
+    "comando": "python agregar.py --item objetivo --dir-controle <RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_teste_rodar_cuda --dir-bracos <RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_teste_rodar_cuda --saida <RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/resultado_cuda_rapido.json --sementes 0",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64"
+    }
+  },
+  "item": "objetivo",
+  "controle": {
+    "braco": "es",
+    "sementes": [
+      0
+    ],
+    "medias": {
+      "frac_moldes": 0.012083333333333333,
+      "tv_conjunta": 0.989186992608825,
+      "nll_gerador": 19.04591937531025,
+      "distintos": 295.875,
+      "es_val": -6.722426772117615,
+      "acc_tok": 0.043125,
+      "tv_marginal": 0.5529166666666667,
+      "dist_sigma_mediana": 3.808310955762863
+    },
+    "por_semente_frac_moldes": [
+      0.012083333333333333
+    ]
+  },
+  "gerador_verdadeiro_2000": {
+    "frac_moldes": 0.6658333333333333,
+    "tv_conjunta": 0.4009486867587344,
+    "nll_gerador": 5.324900368103506,
+    "distintos": 118.25
+  },
+  "bracos": {
+    "es_b0.5": "ausente",
+    "es_b0.25": "ausente",
+    "es_vs": "ausente",
+    "es_lse": "ausente",
+    "ar": {
+      "sementes": [
+        0
+      ],
+      "frac_moldes": {
+        "braco": 0.022083333333333333,
+        "controle": 0.012083333333333333,
+        "dif": 0.01,
+        "ic95_ctx": [
+          0.0037500000000000007,
+          0.016666666666666666
+        ],
+        "ic95_sem_ctx": [
+          0.0037500000000000007,
+          0.01625
+        ],
+        "por_semente_braco": [
+          0.022083333333333333
+        ],
+        "por_semente_controle": [
+          0.012083333333333333
+        ]
+      },
+      "tv_conjunta": {
+        "braco": 0.9829068479322303,
+        "controle": 0.989186992608825,
+        "dif": -0.006280144676594712,
+        "ic95_ctx": [
+          -0.013178750049077509,
+          0.0007202457805224029
+        ],
+        "ic95_sem_ctx": [
+          -0.013063388398340776,
+          0.0006947189947797481
+        ],
+        "por_semente_braco": [
+          0.9829068479322303
+        ],
+        "por_semente_controle": [
+          0.989186992608825
+        ]
+      },
+      "nll_gerador": {
+        "braco": 19.543259853356552,
+        "controle": 19.04591937531025,
+        "dif": 0.49734047804630155,
+        "ic95_ctx": [
+          -0.021940352265381602,
+          1.020403410984461
+        ],
+        "ic95_sem_ctx": [
+          -0.013851420979967373,
+          1.010047319406484
+        ],
+        "por_semente_braco": [
+          19.543259853356552
+        ],
+        "por_semente_controle": [
+          19.04591937531025
+        ]
+      },
+      "distintos": {
+        "braco": 297.375,
+        "controle": 295.875,
+        "dif": 1.5,
+        "ic95_ctx": [
+          -0.75,
+          3.875
+        ],
+        "ic95_sem_ctx": [
+          -0.625,
+          3.75
+        ],
+        "por_semente_braco": [
+          297.375
+        ],
+        "por_semente_controle": [
+          295.875
+        ]
+      },
+      "es_val": {
+        "braco": -6.782790541648865,
+        "controle": -6.722426772117615,
+        "dif": -0.06036376953125,
+        "ic95_ctx": [
+          -0.1496839627623558,
+          0.0420110821723938
+        ],
+        "ic95_sem_ctx": [
+          -0.14874261617660522,
+          0.04065194427967055
+        ],
+        "por_semente_braco": [
+          -6.782790541648865
+        ],
+        "por_semente_controle": [
+          -6.722426772117615
+        ]
+      },
+      "acc_tok": {
+        "braco": 0.036145833333333335,
+        "controle": 0.043125,
+        "dif": -0.006979166666666667,
+        "ic95_ctx": [
+          -0.015002604166666668,
+          0.0010416666666666651
+        ],
+        "ic95_sem_ctx": [
+          -0.0153125,
+          0.0014609374999999978
+        ],
+        "por_semente_braco": [
+          0.036145833333333335
+        ],
+        "por_semente_controle": [
+          0.043125
+        ]
+      },
+      "tv_marginal": {
+        "braco": 0.5802083333333333,
+        "controle": 0.5529166666666667,
+        "dif": 0.027291666666666645,
+        "ic95_ctx": [
+          -0.008442708333333361,
+          0.061471354166666645
+        ],
+        "ic95_sem_ctx": [
+          -0.006145833333333406,
+          0.059898437499999964
+        ],
+        "por_semente_braco": [
+          0.5802083333333333
+        ],
+        "por_semente_controle": [
+          0.5529166666666667
+        ]
+      },
+      "dist_sigma_mediana": {
+        "braco": 3.867555469274521,
+        "controle": 3.808310955762863,
+        "dif": 0.059244513511657715,
+        "ic95_ctx": [
+          -0.006668547540903091,
+          0.12538338750600814
+        ],
+        "ic95_sem_ctx": [
+          -0.003936816006898878,
+          0.12271703779697418
+        ],
+        "por_semente_braco": [
+          3.867555469274521
+        ],
+        "por_semente_controle": [
+          3.808310955762863
+        ]
+      },
+      "piora_rel_es": {
+        "valor": 0.008979461075220454,
+        "ic95_ctx": [
+          -0.005863238250475421,
+          0.02314310203669963
+        ]
+      },
+      "razao_distintos": 1.0050697084917617,
+      "razao_dist_sigma": {
+        "valor": 1.0155566376275045,
+        "ic95_ctx": [
+          0.9983425310898155,
+          1.0316314567289018
+        ]
+      },
+      "extra": {
+        "0": {
+          "n_parametros": 1678596
+        }
+      },
+      "segundos": {
+        "0": 13.185667514801025
+      }
+    }
+  },
+  "veredito": {
+    "ar": {
+      "ganho_moldes": 0.01,
+      "ganho_ge_0_2": false,
+      "ganho_ge_0_1": false,
+      "ic_ctx_exclui_0": true,
+      "guarda_es_le_10pc": true,
+      "tv_conjunta_menor": false,
+      "distintos_ge_80pc": true,
+      "condicao_N3a_sem_validacao": false
+    },
+    "previsao_algum_braco_ge_0_2": false,
+    "parte2_cai_nenhum_ge_0_1": true
+  }
+}

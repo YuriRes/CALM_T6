@@ -1,0 +1,8 @@
+[     0s] braço es semente 2 cfg {'beta': 1.0, 'nx': 8, 'n_y': 100, 'alvo_mu': False, 'passos': 2000, 'ruido': 32, 'vs_p': None, 'lse_lam': 0.0, 'ar': False, 'lote': 128, 'lr': 0.001, 'largura': 256}
+[     5s]     passo 0: ES -8.8554 loss 8.8554 {}
+[    21s]     passo 500: ES -6.3202 loss 6.3202 {}
+[    38s]     passo 1000: ES -6.6305 loss 6.6305 {}
+[    54s]     passo 1500: ES -6.1283 loss 6.1283 {}
+[    70s]     passo 1999: ES -6.0464 loss 6.0464 {}
+[    76s] resumo {'frac_moldes': 0.20847656250000002, 'tv_conjunta': 0.8000636385674331, 'nll_gerador': 14.99793035625401, 'distintos': 1480.65625, 'es_val': -6.3471372574567795, 'acc_tok': 0.07592578124999999, 'tv_marginal': 0.382029296875, 'dist_sigma_mediana': 3.3945139534771442}
+[    77s] salvo em <RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-receita-posto-brinquedo_bracos/es_s2.json

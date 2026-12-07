@@ -1,0 +1,154 @@
+prompt 0 (13s)
+prompt 1 (22s)
+prompt 2 (32s)
+prompt 3 (41s)
+prompt 4 (51s)
+prompt 5 (60s)
+prompt 6 (68s)
+prompt 7 (77s)
+prompt 8 (86s)
+prompt 9 (95s)
+prompt 10 (105s)
+prompt 11 (115s)
+prompt 12 (125s)
+prompt 13 (134s)
+prompt 14 (143s)
+prompt 15 (152s)
+prompt 16 (162s)
+prompt 17 (171s)
+prompt 18 (180s)
+prompt 19 (190s)
+prompt 20 (199s)
+prompt 21 (209s)
+prompt 22 (217s)
+prompt 23 (226s)
+prompt 24 (236s)
+prompt 25 (245s)
+prompt 26 (254s)
+prompt 27 (264s)
+prompt 28 (273s)
+prompt 29 (283s)
+prompt 30 (292s)
+prompt 31 (302s)
+{
+ "R_self_pythia": {
+  "n_prompts": 32,
+  "delta_pythia_self_nat_car": 0.13946075270223313,
+  "ic95": [
+   0.06085943356326513,
+   0.2062064002518233
+  ],
+  "delta_gpt2_sobre_pythia_nat_car": 0.16720472251339244,
+  "ic95_gpt2": [
+   0.07764478442346008,
+   0.24369535593474934
+  ],
+  "R_P_pythia_sobre_gpt2": 0.8340718527914955,
+  "ic95_R_P": [
+   0.6693751881187793,
+   0.9985703092147109
+  ]
+ },
+ "R_calm": {
+  "m": {
+   "R_calm_sobre_gpt2_T1": 0.17471851574266936,
+   "ic95": [
+    0.10689964150206724,
+    0.2296720924348837
+   ],
+   "R_self_pythia_sobre_delta_lm_calmT1": 0.10672170091359137
+  },
+  "l": {
+   "R_calm_sobre_gpt2_T1": 0.26820322331831237,
+   "ic95": [
+    0.21685169439600585,
+    0.31377974062442127
+   ],
+   "R_self_pythia_sobre_delta_lm_calmT1": 0.10471145027120485
+  },
+  "xl": {
+   "R_calm_sobre_gpt2_T1": 0.3396699881514147,
+   "ic95": [
+    0.28512595191943674,
+    0.38559366994177635
+   ],
+   "R_self_pythia_sobre_delta_lm_calmT1": 0.11094124897595374
+  }
+ },
+ "leitura": {
+  "m": "amostrador sobredisperso (CALM concorda com os LMs nos X comuns; queda só nas próprias amostras)",
+  "l": "amostrador sobredisperso (CALM concorda com os LMs nos X comuns; queda só nas próprias amostras)",
+  "xl": "amostrador sobredisperso (CALM concorda com os LMs nos X comuns; queda só nas próprias amostras)"
+ },
+ "tabela": {
+  "m": {
+   "T1": [
+    0.169,
+    [
+     0.102,
+     0.223
+    ]
+   ],
+   "embaralhado": [
+    0.738,
+    [
+     0.654,
+     0.838
+    ]
+   ],
+   "pythia_T05": [
+    1.786,
+    [
+     1.483,
+     2.116
+    ]
+   ]
+  },
+  "l": {
+   "T1": [
+    0.258,
+    [
+     0.208,
+     0.302
+    ]
+   ],
+   "embaralhado": [
+    0.847,
+    [
+     0.745,
+     0.969
+    ]
+   ],
+   "pythia_T05": [
+    1.624,
+    [
+     1.352,
+     1.914
+    ]
+   ]
+  },
+  "xl": {
+   "T1": [
+    0.328,
+    [
+     0.274,
+     0.373
+    ]
+   ],
+   "embaralhado": [
+    1.01,
+    [
+     0.928,
+     1.103
+    ]
+   ],
+   "pythia_T05": [
+    1.52,
+    [
+     1.261,
+     1.776
+    ]
+   ]
+  }
+ }
+}

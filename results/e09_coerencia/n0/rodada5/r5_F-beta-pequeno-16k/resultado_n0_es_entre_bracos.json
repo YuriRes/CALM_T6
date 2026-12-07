@@ -1,0 +1,791 @@
+{
+  "meta": {
+    "experimento": "r5 F-beta-pequeno-16k N0(a): es_val × qualidade marginal/conjunta entre cabeças do brinquedo",
+    "data_hora": "2026-12-07T08:04:28-03:00",
+    "comando": "python n0_es_entre_bracos.py --saida resultado_n0_es_entre_bracos.json",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64"
+    },
+    "dispositivo": "cpu"
+  },
+  "config": {
+    "dirs": {
+      "r3_obj": "<RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-objetivo-conjunta_bracos",
+      "r3_rec": "<RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-receita-posto-brinquedo_bracos",
+      "r4_conv": "<RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r4_F-convergencia-brinquedo_bracos"
+    },
+    "metricas": [
+      "es_val",
+      "tv_marginal",
+      "tv_conjunta",
+      "frac_moldes",
+      "exc_mi_diag"
+    ],
+    "B": 5000,
+    "nulo_perm": 2000,
+    "perda_es": "−es_val (menor é melhor)",
+    "postos_empates": "média"
+  },
+  "cabecas": [
+    {
+      "cabeca": "r3_obj:ar_s0",
+      "braco": "ar",
+      "semente": 0,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.403546586632729,
+      "tv_marginal": 0.364109375,
+      "tv_conjunta": 0.693378850759069,
+      "frac_moldes": 0.35482031249999996,
+      "exc_mi_diag": 6.34825080501319
+    },
+    {
+      "cabeca": "r3_obj:ar_s1",
+      "braco": "ar",
+      "semente": 1,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.411767370998859,
+      "tv_marginal": 0.36523242187500005,
+      "tv_conjunta": 0.6963061957203304,
+      "frac_moldes": 0.35113281249999995,
+      "exc_mi_diag": 6.25317818651671
+    },
+    {
+      "cabeca": "r3_obj:ar_s2",
+      "braco": "ar",
+      "semente": 2,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.412773869931698,
+      "tv_marginal": 0.3614140625,
+      "tv_conjunta": 0.6860284773219115,
+      "frac_moldes": 0.3664453125,
+      "exc_mi_diag": 6.480254249413617
+    },
+    {
+      "cabeca": "r3_obj:es_b0.25_s0",
+      "braco": "es_b0.25",
+      "semente": 0,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.326176516711712,
+      "tv_marginal": 0.29231640625,
+      "tv_conjunta": 0.6343338561894398,
+      "frac_moldes": 0.405515625,
+      "exc_mi_diag": 6.775880928738207
+    },
+    {
+      "cabeca": "r3_obj:es_b0.25_s1",
+      "braco": "es_b0.25",
+      "semente": 1,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.314620964229107,
+      "tv_marginal": 0.29023046875,
+      "tv_conjunta": 0.6298685788831525,
+      "frac_moldes": 0.41339843750000005,
+      "exc_mi_diag": 6.938727715324717
+    },
+    {
+      "cabeca": "r3_obj:es_b0.25_s2",
+      "braco": "es_b0.25",
+      "semente": 2,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.33100114017725,
+      "tv_marginal": 0.29054882812500005,
+      "tv_conjunta": 0.63472194086297,
+      "frac_moldes": 0.40532812500000004,
+      "exc_mi_diag": 6.802657822521919
+    },
+    {
+      "cabeca": "r3_obj:es_b0.5_s0",
+      "braco": "es_b0.5",
+      "semente": 0,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.327325686812401,
+      "tv_marginal": 0.31087890625000003,
+      "tv_conjunta": 0.6754469800124936,
+      "frac_moldes": 0.3519609375,
+      "exc_mi_diag": 6.083645043258263
+    },
+    {
+      "cabeca": "r3_obj:es_b0.5_s1",
+      "braco": "es_b0.5",
+      "semente": 1,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.323759667575359,
+      "tv_marginal": 0.306115234375,
+      "tv_conjunta": 0.6659837548857948,
+      "frac_moldes": 0.37158593749999996,
+      "exc_mi_diag": 6.372890659860569
+    },
+    {
+      "cabeca": "r3_obj:es_b0.5_s2",
+      "braco": "es_b0.5",
+      "semente": 2,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.332961365580559,
+      "tv_marginal": 0.31308007812500005,
+      "tv_conjunta": 0.6756755225539988,
+      "frac_moldes": 0.3524609375,
+      "exc_mi_diag": 6.141045192588319
+    },
+    {
+      "cabeca": "r3_obj:es_lse_s0",
+      "braco": "es_lse",
+      "semente": 0,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.832411967217922,
+      "tv_marginal": 0.3666640625,
+      "tv_conjunta": 0.7323447041579705,
+      "frac_moldes": 0.281296875,
+      "exc_mi_diag": 8.336629013439005
+    },
+    {
+      "cabeca": "r3_obj:es_lse_s1",
+      "braco": "es_lse",
+      "semente": 1,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.880735464394093,
+      "tv_marginal": 0.37997265625000004,
+      "tv_conjunta": 0.7429905621379231,
+      "frac_moldes": 0.273234375,
+      "exc_mi_diag": 8.32563360516006
+    },
+    {
+      "cabeca": "r3_obj:es_lse_s2",
+      "braco": "es_lse",
+      "semente": 2,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.933653883635998,
+      "tv_marginal": 0.39824609375000003,
+      "tv_conjunta": 0.7682435140124655,
+      "frac_moldes": 0.2414296875,
+      "exc_mi_diag": 8.538696775023118
+    },
+    {
+      "cabeca": "r3_obj:es_s0",
+      "braco": "es",
+      "semente": 0,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.3451302498579025,
+      "tv_marginal": 0.37833593750000005,
+      "tv_conjunta": 0.8002170429438751,
+      "frac_moldes": 0.20258593749999998,
+      "exc_mi_diag": 4.2188447254630255
+    },
+    {
+      "cabeca": "r3_obj:es_s1",
+      "braco": "es",
+      "semente": 1,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.336121618747711,
+      "tv_marginal": 0.37689062500000003,
+      "tv_conjunta": 0.7838225277434379,
+      "frac_moldes": 0.230140625,
+      "exc_mi_diag": 4.528940069060303
+    },
+    {
+      "cabeca": "r3_obj:es_s2",
+      "braco": "es",
+      "semente": 2,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.3471372574567795,
+      "tv_marginal": 0.382029296875,
+      "tv_conjunta": 0.8000636385674331,
+      "frac_moldes": 0.20847656250000002,
+      "exc_mi_diag": 4.333382385627521
+    },
+    {
+      "cabeca": "r3_obj:es_vs_s0",
+      "braco": "es_vs",
+      "semente": 0,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.340103954076767,
+      "tv_marginal": 0.318501953125,
+      "tv_conjunta": 0.6977749350316755,
+      "frac_moldes": 0.333453125,
+      "exc_mi_diag": 6.182956578187634
+    },
+    {
+      "cabeca": "r3_obj:es_vs_s1",
+      "braco": "es_vs",
+      "semente": 1,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.343249551951885,
+      "tv_marginal": 0.32298242187500004,
+      "tv_conjunta": 0.7112597163996047,
+      "frac_moldes": 0.31821093749999996,
+      "exc_mi_diag": 5.906366378873534
+    },
+    {
+      "cabeca": "r3_obj:es_vs_s2",
+      "braco": "es_vs",
+      "semente": 2,
+      "dir": "r3_obj",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.342878937721252,
+      "tv_marginal": 0.31817187500000005,
+      "tv_conjunta": 0.7012085316637041,
+      "frac_moldes": 0.3313125,
+      "exc_mi_diag": 6.149632221594969
+    },
+    {
+      "cabeca": "r3_rec:alvo_mu_s0",
+      "braco": "alvo_mu",
+      "semente": 0,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.343642875552177,
+      "tv_marginal": 0.35712695312500004,
+      "tv_conjunta": 0.7388093528368863,
+      "frac_moldes": 0.31018749999999995,
+      "exc_mi_diag": 5.601888949018187
+    },
+    {
+      "cabeca": "r3_rec:alvo_mu_s1",
+      "braco": "alvo_mu",
+      "semente": 1,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.347984217107296,
+      "tv_marginal": 0.35644726562500006,
+      "tv_conjunta": 0.729301134145566,
+      "frac_moldes": 0.3213203125,
+      "exc_mi_diag": 5.585617492954375
+    },
+    {
+      "cabeca": "r3_rec:alvo_mu_s2",
+      "braco": "alvo_mu",
+      "semente": 2,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.348404124379158,
+      "tv_marginal": 0.3475546875,
+      "tv_conjunta": 0.7237504611256657,
+      "frac_moldes": 0.333046875,
+      "exc_mi_diag": 5.840775387198264
+    },
+    {
+      "cabeca": "r3_rec:nx32_s0",
+      "braco": "nx32",
+      "semente": 0,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.331863567233086,
+      "tv_marginal": 0.33613671875,
+      "tv_conjunta": 0.7302756312180737,
+      "frac_moldes": 0.2874375,
+      "exc_mi_diag": 5.32334346540053
+    },
+    {
+      "cabeca": "r3_rec:nx32_s1",
+      "braco": "nx32",
+      "semente": 1,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.328309826552868,
+      "tv_marginal": 0.3390859375,
+      "tv_conjunta": 0.7231981155151612,
+      "frac_moldes": 0.29741406249999996,
+      "exc_mi_diag": 5.380210194998612
+    },
+    {
+      "cabeca": "r3_rec:nx32_s2",
+      "braco": "nx32",
+      "semente": 2,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.331999361515045,
+      "tv_marginal": 0.341146484375,
+      "tv_conjunta": 0.7333350435401178,
+      "frac_moldes": 0.284890625,
+      "exc_mi_diag": 5.316945532355981
+    },
+    {
+      "cabeca": "r3_rec:passos16k_s0",
+      "braco": "passos16k",
+      "semente": 0,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.324590489268303,
+      "tv_marginal": 0.24701562500000002,
+      "tv_conjunta": 0.5390191778752931,
+      "frac_moldes": 0.53040625,
+      "exc_mi_diag": 8.743154059812586
+    },
+    {
+      "cabeca": "r3_rec:passos16k_s1",
+      "braco": "passos16k",
+      "semente": 1,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.314204461872578,
+      "tv_marginal": 0.25972265625,
+      "tv_conjunta": 0.5631086018318847,
+      "frac_moldes": 0.5017578125,
+      "exc_mi_diag": 8.344578971901646
+    },
+    {
+      "cabeca": "r3_rec:passos16k_s2",
+      "braco": "passos16k",
+      "semente": 2,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.314236022531986,
+      "tv_marginal": 0.261322265625,
+      "tv_conjunta": 0.5853063583197808,
+      "frac_moldes": 0.4645859375,
+      "exc_mi_diag": 7.832993904120833
+    },
+    {
+      "cabeca": "r3_rec:ruido16_s0",
+      "braco": "ruido16",
+      "semente": 0,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.344219617545605,
+      "tv_marginal": 0.35425585937500004,
+      "tv_conjunta": 0.7508274097869837,
+      "frac_moldes": 0.26892187500000003,
+      "exc_mi_diag": 5.250399830623834
+    },
+    {
+      "cabeca": "r3_rec:ruido16_s1",
+      "braco": "ruido16",
+      "semente": 1,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.335284002125263,
+      "tv_marginal": 0.358296875,
+      "tv_conjunta": 0.7541424164604569,
+      "frac_moldes": 0.258875,
+      "exc_mi_diag": 5.022380256942189
+    },
+    {
+      "cabeca": "r3_rec:ruido16_s2",
+      "braco": "ruido16",
+      "semente": 2,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.337582647800446,
+      "tv_marginal": 0.365759765625,
+      "tv_conjunta": 0.7712366318755337,
+      "frac_moldes": 0.2429296875,
+      "exc_mi_diag": 4.844649168142077
+    },
+    {
+      "cabeca": "r3_rec:ruido4_s0",
+      "braco": "ruido4",
+      "semente": 0,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.343469813466072,
+      "tv_marginal": 0.34755859375000003,
+      "tv_conjunta": 0.7103751625431038,
+      "frac_moldes": 0.33009374999999996,
+      "exc_mi_diag": 7.824929458055387
+    },
+    {
+      "cabeca": "r3_rec:ruido4_s1",
+      "braco": "ruido4",
+      "semente": 1,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.347528696060181,
+      "tv_marginal": 0.325271484375,
+      "tv_conjunta": 0.6647795004805466,
+      "frac_moldes": 0.40403124999999995,
+      "exc_mi_diag": 8.665423751556741
+    },
+    {
+      "cabeca": "r3_rec:ruido4_s2",
+      "braco": "ruido4",
+      "semente": 2,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.3406862616539,
+      "tv_marginal": 0.329115234375,
+      "tv_conjunta": 0.6713522488715378,
+      "frac_moldes": 0.38971093749999997,
+      "exc_mi_diag": 8.359692991713871
+    },
+    {
+      "cabeca": "r3_rec:ruido8_s0",
+      "braco": "ruido8",
+      "semente": 0,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.34568714350462,
+      "tv_marginal": 0.330970703125,
+      "tv_conjunta": 0.694271266371788,
+      "frac_moldes": 0.3539375,
+      "exc_mi_diag": 7.145789849803123
+    },
+    {
+      "cabeca": "r3_rec:ruido8_s1",
+      "braco": "ruido8",
+      "semente": 1,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.345347955822945,
+      "tv_marginal": 0.346130859375,
+      "tv_conjunta": 0.7288728674324978,
+      "frac_moldes": 0.2993359375,
+      "exc_mi_diag": 6.356049363658487
+    },
+    {
+      "cabeca": "r3_rec:ruido8_s2",
+      "braco": "ruido8",
+      "semente": 2,
+      "dir": "r3_rec",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+      "es_val": -6.342756971716881,
+      "tv_marginal": 0.33484570312500006,
+      "tv_conjunta": 0.7140097623367962,
+      "frac_moldes": 0.3195703125,
+      "exc_mi_diag": 6.463905953115735
+    },
+    {
+      "cabeca": "r4_conv:ar16k_s0",
+      "braco": "ar16k",
+      "semente": 0,
+      "dir": "r4_conv",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada4/F-convergencia-brinquedo/_ae/ae.pt",
+      "es_val": -6.317831613123417,
+      "tv_marginal": 0.21197656250000002,
+      "tv_conjunta": 0.5133527541914888,
+      "frac_moldes": 0.4967421875,
+      "exc_mi_diag": 8.139116633441606
+    },
+    {
+      "cabeca": "r4_conv:es_b0.25_16k_s0",
+      "braco": "es_b0.25_16k",
+      "semente": 0,
+      "dir": "r4_conv",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada4/F-convergencia-brinquedo/_ae/ae.pt",
+      "es_val": -6.3001062497496605,
+      "tv_marginal": 0.20752539062500003,
+      "tv_conjunta": 0.47956655287567784,
+      "frac_moldes": 0.5882265624999999,
+      "exc_mi_diag": 9.204117879256788
+    },
+    {
+      "cabeca": "r4_conv:es_rep8_s0",
+      "braco": "es_rep8",
+      "semente": 0,
+      "dir": "r4_conv",
+      "ae": "<RAIZ_LINUX>/experimentos/_laco/rodada4/F-convergencia-brinquedo/_ae/ae.pt",
+      "es_val": -6.3136718943715096,
+      "tv_marginal": 0.25764453125,
+      "tv_conjunta": 0.5642064365560525,
+      "frac_moldes": 0.499453125,
+      "exc_mi_diag": 8.288357004755294
+    }
+  ],
+  "resultados": {
+    "todas": {
+      "rotulo": "todas as cabeças",
+      "n_cabecas": 39,
+      "observado": {
+        "rho_es_tvmarg": 0.8074898785425102,
+        "rho_es_tvconj": 0.5935222672064777,
+        "rho_tvmarg_tvconj": 0.8791497975708503,
+        "parcial_es_tvconj_dado_tvmarg": -0.41401665103830504,
+        "parcial_es_moldes_dado_tvmarg": -0.43479868247337555,
+        "parcial_es_excmi_dado_tvmarg": 0.46538238096909107,
+        "parcial_es_tvmarg_dado_tvconj": 0.7449045791805565
+      },
+      "ic95_bootstrap_contextos": {
+        "rho_es_tvmarg": [
+          0.6394736842105263,
+          0.8255060728744941
+        ],
+        "rho_es_tvconj": [
+          0.4317661943319838,
+          0.6556730769230769
+        ],
+        "rho_tvmarg_tvconj": [
+          0.8597115384615385,
+          0.9103238866396761
+        ],
+        "parcial_es_tvconj_dado_tvmarg": [
+          -0.47487762211987145,
+          -0.20181637207054123
+        ],
+        "parcial_es_moldes_dado_tvmarg": [
+          -0.4548522446408069,
+          -0.18106006897260254
+        ],
+        "parcial_es_excmi_dado_tvmarg": [
+          0.25748219388410903,
+          0.5651902827904414
+        ],
+        "parcial_es_tvmarg_dado_tvconj": [
+          0.5613512580224406,
+          0.7469551807201974
+        ]
+      },
+      "nulo_permutacao_p_bilateral": {
+        "rho_es_tvmarg": 0.0,
+        "rho_es_tvconj": 0.0,
+        "rho_tvmarg_tvconj": 1.0,
+        "parcial_es_tvconj_dado_tvmarg": 0.0065,
+        "parcial_es_moldes_dado_tvmarg": 0.006,
+        "parcial_es_excmi_dado_tvmarg": 0.004,
+        "parcial_es_tvmarg_dado_tvconj": 0.0
+      },
+      "nulo_q95_abs": {
+        "rho_es_tvmarg": 0.30697368421052623,
+        "rho_es_tvconj": 0.3162044534412955,
+        "rho_tvmarg_tvconj": 0.8791497975708503,
+        "parcial_es_tvconj_dado_tvmarg": 0.3170337867093365,
+        "parcial_es_moldes_dado_tvmarg": 0.3193445978749901,
+        "parcial_es_excmi_dado_tvmarg": 0.321814665487389,
+        "parcial_es_tvmarg_dado_tvconj": 0.31499602457869147
+      },
+      "previsoes": {
+        "P3a_rho_es_tvmarg_ge_0_6": true,
+        "P3b_parcial_abs_le_0_15": false,
+        "P3b_parcial_ic_contem_0": false,
+        "P3_passa": false
+      }
+    },
+    "sem_ar": {
+      "rotulo": "sem cabeças AR",
+      "n_cabecas": 35,
+      "observado": {
+        "rho_es_tvmarg": 0.7820728291316525,
+        "rho_es_tvconj": 0.6549019607843137,
+        "rho_tvmarg_tvconj": 0.9523809523809526,
+        "parcial_es_tvconj_dado_tvmarg": -0.47327132185553306,
+        "parcial_es_moldes_dado_tvmarg": -0.49141009681681347,
+        "parcial_es_excmi_dado_tvmarg": 0.4621806059855625,
+        "parcial_es_tvmarg_dado_tvconj": 0.6872367294127001
+      },
+      "ic95_bootstrap_contextos": {
+        "rho_es_tvmarg": [
+          0.5745028011204483,
+          0.80140756302521
+        ],
+        "rho_es_tvconj": [
+          0.46385854341736693,
+          0.7254971988795517
+        ],
+        "rho_tvmarg_tvconj": [
+          0.9400560224089637,
+          0.9680672268907564
+        ],
+        "parcial_es_tvconj_dado_tvmarg": [
+          -0.5319026868117428,
+          -0.059232697029887045
+        ],
+        "parcial_es_moldes_dado_tvmarg": [
+          -0.49774301955856276,
+          -0.04083977730224706
+        ],
+        "parcial_es_excmi_dado_tvmarg": [
+          0.2077942678498362,
+          0.5537580916191194
+        ],
+        "parcial_es_tvmarg_dado_tvconj": [
+          0.3118391064148057,
+          0.702581985689538
+        ]
+      },
+      "nulo_permutacao_p_bilateral": {
+        "rho_es_tvmarg": 0.0,
+        "rho_es_tvconj": 0.0,
+        "rho_tvmarg_tvconj": 1.0,
+        "parcial_es_tvconj_dado_tvmarg": 0.0035,
+        "parcial_es_moldes_dado_tvmarg": 0.001,
+        "parcial_es_excmi_dado_tvmarg": 0.0085,
+        "parcial_es_tvmarg_dado_tvconj": 0.0
+      },
+      "nulo_q95_abs": {
+        "rho_es_tvmarg": 0.3302521008403362,
+        "rho_es_tvconj": 0.3314425770308123,
+        "rho_tvmarg_tvconj": 0.9523809523809526,
+        "parcial_es_tvconj_dado_tvmarg": 0.3411813642225301,
+        "parcial_es_moldes_dado_tvmarg": 0.34544128644809446,
+        "parcial_es_excmi_dado_tvmarg": 0.33398321592192404,
+        "parcial_es_tvmarg_dado_tvconj": 0.34132004949616246
+      },
+      "previsoes": {
+        "P3a_rho_es_tvmarg_ge_0_6": true,
+        "P3b_parcial_abs_le_0_15": false,
+        "P3b_parcial_ic_contem_0": false,
+        "P3_passa": false
+      }
+    },
+    "so_objetivo_es_beta1": {
+      "rotulo": "só cabeças treinadas com ES β=1 puro (sem β<1, VS, LSE, AR) — robustez pós-hoc",
+      "n_cabecas": 22,
+      "observado": {
+        "rho_es_tvmarg": 0.4771315640880858,
+        "rho_es_tvconj": 0.3608130999435348,
+        "rho_tvmarg_tvconj": 0.9435347261434219,
+        "parcial_es_tvconj_dado_tvmarg": -0.3069966128920463,
+        "parcial_es_moldes_dado_tvmarg": -0.41687700733624056,
+        "parcial_es_excmi_dado_tvmarg": 0.5093368698116407,
+        "parcial_es_tvmarg_dado_tvconj": 0.44242805081419384
+      },
+      "ic95_bootstrap_contextos": {
+        "rho_es_tvmarg": [
+          0.22188029361942407,
+          0.6713721061547149
+        ],
+        "rho_es_tvconj": [
+          0.13605307735742522,
+          0.587831733483907
+        ],
+        "rho_tvmarg_tvconj": [
+          0.917560700169396,
+          0.9661208356860531
+        ],
+        "parcial_es_tvconj_dado_tvmarg": [
+          -0.49321480957343267,
+          0.08499653453044143
+        ],
+        "parcial_es_moldes_dado_tvmarg": [
+          -0.4919929843156352,
+          0.010556195281722167
+        ],
+        "parcial_es_excmi_dado_tvmarg": [
+          0.1509973447675289,
+          0.6560448945970682
+        ],
+        "parcial_es_tvmarg_dado_tvconj": [
+          0.06376111472176407,
+          0.6142957930182715
+        ]
+      },
+      "nulo_permutacao_p_bilateral": {
+        "rho_es_tvmarg": 0.0245,
+        "rho_es_tvconj": 0.1025,
+        "rho_tvmarg_tvconj": 1.0,
+        "parcial_es_tvconj_dado_tvmarg": 0.187,
+        "parcial_es_moldes_dado_tvmarg": 0.059,
+        "parcial_es_excmi_dado_tvmarg": 0.0155,
+        "parcial_es_tvmarg_dado_tvconj": 0.041
+      },
+      "nulo_q95_abs": {
+        "rho_es_tvmarg": 0.4207227555053642,
+        "rho_es_tvconj": 0.42642574816487855,
+        "rho_tvmarg_tvconj": 0.9435347261434219,
+        "parcial_es_tvconj_dado_tvmarg": 0.4281052187542163,
+        "parcial_es_moldes_dado_tvmarg": 0.43170164175359654,
+        "parcial_es_excmi_dado_tvmarg": 0.4292403921307638,
+        "parcial_es_tvmarg_dado_tvconj": 0.42863169360561637
+      },
+      "previsoes": {
+        "P3a_rho_es_tvmarg_ge_0_6": false,
+        "P3b_parcial_abs_le_0_15": false,
+        "P3b_parcial_ic_contem_0": true,
+        "P3_passa": false
+      }
+    },
+    "so_r3_3_sementes": {
+      "rotulo": "só R3 (braços com 3 sementes)",
+      "n_cabecas": 36,
+      "observado": {
+        "rho_es_tvmarg": 0.7601029601029601,
+        "rho_es_tvconj": 0.4882882882882883,
+        "rho_tvmarg_tvconj": 0.8465894465894468,
+        "parcial_es_tvconj_dado_tvmarg": -0.44876257108770534,
+        "parcial_es_moldes_dado_tvmarg": -0.4825099958508495,
+        "parcial_es_excmi_dado_tvmarg": 0.5261621499070271,
+        "parcial_es_tvmarg_dado_tvconj": 0.7464727515135389
+      },
+      "ic95_bootstrap_contextos": {
+        "rho_es_tvmarg": [
+          0.5662741312741313,
+          0.7866151866151868
+        ],
+        "rho_es_tvconj": [
+          0.30269626769626773,
+          0.566029601029601
+        ],
+        "rho_tvmarg_tvconj": [
+          0.8216216216216217,
+          0.8877799227799228
+        ],
+        "parcial_es_tvconj_dado_tvmarg": [
+          -0.5157422533979013,
+          -0.23986290798807247
+        ],
+        "parcial_es_moldes_dado_tvmarg": [
+          -0.5061980821458056,
+          -0.22303575078152518
+        ],
+        "parcial_es_excmi_dado_tvmarg": [
+          0.31327710650761825,
+          0.6358008874691584
+        ],
+        "parcial_es_tvmarg_dado_tvconj": [
+          0.561196961293093,
+          0.7512743199899283
+        ]
+      },
+      "nulo_permutacao_p_bilateral": {
+        "rho_es_tvmarg": 0.0,
+        "rho_es_tvconj": 0.0025,
+        "rho_tvmarg_tvconj": 1.0,
+        "parcial_es_tvconj_dado_tvmarg": 0.0085,
+        "parcial_es_moldes_dado_tvmarg": 0.0045,
+        "parcial_es_excmi_dado_tvmarg": 0.0,
+        "parcial_es_tvmarg_dado_tvconj": 0.0
+      },
+      "nulo_q95_abs": {
+        "rho_es_tvmarg": 0.32692406692406695,
+        "rho_es_tvconj": 0.3282496782496782,
+        "rho_tvmarg_tvconj": 0.8465894465894468,
+        "parcial_es_tvconj_dado_tvmarg": 0.3330420120509859,
+        "parcial_es_moldes_dado_tvmarg": 0.3334753242590964,
+        "parcial_es_excmi_dado_tvmarg": 0.33901042705858037,
+        "parcial_es_tvmarg_dado_tvconj": 0.32686909884961013
+      },
+      "previsoes": {
+        "P3a_rho_es_tvmarg_ge_0_6": true,
+        "P3b_parcial_abs_le_0_15": false,
+        "P3b_parcial_ic_contem_0": false,
+        "P3_passa": false
+      }
+    }
+  },
+  "aes_distintos": [
+    "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/_ae/ae.pt",
+    "<RAIZ_LINUX>/experimentos/_laco/rodada4/F-convergencia-brinquedo/_ae/ae.pt"
+  ]
+}
