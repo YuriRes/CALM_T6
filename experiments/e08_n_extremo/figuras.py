@@ -22,9 +22,9 @@ PASTA = RESULTADOS / "e08_n_extremo"
 def main() -> None:
     aplicar_estilo()
     dados = {m: json.loads((PASTA / f"geracao_{m}.json").read_text(encoding="utf-8"))
-             for m in ("m", "l") if (PASTA / f"geracao_{m}.json").exists()}
+             for m in ("m", "l", "xl") if (PASTA / f"geracao_{m}.json").exists()}
     fig, eixos = plt.subplots(1, 4, figsize=(18, 4.4))
-    estilos = {"m": (CORES["azul"], "o"), "l": (CORES["laranja"], "^")}
+    estilos = {"m": (CORES["azul"], "o"), "l": (CORES["laranja"], "^"), "xl": (CORES["verde"], "v")}
     for m, d in dados.items():
         cor, marcador = estilos[m]
         for inv_temp, ls in ((2, "-"), (3, "none"), (4, "none")):
