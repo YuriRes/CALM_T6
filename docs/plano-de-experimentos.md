@@ -55,7 +55,8 @@ Os IDs concluídos têm ficha em [experimentos.md](experimentos.md).
 | E5 | Melhoria de amostragem sem retreino (temperatura por prefixo, medoide, ruído reduzido) | issues #14, #18; E1d | §12.3.2, §14.1 | horas GPU | a fazer |
 | E6 | Tarefa por amostragem: LAMBADA com IC, contra Pythia-410M e GPT-2 medium | os 4 revisores; issue #1 | §14.1.1, §5.2.5 | horas GPU | a fazer |
 | E7 | Recall em contexto (pares chave-valor) × alinhamento com os blocos de 4 tokens | yTzS | §12.1 | ~1 h GPU | a fazer |
-| E8 | N extremo (até 20.000 amostras por passo): o texto coerente está dentro do modelo? Abre a investigação de coerência (E8–E12) | issues #14, #18; E1c, E1d | §12.3.2, §14.1.3 | 91 min (M, 3050) + 61 min (L e XL, Spark) | ✅ |
+| E8 | N extremo (até 20.000 amostras por passo): o texto coerente está dentro do modelo? Abre a investigação de coerência (E8–E9) | issues #14, #18; E1c, E1d | §12.3.2, §14.1.3 | 91 min (M, 3050) + 61 min (L e XL, Spark) | ✅ |
+| E9 | Por que o CALM não gera texto coerente? Laço de 5 rodadas, 68 hipóteses registradas antes, controle pareado e validação adversarial | issues #14, #18; E1c, E8 | §12.3.2, §14.1, §19.2 | ≈ 5,6 h de GPU (Spark + 3050) | ✅ |
 
 ## O que já sabemos
 
@@ -77,6 +78,10 @@ Os detalhes de cada experimento concluído (desenho, parâmetros, tabelas) estã
   O E3 repete a comparação no latente real.
 - **O autoencoder é sólido:** 99,987% de acerto por token, com perda desprezível até ruído s ≈ 0,5
   no latente (E1b).
+- **O texto incoerente vem da distribuição do modelo, não da busca** (E9): a Pythia-410m com T = 1 exato vence o
+  CALM-XL T = 1 por 59-0-1 (2 juízes cegos) e vence até o XL com voto N = 20.000. As amostras do CALM são combinações
+  implausíveis de palavras válidas desde o 1º bloco. Não é bug nem acúmulo de erro, e nenhum amostrador ou ajuste de
+  cabeça testado corrige ([investigacao-coerencia.md](investigacao-coerencia.md)).
 
 ## Próximos experimentos
 
@@ -114,6 +119,11 @@ problema supervisionado clássico. A entrada é h ∈ ℝ¹⁰²⁴, o alvo é z
     precisa de um método `sample(h)`.
 - **Dados de treino:** `monology/pile-uncopyrighted` por streaming (o mesmo domínio do pré-treino).
 - **Hipótese:** (a), (b) e (e) colapsam para a média e o BrierLM despenca; (d) recupera ~5,7.
+- **O que o E9 já respondeu em parte** ([investigacao-coerencia.md](investigacao-coerencia.md)): com o backbone
+  congelado, uma cabeça 4× maior treinada com energy score não melhora o energy score (4×/1× = 0,998), e uma MLP com MSE
+  extrai um pouco mais da média que a cabeça oficial (R² 0,142 × 0,110). O energy score não distinguiu cabeças que
+  decodificam 4× pior: o E3 precisa medir também a acurácia de bloco e a plausibilidade das amostras. MDN, β = 2 e
+  profundidade não foram testados.
 
 ### E4: melhoria, energy + cross-entropy pelo decoder (horas a 1 dia)
 A ideia "barata e promissora" do resumo do grupo, que responde à pergunta do revisor fiNd.
@@ -125,6 +135,11 @@ A ideia "barata e promissora" do resumo do grupo, que responde à pergunta do re
 - **Cuidado:** os logits de 128k tokens são grandes. Usar lotes de ~256 posições no termo de CE.
 - **Hipótese:** sobe o Brier-1 (mais acerto de token), com risco de perder diversidade. O BrierLM, por
   ser próprio, mostra se a troca valeu.
+- **O que o E9 já respondeu em parte** ([investigacao-coerencia.md](investigacao-coerencia.md)): num brinquedo em CPU,
+  ES + λ·CE não corrige a falta de dependência entre os tokens do bloco (fração de moldes 0,217 com ES puro, 0,021 com
+  λ = 0,1 e 0,035 com λ = 1, que colapsa). No CALM real o E4 não rodou; continuar a cabeça com ES puro (lr 1e-5, 2.000
+  passos) foi só adaptação de domínio. Além do BrierLM, o critério de sucesso deve incluir a plausibilidade das amostras
+  sob um LM de referência: +20% de acurácia de bloco não a mudou.
 
 ### E5: melhoria de amostragem sem retreino (horas)
 Nasce do E1d. Alternativas à aproximação em lote:

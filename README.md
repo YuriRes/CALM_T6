@@ -38,6 +38,7 @@ Um modelo de linguagem comum prevê um token por vez, com softmax e entropia cru
 | E1d | A temperatura funciona? | Com o padrão de N = 200 amostras, **ela não atua em 67% das posições**. | §14.1.3 |
 | E2 | Comparar modelos com IC: a diferença entre CALMs é real? | Pareado pelos mesmos blocos, o IC da diferença L − M é **[+0,77; +0,96]**, 13× mais estreito que comparando ICs isolados ([−0,41; +2,07]). As diferenças do paper (L − M, XL − M, XL − L) se reproduzem dentro de 0,03. | §14.1.1, §1.2.6 |
 | E8 | Com N até 20.000 amostras por passo, o texto fica coerente? | A temperatura passa a atuar (0% de fallback) e o texto fica **gramatical, mas sem conteúdo**: genérico e repetitivo. ppl GPT-2 1.197 → 25,6 (humano 21,8), a 1,8 tokens/s (~460× mais lento que T = 1). CALM-L e XL: com escala a temperatura atua com N menor (ppl com N = 2.000: 127 → 30 → 17), mas o texto continua sem conteúdo. | §12.3.2, §14.1.3 |
+| E9 | Por que o CALM não gera texto coerente? (5 rodadas, 68 hipóteses registradas antes, validação adversarial) | O déficit está na distribuição do modelo, não na busca: a Pythia-410m com T = 1 vence o CALM-XL T = 1 por **59-0-1** (2 juízes cegos) e vence até o XL com voto N = 20.000 (0,93). As amostras são palavras válidas em combinações implausíveis (~20 nats/bloco abaixo da Pythia), desde o 1º bloco. Não é bug, busca nem acúmulo; nenhum amostrador ou ajuste de cabeça testado corrige. Síntese em [docs/investigacao-coerencia.md](docs/investigacao-coerencia.md). | §12.3.2, §14.1, §19.2 |
 | E0.1 | MSE, MDN ou energy score no problema inverso do livro? | Energy score no teste: MSE 0,153; MDN 0,097; gerador β = 1 0,099; β = 2 0,57 (colapsa). | §4.2, §6.5 |
 | E0.2 | Brier e entropia cruzada ordenam modelos do mesmo jeito? | Na maioria dos casos (ρ = 0,66). A ordem se desfaz (ρ = 0,19) com modelos que zeram tokens possíveis. | §5.2, §14.1.1 |
 | E0.3 | Quanto custa a temperatura exata por rejeição? | Num bloco sintético de 4 tokens, T = 1/2 já exige ~2,6 × 10⁵ sorteios por amostra aceita. | §12.3.2, §14.1.3 |
@@ -151,6 +152,8 @@ CALM-T6/
 - [docs/plano-de-experimentos.md](docs/plano-de-experimentos.md): E0–E7, com a crítica que cada um
   responde, o custo, o status e o desenho dos próximos.
 - [docs/experimentos.md](docs/experimentos.md): a ficha completa de cada experimento concluído.
+- [docs/investigacao-coerencia.md](docs/investigacao-coerencia.md): a investigação de coerência (E9), com o
+  veredito de cada item.
 - [docs/reprodutibilidade.md](docs/reprodutibilidade.md): ambiente exato, checkpoints, dados e
   diferenças em relação ao código oficial.
 - [docs/diario.md](docs/diario.md): o que foi feito, em ordem, com decisões e becos sem saída.

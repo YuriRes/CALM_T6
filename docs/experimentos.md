@@ -23,6 +23,7 @@ Os números com vírgula decimal (5,713) são os mesmos dos JSONs (5.713).
 | [E1d](#e1d-a-temperatura-funciona) | A temperatura funciona no checkpoint real? | concluído |
 | [E2](#e2-barras-de-erro-e-comparação-pareada) | Barras de erro e comparação pareada M × L × XL | concluído |
 | [E8](#e8-n-extremo) | N extremo: com N até 20.000 a temperatura atua e o texto fica coerente? (M, L e XL) | concluído |
+| [E9](#e9-investigação-de-coerência) | Investigação de coerência: por que o CALM não gera texto coerente? (5 rodadas, 68 itens) | concluído |
 
 ---
 
@@ -468,7 +469,7 @@ paper deveria ter reportado as comparações.
 | | |
 |---|---|
 | **Pergunta** | Com N = 5.000 a 20.000 amostras por passo, a temperatura passa a atuar e o texto do CALM fica coerente? |
-| **Responde a** | issues #14 e #18 ("use T ≤ 0,5 para texto legível"); E1c/E1d; abre a investigação "por que o CALM não gera texto coerente" (E8–E12) |
+| **Responde a** | issues #14 e #18 ("use T ≤ 0,5 para texto legível"); E1c/E1d; abre a investigação "por que o CALM não gera texto coerente" (E8–E9) |
 | **Bishop** | §12.3.2 (temperatura), §14.1.3 (amostragem por rejeição); E0.3 |
 | **Script** | `experiments/e08_n_extremo/gerar.py`, `experiments/e08_n_extremo/figuras.py`; regra em `src/calm_t6/temperatura.py` |
 | **Comando** | `python experiments/e08_n_extremo/gerar.py --modelo m --sementes 0 1` (regras padrão: `1:1 2:200 2:2000 2:5000 2:10000 2:20000 3:20000 4:20000`); CALM-L e CALM-XL: o mesmo, com `--modelo l --dtype-pesos fp32` e `--modelo xl --dtype-pesos fp32` (mais `--saida`) |
@@ -584,6 +585,88 @@ Cada célula traz M / L / XL.
   fazem parte da evidência.
 - 5 prompts e 2 sementes: o objetivo é a tendência com N, não uma estimativa precisa.
 - L e XL rodaram em outro hardware (GB10): os tokens por segundo só se comparam dentro da mesma máquina.
+
+---
+
+## E9: investigação de coerência
+
+| | |
+|---|---|
+| **Pergunta** | Por que o CALM não gera texto coerente, e o que barato corrige isso? Onde está o déficit: entrada, autoencoder, cabeça, amostrador, backbone, treino ou avaliação? |
+| **Responde a** | issues #14 e #18 (texto ruim); E1c, E1d e E8 (com N = 20.000 o texto fica gramatical, mas sem conteúdo); continua a investigação aberta no E8 |
+| **Bishop** | §12.3.2 (amostragem), §14.1 (Monte Carlo e rejeição), §19.2 (VAE), §4.2 e §6.5 (média condicional e alvos multimodais) |
+| **Script** | `experiments/e09_coerencia/` (um item por pasta; código copiado como executado, com caminhos trocados por marcadores) |
+| **Comando** | um por item; ver o `PLANO.md` de cada item e as linhas de fila (`fila_*.txt`, `rN_*.txt`) |
+| **Tempo** | R1: 48 min (Spark). R4: 73 min (Spark 26,5; RTX 3050 46,6). R5: 53,6 min (Spark 18,6; 3050 35,0). R2 e R3 não mediram nos relatórios; pela soma de `meta.segundos_total` dos JSONs, ≈ 99 min (Spark) e ≈ 64 min (Spark 44,8; 3050 19,2). DGX Spark (GB10) para o CALM; RTX 3050 4 GB para GPT-2, Pythia e brinquedos; CPU para o N0 |
+| **Saídas** | `results/e09_coerencia/` (`r1_*` a `r5_*`, `bk_*`, `n0/`), `MANIFESTO_fora_do_git.md`; relatórios em `experiments/e09_coerencia/rodadaN/RELATORIO.md`; síntese em [investigacao-coerencia.md](investigacao-coerencia.md) |
+
+**Hipótese.** Registrada por item antes de rodar, no `PLANO.md` de cada um.
+
+**Desenho**
+- **Laço:** 5 rodadas automáticas em 06 e 07/12/2026, com 68 itens, mais 7 itens de backlog (ampliação de amostra) enfileirados
+  depois da R5. Cada rodada tem uma carteira com todos os ramos da pipeline (A entrada, B autoencoder, C cabeça, D amostrador,
+  E backbone/escala, F treino, G avaliação), teto de 40% da GPU por ramo e níveis de custo N0 (CPU), N1 (≤ 10 min de GPU) e N2
+  (30–60 min). N3 (treino) foi liberado, mas nenhuma rota passou no critério.
+- **Por item:** pergunta, previsão numérica, métrica principal, guardas, controle pareado (mesmos prompts e sementes) e critério de
+  promoção, gravados no `PLANO.md` antes de rodar. Uma mudança por vez.
+- **Juízes:** subagentes Claude cegos, por escolha forçada pareada, com âncoras (humano × loop, pares idênticos, Pythia-410m).
+  2 juízes a partir da R4.
+- **Validação:** analistas aplicam o critério registrado; validadores adversariais (bug, métrica, recálculo) tentam derrubar cada
+  conclusão; um crítico lista lacunas; o sintetizador escreve o relatório e a carteira seguinte. As correções pós-validação estão
+  em `experiments/e09_coerencia/ESTADO_LACO.md` e prevalecem sobre o texto original dos relatórios.
+- **Modelos:** CALM-M, L e XL (pesos fp32, autocast bf16, como no E1); referências Pythia-410m, Pythia-1b, GPT-2 e
+  Llama-3.2-1B. Prompts e posições do WikiText-103.
+
+**Resultado** (vereditos pós-validação; a tabela de todos os itens está em [investigacao-coerencia.md](investigacao-coerencia.md#todos-os-itens))
+- **O déficit está na distribuição do modelo, não na busca.** Com T = 1 exato dos dois lados, a Pythia-410m vence o CALM-XL por
+  59-0-1 nos 2 juízes cegos (r3_G-T1, r4_G-juiz2). Vence também o XL com a melhor busca do E8 (voto N = 20.000): 0,93, Wilson
+  [0,78; 0,98], também sem loops (r5_D-busca; 5 prompts).
+- **As amostras do CALM são combinações implausíveis de palavras válidas, desde o primeiro bloco.** A amostra típica do XL fica
+  −20,4 [−21,0; −19,7] nats/bloco abaixo da da Pythia sob a Pythia-1b, em 298/298 posições abertas (r4_C-vazamento), e
+  −19,6 [−20,3; −18,9] sob o Llama-3.2-1B nativo (r5_G-pontuador). Mesma massa no bloco verdadeiro (0,93 [0,70; 1,36]), metade da
+  cobertura (2,23 [1,75; 2,94] com n = 128) (r4_E-cobertura).
+- **O erro não se acumula:** a lacuna é plana ao longo da geração, fim/início 0,99 [0,74; 1,36] (r4_G-deriva).
+- **A votação com N = 200 quase nunca age** (E1d, E8), e nenhum amostrador testado melhora a coerência: centróide 0,033
+  [0,008; 0,063] e medoide 0,20 [0,11; 0,29] contra o oficial, KDE −0,39 [−0,67; −0,11], penalidade latente, filtros e voto
+  canônico sem efeito.
+- **Não é bug:** paridade Spark × 3050 de 99,994% dos blocos, KV-cache igual ao forward, autoencoder embutido igual ao avulso,
+  tokens especiais em 0,13%.
+- **A cabeça não melhora com capacidade nem com mais treino no mesmo objetivo.** Cabeça 4× maior: energy score 4×/1× 0,998
+  [0,9975; 0,9984] (H-sonda). Continuar o treino da cabeça era adaptação de domínio: no Pile, 0,058 [0,011; 0,120] do ganho
+  obtido no WikiText (r4_F-dominio).
+- **Na R5, o decoder por argmax foi descartado como gargalo:** decodificar em conjunto ganha +2,42 [2,00; 2,79] nats/bloco, mas é
+  prior de frequência, com PMI +0,13 [−0,14; 0,37] (controle exploratório). Centro e forma (anisotropia) da nuvem da cabeça erram
+  e interagem: no mesmo traço, 12% de acerto exato contra 41% do ruído isotrópico (60/60 posições); só o centro custa −11,8
+  [−14,2; −9,7] nats/bloco (r5_B-cabeca-vs-decoder).
+- **Nenhuma intervenção chegou a N2.** No brinquedo, ES + λ·CE não corrige a falta de dependência (fração de moldes 0,217 → 0,021
+  e 0,035), e a cabeça autorregressiva e o ES com β = 0,25 também não passaram nos critérios registrados.
+
+**Leitura**
+- O defeito está na distribuição que o modelo põe sobre os blocos: a cabeça sorteia z cujo centro e cuja forma caem mal em
+  relação à geometria do decoder, e o resultado são blocos de palavras válidas que não combinam entre si nem com o contexto. Não
+  é busca, temperatura, formato, bug nem acúmulo de erro.
+- Nada depois da cabeça (amostrador, filtro, decodificação conjunta, recentragem) recupera o ajuste ao contexto. O que sobra
+  está em h ou na forma como a cabeça transforma h em z sob o energy score, e o laço não separou as duas coisas: um oráculo
+  Pythia prevê pouco da média de z (R² 0,162) e a sonda linear em h é intermediária.
+- Por isso a investigação **não** autoriza dizer "é limite do modelo", "é culpa da cabeça" (como fato estabelecido) ou "falta
+  treino". O que se pode dizer, e os números de cada frase, está na seção "O que dizer e o que não dizer" da síntese.
+- Exploratório: o energy score reage 10–21× menos à destruição da conjunta do que à distorção das marginais (62 posições, só no M).
+
+**Cuidados**
+- **Os scripts rodaram fora do repositório.** O commit registrado nos JSONs (`23eaa40`, com `repositorio_modificado: false`) é o
+  da biblioteca `calm_t6` que eles importaram, não o do script. O código em `experiments/e09_coerencia/` é a cópia congelada do
+  que rodou e não roda sem ajustar caminhos.
+- **Os commits foram feitos depois da execução.** Quem prova o registro prévio são os `PLANO.md`, que trazem no cabeçalho a data e
+  a frase "registrado antes de rodar". A hora aparece em poucos deles, e alguns receberam depois seções marcadas (revisão, emenda,
+  resultados N0); a hora de modificação dos arquivos não serve de prova.
+- **A contaminação nunca foi controlada:** o WikiText-103 está no Pile, em que o CALM e a Pythia foram treinados. O XL repete o bloco
+  verdadeiro em 30% das posições do topo. Os números de vazamento e cobertura valem com essa ressalva.
+- **Juízes:** os itens da R3 (inclusive o 59/60 original) tiveram 1 juiz; da R4 em diante, 2 juízes, mas do mesmo modelo. A
+  concordância cai para 0,718 fora dos pares triviais, e o "juiz 3" da R5 não é verificável. O r5_D-busca usa só 5 prompts.
+- **Números exploratórios estão marcados como tal** (controles não registrados antes, como o PMI da decodificação conjunta e a
+  sensibilidade do energy score à conjunta). A escala da dependência (M < L < XL) não está estabelecida.
+- O backlog (7 itens) e o experimento "decisivo" seguem sem resultado analisado. JSONs > 5 MB, `.pt` e `.npy`/`.npz` ficaram
+  fora do git (manifesto com sha256).
 
 ---
 

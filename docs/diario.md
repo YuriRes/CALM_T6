@@ -137,3 +137,35 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
 - As sementes 1 a 10 do M dão 5,664 na Spark e 5,713 na 4050: o sorteio não é igual bit a bit entre GPUs. Por isso
   só se pareiam execuções da mesma máquina.
 - Falta a curva BrierLM × block_size do plano.
+
+## 07/12/2026: E9, investigação de coerência (Gustavo)
+
+- Entre 06/12 à tarde e 07/12 de manhã, um laço automático investigou **por que o CALM não gera texto coerente**, em 5
+  rodadas e 68 itens. Cada item teve a hipótese registrada antes de rodar (`PLANO.md`), controle pareado, juízes Claude cegos e
+  validação adversarial. Rodou fora do repositório, com a biblioteca `calm_t6` no commit 23eaa40 (DGX Spark para o CALM;
+  RTX 3050 e CPU do Linux para referências, brinquedos e N0).
+- Conclusão: o déficit está na distribuição do modelo, não na busca (Pythia-410m T = 1 vence o CALM-XL T = 1 por 59-0-1 com
+  2 juízes, e vence o XL com voto N = 20.000). As amostras são combinações implausíveis de palavras válidas desde o 1º bloco;
+  não é bug, temperatura nem acúmulo. Nenhuma intervenção chegou a N2. Síntese em
+  [investigacao-coerencia.md](investigacao-coerencia.md); ficha em [experimentos.md](experimentos.md#e9-investigação-de-coerência).
+- **O que entrou no repositório** (branch `gustavo/e9-coerencia`, em 3 commits: código, resultados, leitura):
+  - `experiments/e09_coerencia/`: o código como executado, os `PLANO.md`, carteiras, análises, linhas de fila, julgamentos com
+    gabarito e as pastas de validação citadas nos relatórios;
+  - `results/e09_coerencia/`: os JSONs da Spark e da 3050 com os nomes originais, e as saídas de N0 em `n0/`;
+  - os `RELATORIO.md` das rodadas, o `ESTADO_LACO.md` (correções pós-validação, que prevalecem) e o `CONTEXTO.md` (método).
+- **Decisões:**
+  - Ficaram fora do git os JSONs > 5 MB (7, incluindo um de 163 MB do backlog), as cabeças e tensores `.pt` e os `.npy`/`.npz`.
+    `results/e09_coerencia/MANIFESTO_fora_do_git.md` traz nome, tamanho, sha256 e máquina de cada um.
+  - Também ficaram fora: saídas de teste (`_saida_teste*`, `_teste*`), caches (Hugging Face, `__pycache__`, `_cache_*`), backups,
+    entradas de texto > 1 MB, a orquestração dependente das máquinas (`bin/`, `.sh` da fila, logs da fila) e `decisivo/`.
+  - Pastas com `_` inicial que só têm evidência (análises, validações, revisões e gabaritos dos juízes) entraram sem o `_`.
+  - As saídas de N0 que estavam junto do código dos itens foram para `results/e09_coerencia/n0/`, para manter "código em
+    `experiments/`, resultados em `results/`".
+  - **Sanitização:** os caminhos absolutos das duas máquinas viraram `<RAIZ_SPARK>` e `<RAIZ_LINUX>` (e `<DISCO_LINUX>` e
+    `<USUARIO_SPARK>` em 2 casos cada). Fora isso, nenhum conteúdo foi editado. O README da pasta registra as trocas e a
+    lista das pastas renomeadas.
+- **Cuidado de registro:** os commits vieram depois da execução. O registro prévio está no texto dos `PLANO.md` (data no
+  cabeçalho); a hora de modificação dos arquivos não serve de prova.
+- **Em andamento:** `decisivo/` (leitura discreta treinada sobre o backbone congelado do CALM-M contra a mesma leitura sobre a
+  Pythia-410m) e o backlog de ampliação de amostra (7 itens; só `bk_T1-juiz-320` e `bk_vazamento-cabeca-decoder-escala`
+  têm resultado, ainda sem análise, e `bk_cobertura-escala-3000` tem só parte da referência LM).

@@ -62,8 +62,8 @@ Trocas feitas em todo arquivo que entrou (código, `.md`, `.json`, `.txt`), byte
 
 | Original | Marcador | Ocorrências | Arquivos |
 |---|---|---|---|
-| raiz do projeto na Spark (`/beegfs/home/<usuário>/trabalho-final-ams`) | `<RAIZ_SPARK>` | 165 | 50 |
-| raiz do projeto no Linux (`/media/<usuário>/Trabalho/trabalho-final-ams`) | `<RAIZ_LINUX>` | 500 | 230 |
+| raiz do projeto na Spark (pasta pessoal no sistema de arquivos do cluster) | `<RAIZ_SPARK>` | 165 | 50 |
+| raiz do projeto no Linux (disco de trabalho montado na pasta do usuário) | `<RAIZ_LINUX>` | 500 | 230 |
 | disco de trabalho do Linux, fora da raiz do projeto | `<DISCO_LINUX>` | 2 | 2 |
 | nome de usuário na Spark (dentro de um caminho temporário) | `<USUARIO_SPARK>` | 2 | 2 |
 
