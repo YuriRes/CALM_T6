@@ -1,0 +1,83 @@
+{
+  "instrucao_sugerida_ao_juiz": "Leia o prompt e a continuação. Dê uma nota de 1 a 10 à COERÊNCIA da continuação (faz sentido, mantém o assunto do prompt, não se repete em loop, frases gramaticais). Responda só JSON {\"id\": ..., \"nota\": ...}. Não há texto humano nesta amostra; julgue cada texto isoladamente.",
+  "chave": {
+    "t01": {
+      "modelo": "L",
+      "idx": 0,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 0,
+      "ppl_crua": 2019.5067138671875,
+      "ppl_novos": 2019.5067138671875,
+      "frac_copiada": 0.0,
+      "distinct2": 0.984375,
+      "S": 7.61060855951747,
+      "ppl_gpt2_e8": 2019.524169921875
+    },
+    "t02": {
+      "modelo": "M",
+      "idx": 3,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 3,
+      "ppl_crua": 1721.4100341796875,
+      "ppl_novos": 1721.4100341796875,
+      "frac_copiada": 0.0,
+      "distinct2": 1.0,
+      "S": 7.450899021279184,
+      "ppl_gpt2_e8": 1721.42578125
+    },
+    "t03": {
+      "modelo": "L",
+      "idx": 1,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 1,
+      "ppl_crua": 1908.7293701171875,
+      "ppl_novos": 4254.6884765625,
+      "frac_copiada": 0.10526315789473684,
+      "distinct2": 0.8666666666666667,
+      "S": 8.776829456407357,
+      "ppl_gpt2_e8": 1908.7347412109375
+    },
+    "t04": {
+      "modelo": "M",
+      "idx": 9,
+      "regra": "T=1",
+      "semente": 0,
+      "continuacao": 1,
+      "ppl_crua": 4544.33056640625,
+      "ppl_novos": 4544.33056640625,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9682539682539683,
+      "S": 8.421635705643688,
+      "ppl_gpt2_e8": 4544.3388671875
+    },
+    "t05": {
+      "modelo": "XL",
+      "idx": 4,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 0,
+      "ppl_crua": 609.7166748046875,
+      "ppl_novos": 609.7166748046875,
+      "frac_copiada": 0.0,
+      "distinct2": 0.9850746268656716,
+      "S": 6.412994381735602,
+      "ppl_gpt2_e8": 609.720458984375
+    },
+    "t06": {
+      "modelo": "XL",
+      "idx": 7,
+      "regra": "T=1",
+      "semente": 1,
+      "continuacao": 3,
+      "ppl_crua": 2216.156982421875,
+      "ppl_novos": 4543.697265625,
+      "frac_copiada": 0.10389610389610393,
+      "distinct2": 0.8289473684210527,
+      "S": 8.837080750884178,
+      "ppl_gpt2_e8": 2216.1484375
+    }
+  }
+}

@@ -1,0 +1,5 @@
+r5_C-vazamento-cabecas|$PY rodada5/r5_C-vazamento-cabecas/rodar.py --modelo m --saida "$SAIDA/r5_C-vazamento-cabecas.json"
+r5_G-reverso-como-juiz|$PY rodada5/r5_G-reverso-como-juiz/rodar.py --modelo EleutherAI/pythia-1b --dispositivo cuda --saida "$SAIDA/r5_G-reverso-como-juiz.json"
+r5_F-beta-pequeno-16k_p1|$PY rodada5/r5_F-beta-pequeno-16k/rodar.py --parte 1 --paralelo 4 --dir "$SAIDA/r5_F-beta-pequeno-16k_bracos" --saida "$SAIDA/r5_F-beta-pequeno-16k_p1.json"
+r5_F-beta-pequeno-16k|$PY rodada5/r5_F-beta-pequeno-16k/rodar.py --parte 2 --paralelo 5 --dir "$SAIDA/r5_F-beta-pequeno-16k_bracos" --saida "$SAIDA/r5_F-beta-pequeno-16k.json"
+#ESPERA_SPARK r5_F-beta-real-pile_pont|$PY rodada5/r5_F-beta-real-pile/pontuar.py --spark ../_spark/calm-fila/r5_F-beta-real-pile.json --saida "$SAIDA/r5_F-beta-real-pile_pont.json"

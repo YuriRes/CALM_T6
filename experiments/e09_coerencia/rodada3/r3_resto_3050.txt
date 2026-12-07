@@ -1,0 +1,4 @@
+r3_E-escala-cabeca-XL_lm|$PY rodada3/E-escala-cabeca-XL/lm_ref.py --saida "$SAIDA/r3_E-escala-cabeca-XL_lm.json"
+r3_F-teto-oraculo|$PY rodada3/F-teto-oraculo/rodar.py --saida "$SAIDA/r3_F-teto-oraculo.json"
+r3_F-objetivo-conjunta|$PY rodada3/F-objetivo-conjunta/rodar.py --item objetivo --dispositivo cuda --paralelo 3 --dir "$SAIDA/r3_F-objetivo-conjunta_bracos" --saida "$SAIDA/r3_F-objetivo-conjunta.json"
+r3_F-receita-posto-brinquedo|$PY rodada3/F-receita-posto-brinquedo/rodar.py --item receita --dispositivo cuda --paralelo 4 --dir "$SAIDA/r3_F-receita-posto-brinquedo_bracos" --saida "$SAIDA/r3_F-receita-posto-brinquedo.json"

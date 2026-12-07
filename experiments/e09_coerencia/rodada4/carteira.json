@@ -1,0 +1,273 @@
+{
+ "grupos": [
+  {
+   "nome": "G1 - Cabeça real: subtreino x cegueira do ES (Spark + 3050)",
+   "itens": [
+    {
+     "id": "r4_C-subtreino-cabeca-M",
+     "ramo": "C",
+     "nivel": "N1 (treino curto, regime do H-sonda)",
+     "titulo": "Continuar a cabeça oficial do M com ES puro, com teste de paridade e previsão em dois braços (lacuna 1, prioridade 1)",
+     "hipotese": "Junta a lacuna 1 da R3 com r4_C-subtreino-vs-cegueira e r4_C-paridade-perda-continuacao. A cabeça oficial do CALM-M estaria subtreinada para a conjunta. Continuar o treino com ES puro (backbone congelado, WikiText-103 train) separa duas leituras. Subtreino: ES, acc_bloco e lift geométrico melhoram juntos. Cegueira do objetivo: o ES cai, mas acc_bloco e lift não se mexem. Antes disso, o laço precisa provar paridade com o forward oficial.",
+     "previsao": "Paridade: |Δ perda| entre o forward oficial e o nosso laço < 1% com ruído e alvo fixos. O braço lr=0 com 200 passos reproduz R², acc_bloco e ES da oficial (IC da diferença contém 0). Nos primeiros 50 passos a perda começa a ±2% da oficial e não sobe mais de 3%. Subtreino: a 8k passos, acc_bloco sobe ≥5% relativo e o lift geométrico com controle sobe ≥10%, ambos com IC>0, e o ES cai ≥0,3%. Cegueira: o ES cai ≥0,3% com Δacc e Δlift de IC contendo 0. Se o ES cair ≤0,1%, a cabeça já está no ótimo do ES e o N3-s fica sem base.",
+     "metrica_principal": "Δacc_bloco e Δlift geométrico (controle embaralhado, estratificado por Πc_k) a 2k e 8k passos contra a oficial, pareados nas 1959 posições do C-calibração, com bootstrap por documento. ΔES serve de prova de que o treino andou.",
+     "controle": "Cabeça oficial (braço a) e braço lr=0 nas mesmas posições, com o mesmo h, o mesmo ruído e os mesmos 100 alvos μ+σε fixados por semente, em fp32 (regra do C-bf16). O braço de reinicialização fica para depois.",
+     "custo_gpu_min": 12,
+     "maquina": "spark",
+     "criterio_promocao": "PRÉ-CONDIÇÃO: se qualquer uma das 3 checagens de paridade falhar, o resultado é INVÁLIDO até correção. 'Subtreino' vira hipótese principal do N3-s (proposta ao Gustavo, sem implementar) só se Δacc e Δlift tiverem IC>0 a 8k E r4_F-dominio-continuacao não atribuir o ganho a domínio E passar na validação adversarial. Guardas registradas: BrierLM não piora mais de 1%; distintos/colisão não caem mais de 10% (para separar ganho de contração); checkpoint final pequeno em $SAIDA, intermediários em $T; timebox de 12 min (estourou, avalia só o de 2k e registra).",
+     "depende_de": "nenhum (o laço de treino reaproveita o código do H-sonda)"
+    },
+    {
+     "id": "r4_F-dominio-continuacao",
+     "ramo": "F",
+     "nivel": "N1 (rebaixado de N2: nada passou no critério e nas validações)",
+     "titulo": "Subtreino ou adaptação de domínio? Braço de continuação no Pile",
+     "hipotese": "Um ganho do r4_C-subtreino (continuação em WikiText) confunde 'cabeça subtreinada' com 'cabeça adaptada ao domínio do WikiText'. Um braço (c), continuado em pile-uncopyrighted com o mesmo lr, os mesmos passos, os mesmos tokens e a mesma semente, separa as duas leituras. Reaproveita os braços (a) e (b) do item anterior, então só (c) é custo novo.",
+     "previsao": "Leitura 'domínio': no WikiText teste, o ganho de (c) é ≤1/3 do de (b), e no holdout do Pile (b) não melhora (IC contém 0). Leitura 'subtreino': (c) obtém ≥50% do ganho de (b) nos dois conjuntos, com IC>0.",
+     "metrica_principal": "Razão de ganhos pareados (c−a)/(b−a) em acc_bloco e lift geométrico com controle, no WikiText teste (1959 posições) e num holdout do Pile (500 posições). Ganho de (b) no holdout do Pile.",
+     "controle": "Braço (a) oficial nas mesmas posições, com o mesmo ruído e os mesmos alvos. (b) e (c) com os mesmos passos, tokens e semente. Paridade do item 1 como pré-condição.",
+     "custo_gpu_min": 8,
+     "maquina": "spark",
+     "criterio_promocao": "N3-s só fica justificado se a razão for ≥0,5 nos dois conjuntos com IC>0 E houver validação adversarial. Se a razão for ≤1/3, o N3-s não é recomendado e o slide diz 'adaptação de domínio'. Guardas registradas: o download do shard do Pile é feito no nó de computação; se falhar, NÃO trocar de corpus sem registro (o item fica 'não rodou'); BrierLM não piora mais de 1%; mesmo número de tokens em (b) e (c) conferido no JSON.",
+     "depende_de": "r4_C-subtreino-cabeca-M (laço validado e braço b)"
+    },
+    {
+     "id": "r4_C-sensibilidade-ES-a-conjunta",
+     "ramo": "C",
+     "nivel": "N1",
+     "titulo": "Teste direto no CALM-M: permutar coordenadas de z entre amostras mexe no ES?",
+     "hipotese": "A frase 'ES cego à conjunta' vem do brinquedo e de inferência indireta. Permutar cada coordenada de z de forma independente entre as N amostras da cabeça mantém as marginais exatas e destrói a dependência entre dimensões. Se o ES é cego, ele quase não muda, e a decodificação desaba.",
+     "previsao": "ΔES relativo (permutado contra original, nos blocos verdadeiros) ≤1%, com acc_bloco e fração no bloco-moda caindo ≥30% relativo. O variogram score (p=0,5) separa os braços com Δ≥5%. Falsifica se ΔES ≥5%.",
+     "metrica_principal": "Razão de sensibilidade (Δacc_bloco relativo)/(ΔES relativo) com IC por bootstrap de posição, e ΔES relativo com IC",
+     "controle": "Pareamento amostra a amostra: mesmo h, mesmo ruído, mesmas N=2000 amostras, em fp32. Dose intermediária: permutação só dentro de blocos de 32 dimensões.",
+     "custo_gpu_min": 4,
+     "maquina": "3050",
+     "criterio_promocao": "Diagnóstico para os slides ('ES cego à conjunta medido no modelo real') se ΔES ≤1% com IC e Δacc ≥30% com IC excluindo 0, após validação adversarial. Guardas registradas: só CALM-M na 3050 (≤3 GB, conferir nvidia-smi); fp32; 300–500 posições do C-calibração; a dose intermediária precisa ficar entre os dois extremos (checagem de monotonicidade).",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r4_E-sonda-softmax-em-h",
+     "ramo": "E",
+     "nivel": "N1 (rebaixado de N2; só o M, XL fica para depois)",
+     "titulo": "h contém os 4 próximos tokens? Sonda softmax por posição contra Pythia e CALM",
+     "hipotese": "Uma sonda linear softmax com saída atada ao embedding do CALM e uma projeção por posição k=1..4 lê de h a distribuição dos tokens do próximo bloco sem passar pelo ES nem pelo VAE. Se a sonda fica perto da Pythia, o gargalo está no caminho latente (cabeça/objetivo/AE). Se fica longe, o limite está em h. Reabre E pela lacuna 6 (R² saturado) como discriminador alternativo cabeça × h.",
+     "previsao": "Leitura latente: CE da sonda em k=1 ≤ CE_Pythia + 0,7 nat, e a CE somada no bloco fica ≥2 nats melhor que o −log p_hat do CALM no mesmo bloco, com IC excluindo 0. Leitura h: CE em k=1 ≥ CE_Pythia + 1,5 nat, e a lacuna sonda−CALM tem IC contendo 0. Secundária: a vantagem da sonda cresce de k=1 a k=4.",
+     "metrica_principal": "CE por posição k (nats/token) da sonda nas 1959 posições do WikiText teste, contra a Pythia-410m e o p_hat do bloco do CALM-M nas mesmas posições, com bootstrap por documento",
+     "controle": "A mesma sonda treinada em h embaralhado (piso). Treino em WikiText-103 train (o conjunto do H-sonda), separado da avaliação.",
+     "custo_gpu_min": 6,
+     "maquina": "spark",
+     "criterio_promocao": "Diagnóstico cabeça × h: a leitura 'latente' com IC excluindo 0 e validação adversarial condiciona qualquer N3 de cabeça; a leitura 'h' reforça 'N4 não'. Guardas registradas: timebox de 6 min (para o treino no tempo e registra os passos); piso embaralhado claramente pior (senão, o item é INVÁLIDO); posições com p_hat=0 do CALM tratadas com piso 1/N declarado antes; sem posições do teste no treino.",
+     "depende_de": "nenhum"
+    }
+   ]
+  },
+  {
+   "nome": "G2 - Cobertura x precisão: o 'tudo ou nada' (Spark + 3050 + CPU)",
+   "itens": [
+    {
+     "id": "r4_E-cobertura-escala-holdout",
+     "ramo": "E",
+     "nivel": "N1",
+     "titulo": "Confirmação pré-registrada em posições novas: cobertura com n igualado M < L < XL ≪ Pythia, mais lift geométrico no L (lacuna 2)",
+     "hipotese": "Junta r4_E-cobertura-escala-holdout com o r4_E-piso-escala-L da R3. O 'tudo ou nada' foi achado em análise exploratória e precisa de posições novas. O L, que falta, mostra como a cobertura e o lift geométrico com controle escalam.",
+     "previsao": "Cobertura Pythia/XL ≥1,5 com IC por documento excluindo 1. p_true médio Pythia/XL com IC contendo 1. Cobertura M < L < XL com XL/M ≥1,4. Lift geométrico com controle M < L < XL nos estratos de Πc_k baixo, com IC da razão excluindo 1. Déficit de cobertura por token maior em k=1 do que em k=4.",
+     "metrica_principal": "Razão de cobertura com n igualado (Pythia/XL; XL/L/M) e lift geométrico com controle embaralhado por estrato de Πc_k, com bootstrap por documento, em 600 posições disjuntas das 1959",
+     "controle": "Mesmas posições (posicoes_wikitext semente 1, sem as 1959), mesmo contexto e mesmo bloco verdadeiro para os 5 modelos. Ruído do CALM semeado igual entre M, L e XL, em fp32. GPT-2-medium como segunda referência AR.",
+     "custo_gpu_min": 10,
+     "maquina": "spark (CALM M/L/XL) + 3050 (Pythia-410m e GPT-2-medium, 128 amostras T=1, ~5 min)",
+     "criterio_promocao": "Vira resultado confirmatório dos slides se Pythia/XL ≥1,5 com IC excluindo 1 e passar na validação. Falsifica o achado se ficar <1,3 ou com IC contendo 1. A frase 'dependência cresce com a escala' fica sustentada em 2 métricas se M<L<XL tiver IC excluindo 1. Guardas registradas: posições geradas de forma determinística e iguais nas duas máquinas (hash do arquivo de ids conferido); análise sobre n_validas≥56 repetida; métrica e estratos fixados no PLANO antes de rodar; timebox de 10 min de Spark (estourou, corta posições, não modelos).",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r4_C-vazamento-reverso",
+     "ramo": "C",
+     "nivel": "N1",
+     "titulo": "Vazamento de massa: as amostras do CALM nas posições abertas são implausíveis para um LM de referência?",
+     "hipotese": "O ES cobre massa em z e pune pouco a massa espalhada em blocos que, decodificados, não são texto. Com a CE direta parecida (p_true médio ≈ Pythia), a qualidade REVERSA das amostras deve ser muito pior no CALM.",
+     "previsao": "Nas posições abertas (c4_CALM < 1e-3), a mediana do log p reverso sob Pythia-1b fica ≥2 nats/bloco pior para o CALM-XL do que para a Pythia-410m e ≥1 nat pior do que para a GPT-2-medium, com IC por documento excluindo 0. Nas posições 'topo' fica ≤0,5 nat. O M fica pior que o XL. Fração fora do léxico: XL ≥2× a da Pythia. Falsifica se XL − Pythia > −1 nat nas abertas.",
+     "metrica_principal": "Diferença pareada por posição da mediana de log p_Pythia-1b(bloco amostrado | contexto), CALM-XL contra Pythia-410m, nas posições abertas",
+     "controle": "500 das 1959 posições do C-calibração, estratificadas pelo c4 já salvo (não depende do holdout). Mesmo contexto, mesmo pontuador e mesma retokenização para todos os geradores, 64 amostras por gerador. Pontuador (Pythia-1b) diferente dos geradores; GPT-2-medium como segunda referência.",
+     "custo_gpu_min": 4,
+     "maquina": "spark (amostras CALM M/XL) + 3050 (amostras das LMs e pontuação Pythia-1b, ~5 min)",
+     "criterio_promocao": "Diagnóstico ('vazamento') com IC excluindo 0 e validação. Dá o critério de sucesso de um N3 de objetivo: precisão reversa sobe sem perder cobertura. Guardas registradas: estratos de c4 definidos antes de olhar o desfecho; Pythia-1b em fp16 dentro de 3 GB; blocos com id especial ou vazios contados à parte (ligação com r4_B); mesma retokenização conferida em 20 exemplos.",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r4_G-paradoxo-TF-cobertura",
+     "ramo": "G",
+     "nivel": "N0",
+     "titulo": "Paradoxo do teacher forcing: a massa média empata com a Pythia, a cobertura é a metade. Inclui o déficit contra a entropia intrínseca",
+     "hipotese": "(a) O déficit de geração não está na massa MÉDIA dada ao bloco verdadeiro, e sim na distribuição dela entre posições: o CALM é afiado nas ~3% de posições quase determinísticas e dá p≈0 em boa parte das abertas. (b) Junta r4_A-deficit-x-entropia-intrinseca. Se o déficit cresce com a entropia de bloco da Pythia, o limite é a cabeça/ES em distribuições multimodais. Se se concentra na baixa entropia, falta informação em h. A entropia de Rényi-2 do bloco (−log c4 da Pythia, já salvo) serve de proxy sem GPU.",
+     "previsao": "(a) Razão de cobertura Pythia/XL ≥1,5 com IC excluindo 1 em todas as variantes: ponderada por n_validas, n_validas≥48, sem contexto no meio de palavra e com hit empírico subamostrado. Razão das médias Pythia/XL contém 1. κ4 em [0,9; 1,05] para M, XL e GPT-2. Fora do decil topo, XL/Pythia em p_true ≤0,6 com IC<1. (b) Inclinação do déficit contra H2_Pythia >0 com IC excluindo 0 (cabeça) ou <0 (h). IC contendo 0 é um nulo registrado.",
+     "metrica_principal": "(a) Razão de cobertura com n igualado, com bootstrap por documento (62 documentos). (b) Inclinação do déficit (nats/bloco) sobre H2_Pythia, com bootstrap por documento.",
+     "controle": "Mesmas 1959 posições, contexto e bloco verdadeiro para os quatro modelos; mesmo n efetivo de amostras. GPT-2 como segunda referência AR. Em (b), a inclinação GPT-2 contra Pythia como forma de um déficit de 'capacidade geral'.",
+     "custo_gpu_min": 0,
+     "maquina": "cpu",
+     "criterio_promocao": "É exploratório: não promove sozinho. Vira slide só se r4_E-cobertura-escala-holdout confirmar em posições novas. Falsifica se a cobertura cair abaixo de 1,3 em qualquer variante. Guardas registradas: variantes fixadas no PLANO antes de recalcular; reportar as duas agregações; a espiada já feita é declarada como exploratória.",
+     "depende_de": "nenhum (só JSONs da R3)"
+    },
+    {
+     "id": "r4_A-fronteira-palavra",
+     "ramo": "A",
+     "nivel": "N0 (reabertura de A só em N0, lacuna 7)",
+     "titulo": "Desempenho e cobertura por fronteira de palavra, artefato do WikiText e dígito no início e no fim do bloco",
+     "hipotese": "Junta r4_A-fronteira-palavra e r4_A-fronteira-cobertura. A grade fixa de 4 tokens corta palavras. O 'tudo ou nada' se concentraria em blocos que começam no meio de palavra, ou com artefatos (' @-@ ', <unk>, dígitos). Terminar no meio de palavra prejudicaria o bloco seguinte.",
+     "previsao": "Começar no meio de palavra aumenta a acc_bloco (≥1,5× a da fronteira). Terminar no meio de palavra reduz a acc do bloco seguinte em ≥20% relativo, com IC por documento excluindo 0. A razão de cobertura Pythia/XL é ≥1,5× maior no meio de palavra do que na fronteira (razão de razões com IC excluindo 1). A razão XL/M no estrato não melhora (≥0,9).",
+     "metrica_principal": "Razão de razões [cobertura Pythia/XL | meio de palavra]/[... | fronteira], e contraste do passo seguinte (fim no meio contra fim na fronteira), pareados por documento",
+     "controle": "Mesmas posições e modelos. Estratos definidos só pelo texto verdadeiro antes dos desfechos. GPT-2 no mesmo estrato (NLL dos 4 tokens). Estratos de artefato e de dígito reportados à parte.",
+     "custo_gpu_min": 0,
+     "maquina": "cpu",
+     "criterio_promocao": "Positivo (IC excluindo 1, sem queda com a escala) → propõe para a R5 um N1 de prompt e corte alinhados à palavra. Negativo → o ramo A sai da carteira com evidência. Guardas registradas: a validade da retokenização da Pythia é menor no meio de palavra (77%), então a análise usa n_validas e repete com n_validas≥56; ids reconstruídos com o tokenizer Llama e conferidos contra os ids salvos.",
+     "depende_de": "nenhum"
+    }
+   ]
+  },
+  {
+   "nome": "G3 - Bloco, AE e brinquedo (3050 + CPU)",
+   "itens": [
+    {
+     "id": "r4_B-intrabloco",
+     "ramo": "B",
+     "nivel": "N1 (a) + N0 (b)",
+     "titulo": "Dependência AR intra-bloco com o mesmo estimador (lacuna 3) e perfil de nitidez por posição",
+     "hipotese": "(a) r4_B-AR-marginal-mesmo-estimador: a parte 3 do B-grade caiu por comparar o RB marginal do CALM com o GPT-2 condicional. Com o GPT-2 marginalizado por MC e o mesmo estimador dos dois lados, vê-se se o CALM perde mais dependência token k | 1..k−1. (b) r4_B-perfil-intrabloco: o CALM achata a nitidez entre posições (ck1/ck4 ≈4,7 contra ≈9,3 na GPT-2), o que localizaria o déficit na decisão de início de bloco.",
+     "previsao": "(a) O déficit (CALM − GPT-2 marginal) na inclinação de logp por k é positivo e cresce de k=2 a k=4, com IC por texto excluindo 0 e ≥0,2 nat em k=4. (b) (ck1/ck4)_CALM / (ck1/ck4)_LM ≤0,6 com IC excluindo 1 no M e no XL, contra GPT-2 e Pythia. ck1 do M < ck1 da GPT-2. Razão de perfis XL/M em [0,9; 1,3].",
+     "metrica_principal": "(a) Diferença pareada da inclinação de logp por k, mesmo estimador RB e mesmo N=2000. (b) Razão de perfis com o estimador U, com bootstrap por documento.",
+     "controle": "(a) GPT-2 marginal contra GPT-2 marginal de outra semente (nulo ≈0) e reprodução do −0,99 da validação (teste do código). (b) Mesmas posições; LMs na grade de tokens Llama; duas LMs (124M e 410M).",
+     "custo_gpu_min": 2,
+     "maquina": "3050 (a) + cpu (b)",
+     "criterio_promocao": "(a) é a condição do N3-a: déficit crescente com IC excluindo 0 E validação. ≈0 com IC contendo 0 tira a cabeça AR do N3-a de vez. Se o teste de código (−0,99) não se reproduzir, (a) é INVÁLIDO. (b) Razão ≤0,6 com IC excluindo 1 e mantida com n_validas≥56 → candidato de mecanismo (privilegiar o 1º token) para a R5. Guardas registradas: mesmos textos e grade do B-grade; nulo entre sementes com IC contendo 0.",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r4_B-saida-ae",
+     "ramo": "B",
+     "nivel": "N0",
+     "titulo": "Saída do AE: tokens especiais (BOS/EOS/pad) e alinhamento da métrica euclidiana com a geometria do decoder",
+     "hipotese": "(a) r4_B-especiais-bos: o treino sem EOS e com BOS por documento pode ter ensinado o modelo a emitir BOS no meio do texto (apagado no decode, salto de assunto invisível). A linha do pad pode ter ficado ~0. (b) r4_B-metrica-z-vs-decoder: se ||Δμ|| mal acompanha a distância de Hamming entre blocos e a fronteira do decoder, o gradiente do ES não leva a regiões decodificáveis, o que daria uma causa geométrica para 'ES cego à decodificabilidade'.",
+     "previsao": "(a) Nula: id ≥128000 em ≤0,5% dos blocos amostrados (CALM-M, 500 posições × 64 amostras, e nos ids salvos de r2_G-busca-v2, D-penalidade e G-ancora); BOS no meio em ≤2% das continuações; norma da linha 128256 <5% da mediana. (b) ρ Spearman(||Δμ||, Hamming) <0,35 em 20k pares do WikiText train; distância mediana Hamming=1 ≥0,7× a de Hamming=4; distância à fronteira nas direções da cabeça <0,5× a das direções aleatórias. Falsifica (b) se ρ≥0,6 e a razão for ≤0,4.",
+     "metrica_principal": "(a) Fração de blocos e de continuações com id ≥128000, por id, com IC por posição. (b) ρ(||Δμ||, Hamming) com bootstrap por documento.",
+     "controle": "(a) Blocos reais passados por encode→decode do AE (taxa esperada 0); taxa de BOS por token no WikiText; normas das linhas reservadas 128002–128255. (b) Distância em embeddings de tokens concatenados (sem AE); direções aleatórias de mesma norma.",
+     "custo_gpu_min": 0,
+     "maquina": "cpu",
+     "criterio_promocao": "(a) BOS em ≥5% das continuações, ou concentrado antes das quedas de coerência → N1 de máscara/parada na R5 (conserto de 1 linha). Se não, o slide 'não é bug' passa a cobrir a saída. (b) ρ<0,35 com IC → condição para o brinquedo r4_F-ES-espaco-decoder na R5. ρ≥0,6 → a explicação geométrica sai. Guardas registradas: amostragem da cabeça em CPU com semente fixa; pares estratificados por Hamming antes de calcular distâncias.",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r4_F-convergencia-brinquedo",
+     "ramo": "F",
+     "nivel": "N0 (etapa 0) + N1 (etapas 1-2)",
+     "titulo": "Brinquedo perto da convergência: precisão x cobertura, encolhe.py e 16k passos (lacunas 4 e 5)",
+     "hipotese": "Etapa 0 (r4_F-precisao-vs-cobertura-brinquedo, CPU): nos 12 braços × 3 sementes da R3, o resíduo +0,07 da cabeça AR é ganho de precisão (moldes) com a cobertura (nll_gerador) igualada, e não contração. Etapa 1: encolhe.py em es_b0.25, es_vs e ar (semente 0). Etapa 2: es, ar e es_b0.25 a 16k passos, mais um braço de 2k com dados repetidos 8× (separa passos de volume).",
+     "previsao": "Etapa 0: a cabeça AR fica ≥+0,05 acima da reta frac_moldes ~ nll_gerador dos braços ES triviais, com IC excluindo 0; passos16k fica sobre a reta; CV entre contextos do ES ≥1,5× o do gerador. Etapa 2: resíduo de moldes da cabeça AR sobre a reta de contração ≥+0,10 com IC>0, TV conjunta menor que a do ES a 16k e ES euclidiano no máximo 10% pior.",
+     "metrica_principal": "Resíduo de frac_moldes da cabeça AR sobre a reta de contração (e sobre a reta precisão × cobertura), pareado por semente, com bootstrap por contexto dentro da semente",
+     "controle": "Mesmo gerador, AE e contextos e o mesmo número de passos entre os braços; braço ES puro a 16k; referência do gerador como teto; encolhe.py como controle de concentração.",
+     "custo_gpu_min": 17,
+     "maquina": "cpu (etapa 0) + 3050 (etapas 1-2)",
+     "criterio_promocao": "Condição do N3-a (proposta ao Gustavo, sem implementar): resíduo ≥+0,10 com IC>0 a 16k E r4_B-intrabloco (a) com déficit crescente E validação. Se o resíduo da etapa 0 tiver IC contendo 0, o N3-a perde a última base. Guardas registradas: conferir a definição de nll_gerador em brinquedo_r3.py/medidas.py antes de ajustar retas; distintos/TV reportados junto; teto de 17 min (se a medida dos 16k exceder 14 min, as sementes 2 e 3 vão para a R5 ou para CPU; o ruido8 está cortado); timeout de 40 min da fila da 3050.",
+     "depende_de": "nenhum (etapa 0 antes das etapas 1-2)"
+    }
+   ]
+  },
+  {
+   "nome": "G4 - Juízes, geração e métricas (juízes + CPU + 3050)",
+   "itens": [
+    {
+     "id": "r4_G-juiz2-normalizado",
+     "ramo": "G",
+     "nivel": "N0 (juízes, sem GPU)",
+     "titulo": "Juiz 2 nos 236 itens, rejulgamento normalizado do G-T1 e métrica dedup calibrada no juiz (lacuna 8)",
+     "hipotese": "(a) O 59/60 do G-T1 e os demais resultados da R3 dependem de 1 juiz. (b) r4_G-normalizacao-juiz: o 59/60 pode estar inflado por formato (artefatos do WikiText, comprimento, frase cortada, lado vazio). (c) r4_G-metrica-dedup-juiz: uma log-ppl GPT-2 que só pontua a 1ª ocorrência de cada 4-grama concorda com o juiz muito mais que a ppl bruta.",
+     "previsao": "(a) Concordância juiz1 × juiz2 ≥0,8. (b) Com os textos normalizados (artefatos limpos, mesmo número de palavras, última frase completa, pares com lado vazio descartados), a preferência pela Pythia fica ≥0,95, com Wilson inferior ≥0,85 e concordância ≥0,8. (c) Dedup concorda com o juiz em ≥0,75, contra ≤0,60 da bruta, com IC por prompt excluindo 0. A combinada com validação cruzada por prompt fica ≥0,80.",
+     "metrica_principal": "Concordância entre juízes; fração de vitórias da Pythia nos não-empates com texto normalizado (Wilson e bootstrap por prompt); concordância da métrica dedup com o juiz contra a bruta nos mesmos pares",
+     "controle": "Os mesmos pares sem normalização, rejulgados pelos mesmos 2 juízes na mesma sessão; âncoras humano × loop e par idêntico; nota para os dois lados; em (c), o rep4 como linha de base nos pares com |Δrep4|≤0,05.",
+     "custo_gpu_min": 0,
+     "maquina": "cpu (juízes via workflow de julgamento; GPT-2 small na CPU)",
+     "criterio_promocao": "PRÉ-REQUISITO DOS SLIDES: o G-T1 vai para os slides só com concordância ≥0,8 e o efeito mantido. Se a preferência normalizada cair abaixo de 0,85, o slide diz 'déficit parcialmente de formato'. (c) vira instrumento de triagem se a dedup superar a bruta com IC excluindo 0. Guardas registradas: âncoras 100% corretas; viés A/B balanceado; juízes cegos ao rótulo e à normalização; regras de normalização fixadas no PLANO antes de rejulgar.",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r4_D-pares-e-voto",
+     "ramo": "D",
+     "nivel": "N0 (juízes + CPU; D segue congelado para GPU)",
+     "titulo": "Pares com repetição igual (lacuna 9) e votação por texto canônico",
+     "hipotese": "(a) O ramo D foi congelado por uma guarda mal posta. Julgar só pares com |Δrep4|≤0,05 (pen_0.5 × oficial e XL × M_G) separa o efeito da repetição. (b) r4_D-voto-canonico: temperature_sampling conta votos por tupla de ids, então blocos com o mesmo texto e tokenização diferente dividem votos.",
+     "previsao": "(a) pen_0.5 < 0,6 com |Δrep4|≤0,05 → D fecha de vez. XL > M_G mantido nesses pares. (b) Nula: juntar por texto canônico aumenta a fração do bloco mais votado em ≤5% relativo (mediana) e muda o fallback (N=200, T=1/2) em ≤1 p.p. (CALM-M em CPU, 100 posições, N=2000).",
+     "metrica_principal": "(a) Fração de vitórias com Wilson nos pares com |Δrep4|≤0,05. (b) Razão (texto canônico / tupla) da fração do bloco mais votado, com IC por posição.",
+     "controle": "(a) Mesmos textos já gerados, mesmas âncoras e mesmos juízes do lote do G4. (b) As mesmas 2000 amostras contadas das duas formas (pareamento exato).",
+     "custo_gpu_min": 0,
+     "maquina": "cpu (juízes no lote do r4_G-juiz2)",
+     "criterio_promocao": "(b) ≥15% relativo ou fallback −5 p.p. → conserto de 1 linha e N1 de geração na R5 (reabre D). Se não, D segue congelado. (a) pen_0.5 ≥0,6 com IC excluindo 0,5 → reabre a discussão do N2 da pen_0.5 só na R5. Guardas registradas: n de pares declarado (se for <15, o resultado é 'baixo poder'); re-tokenização canônica conferida em exemplos.",
+     "depende_de": "nenhum (juízes no mesmo lote do r4_G-juiz2-normalizado)"
+    },
+    {
+     "id": "r4_G-deriva-geracao",
+     "ramo": "G",
+     "nivel": "N0 + N1 (pontuação)",
+     "titulo": "O déficit é local (já no 1º bloco) ou se acumula ao longo da geração?",
+     "hipotese": "Junta r4_G-deriva-ao-longo-da-geracao com r4_D-deriva-exposicao. Sob déficit local, a lacuna de NLL (CALM-XL T=1 − Pythia T=1) já é alta nos primeiros blocos e fica plana. Sob acumulação (exposure bias), começa perto e sobe com o índice do bloco. A resposta decide se D (reancoragem) tem razão para reabrir.",
+     "previsao": "Local: lacuna nos blocos 1–2 ≥60–70% da lacuna nos blocos finais (13–16 no G-T1; 30–40 no E8), e inclinação com IC contendo 0 (≤+0,02 nat/token/bloco). Acumulação: lacuna inicial <30% da final e inclinação >0 com IC excluindo 0.",
+     "metrica_principal": "Razão lacuna(blocos 1–2)/lacuna(blocos finais) e inclinação da lacuna por índice de bloco, com bootstrap por prompt",
+     "controle": "Mesmos prompts e textos do G-T1 (geracoes_pythia.json e CALM-XL T=1) e do E8; continuação humana; dois pontuadores (Pythia-410m na 3050 e GPT-2 small na CPU, que não é nenhum dos geradores); janelas com 4-grama repetido excluídas na análise principal.",
+     "custo_gpu_min": 3,
+     "maquina": "3050 (Pythia) + cpu (GPT-2)",
+     "criterio_promocao": "Acumulação >2× com IC excluindo 1 nos dois pontuadores → reabre D para GPU na R5 com reancoragem. Local → D congelado de vez e slide 'não é acúmulo de erro'. Guardas registradas: rep4 por janela reportado; mesmo comprimento dos dois lados; resultado precisa concordar entre os 2 pontuadores.",
+     "depende_de": "nenhum"
+    }
+   ]
+  }
+ ],
+ "gpu_spark_min": 40,
+ "gpu_por_ramo_min": {
+  "3050": {
+   "A": 0,
+   "B": 2,
+   "C": 9,
+   "D": 0,
+   "E": 5,
+   "F": 17,
+   "G": 3
+  },
+  "spark": {
+   "A": 0,
+   "B": 0,
+   "C": 16,
+   "D": 0,
+   "E": 16,
+   "F": 8,
+   "G": 0
+  },
+  "spark_fracao": {
+   "C": 0.4,
+   "E": 0.4,
+   "F": 0.2
+  },
+  "total_spark_mais_3050": {
+   "A": 0,
+   "B": 2,
+   "C": 25,
+   "D": 0,
+   "E": 21,
+   "F": 25,
+   "G": 3,
+   "soma": 76,
+   "maior_fracao": 0.33
+  },
+  "cpu_juizes": "A, B(b), D, G(a-c), F etapa 0, G-paradoxo"
+ },
+ "deixadas_para_depois": [
+  "r4_C-teto-ES-oraculo (proposta R3, lacuna 6; 3050 ~5 min): parcialmente coberto por r4_E-sonda-softmax e r4_G-paradoxo; vai para a R5, ou entra se a 3050 sobrar.",
+  "r4_C-excesso-corrigido (proposta R3, N0): baixa prioridade porque a inflação já foi refutada (0,981 no agregado); R5.",
+  "r4_G-vies-RB-N (proposta R3, lacuna 10; Spark ~2 min): sem vaga sem estourar o teto de C/E na Spark; 1º da fila da R5, ou entra agora se a Spark sobrar e o orquestrador aprovar.",
+  "r4_D-bacia-atrator (proposta R3, N0 CPU): R5; o D já tem 2 itens N0/juízes nesta rodada.",
+  "r4_E-regime-meio-de-fluxo (nova, 3050 ~3 min): desalinhamento treino × geração que nenhum item cobriu; é a reserva nº 1 da 3050 se o F-convergencia terminar antes do teto. Se não, R5. O E-contexto-longo segue congelado.",
+  "r4_D-proporcao-dos-modos (nova, 6 min): sobrepõe r4_C-vazamento e r4_G-paradoxo; R5, na 3050 com CALM-M.",
+  "r4_F-ES-espaco-decoder (nova, N3 de brinquedo, 3050 15 min): condicionado a r4_B-saida-ae (b) dar ρ<0,35 e a r4_F-convergencia; R5 ou proposta da manhã.",
+  "Braço 'reinicialização + 8k passos' do r4_C-subtreino-vs-cegueira: cortado por custo; R5 se o subtreino der positivo.",
+  "Dose de escala (h do CALM-XL) da r4_E-sonda-softmax-em-h: R5 se a leitura 'latente' aparecer no M.",
+  "Etapa 2 do B-tokenizacao (pergunta causal, inconclusiva na R3): adiada outra vez; r4_D-pares-e-voto (b) cobre o efeito na votação.",
+  "Sementes 2 e 3 dos braços de 16k do brinquedo, e o braço ruido8: só se couberem no teto do F; senão, R5 ou CPU."
+ ],
+ "promocoes_n2": [],
+ "justificativa": "NADA SOBE PARA N2. Nenhuma intervenção passou no critério E nas validações da R3: G-T1 e F-receita promoveram só como diagnóstico, e o N2 da pen_0.5 segue barrado. As duas hipóteses novas propostas como N2 (r4_F-dominio-continuacao e r4_E-sonda-softmax-em-h) foram rebaixadas para N1, com escopo reduzido e timebox.\n\nDEDUPLICAÇÃO. A carteira tem 14 itens em 4 grupos.\n- Subtreino: a lacuna 1, o r4_C-subtreino-vs-cegueira e o r4_C-paridade viram um item só, com o teste de paridade como pré-condição de validade e uma previsão em dois braços. O F-dominio é a guarda contra adaptação de domínio e só acrescenta o braço do Pile.\n- Escala: o E-piso-escala-L e o E-cobertura-holdout viram um item, com o L e o lift geométrico pré-registrado.\n- Fronteira de palavra: os dois itens de A viram um.\n- Déficit × entropia: entra no G-paradoxo, usando a entropia de Rényi-2 do bloco a partir do c4 da Pythia, que já está salvo.\n- Ramo B: o B-AR-marginal e o B-perfil viram um item, e o B-especiais e o B-metrica viram outro (N0 da saída do AE).\n- Brinquedo: o F-precisao vira a etapa 0 do F-convergencia.\n- Juízes: o juiz 2, a normalização do G-T1 e a métrica dedup vão num lote só.\n- Deriva: a da G e a da D viram um item, com 2 pontuadores.\n- Ramo D: o voto canônico e os pares com repetição igual viram um item.\n- O C-vazamento passou a usar as 1959 posições já estratificadas por c4, para não depender do holdout.\n\nEXPLORAÇÃO. Todos os ramos A–G têm ≥1 item barato: A (CPU), B (CPU + 2 min de 3050), C, D (CPU + juízes), E, F e G.\n\nGPU.\n- Spark: 40 min, dentro do teto de 90: C 16 (40%), E 16 (40%), F 8 (20%). C e E estão exatamente no teto de 40%, por isso cada item da Spark tem timebox registrado e corta posições, nunca braços de controle.\n- 3050: 36 min, para aliviar a Spark: B 2, C 9 (sensibilidade do ES com CALM-M e LMs do vazamento), E 5 (LMs do holdout), F 17 e G 3.\n- Somando as duas máquinas, nenhum ramo passa de 33%.\n- O resto roda em CPU ou no lote de juízes.\n\nRAMOS CONGELADOS (o crítico pode reabrir).\n- D e A seguem congelados para GPU. A reabre só em N0 (lacuna 7). D reabre só para juízes, N0 e a pontuação da deriva (lacuna 9).\n- Pela regra de 2 rodadas sem nada, B (R2 e R3 sem promoção) e E (R2 E-cascata e R3 E-escala falsificadas) também ficam congelados para a Spark.\n- B foi reaberto pelo crítico (lacuna 3), mas só com 3050 e CPU.\n- E foi reaberto pelo crítico pelas lacunas 2 (escala no L) e 6 (R² saturado, que justifica a sonda softmax). Mesmo assim, fica limitado a 2 itens com timebox.\n- C não está congelado: o H-sonda promoveu com ressalva na R2. F e G promoveram diagnósticos na R3.\n- Seguem fechados todos os itens congelados das R1–R3 listados no ESTADO.\n\nN3/N4 (decisão do Gustavo de manhã, sem implementar).\n- O N3-s depende de três coisas: paridade OK, Δacc e Δlift com IC>0 no r4_C-subtreino e razão ≥0,5 no r4_F-dominio.\n- O N3-a depende de r4_F-convergencia (resíduo ≥+0,10 com IC>0) e de r4_B-intrabloco (a) com déficit crescente com k.\n- Os slides dependem do r4_G-juiz2-normalizado (concordância ≥0,8) e da confirmação da cobertura no holdout.\n\nOBSERVAÇÕES. Este seletor não criou arquivos nem enfileirou nada. Cada implementador deve escrever o PLANO.md em <RAIZ_LINUX>/experimentos/_laco/rodada4/<id>/ antes de executar, e só o orquestrador enfileira (prefixos spark: e 3050:)."
+}

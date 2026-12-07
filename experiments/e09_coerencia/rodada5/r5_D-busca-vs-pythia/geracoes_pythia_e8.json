@@ -1,0 +1,447 @@
+{
+  "meta": {
+    "experimento": "r5 D-busca-vs-pythia: Pythia-410m T=1 puro nos prompts do E8",
+    "data_hora": "2026-12-07T08:24:04-03:00",
+    "comando": "python gerar_pythia.py --threads 6",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64",
+      "threads_torch": 6,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_memoria_gb": 3.95,
+      "cuda": "12.4"
+    },
+    "modelo": "EleutherAI/pythia-410m",
+    "commit_hf": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+    "segundos_total": 354.4264225959778,
+    "dispositivo": "cpu"
+  },
+  "config": {
+    "fonte_prompts": "<RAIZ_LINUX>/experimentos/_spark/calm-fila/e8_xl_fp32.json",
+    "novos_tokens": 96,
+    "temperatura": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "semente_torch": "manual_seed(1000 + idx_prompt); 8 amostras por generate (num_return_sequences); linha r -> semente r//4, continuação r%4",
+    "rapido": false
+  },
+  "geracoes": [
+    {
+      "prompt_idx": 0,
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 0,
+      "condicao": "pythia410m_T1",
+      "texto": ".\n\nTop Films\n His films include: \n\n LOST: A Statesman of the Deep Sea\n The Age of Robots\n Gráinne McCabe on Stand Up: A Homeless Smarty Pants,\n The Apocolypse: The Story of Florida\n Saving Lila Bruce: An Award-Winning Ski Patrol\n Dispatched: Russian Murders\n Free Mc Lucas: Altered Minds, Home\n Love on the Moon\n R",
+      "n_palavras": 53
+    },
+    {
+      "prompt_idx": 0,
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 1,
+      "condicao": "pythia410m_T1",
+      "texto": " Theatre.\n\nHenry Mee's works have been released in North America on DVD under the names Herons Evit (2004), Herons Not Spared (2004), Herons Using Her Executor (2005), The Pigs (2002), Us and Them (2009), Herons Crash (2009), Labourer (1998), Holding On (1999) and However Dogs Run (2001). All are professionally released digitally as numbered discs, never carried on RTE",
+      "n_palavras": 59
+    },
+    {
+      "prompt_idx": 0,
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 2,
+      "condicao": "pythia410m_T1",
+      "texto": " Theatre, Sudbury, won an award for \"Best Dramatic Performance\" in 2003, and won the competition for best New MPIII in the 2006 series. He was an existing character actor on Grey's Anatomy and TV shows Doctors, Good Morning Britain and Criminal Justice Theater. Peter Robinson Boulter is a fans for the Irish football and tennis players Nemo DeKlef and Katinka Hedberg, both of whom became famous to actors and former musicians",
+      "n_palavras": 71
+    },
+    {
+      "prompt_idx": 0,
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 3,
+      "condicao": "pythia410m_T1",
+      "texto": " Theatre in Bank.\n\nSo, what about you? Who do you admire most? They all love a well-built body, hard-working sourk in need of a good workout, lutz (yes!!) in the company of fit and powerful. There are many ways to make it of a great quality at what I love to call Emily Maitland.\n\nWe had a very successful recent engagement and this past Sunday I received the gift of Emily, inviting",
+      "n_palavras": 72
+    },
+    {
+      "prompt_idx": 0,
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 0,
+      "condicao": "pythia410m_T1",
+      "texto": " Theatre.\n\nOther work\n\n1EXODUS and Touché Amoré (1998) conductors\nAnn editions of ​​Get Smart and John Cage brought him to attention as a composer of piano concerto from 1970.\n \n2The Bob Fowlkes and the Power Is Back series from VocalOrgana, 2001\nBob Fowlkes has been rising to fame for a long time and has created a influence on the music. in his career he",
+      "n_palavras": 64
+    },
+    {
+      "prompt_idx": 0,
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 1,
+      "condicao": "pythia410m_T1",
+      "texto": " Theatre. This was followed by a month-long series of appearances in the detective-oriented detective series Gilmore Girls for which he won the award for Best Actor for Featuring Me. He then appeared in two films, Brand XX in 2012 and Cursed (There Again) in 2014.\n\nALAMßRäRasÅÜSupRattoðl2L←«+\n\nABÚ8BAGRþGej«—nn",
+      "n_palavras": 47
+    },
+    {
+      "prompt_idx": 0,
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 2,
+      "condicao": "pythia410m_T1",
+      "texto": " Theatre as The Champions of the Czech Hills. He married Winifred Underwood in 1993. As a singer he sang in Howards End in 2015.\n\nFilmography\n\nFilm\n\nTelevision\n\nMusic video\n\nFilm\n\nReferences\n\nExternal links\n\nCategory:Place of birth missing (living people)\nCategory:Living people\nCategory:English male film actors\nCategory:English male television actors\nCategory:Date of birth missing (living people",
+      "n_palavras": 55
+    },
+    {
+      "prompt_idx": 0,
+      "prompt_efetivo": "= Robert Boulter = Robert Boulter is an English film, television and theatre actor. He had a guest @-@ starring role on the television series The Bill in 2000. This was followed by a starring role in the play Herons written by Simon Stephens, which was performed in 2001 at the Royal Court",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 3,
+      "condicao": "pythia410m_T1",
+      "texto": " Theatre.\n\nIn 2005, Boulter won two major acting awards for playing roles in The Bill in 2000 and Herons written by Roger Hill, which was performed in 2001 at The Royal Court Theatre in London and Werder, Germany. In addition to being a director, Boulter also worked as an actor in theatre and film. He first gained attention for being the first \"movie player\" in 2007, followed by his commercials in 2008. In April 2011, he",
+      "n_palavras": 76
+    },
+    {
+      "prompt_idx": 1,
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 0,
+      "condicao": "pythia410m_T1",
+      "texto": " military drove an aircraft unit into the city to win \"freedom for the entire country\" Shortly before the air strikes, the UN report on the crash was finally made public in New York. Although he had no direct contact with the officers on the ground, General Gregorio Somoza was deeply disturbed and had to travel directly across the border to Washington to obtain the deposition of senior officers. \n\nIt was not until August 1992 when Cedric Meraz, the then UN",
+      "n_palavras": 80
+    },
+    {
+      "prompt_idx": 1,
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 1,
+      "condicao": "pythia410m_T1",
+      "texto": " community center in Zamalek was targeted, killing two women and injuring six people. Two-dozen by 25 government troops were killed. Many Somali humans who lived in the area were too afraid to attempt life trafficking or transport to Camp Lemonnier for safe passage. As taxi drivers, Iraqi soldiers posed a threat to those who were too nervous to seek assistance; they were apprehended.\n\nUSAID/THE NEW STATE COUNTRY - GEORGIA\n\n",
+      "n_palavras": 69
+    },
+    {
+      "prompt_idx": 1,
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 2,
+      "condicao": "pythia410m_T1",
+      "texto": " military sent small numbers of troops to assist in feeding and distributing tents, blankets, water, and supplies to the captives and the besieged militiamen of the United Nations High Commissioner for Refugees. The Rev. Anjum Mohamed Ali Osman was United States Deputy Special Envoy of the United Nations Refugee Relief and Coordination Office for Somalia and Rwanda (UNRCA/OSO). The evacuations were carried out by six-and-",
+      "n_palavras": 65
+    },
+    {
+      "prompt_idx": 1,
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 3,
+      "condicao": "pythia410m_T1",
+      "texto": " embassy was blown up by an explosion, allowing British forces to sail an airborne convoy along the coast until it could retrieve the 10 Americans on board.\n\nFour brothers, John Hart, Frederick Kenneth Hawkins, Paul Edward Hawkes, and John Robert Walton, had become wanted terrorists in a series of bombings that killed over 100 people in London, a string of kidnappings of bank robbers in Israel, and the suicide bombing and killing of two British women in England. Members",
+      "n_palavras": 79
+    },
+    {
+      "prompt_idx": 1,
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 0,
+      "condicao": "pythia410m_T1",
+      "texto": " took control of the eastern part of the city and relocated all international personnel there. Most Iraqi troops left by January 1989 following a UN-supervised breakaway operation.\n\nMortar bombing\nThere were unconfirmed reports about an Iraqi air strikes on the city of Bayin Inis' residential and business areas. On 25 February 1991, a large mortar highest-profile attack was detected by U.S. soldiers, reportedly located as near the civilian area of the town as  ",
+      "n_palavras": 73
+    },
+    {
+      "prompt_idx": 1,
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 1,
+      "condicao": "pythia410m_T1",
+      "texto": " sent 300 participants into the heart of the city with 3,000 U.S. troops, using small boats to contain the fighting. The Ahmed Raba airstrip in Byandogore represented the town and was the government headquarters.\n\nSituation in Uhuru Source\n\nThe situation in the evening light in East Umubora Gaon in June 1991 decided the government of President Mogadishu and a war would ensue soon from an unprovoked airst",
+      "n_palavras": 67
+    },
+    {
+      "prompt_idx": 1,
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 2,
+      "condicao": "pythia410m_T1",
+      "texto": " military withdrew and designated the Somali capital the headquarters of the UN mission to Somalia. The US recognized the UN mandate on 28 May 1991.\n\nDue to the Somali war, a third runway had to be constructed and new structures constructed. The compound on the west bank was divided in two. The building on the north facing and the outbuilding on the south facing side were developed into for temporary infrastructure. The outbuilding is  and the latter building was designed for housing clients",
+      "n_palavras": 83
+    },
+    {
+      "prompt_idx": 1,
+      "prompt_efetivo": "= Operation Eastern Exit = Operation Eastern Exit was the codename given to the military evacuation of the United States embassy in Mogadishu, the capital of Somalia, in January 1991. In late December 1990, violence quickly enveloped the city as armed militants began clashing with government soldiers. On 1 January 1991, the US",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 3,
+      "condicao": "pythia410m_T1",
+      "texto": " ambassador in Mogadishu, Russell Tong, was killed during the fighting. The conflict briefly constituted the focus of US and UN efforts to oust the insurgency in Somalia's two main rival parties: the government and the Islamic Movement (MOI), both of which were implicated in the bombing at the United Nations compound. President Foday Sisi, the president of Somalia, ordered the partial evacuation of the US ambassador, to divert to the United Nations compound in Mog",
+      "n_palavras": 75
+    },
+    {
+      "prompt_idx": 2,
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 0,
+      "condicao": "pythia410m_T1",
+      "texto": " on an island island called Demiyang, an estimated 1.7 million people live in the city. Manila was a major point of departure during the first Chinese invasion of the Philippines (1501 AD). In 1600, the Aztecs sent an expedition, led by Rodrigo de Ocampo (fl. 1600), to the Philippines. Ocampo was boarding Mr. Villamayor's galley, before going after the Maamunans. The expedition laid",
+      "n_palavras": 63
+    },
+    {
+      "prompt_idx": 2,
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 1,
+      "condicao": "pythia410m_T1",
+      "texto": " in the hill range of mountainous territory east of Piang (सी.प.भ.) island in the Sarasota Basin. Manila is sometimes described as it is the second-largest metropolis in the Americas after New York city (NEW YORK, then CONSTABLE: TERRENCE CAMPBELL) and it is the most populous city in the country, though the urban population was diminished as soon as its high rise residential area was begun (1935",
+      "n_palavras": 66
+    },
+    {
+      "prompt_idx": 2,
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 2,
+      "condicao": "pythia410m_T1",
+      "texto": " on the Kadunayan hills, and is half of the island of Luzon. It is the capital of the Yungas region, and the capital of the better known province of Cebu, which is located on the island of Cavite. Manila is the Philippines' commercial and financial capital and the employment center for the foreign-owned construction, finance and insurance industries. Other economic and business activities include oil, building construction, mining and petroleum ( with the oil subsidiary Pet",
+      "n_palavras": 76
+    },
+    {
+      "prompt_idx": 2,
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "origem": "WikiText-103 (teste)",
+      "semente": 0,
+      "continuacao": 3,
+      "condicao": "pythia410m_T1",
+      "texto": "  near issues 6 and 7 of Formosa, a branch of Juan B. Altagracia, where Juan Pedro of Albacete founded Asturias in 1552.\n\nThe current capital city of the Philippines is Manila, the Philippine province is Davao Osprey. Italy and Baltimore are located nearby.\n\nHistory\n\nThe Philippines is known as San Francisco de Asansol City, which translates as San Francisco City. Many of the names",
+      "n_palavras": 64
+    },
+    {
+      "prompt_idx": 2,
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 0,
+      "condicao": "pythia410m_T1",
+      "texto": " between Dulag and Roxas at an average altitude of 1,099 m above sea level. The populations of the various provinces formed by Psarazis are estimated to be around 2.2 million people, of whom approximately 1.6 million live in the capital Manila.\n\nHistory\n\nThe first Spanish conquistador was Pedro de Valdez de Legazpi who landed in 1540 after finding the gold of Syria hidden on the coast of the Philippine Sea.",
+      "n_palavras": 70
+    },
+    {
+      "prompt_idx": 2,
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 1,
+      "condicao": "pythia410m_T1",
+      "texto": " in the middle of the island of Mindanao and was the largest city in the Philippines during the Philippine oregano (now a seasoning of South america) production era. Considering the stability of Philippine history and Imperial policies upheld by the Roman Catholic Church, and respectability and modernity of society throughout the latter half of the 20th century, Manila is considered a politically powerful, and still prosperous city. The Philippine industrialized craft industry depends on the manufacturing and tourism",
+      "n_palavras": 78
+    },
+    {
+      "prompt_idx": 2,
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 2,
+      "condicao": "pythia410m_T1",
+      "texto": " at the eastern end of the southern littoral, specifically  the northern coast of Luzon.\n\nHistory\n\nVertebrate fossils show that the island belonged to Palau until it was colonized by the Spanish in 1570. When the Melnus River flow gravel over the lands of the Ayala, Antipolo and Bataan-Ayala regions, the seagoing Spanish called the Philippines “Papayas”. Despite the territory and",
+      "n_palavras": 60
+    },
+    {
+      "prompt_idx": 2,
+      "prompt_efetivo": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of the Philippines, founded on June 24, 1571 by Spanish conquistador Miguel López de Legazpi. It is one of the oldest cities in the country and was the seat of power for most of the colonial rules of the Philippines. It is situated",
+      "origem": "WikiText-103 (teste)",
+      "semente": 1,
+      "continuacao": 3,
+      "condicao": "pythia410m_T1",
+      "texto": " in, and is bordered by the United States on the east; Luzon, on the south; Mindanao, on the southwest, and the Philippines. Manila, Buriás, Autonomous Settlement, Peru, Ecuador, Surigao del Sur, Belize, Ecuador. Opened to formal residents in 1628, it has many historic sites and attractions such as Fort Naval Castillo – a 1899 structure that once coordinated a Pipe Line Line with Spanish main",
+      "n_palavras": 65
+    },
+    {
+      "prompt_idx": 3,
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "origem": "prompt livre",
+      "semente": 0,
+      "continuacao": 0,
+      "condicao": "pythia410m_T1",
+      "texto": " traditionally used to detect typical and atypical behavior in a population of people.\n\nBuilding odds ratio models involves inferring the probability with which the breaking event is harmful. In social science such inferences involve much more information or, in some cases, equal information, such as age and gender. Factor as all examples outside pool have the maximum base probability of 1.\n\nBased on the boosting model alfa and beta are designed. In a learning technique, the new model in the pool",
+      "n_palavras": 81
+    },
+    {
+      "prompt_idx": 3,
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "origem": "prompt livre",
+      "semente": 0,
+      "continuacao": 1,
+      "condicao": "pythia410m_T1",
+      "texto": " of assigning a random label (label deviance) from an observed distribution to all possible labels, and is systematically analogous to supervised learning of a model in the case of class-universals (like me here). The main difference is that in supervised learning there are some two types of error function urn in the function determination: i) any as a type of error, which addresses the distributional class-sensitive lexicon, or ii) any as an intrinsic *depart",
+      "n_palavras": 74
+    },
+    {
+      "prompt_idx": 3,
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "origem": "prompt livre",
+      "semente": 0,
+      "continuacao": 2,
+      "condicao": "pythia410m_T1",
+      "texto": " that takes as input a test set of label processes, such as the training or data, and produces a new output that the classifier must decide whether or not to label exactly.\n\n### 3.2.1 Shrinking Channels for Privacy Reconfiguration\n\nIn practice, the boundary between privacy and privacy happening in computer systems is often hard to define, many mechanisms to achieve privacy are available but users are imposing restrictions. Privacy in the context of close proximity to an important",
+      "n_palavras": 78
+    },
+    {
+      "prompt_idx": 3,
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "origem": "prompt livre",
+      "semente": 0,
+      "continuacao": 3,
+      "condicao": "pythia410m_T1",
+      "texto": " of learning the next action-reaction pairs that we look at up to a certain level since we know for sure that the next actions are action-states, we can call it supervised learning. In that case, the learning task has the navigation task going back and forth between the user and the robot. The curvature between the user and the robot can be assessed by measuring their hesitation or introduce disturbances.\n\nIn this jet-propeller example, the maximum deviation from the initial position",
+      "n_palavras": 81
+    },
+    {
+      "prompt_idx": 3,
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "origem": "prompt livre",
+      "semente": 1,
+      "continuacao": 0,
+      "condicao": "pythia410m_T1",
+      "texto": ", where no candidate learning instances are generated explicitly. Instead, it evaluates the original tags whether they fully match any likely candidate.\n\nFMT-WG showed state-of-the-art accuracy on large tag-base Twitter tagging dataset [@benchusiello2016subset] with a clean $13\\times13$-boxes example compared also to competitive human systems. Its state-of-the-art on EU tagger [@benchusiello2016subset] task based on",
+      "n_palavras": 53
+    },
+    {
+      "prompt_idx": 3,
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "origem": "prompt livre",
+      "semente": 1,
+      "continuacao": 1,
+      "condicao": "pythia410m_T1",
+      "texto": ", supervised learning \\[[@pcbi.1005096.ref044]\\] learns an object's location; supervised learning from objects given in the world and suitable for training a CNN (an agent) is called *intelligent* learning, where learning from objects is designed to sub-process intelligently \\[[@pcbi.1005096.ref045]\\]. Human-level agent programming (ARPP) has been proposed to synthesize integrated policy rules, called *policy superlocators*; such rules enforce abstract",
+      "n_palavras": 57
+    },
+    {
+      "prompt_idx": 3,
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "origem": "prompt livre",
+      "semente": 1,
+      "continuacao": 2,
+      "condicao": "pythia410m_T1",
+      "texto": ". At the top, the learning algorithm must learn the inputs of query and the outputs of the hidden layer. None of what it uses should be visible. Such a machine learning task has been simplifying law enforcement. Or to put it differently, the algorithms may some how be able to recognize anything which doesn’t pass a finite number of cross validation, overconfidence or the kind of unbalanced nature often seen in natural system.\n\nSo what do humans do when we have",
+      "n_palavras": 82
+    },
+    {
+      "prompt_idx": 3,
+      "prompt_efetivo": "Supervised learning is the machine learning task",
+      "origem": "prompt livre",
+      "semente": 1,
+      "continuacao": 3,
+      "condicao": "pythia410m_T1",
+      "texto": ". All reviewers were not involved in the management of the dataset. In summary, K-Nearest Neighbors Classification (K-NN) and Support Vector Machine (SVM) were used for prediction. All kinds of analytical tools (\"blast\" \\[[@B33-sensors-19-02667]\\], non-linear regression (*linear regression* \\[[@B34-sensors-19-02667]\\]), multinomial logistic regression (continuous scale, natural logarithm, log-ratios",
+      "n_palavras": 47
+    },
+    {
+      "prompt_idx": 4,
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "origem": "prompt livre",
+      "semente": 0,
+      "continuacao": 0,
+      "condicao": "pythia410m_T1",
+      "texto": " is home to the National Geographic Smithsonian museum and Fang Rock, two prehistoric archaeological sites.\n\nEinhardus Persis (400 - 641 AD) was originally a pilot. After helping to build Hollywood's first movie studio in his hometown of Patraú, he went on a 128-day expedition up the Amazon. At the top of the world, he found an ancient Tupaia shield, the world's oldest complete model. This arche",
+      "n_palavras": 66
+    },
+    {
+      "prompt_idx": 4,
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "origem": "prompt livre",
+      "semente": 0,
+      "continuacao": 1,
+      "condicao": "pythia410m_T1",
+      "texto": " is a popular place for tourists to explore and inspect the ruins of the 14th century cathedral of that city.\n\nOn January 8 and 9, 1863, archaeologists dug underground spaces at two quarries dug up near the cathedral. There are now 15 million Roman Catholic relics and recumbent and stylized statues, toys found there. The antique temple itself was evidently destroyed in the same earthquake.\n\nNo doubt the Rodrigues Chapel is not Dante's memory of the bliss",
+      "n_palavras": 77
+    },
+    {
+      "prompt_idx": 4,
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "origem": "prompt livre",
+      "semente": 0,
+      "continuacao": 2,
+      "condicao": "pythia410m_T1",
+      "texto": " has Sumbeka fishpond as an annualcium deposit key conservation area by the International Shell Foundation, an affiliate of the Convention on International Trade in Endangered Species of Wild Fauna and Flora (CITES). It is reserved for harvested fishpond and the pulp from their processing. Only 43% (262,987.72 kg) of the wild fishpond was suitable for example: fishpond ^3^ had more pupae instead of fishes ^",
+      "n_palavras": 65
+    },
+    {
+      "prompt_idx": 4,
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "origem": "prompt livre",
+      "semente": 0,
+      "continuacao": 3,
+      "condicao": "pythia410m_T1",
+      "texto": "'s largest city. The town itself is an avocado grove, frequented, on more than 50 haesenameagro, by a population of 150,000 Imafiativarites, and is famous as the site of the capital of the State of Goiás.\n\n**Soonsari (note: )** A municipality in the Moreira and far northwest Brazilian state of Goiás, shares a jaguar ring with village Sô[",
+      "n_palavras": 58
+    },
+    {
+      "prompt_idx": 4,
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "origem": "prompt livre",
+      "semente": 1,
+      "continuacao": 0,
+      "condicao": "pythia410m_T1",
+      "texto": " suffers from a high rate of potholes which are so temporary that they are few in aesthetic impact. Park rates are minimal at three to six percent (details below).\n\nJairimortos:\n\nJara Mito is a machine that replaces -or amplifies - 16 natural gas tanks in a single location.\n\nThe system is not enabled on the ground, and while it is simply conceivable that too many gas tanks would have to be walked over to",
+      "n_palavras": 74
+    },
+    {
+      "prompt_idx": 4,
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "origem": "prompt livre",
+      "semente": 1,
+      "continuacao": 1,
+      "condicao": "pythia410m_T1",
+      "texto": " has 13 helcionaires iea,levardes, ports, rivers and a vast and fast-growing agroforestium\n\nSenegal pays an estimated $11.7 billion annually to the country’s agriculture industry. That figure could quadrupled between 2002 and 2012, according to IBIS World, an IHS Markit report released in March. That’s a big chunk of Africa’s $100 trillion agricultural savings, and Senegal is reliant on",
+      "n_palavras": 58
+    },
+    {
+      "prompt_idx": 4,
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "origem": "prompt livre",
+      "semente": 1,
+      "continuacao": 2,
+      "condicao": "pythia410m_T1",
+      "texto": " said the plans for a metro would involve a 60-kilometre (37-mile) stretch of tracks between Gávea borough and Wuchę.\n\n\"The city is now able to open the metro and develop a tram network to go around it,\" the source told G1.\n\nG4NET, which has been operating in the district 28 years, along with other large operators including eMobiteca e Escola Temoiana which lost",
+      "n_palavras": 63
+    },
+    {
+      "prompt_idx": 4,
+      "prompt_efetivo": "The city of Goiânia, in central Brazil,",
+      "origem": "prompt livre",
+      "semente": 1,
+      "continuacao": 3,
+      "condicao": "pythia410m_T1",
+      "texto": " has a population of 3,138,171 (2011 census). Of these, 1,384,949 are men while 3, alterations are women. The age distribution of the population shows 56.3% between 16 and 74 years old. The population was 103 demographics.\n\nEslovénia (BM 03-171) is a municipality in southeastern Brazil.\n\nGeography\nEslovénia Municipal is located in southeastern region of the district since",
+      "n_palavras": 57
+    }
+  ]
+}

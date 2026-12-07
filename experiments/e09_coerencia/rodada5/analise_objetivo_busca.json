@@ -1,0 +1,1369 @@
+{
+ "meta": {
+  "analista": "grupo objetivo-busca, rodada 5 (W2, modo noturno)",
+  "data_hora": "2026-12-07T10:32:19.469950",
+  "scripts": [
+   "<RAIZ_LINUX>/experimentos/_laco/rodada5/julgamento/_an_beta_objbusca.py",
+   "<RAIZ_LINUX>/experimentos/_laco/rodada5/julgamento/_an_juiz_objbusca.py"
+  ],
+  "bootstrap": "beta: 10000 réplicas de contextos (64), mesmos índices em todos os braços/sementes; juízes: Wilson + bootstrap por prompt (5 prompts, 5000)"
+ },
+ "itens": {
+  "r5_F-beta-pequeno-16k": {
+   "veredito": "nao_promove",
+   "resumo": "P1 PASSA (Δ32 frac_moldes >0 nas 3 sementes: +0,058 [0,046;0,070], +0,091 [0,080;0,102], +0,119 [0,107;0,132]; encolher não sobe moldes). P2 FALHA: Δ8 = +0,013 [0,007;0,019] (s0 negativo −0,026 [−0,037;−0,015]), razão Δ8/Δ32 = 0,143 [0,080;0,205] (perde ~86%). Guardas reprodução (dif 0,000) e nll OK. Veredito registrado NAO_PASSA → condição do N3-β e do r5_F-beta-real-pile não satisfeita. P3 (N0 a) falsificada (ρ parcial −0,41, sinal vem da mistura de objetivos); P4 (N0 b) passa só formalmente (régua inflar degenerada).",
+   "recalculo": {
+    "d32_frac_moldes": {
+     "por_semente": [
+      0.0578203125,
+      0.09085156250000001,
+      0.11916406250000001
+     ],
+     "ic_por_semente": [
+      [
+       0.04644511718749999,
+       0.0696953125
+      ],
+      [
+       0.080233984375,
+       0.10150800781249998
+      ],
+      [
+       0.1067412109375,
+       0.13239902343749999
+      ]
+     ],
+     "media": 0.08927864583333334,
+     "ic95": [
+      0.08161197916666667,
+      0.09728906250000001
+     ]
+    },
+    "d8_frac_moldes": {
+     "por_semente": [
+      -0.025609375,
+      0.02660156250000001,
+      0.03726562500000001
+     ],
+     "ic_por_semente": [
+      [
+       -0.0366658203125,
+       -0.015280859375000002
+      ],
+      [
+       0.018272851562500005,
+       0.03493847656249999
+      ],
+      [
+       0.024609179687500014,
+       0.049125390625
+      ]
+     ],
+     "media": 0.012752604166666672,
+     "ic95": [
+      0.006903645833333337,
+      0.018794335937499997
+     ]
+    },
+    "ruido_b1_8m32_frac_moldes": {
+     "por_semente": [
+      0.039429687500000005,
+      0.03451562499999999,
+      0.060179687499999995
+     ],
+     "ic_por_semente": [
+      [
+       0.027882421875,
+       0.051375
+      ],
+      [
+       0.02471874999999999,
+       0.044133398437499985
+      ],
+      [
+       0.048561718749999996,
+       0.0721328125
+      ]
+     ],
+     "media": 0.04470833333333333,
+     "ic95": [
+      0.038187174479166676,
+      0.051190169270833336
+     ]
+    },
+    "ruido_b025_8m32_frac_moldes": {
+     "por_semente": [
+      -0.044,
+      -0.029734375000000007,
+      -0.02171875
+     ],
+     "ic_por_semente": [
+      [
+       -0.05232832031249999,
+       -0.035640429687499996
+      ],
+      [
+       -0.038812695312500006,
+       -0.020984179687499997
+      ],
+      [
+       -0.032242578125000004,
+       -0.011202539062500006
+      ]
+     ],
+     "media": -0.03181770833333333,
+     "ic95": [
+      -0.036755273437500006,
+      -0.027049414062500002
+     ]
+    },
+    "d32_tv_conjunta": {
+     "por_semente": [
+      -0.05945262499961514,
+      -0.08287675915743267,
+      -0.1023031890436637
+     ],
+     "ic_por_semente": [
+      [
+       -0.0705557256724463,
+       -0.04892655647806076
+      ],
+      [
+       -0.09127066050972239,
+       -0.07452196023605034
+      ],
+      [
+       -0.11552831193047679,
+       -0.08919626694902427
+      ]
+     ],
+     "media": -0.08154419106690385,
+     "ic95": [
+      -0.08964251929295354,
+      -0.07360875934290372
+     ]
+    },
+    "d8_tv_conjunta": {
+     "por_semente": [
+      -0.003994413010162706,
+      -0.03307457934353897,
+      -0.03950775741107222
+     ],
+     "ic_por_semente": [
+      [
+       -0.012011625472958662,
+       0.00412726537154022
+      ],
+      [
+       -0.04100121405062661,
+       -0.025250550644603468
+      ],
+      [
+       -0.05031799445045043,
+       -0.028663602272843907
+      ]
+     ],
+     "media": -0.02552558325492463,
+     "ic95": [
+      -0.031002728090303872,
+      -0.02014556382900277
+     ]
+    },
+    "ruido_b1_8m32_tv_conjunta": {
+     "por_semente": [
+      -0.03035262538929954,
+      -0.032205303891494265,
+      -0.03332409031779729
+     ],
+     "ic_por_semente": [
+      [
+       -0.04069072556651186,
+       -0.020048769132443283
+      ],
+      [
+       -0.041860216914601706,
+       -0.023012121548630367
+      ],
+      [
+       -0.04459493603227599,
+       -0.022587470402425064
+      ]
+     ],
+     "media": -0.031960673199530366,
+     "ic95": [
+      -0.03778204335182795,
+      -0.026134774801464457
+     ]
+    },
+    "ruido_b025_8m32_tv_conjunta": {
+     "por_semente": [
+      0.025105586600152895,
+      0.01759687592239945,
+      0.029471341314794182
+     ],
+     "ic_por_semente": [
+      [
+       0.01707303764113698,
+       0.033018708709920616
+      ],
+      [
+       0.01062511837512662,
+       0.025042027096144958
+      ],
+      [
+       0.020161169201418867,
+       0.03862929902341562
+      ]
+     ],
+     "media": 0.024057934612448845,
+     "ic95": [
+      0.019417594972442026,
+      0.028719511885882266
+     ]
+    },
+    "d32_nll_gerador": {
+     "por_semente": [
+      -0.9430381480892676,
+      -1.492281267805577,
+      -1.78510986699426
+     ],
+     "ic_por_semente": [
+      [
+       -1.1349268726265136,
+       -0.7634838385993415
+      ],
+      [
+       -1.6445782614830562,
+       -1.3398568581923926
+      ],
+      [
+       -1.9944681486135651,
+       -1.5860098260684359
+      ]
+     ],
+     "media": -1.406809760963035,
+     "ic95": [
+      -1.5291270327181976,
+      -1.288967131741328
+     ]
+    },
+    "d8_nll_gerador": {
+     "por_semente": [
+      0.3658412844021338,
+      -0.5470690408060536,
+      -0.45208618594083405
+     ],
+     "ic_por_semente": [
+      [
+       0.21314313314910513,
+       0.5305715039075898
+      ],
+      [
+       -0.6882688214445787,
+       -0.40304874394968404
+      ],
+      [
+       -0.6309895923511641,
+       -0.2643158633976924
+      ]
+     ],
+     "media": -0.21110464744825128,
+     "ic95": [
+      -0.3002221122225444,
+      -0.12351989933962303
+     ]
+    },
+    "ruido_b1_8m32_nll_gerador": {
+     "por_semente": [
+      -0.6920081871897135,
+      -0.6090909755284846,
+      -1.0096242733326939
+     ],
+     "ic_por_semente": [
+      [
+       -0.8829811963978017,
+       -0.5056993428583507
+      ],
+      [
+       -0.7638739765574377,
+       -0.45335503934268273
+      ],
+      [
+       -1.1995374698230994,
+       -0.8246242933150337
+      ]
+     ],
+     "media": -0.7702411453502972,
+     "ic95": [
+      -0.8690268758366086,
+      -0.6723496054749439
+     ]
+    },
+    "ruido_b025_8m32_nll_gerador": {
+     "por_semente": [
+      0.6168712453016879,
+      0.3361212514710389,
+      0.3233994077207322
+     ],
+     "ic_por_semente": [
+      [
+       0.46994723188858273,
+       0.7611441130445933
+      ],
+      [
+       0.20133778824257123,
+       0.47191121307147443
+      ],
+      [
+       0.15871179107994304,
+       0.48651369615258333
+      ]
+     ],
+     "media": 0.42546396816448634,
+     "ic95": [
+      0.34568453371714264,
+      0.506581296156569
+     ]
+    },
+    "d32_distintos": {
+     "por_semente": [
+      -88.875,
+      -157.171875,
+      -197.125
+     ],
+     "ic_por_semente": [
+      [
+       -111.032421875,
+       -67.46718750000002
+      ],
+      [
+       -176.81328125,
+       -137.56171875
+      ],
+      [
+       -221.75234375,
+       -173.41992187500003
+      ]
+     ],
+     "media": -147.72395833333334,
+     "ic95": [
+      -162.34401041666666,
+      -133.348828125
+     ]
+    },
+    "d8_distintos": {
+     "por_semente": [
+      40.21875,
+      -57.234375,
+      -44.265625
+     ],
+     "ic_por_semente": [
+      [
+       23.25,
+       58.4375
+      ],
+      [
+       -72.03203125,
+       -42.17109375000001
+      ],
+      [
+       -63.406640625,
+       -24.546484375000006
+      ]
+     ],
+     "media": -20.427083333333332,
+     "ic95": [
+      -30.114583333333332,
+      -11.020703125000002
+     ]
+    },
+    "ruido_b1_8m32_distintos": {
+     "por_semente": [
+      -92.921875,
+      -83.140625,
+      -169.5625
+     ],
+     "ic_por_semente": [
+      [
+       -114.192578125,
+       -72.26484375000001
+      ],
+      [
+       -100.9375,
+       -64.874609375
+      ],
+      [
+       -192.25,
+       -147.905859375
+      ]
+     ],
+     "media": -115.20833333333333,
+     "ic95": [
+      -127.59388020833333,
+      -102.858984375
+     ]
+    },
+    "ruido_b025_8m32_distintos": {
+     "por_semente": [
+      36.171875,
+      16.796875,
+      -16.703125
+     ],
+     "ic_por_semente": [
+      [
+       19.13984375,
+       53.375390624999994
+      ],
+      [
+       1.0929687500000003,
+       32.765625
+      ],
+      [
+       -35.51640625,
+       1.454296874999983
+      ]
+     ],
+     "media": 12.088541666666666,
+     "ic95": [
+      2.8177083333333335,
+      21.505338541666664
+     ]
+    },
+    "d32_es_val": {
+     "por_semente": [
+      0.024484239518642426,
+      0.012438304722309113,
+      0.0042481496930122375
+     ],
+     "ic_por_semente": [
+      [
+       0.005357867479324341,
+       0.04424156825989484
+      ],
+      [
+       -0.005422281846404075,
+       0.030669962055981145
+      ],
+      [
+       -0.02154930420219898,
+       0.02898916658014059
+      ]
+     ],
+     "media": 0.013723564644654592,
+     "ic95": [
+      0.0024935564026236537,
+      0.024894812206427256
+     ]
+    },
+    "d8_es_val": {
+     "por_semente": [
+      -0.004111945629119873,
+      -0.0007920265197753906,
+      -0.006994582712650299
+     ],
+     "ic_por_semente": [
+      [
+       -0.018587705120444296,
+       0.009945528209209428
+      ],
+      [
+       -0.02411270812153816,
+       0.022684966400265693
+      ],
+      [
+       -0.02983117029070854,
+       0.014112681522965428
+      ]
+     ],
+     "media": -0.003966184953848521,
+     "ic95": [
+      -0.015411453135311604,
+      0.007607744199534253
+     ]
+    },
+    "ruido_b1_8m32_es_val": {
+     "por_semente": [
+      0.020656168460845947,
+      0.004806920886039734,
+      -9.698420763015747e-05
+     ],
+     "ic_por_semente": [
+      [
+       0.0022550448775291443,
+       0.03998303245753049
+      ],
+      [
+       -0.017096999287605285,
+       0.024644709378480904
+      ],
+      [
+       -0.019658984802663326,
+       0.019438138790428622
+      ]
+     ],
+     "media": 0.00845536837975184,
+     "ic95": [
+      -0.003065541200339794,
+      0.01991257450232902
+     ]
+    },
+    "ruido_b025_8m32_es_val": {
+     "por_semente": [
+      -0.007940016686916351,
+      -0.00842341035604477,
+      -0.011339716613292694
+     ],
+     "ic_por_semente": [
+      [
+       -0.02752378210425377,
+       0.011021488904952999
+      ],
+      [
+       -0.028348752297461033,
+       0.011134763807058322
+      ],
+      [
+       -0.035647951252758506,
+       0.013637570664286586
+      ]
+     ],
+     "media": -0.009234381218751272,
+     "ic95": [
+      -0.020412509391705195,
+      0.0016936029617985065
+     ]
+    },
+    "d32_tv_marginal": {
+     "por_semente": [
+      -0.039490234375,
+      -0.04907421875000001,
+      -0.054490234375
+     ],
+     "ic_por_semente": [
+      [
+       -0.04681279296875001,
+       -0.03218315429687501
+      ],
+      [
+       -0.05427558593750001,
+       -0.04386123046875002
+      ],
+      [
+       -0.06235795898437501,
+       -0.04687675781250001
+      ]
+     ],
+     "media": -0.047684895833333345,
+     "ic95": [
+      -0.05210169270833334,
+      -0.04335927734375001
+     ]
+    },
+    "d8_tv_marginal": {
+     "por_semente": [
+      -0.012687500000000004,
+      -0.027318359374999997,
+      -0.019017578125000004
+     ],
+     "ic_por_semente": [
+      [
+       -0.017873095703125005,
+       -0.007354638671875013
+      ],
+      [
+       -0.033615624999999996,
+       -0.020933447265624995
+      ],
+      [
+       -0.025875146484375004,
+       -0.012261669921874998
+      ]
+     ],
+     "media": -0.01967447916666667,
+     "ic95": [
+      -0.023354866536458338,
+      -0.016007112630208337
+     ]
+    },
+    "ruido_b1_8m32_tv_marginal": {
+     "por_semente": [
+      -0.01533984375,
+      -0.017296875000000007,
+      -0.008630859374999994
+     ],
+     "ic_por_semente": [
+      [
+       -0.022582226562500002,
+       -0.00825747070312501
+      ],
+      [
+       -0.02447324218750001,
+       -0.010382373046875023
+      ],
+      [
+       -0.015611914062499996,
+       -0.0017888183593750009
+      ]
+     ],
+     "media": -0.013755859375,
+     "ic95": [
+      -0.017506738281250003,
+      -0.009967447916666669
+     ]
+    },
+    "ruido_b025_8m32_tv_marginal": {
+     "por_semente": [
+      0.011462890625,
+      0.004458984375000001,
+      0.02684179687500001
+     ],
+     "ic_por_semente": [
+      [
+       0.005070019531249996,
+       0.017844335937499994
+      ],
+      [
+       -0.0011212890624999958,
+       0.010199316406249995
+      ],
+      [
+       0.020733837890625006,
+       0.032961035156250006
+      ]
+     ],
+     "media": 0.014254557291666671,
+     "ic95": [
+      0.0111451171875,
+      0.01739324544270834
+     ]
+    },
+    "d32_acc_tok": {
+     "por_semente": [
+      0.004699218749999999,
+      0.005507812499999999,
+      0.006941406249999999
+     ],
+     "ic_por_semente": [
+      [
+       0.0024921386718749993,
+       0.006963330078124991
+      ],
+      [
+       0.003507763671874999,
+       0.007515624999999999
+      ],
+      [
+       0.0050234375,
+       0.008908349609374996
+      ]
+     ],
+     "media": 0.005716145833333332,
+     "ic95": [
+      0.004470035807291666,
+      0.006922526041666665
+     ]
+    },
+    "d8_acc_tok": {
+     "por_semente": [
+      0.0017167968750000007,
+      0.003371093750000002,
+      0.004394531250000001
+     ],
+     "ic_por_semente": [
+      [
+       -0.0005410156249999994,
+       0.004013720703124999
+      ],
+      [
+       0.0010857910156250026,
+       0.005689599609375
+      ],
+      [
+       0.0024958496093749993,
+       0.0063828125
+      ]
+     ],
+     "media": 0.003160807291666668,
+     "ic95": [
+      0.001962874348958333,
+      0.004413427734375
+     ]
+    },
+    "ruido_b1_8m32_acc_tok": {
+     "por_semente": [
+      0.002527343749999999,
+      0.002539062499999999,
+      0.00018164062500000016
+     ],
+     "ic_por_semente": [
+      [
+       0.0002479492187499985,
+       0.004769580078124998
+      ],
+      [
+       0.00020693359374999954,
+       0.00490234375
+      ],
+      [
+       -0.001869140624999998,
+       0.0020488769531250006
+      ]
+     ],
+     "media": 0.0017493489583333324,
+     "ic95": [
+      0.00037758789062500026,
+      0.003094449869791665
+     ]
+    },
+    "ruido_b025_8m32_acc_tok": {
+     "por_semente": [
+      -0.00045507812499999975,
+      0.00040234375000000133,
+      -0.0023652343749999984
+     ],
+     "ic_por_semente": [
+      [
+       -0.002572412109375,
+       0.001574462890624997
+      ],
+      [
+       -0.001855664062499999,
+       0.002630908203125001
+      ],
+      [
+       -0.004408300781249997,
+       -0.00039443359374999955
+      ]
+     ],
+     "media": -0.0008059895833333322,
+     "ic95": [
+      -0.002017610677083332,
+      0.0004648600260416684
+     ]
+    },
+    "razao_d8_d32": {
+     "pontual": 0.14284047487092735,
+     "ic95": [
+      0.07974550215706816,
+      0.2048518720000876
+     ]
+    },
+    "moldes_medios": {
+     "b025_r32": 0.5881953125,
+     "b1_r32": 0.4989166666666667,
+     "b025_r8": 0.5563776041666667,
+     "b1_r8": 0.543625
+    },
+    "interacao_d32_menos_d8": {
+     "media": 0.07652604166666666,
+     "ic95": [
+      0.069187109375,
+      0.08385423177083334
+     ]
+    },
+    "moldes_gerador_ref": 0.6633984374999999
+   },
+   "leitura": "Decomposição pareada: reduzir o ruído para 8 sozinho já dá ao β=1 +0,045 [0,038;0,051] de moldes, e tira do β=0,25 −0,032 [−0,037;−0,027]; interação Δ32−Δ8 = +0,077 [0,069;0,084]. O ganho do β pequeno no brinquedo é em grande parte substituível pela razão ruído/latente; na razão do CALM real (0,5) quase some. No ruído 32 o β=0,25 tem −148 distintos e dist_sigma menor (sinal de contração), e o controle de contração a ruído 32 é impossível (cabeça β=1 da R3 não salva); a ruído 8 o β=1 encolhido não alcança o β=0,25 em s1/s2 (s_ótimo=1), mas em s0 β=0,25 perde.",
+   "guardas": {
+    "reproducao_r4_s0": "0,5882 vs 0,5882 (OK)",
+    "encolhimento_nao_sobe_b025_r32": [
+     true,
+     true,
+     true
+    ],
+    "nll_gerador_r32": "−1,41 [−1,53;−1,29] (OK)",
+    "es_val_r32": "+0,014 [0,003;0,025]",
+    "cobertura_r8_tv": "β=0,25 menor tv_cobertura nas 3 sementes (melhor)"
+   },
+   "importante": true
+  },
+  "r5_F-beta-real-pile": {
+   "veredito": "invalido",
+   "status": "NÃO TREINOU: veredito 'nao_aplicavel' (_spark/calm-fila/r5_F-beta-real-pile.json, 10:15:49, 0,05 s, sem GPU); condição lida = 'NAO_PASSA' do r5_F-beta-pequeno-16k. Nenhum Δ de vazamento reverso, cobertura, ES ou BrierLM existe. A linha 3050 r5_F-beta-real-pile_pont não deve ser descomentada.",
+   "consequencia": "N3-β fica sem base pela regra registrada (condição necessária falhou no brinquedo na razão ruído/latente do CALM real). Não é evidência contra β no CALM real (não testado); é ausência de base para gastar GPU.",
+   "importante": true
+  },
+  "r5_D-busca-vs-pythia": {
+   "veredito": "promove",
+   "parte_a": {
+    "D-votoXL-PyT1|todos": {
+     "n": 30,
+     "por_juiz": [
+      {
+       "juiz": 1,
+       "pythia": 27,
+       "calm": 2,
+       "empates": 1,
+       "frac_pythia": 0.9310344827586207,
+       "wilson95": [
+        0.7803505240414808,
+        0.9808791359020055
+       ],
+       "ic95_cluster_prompt": [
+        0.8620689655172413,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 0.9166666666666666,
+       "coerencia_media_item": 2.4,
+       "loop_frac": 0.0
+      },
+      {
+       "juiz": 2,
+       "pythia": 28,
+       "calm": 2,
+       "empates": 0,
+       "frac_pythia": 0.9333333333333333,
+       "wilson95": [
+        0.7867618227892791,
+        0.9815233646723066
+       ],
+       "ic95_cluster_prompt": [
+        0.8,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 0.9333333333333333,
+       "coerencia_media_item": 2.1666666666666665,
+       "loop_frac": 0.0
+      }
+     ],
+     "concordancia": 0.9,
+     "kappa": 0.8021978021978023,
+     "consenso": {
+      "n_concordes": 27,
+      "pythia": 26,
+      "calm": 1,
+      "empate": 0
+     },
+     "promove_registrado": true
+    },
+    "D-votoXL-PyT1|sem_limpeza_alterada": {
+     "n": 26,
+     "por_juiz": [
+      {
+       "juiz": 1,
+       "pythia": 24,
+       "calm": 1,
+       "empates": 1,
+       "frac_pythia": 0.96,
+       "wilson95": [
+        0.8045552759497747,
+        0.9929039496133008
+       ],
+       "ic95_cluster_prompt": [
+        0.8846153846153846,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 0.9423076923076923,
+       "coerencia_media_item": 2.4615384615384617,
+       "loop_frac": 0.0
+      },
+      {
+       "juiz": 2,
+       "pythia": 24,
+       "calm": 2,
+       "empates": 0,
+       "frac_pythia": 0.9230769230769231,
+       "wilson95": [
+        0.7585805251948495,
+        0.9786453608166245
+       ],
+       "ic95_cluster_prompt": [
+        0.7692307692307693,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 0.9230769230769231,
+       "coerencia_media_item": 2.1923076923076925,
+       "loop_frac": 0.0
+      }
+     ],
+     "concordancia": 0.9230769230769231,
+     "kappa": 0.8514285714285715,
+     "consenso": {
+      "n_concordes": 24,
+      "pythia": 23,
+      "calm": 1,
+      "empate": 0
+     },
+     "promove_registrado": true
+    },
+    "D-votoXL-T13-PyT1|todos": {
+     "n": 10,
+     "por_juiz": [
+      {
+       "juiz": 1,
+       "pythia": 10,
+       "calm": 0,
+       "empates": 0,
+       "frac_pythia": 1.0,
+       "wilson95": [
+        0.7224598312333834,
+        1.0
+       ],
+       "ic95_cluster_prompt": [
+        1.0,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 1.0,
+       "coerencia_media_item": 2.4,
+       "loop_frac": 0.0
+      },
+      {
+       "juiz": 2,
+       "pythia": 10,
+       "calm": 0,
+       "empates": 0,
+       "frac_pythia": 1.0,
+       "wilson95": [
+        0.7224598312333834,
+        1.0
+       ],
+       "ic95_cluster_prompt": [
+        1.0,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 1.0,
+       "coerencia_media_item": 2.0,
+       "loop_frac": 0.0
+      }
+     ],
+     "concordancia": 1.0,
+     "kappa": 1.0,
+     "consenso": {
+      "n_concordes": 10,
+      "pythia": 10,
+      "calm": 0,
+      "empate": 0
+     },
+     "promove_registrado": true
+    },
+    "D-votoXL-T13-PyT1|sem_limpeza_alterada": {
+     "n": 10,
+     "por_juiz": [
+      {
+       "juiz": 1,
+       "pythia": 10,
+       "calm": 0,
+       "empates": 0,
+       "frac_pythia": 1.0,
+       "wilson95": [
+        0.7224598312333834,
+        1.0
+       ],
+       "ic95_cluster_prompt": [
+        1.0,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 1.0,
+       "coerencia_media_item": 2.4,
+       "loop_frac": 0.0
+      },
+      {
+       "juiz": 2,
+       "pythia": 10,
+       "calm": 0,
+       "empates": 0,
+       "frac_pythia": 1.0,
+       "wilson95": [
+        0.7224598312333834,
+        1.0
+       ],
+       "ic95_cluster_prompt": [
+        1.0,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 1.0,
+       "coerencia_media_item": 2.0,
+       "loop_frac": 0.0
+      }
+     ],
+     "concordancia": 1.0,
+     "kappa": 1.0,
+     "consenso": {
+      "n_concordes": 10,
+      "pythia": 10,
+      "calm": 0,
+      "empate": 0
+     },
+     "promove_registrado": true
+    },
+    "D-votoXL-T14-PyT1|todos": {
+     "n": 10,
+     "por_juiz": [
+      {
+       "juiz": 1,
+       "pythia": 9,
+       "calm": 0,
+       "empates": 1,
+       "frac_pythia": 1.0,
+       "wilson95": [
+        0.7008472464490407,
+        1.0
+       ],
+       "ic95_cluster_prompt": [
+        1.0,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 0.95,
+       "coerencia_media_item": 2.3,
+       "loop_frac": 0.0
+      },
+      {
+       "juiz": 2,
+       "pythia": 10,
+       "calm": 0,
+       "empates": 0,
+       "frac_pythia": 1.0,
+       "wilson95": [
+        0.7224598312333834,
+        1.0
+       ],
+       "ic95_cluster_prompt": [
+        1.0,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 1.0,
+       "coerencia_media_item": 2.0,
+       "loop_frac": 0.0
+      }
+     ],
+     "concordancia": 0.9,
+     "kappa": 0.8148148148148148,
+     "consenso": {
+      "n_concordes": 9,
+      "pythia": 9,
+      "calm": 0,
+      "empate": 0
+     },
+     "promove_registrado": true
+    },
+    "D-votoXL-T14-PyT1|sem_limpeza_alterada": {
+     "n": 10,
+     "por_juiz": [
+      {
+       "juiz": 1,
+       "pythia": 9,
+       "calm": 0,
+       "empates": 1,
+       "frac_pythia": 1.0,
+       "wilson95": [
+        0.7008472464490407,
+        1.0
+       ],
+       "ic95_cluster_prompt": [
+        1.0,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 0.95,
+       "coerencia_media_item": 2.3,
+       "loop_frac": 0.0
+      },
+      {
+       "juiz": 2,
+       "pythia": 10,
+       "calm": 0,
+       "empates": 0,
+       "frac_pythia": 1.0,
+       "wilson95": [
+        0.7224598312333834,
+        1.0
+       ],
+       "ic95_cluster_prompt": [
+        1.0,
+        1.0
+       ],
+       "frac_pythia_empate_meio": 1.0,
+       "coerencia_media_item": 2.0,
+       "loop_frac": 0.0
+      }
+     ],
+     "concordancia": 0.9,
+     "kappa": 0.8148148148148148,
+     "consenso": {
+      "n_concordes": 9,
+      "pythia": 9,
+      "calm": 0,
+      "empate": 0
+     },
+     "promove_registrado": true
+    }
+   },
+   "parte_a_por_prompt": {
+    "0": [
+     {
+      "alvo": 5,
+      "outro": 1
+     },
+     {
+      "alvo": 4,
+      "outro": 2
+     }
+    ],
+    "1": [
+     {
+      "alvo": 6
+     },
+     {
+      "alvo": 6
+     }
+    ],
+    "2": [
+     {
+      "alvo": 6
+     },
+     {
+      "alvo": 6
+     }
+    ],
+    "3": [
+     {
+      "alvo": 5,
+      "outro": 1
+     },
+     {
+      "alvo": 6
+     }
+    ],
+    "4": [
+     {
+      "alvo": 5,
+      "empate": 1
+     },
+     {
+      "alvo": 6
+     }
+    ]
+   },
+   "controles": {
+    "juiz1": {
+     "CTRL-humano-loop": "3/3 humano (empates 0)",
+     "CTRL-humano-loop-N": "3/3 humano (empates 0)",
+     "CTRL-humano-loop-R4extra": "5/5 humano (empates 0)",
+     "CTRL-identico": "3/3 empate",
+     "CTRL-identico-N": "3/3 empate",
+     "frac_A_nao_empates_lote_D": 0.4375,
+     "frac_A_ok_lote_D": true,
+     "frac_A_nao_empates_lote_juiz3": 0.5402298850574713,
+     "frac_A_ok_lote_juiz3": true
+    },
+    "juiz2": {
+     "CTRL-humano-loop": "3/3 humano (empates 0)",
+     "CTRL-humano-loop-N": "3/3 humano (empates 0)",
+     "CTRL-humano-loop-R4extra": "5/5 humano (empates 0)",
+     "CTRL-identico": "3/3 empate",
+     "CTRL-identico-N": "3/3 empate",
+     "frac_A_nao_empates_lote_D": 0.46,
+     "frac_A_ok_lote_D": true,
+     "frac_A_nao_empates_lote_juiz3": 0.6,
+     "frac_A_ok_lote_juiz3": true
+    },
+    "lote_D_pythia_em_A": "23/50"
+   },
+   "parte_a_resumo": "Pythia-410m T=1 vence CALM-XL voto T=1/2 N=20000: juiz1 27-2-1 (0,931, Wilson [0,780;0,981]), juiz2 28-2-0 (0,933 [0,787;0,982]); concordância 0,90, κ 0,80; consenso 26-1. Sem os 4 pares com citação limpa: 0,96 e 0,92 (Wilson inf 0,80/0,76). T=1/3 e T=1/4 N=20000: 10-0 e 9-0/10-0. Critério registrado (≥0,85, Wilson inf >0,7, 2 juízes) cumprido em todos. Bootstrap por prompt (só 5 prompts): inf 0,86/0,80.",
+   "parte_b": "FALSIFICADA (reconferido do resultado_n0_G.json): G do XL N=2000 1,04 [0,96;1,14], N=20000 1,16 [1,08;1,26], melhor T=1/4 1,22; saturação G20k−G2k +0,12 [0,04;0,21] (IC não contém 0). Regra registrada: G≥0,8 → afirmação baseada em NLL fica restrita a T=1.",
+   "juiz3": {
+    "CRU:XL-MG": {
+     "n": 32,
+     "r5j1_vs_r4j1": {
+      "n": 32,
+      "conc": 0.71875,
+      "kappa": 0.5764705882352941
+     },
+     "r5j1_vs_r4j2": {
+      "n": 32,
+      "conc": 0.71875,
+      "kappa": 0.5739644970414202
+     },
+     "r5j2_vs_r4j1": {
+      "n": 32,
+      "conc": 0.5625,
+      "kappa": 0.3128834355828221
+     },
+     "r5j2_vs_r4j2": {
+      "n": 32,
+      "conc": 0.625,
+      "kappa": 0.40093603744149764
+     },
+     "r5j1_vs_r5j2": 0.6875,
+     "r4j1_vs_r4j2": 0.6875,
+     "frac_calm_xl_r5j1": {
+      "alvo": 20,
+      "outro": 4,
+      "empate": 8,
+      "frac": 0.8333333333333334,
+      "wilson": [
+       0.6414652961213058,
+       0.9332143199927109
+      ]
+     },
+     "frac_calm_xl_r5j2": {
+      "alvo": 23,
+      "outro": 9,
+      "empate": 0,
+      "frac": 0.71875,
+      "wilson": [
+       0.546251630618882,
+       0.8443559315435214
+      ]
+     },
+     "frac_calm_xl_r4j1": {
+      "alvo": 18,
+      "outro": 4,
+      "empate": 10,
+      "frac": 0.8181818181818182,
+      "wilson": [
+       0.6148297802336213,
+       0.9269323397589488
+      ]
+     },
+     "frac_calm_xl_r4j2": {
+      "alvo": 19,
+      "outro": 4,
+      "empate": 9,
+      "frac": 0.8260869565217391,
+      "wilson": [
+       0.6286194521470433,
+       0.9302145964938723
+      ]
+     }
+    },
+    "G-P1puro-Pp09-N": {
+     "n": 31,
+     "r5j1_vs_r4j1": {
+      "n": 31,
+      "conc": 0.7419354838709677,
+      "kappa": 0.5049900199600799
+     },
+     "r5j1_vs_r4j2": {
+      "n": 31,
+      "conc": 0.7419354838709677,
+      "kappa": 0.5694444444444444
+     },
+     "r5j2_vs_r4j1": {
+      "n": 31,
+      "conc": 0.7096774193548387,
+      "kappa": 0.44532803180914526
+     },
+     "r5j2_vs_r4j2": {
+      "n": 31,
+      "conc": 0.7096774193548387,
+      "kappa": 0.5164644714038129
+     },
+     "r5j1_vs_r5j2": 0.967741935483871,
+     "r4j1_vs_r4j2": 0.6774193548387096,
+     "frac_pythia_T1_puro_r5j1": {
+      "alvo": 8,
+      "outro": 23,
+      "empate": 0,
+      "frac": 0.25806451612903225,
+      "wilson": [
+       0.1370154373686976,
+       0.432464724277151
+      ]
+     },
+     "frac_pythia_T1_puro_r5j2": {
+      "alvo": 7,
+      "outro": 24,
+      "empate": 0,
+      "frac": 0.22580645161290322,
+      "wilson": [
+       0.11394991594498799,
+       0.3981276005869738
+      ]
+     },
+     "frac_pythia_T1_puro_r4j1": {
+      "alvo": 6,
+      "outro": 24,
+      "empate": 1,
+      "frac": 0.2,
+      "wilson": [
+       0.09504978102401235,
+       0.37306047381027446
+      ]
+     },
+     "frac_pythia_T1_puro_r4j2": {
+      "alvo": 8,
+      "outro": 17,
+      "empate": 6,
+      "frac": 0.32,
+      "wilson": [
+       0.17204987516891143,
+       0.5159008626542329
+      ]
+     }
+    },
+    "CRU:G-P1puro-Pp09": {
+     "n": 32,
+     "r5j1_vs_r4j1": {
+      "n": 32,
+      "conc": 0.78125,
+      "kappa": 0.5625
+     },
+     "r5j1_vs_r4j2": {
+      "n": 32,
+      "conc": 0.8125,
+      "kappa": 0.6678200692041523
+     },
+     "r5j2_vs_r4j1": {
+      "n": 32,
+      "conc": 0.78125,
+      "kappa": 0.5625
+     },
+     "r5j2_vs_r4j2": {
+      "n": 32,
+      "conc": 0.8125,
+      "kappa": 0.6678200692041523
+     },
+     "r5j1_vs_r5j2": 1.0,
+     "r4j1_vs_r4j2": 0.71875,
+     "frac_pythia_T1_puro_r5j1": {
+      "alvo": 7,
+      "outro": 25,
+      "empate": 0,
+      "frac": 0.21875,
+      "wilson": [
+       0.11023696931531854,
+       0.3875533079044484
+      ]
+     },
+     "frac_pythia_T1_puro_r5j2": {
+      "alvo": 7,
+      "outro": 25,
+      "empate": 0,
+      "frac": 0.21875,
+      "wilson": [
+       0.11023696931531854,
+       0.3875533079044484
+      ]
+     },
+     "frac_pythia_T1_puro_r4j1": {
+      "alvo": 6,
+      "outro": 26,
+      "empate": 0,
+      "frac": 0.1875,
+      "wilson": [
+       0.08889423936162782,
+       0.3530949575492244
+      ]
+     },
+     "frac_pythia_T1_puro_r4j2": {
+      "alvo": 8,
+      "outro": 20,
+      "empate": 4,
+      "frac": 0.2857142857142857,
+      "wilson": [
+       0.15253815848329969,
+       0.470596357370175
+      ]
+     }
+    }
+   },
+   "juiz3_resumo": "Previsão de juiz 3 NÃO VERIFICÁVEL como registrada: não há notas_juiz3.json nem modelo registrado; os 101 itens foram julgados pelos MESMOS 2 juízes do W2 r5, com uma única nota 'coerencia' (não coerencia_A/B). Concordância com os juízes da R4: juiz1 r5 0,72–0,81 (≥0,7 em todos os difíceis); juiz2 r5 0,56/0,63 no XL-MG (<0,7), 0,71–0,81 nos Pp09. Direções reproduzem a R4: XL>M_G 0,83/0,72; Pp09>T1puro ~0,78.",
+   "importante": true
+  }
+ },
+ "coerencia_juizes": {
+  "concordancia_global_r5": 0.9074074074074074,
+  "modelo": "não registrado em notas_juizes.json; notas_juiz3.json não existe",
+  "desvio_protocolo": "escolha, coerencia (UMA nota por item, não por lado), loop, motivo"
+ }
+}

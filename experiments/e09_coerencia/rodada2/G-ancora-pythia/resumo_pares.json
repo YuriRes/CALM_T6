@@ -1,0 +1,43 @@
+{
+ "pares_por_conjunto": {
+  "H-P": 32
+ },
+ "conjuntos_pendentes": [
+  "P-XL",
+  "P-M",
+  "XL-M",
+  "D-centroide-oficial",
+  "D-medoide-oficial",
+  "D-pen0.5-oficial",
+  "D-pen1-oficial"
+ ],
+ "pares_cortados_abaixo_de_96_palavras": {},
+ "marcas_por_1000_caracteres_por_condicao": {
+  "humano": {
+   "@": 0.0,
+   "=": 0.0,
+   "quebra": 0.0,
+   "<|": 0.0,
+   "nao_ascii": 0.537,
+   "espaco_duplo": 0.0,
+   "espaco_antes_pontuacao": 0.0
+  },
+  "pythia_p09": {
+   "@": 0.0,
+   "=": 0.0,
+   "quebra": 0.0,
+   "<|": 0.0,
+   "nao_ascii": 0.687,
+   "espaco_duplo": 0.0,
+   "espaco_antes_pontuacao": 0.0
+  }
+ },
+ "guarda_formatacao_ok": true,
+ "guarda": "zero ocorrências de @, =, quebra de linha, <|, espaço duplo e espaço antes de pontuação em todas as condições; não-ASCII só relatado",
+ "a_b": {
+  "H-P": {
+   "humano": 16,
+   "pythia_p09": 16
+  }
+ }
+}

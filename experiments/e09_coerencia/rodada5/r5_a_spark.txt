@@ -1,0 +1,2 @@
+r5_E-escala-por-estrato_calm|python3 <RAIZ_SPARK>/_laco/rodada5/r5_E-escala-por-estrato/rodar_calm.py --modelos l --saida "$SAIDA/r5_E-escala-por-estrato_calm.json"
+r5_E-sonda-softmax-v2|python3 <RAIZ_SPARK>/_laco/rodada5/r5_E-sonda-softmax-v2/rodar.py --parquet <RAIZ_SPARK>/_laco/rodada2/H-sonda-cabeca/dados_wikitext/wikitext-103-raw-v1-train.parquet --calm-json "$SAIDA/r3_C-calibracao-orcamento-M.json" --saida "$SAIDA/r5_E-sonda-softmax-v2.json"

@@ -1,0 +1,3 @@
+r5_B-cabeca-vs-decoder|$PY rodada5/r5_B-cabeca-vs-decoder/rodar.py --saida "$SAIDA/r5_B-cabeca-vs-decoder.json"
+r5_B-decodificacao-conjunta|$PY rodada5/r5_B-decodificacao-conjunta/rodar.py --saida "$SAIDA/r5_B-decodificacao-conjunta.json"
+#ESPERA_SPARK r5_E-escala-por-estrato_pontuar|$PY rodada5/r5_E-escala-por-estrato/pontuar_escala.py --calm-l ../_spark/calm-fila/r5_E-escala-por-estrato_calm.json --saida "$SAIDA/r5_E-escala-por-estrato.json"

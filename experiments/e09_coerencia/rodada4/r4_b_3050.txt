@@ -1,0 +1,1 @@
+r4_F-convergencia-brinquedo|$PY rodada4/F-convergencia-brinquedo/rodar.py --paralelo 4 --dir "$SAIDA/r4_F-convergencia-brinquedo_bracos" --saida "$SAIDA/r4_F-convergencia-brinquedo.json"

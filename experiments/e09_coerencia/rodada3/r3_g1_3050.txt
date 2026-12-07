@@ -1,0 +1,1 @@
+r3_E-paridade-maquinas_3050|$PY rodada3/E-paridade-maquinas/rodar.py --maquina 3050 --sem-brier --saida "$SAIDA/r3_E-paridade-maquinas_3050.json"

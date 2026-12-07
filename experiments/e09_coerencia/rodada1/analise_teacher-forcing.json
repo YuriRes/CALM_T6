@@ -1,0 +1,479 @@
+{
+ "meta": {
+  "grupo": "teacher-forcing",
+  "rodada": 1,
+  "fase": "julgamento",
+  "data": "2026-12-06T18:55:52",
+  "fontes": [
+   "experimentos/_spark/calm-fila/r1_G-busca-x-modelo.json",
+   "experimentos/_spark/calm-fila/r1_F-dispersao-vs-margem.json",
+   "experimentos/_spark/calm-fila/r1_C-quimeras-pmi.json",
+   "experimentos/_spark/calm-fila/r1_E-kvcache-vs-forward.json",
+   "experimentos/_spark/calm-fila/r1_E-cascata-escala.json"
+  ],
+  "recalculo": [
+   "_analise_tf/reconf_GF.py",
+   "_analise_tf/reconf_CE.py"
+  ],
+  "metodo": "efeitos pareados recalculados dos dados por prompt/posicao, bootstrap 10.000 reamostras (por prompt em G e E-cascata/E-kv, por documento em F e C); criterios aplicados como registrados nos PLANO.md"
+ },
+ "itens": [
+  {
+   "id": "G-busca-x-modelo",
+   "veredito": "promove",
+   "achado": "PLL por token humano - geracao N=20000 (T=1/2) = -3,66 nat/tok, IC95% [-4,22; -3,15] (bootstrap 10.000 por prompt, n=20); humano vence em 0/20 prompts. Loop (8 tokens humanos x8) tambem vence o humano: -3,89 [-4,08; -3,70], 0/20. Geracao T=1 empata com o humano: -0,19 [-0,97; 0,33], 9/19. Energy score concorda: humano - geracao -2,49 [-3,08; -1,95]; concordancia de sinal ES x PLL 88,9% (99 pares, previsto >=70%). Previsao registrada da hipotese modelo (geracao >= humano em >=60% e loop > humano em >=50%) confirmada (100% e 100%). Sanidade: embaralhado 1,28 nat abaixo do humano (previsto >=1, ok); the the so 0,077 nat/tok (previsto >=0,5, falhou como antecipado no PLANO; no 1o bloco o efeito tem sinal invertido, -1,38). Criterio: IC de humano - geracao exclui 0 -> promove para N2.",
+   "efeito_coerencia_juiz": "Nao depende do juiz. Os textos das 6 candidatas estao no JSON para julgamento cego, mas o veredito vem so da PLL/ES.",
+   "guardas": "Todas passam: embaralhado abaixo do humano [1,11; 1,46]; the the abaixo [0,009; 0,149] (exclui 0 por pouco); humano(S) - humano(S2) = -0,005 [-0,040; 0,027] contem 0; 20/20 geracoes N=20000 completas (T1: 19/20); fallback da geracao N=20000 = 0,3% e fracao do bloco mais votado mediana 0,93% (coerente com o E8).",
+   "ressalvas": "A leitura o problema e do modelo AINDA DEPENDE do controle da armadilha da verossimilhanca (likelihood trap), a ser feito pelos validadores: o loop degenerado recebe a maior PLL de todas e a geracao N=20000 tem repeticao de 4-gramas alta em varios prompts (ate 0,82), entao a vantagem pode ser a preferencia conhecida de LMs por texto repetitivo/de alta probabilidade, que tambem ocorre em LMs bons. Alem disso a geracao de baixa temperatura e escolhida pelo proprio modo da cabeca e pontuada pelas mesmas amostras da cabeca (vies de autoconsistencia); o estimador fatorado por token ignora dependencia dentro do bloco (ver C). Isso mostra que a busca nao esta perdendo texto humano mais provavel; nao prova que o modelo nao saiba distinguir coerencia. So CALM-M, 20 prompts.",
+   "arquivo_analise": "<RAIZ_LINUX>/experimentos/_laco/rodada1/analise_teacher-forcing.json"
+  },
+  {
+   "id": "F-dispersao-vs-margem",
+   "veredito": "nao_promove",
+   "achado": "(a) Amostras muito fora da margem: mediana da distancia 3,38 sigma; 99,1% das 983 posicoes com mediana >=1,5 (previsto >=70%, confirmado); so 1,2% das amostras dentro de 1,5 sigma. Decodificar a media de 64 amostras: acc por token 0,149 vs 0,097 da amostra isolada, dif +0,053 [0,047; 0,058] (bootstrap por documento), razao 1,54x [1,49; ...] (previsto >=2x, falhou). (b) ES quase plano: variacao <=1,5% entre a=0,8 e 1,2 (previsto <2%, ok), minimo em a=1; acc de bloco varia so 7,8% relativos em 0,8-1,2 (previsto >15%, falhou); maximo de acc em a=0,6 (<1, ok). Promocao: a*=0,6 escolhido na metade A; na metade B acc_bloco(a*) - acc_bloco(1) = +0,0012 [0,0004; 0,0022] (exclui 0) e acc_tok +0,021 [0,018; 0,023], MAS a variacao do ES no intervalo e 5,6% (ES ruidoso; 4,0% com alvo mu) > 2% exigidos. Nao promove.",
+   "efeito_coerencia_juiz": "Nao depende do juiz (teacher forcing, so metricas de acerto/Brier/ES).",
+   "guardas": "Guarda de calibracao falha: Brier-1 de amostra unica PIORA em a*: -0,026 [-0,035; -0,019] (Brier-4 -0,0017 [-0,0033; 0,0001]). Ou seja, estreitar a nuvem troca acerto por calibracao pior. Divisao A/B respeitada (a* nos pares, avaliado nos impares). Falsificacao registrada nao ocorreu (ES sobe so 0,5% em a=1,2; amostras nao estao dentro de 1,5 sigma).",
+   "ressalvas": "A hipotese de fundo (cabeca superdispersa em relacao a margem do decoder) e sustentada pela parte (a), mas o ganho de estreitar e pequeno em termos absolutos (acc de bloco ~0,9% -> ~1,0%) e custa Brier. O ES so e cego (<2%) num intervalo mais estreito (0,8-1,2) do que o necessario para o ganho. Fica como evidencia para a proposta N3 (ES + lambda*CE pelo decoder), mas nao como promocao. So CALM-M.",
+   "arquivo_analise": "<RAIZ_LINUX>/experimentos/_laco/rodada1/analise_teacher-forcing.json"
+  },
+  {
+   "id": "C-quimeras-pmi",
+   "veredito": "promove",
+   "achado": "Medida principal (Adendo 3): excesso de MI por pares sobre o controle permutado. CALM 0,539 nat [0,447; 0,641] vs referencia (classe pelo token anterior) 1,83; razao pareada excesso_CALM/excesso_ref = 0,314, IC95% [0,254; 0,381] (bootstrap por documento, 454 pares posicao x semente em 227 posicoes com referencia), inteiramente abaixo de 0,7 -> criterio (Adendo 1, com a medida do Adendo 3) satisfeito. Normalizando pela soma das entropias marginais (CALM ~20,3 nats vs ref ~22,7) a razao continua ~0,33. TC bruta satura (CALM 12,5 vs perm 12,4; excesso 0,116 [0,084; 0,151]). PMI do bloco verdadeiro quando aparece entre as amostras: media 1,45, mediana 0,86 nat (34/620 casos, 5,5%) vs PMI_ref incondicional 11,8 (previsao: <1 nat no CALM - so a mediana cumpre - e >=3 na ref - cumpre). Falsificacao (CALM >=70% da ref) nao ocorreu.",
+   "efeito_coerencia_juiz": "Nao depende do juiz.",
+   "guardas": "Passam: excesso de TC do CALM > permutado [0,084; 0,151] e excesso de MI por pares > 0 [0,447; 0,641] (o estimador detecta dependencia); N=500 da a mesma conclusao (razao 0,277 [0,224; 0,336], excesso MI pares 0,480 [0,398; 0,575]). Bloco verdadeiro entre as amostras em so 6,1% das posicoes; blocos distintos mediana 1991,5/2000.",
+   "ressalvas": "Promocao com ressalva forte de validade do estimador: as amostras do CALM tambem sao quase todas distintas (78% das posicoes com >=1900 blocos distintos em 2000), entao o mesmo problema de saturacao do Adendo 2 atinge numerador e denominador; a referencia condiciona so no token anterior (distribuicao bem mais larga que a condicional real com contexto completo) e as entropias marginais diferem, o que muda o vies do excesso. O Adendo 2 suspendeu o criterio por razao para a TC; o Adendo 3 trocou a medida mas nao reescreveu o criterio explicitamente - aplicamos o criterio do Adendo 1 a medida principal do Adendo 3. Recomendado confirmar com referencia condicional por LM de mesmo tokenizador (rodada 2) antes do N1 de correcao (rejeitar amostras-ponte, ligado a B-reprojecao-ciclo).",
+   "arquivo_analise": "<RAIZ_LINUX>/experimentos/_laco/rodada1/analise_teacher-forcing.json"
+  },
+  {
+   "id": "E-kvcache-vs-forward",
+   "veredito": "falsificada",
+   "achado": "Hipotese de bug (cache diverge do forward completo) refutada. Em fp32: erro relativo de h max 8,5e-7, mediana 4,6e-7, top-1 igual em 100% (320 passos x continuacao), 99,998% das amostras com bloco identico. Em bf16 (autocast, como o E8): erro max 0,0123, mediana 0,0049, 1,25% dos casos >1e-2 e 0% >5e-2; sem crescimento com o passo (corr erro x passo -0,01; media por passo 0,0047-0,0058); top-1 igual 90,6% [86,3; 95,0] (bootstrap por prompt) e 90,9% das amostras com bloco igual. A previsao nula registrada (max<1e-2 e top-1 >=99%) falha em bf16, mas o limiar de bug (>5e-2 ou erro crescente) nao e atingido, logo o refazer sem cache nao foi disparado (sem_cache_pares = null, conforme o PLANO). A diferenca bf16 tem a mesma escala do arredondamento bf16 vs fp32 no proprio forward (mediana 0,0046).",
+   "efeito_coerencia_juiz": "Nao depende do juiz.",
+   "guardas": "Guarda de escala passa: erro cache vs full em bf16 (mediana 0,0049) ~ erro bf16 vs fp32 no mesmo caminho (0,0046). Fracao do bloco mais votado igual nos dois caminhos (mediana 0,0015; dif cache - full -6e-5 [-2,6e-4; 8e-5]).",
+   "ressalvas": "O top-1 em 90,6% em bf16 reflete empates: o bloco mais votado tem so ~3 votos em 2000 (0,15%), entao qualquer perturbacao de arredondamento troca o lider; nao e divergencia de modelo. Conclusao para o slide: geracao e BrierLM usam o mesmo modelo numerico (exato em fp32); item encerrado. Obs.: fallback de 24,7% na geracao oficial T=1/2 N=2000, coerente com E02/E03.",
+   "arquivo_analise": "<RAIZ_LINUX>/experimentos/_laco/rodada1/analise_teacher-forcing.json"
+  },
+  {
+   "id": "E-cascata-escala",
+   "veredito": "falsificada",
+   "achado": "Sinal oposto ao previsto. No passo 16 do M, log(colisao gerado) - log(colisao humano) = +7,84, IC95% [+4,06; +11,10] (bootstrap por prompt, 10 prompts x 2 sementes; razao geometrica ~2500x); 80% das geracoes positivas. A colisao media sobe de 0,001 (contexto humano) para 0,33 (contexto gerado); blocos distintos 979 vs 495 em 1000. Previsto: razao <=50% (cascata espalhando); regra de falsificacao registrada: razao >=90% no M -> falsificada. XL igual: +7,28 [+4,52; +9,88], razao ~1450x (previsto >=70%; nao ha atenuacao com escala; inclinacoes 0,39 M vs 0,35 XL por passo). Criterio de promocao (IC exclui 0 com sinal negativo) nao satisfeito.",
+   "efeito_coerencia_juiz": "Nao depende do juiz.",
+   "guardas": "Passo 1 identico nos dois contextos (dif 0 por construcao, verificado em M e XL). Excluindo geracoes com loop (rep. 4-gramas >=0,25; 4/20 no M, 5/20 no XL): M +7,70 [+3,90; +11,05], XL +7,16 [+4,37; +9,86]; o efeito nao se explica so por loops. Sem as linhas no piso (60% do contexto humano no M esta no piso 1/(N(N-1))): M +6,20 [+1,79; +8,88] (4 prompts), XL +6,20 [+2,71; +9,63] (7 prompts).",
+   "ressalvas": "A cascata como espalhamento esta falsificada; o que se ve e o oposto: no proprio contexto a cabeca fica muito mais concentrada (autorreforco/copia, coerente com os loops e a ppl abaixo do humano do E8), em M e XL. Parte da magnitude vem do piso no contexto humano (colisao estimada 0 em 1000 amostras), por isso a razao exata nao e confiavel, mas o sinal e robusto. O contexto gerado foi produzido com T=1/2 N=2000 (modo da propria cabeca), o que favorece concentracao. Sugere testar o mecanismo inverso (colapso/autoconfirmacao) e penalidade de repeticao latente (ramo D).",
+   "arquivo_analise": "<RAIZ_LINUX>/experimentos/_laco/rodada1/analise_teacher-forcing.json"
+  }
+ ],
+ "recalculo_GF": {
+  "G": {
+   "geracao_N20000": {
+    "n": 20,
+    "dif_pll": -3.6566153336316347,
+    "ic95": [
+     -4.217883235262708,
+     -3.145094258869067
+    ],
+    "frac_humano_maior": 0.0,
+    "dif_es": -2.4861124038696287,
+    "ic95_es": [
+     -3.0823093988001347,
+     -1.9534482923150065
+    ],
+    "concord": 0.0
+   },
+   "geracao_T1": {
+    "n": 19,
+    "dif_pll": -0.18558059201428764,
+    "ic95": [
+     -0.9682761983651863,
+     0.331364263358869
+    ],
+    "frac_humano_maior": 0.47368421052631576,
+    "dif_es": -0.2777763103183947,
+    "ic95_es": [
+     -0.8988139811315035,
+     0.1118677258491516
+    ],
+    "concord": 0.21052631578947367
+   },
+   "embaralhado": {
+    "n": 20,
+    "dif_pll": 1.2837583780288697,
+    "ic95": [
+     1.1122894978523254,
+     1.4607111722230912
+    ],
+    "frac_humano_maior": 1.0,
+    "dif_es": 0.6842692375183106,
+    "ic95_es": [
+     0.5529335588216782,
+     0.8215711247920989
+    ],
+    "concord": 0.0
+   },
+   "the_the": {
+    "n": 20,
+    "dif_pll": 0.07650146484375,
+    "ic95": [
+     0.009467960000038148,
+     0.14902041018009182
+    ],
+    "frac_humano_maior": 0.6,
+    "dif_es": 0.007045722007751465,
+    "ic95_es": [
+     -0.039139541387557986,
+     0.06374283969402313
+    ],
+    "concord": 0.35
+   },
+   "loop": {
+    "n": 20,
+    "dif_pll": -3.8892814934253694,
+    "ic95": [
+     -4.084151611924171,
+     -3.698136750906706
+    ],
+    "frac_humano_maior": 0.0,
+    "dif_es": -3.01515588760376,
+    "ic95_es": [
+     -3.2093582671880725,
+     -2.8260477483272557
+    ],
+    "concord": 0.0
+   },
+   "humano_S2": {
+    "n": 20,
+    "dif_pll": -0.005053997039794922,
+    "ic95": [
+     -0.04007834851741791,
+     0.027122020721435543
+    ]
+   },
+   "validas": {
+    "humano": 20,
+    "geracao_N20000": 20,
+    "geracao_T1": 19,
+    "embaralhado": 20,
+    "the_the": 20,
+    "loop": 20
+   },
+   "rep4_geracao_N20000": [
+    0.47540983606557374,
+    0.03278688524590164,
+    0.819672131147541,
+    0.11475409836065574,
+    0.04918032786885246,
+    0.09836065573770492,
+    0.0,
+    0.21311475409836064,
+    0.29508196721311475,
+    0.0,
+    0.13114754098360656,
+    0.0,
+    0.0,
+    0.04918032786885246,
+    0.0,
+    0.0,
+    0.18032786885245902,
+    0.22950819672131148,
+    0.04918032786885246,
+    0.03278688524590164
+   ]
+  },
+  "F": {
+   "a_estrela": 0.6,
+   "acc_bloco_B": [
+    0.0011865760381859277,
+    [
+     0.0003990255307261607,
+     0.0021631386544604244
+    ]
+   ],
+   "acc_tok_B": [
+    0.020570817161980462,
+    [
+     0.018326232442890496,
+     0.02295191067015924
+    ]
+   ],
+   "brier1_B": [
+    -0.02648803412886346,
+    [
+     -0.03478515727258802,
+     -0.01858400349786633
+    ]
+   ],
+   "brier4_B": [
+    -0.0016994425839643114,
+    [
+     -0.003279902104576092,
+     0.00010307281559547632
+    ]
+   ],
+   "var_rel_es_ruidoso_B": 0.0562395504624752,
+   "var_rel_es_mu_B": 0.04026364691556264,
+   "acc_tok_media_menos_isolada": [
+    0.05259727767601397,
+    [
+     0.04696976055094203,
+     0.05835666651014597
+    ]
+   ],
+   "frac_pos_mediana_d_ge_1_5": 0.9908443540183113,
+   "n_pos": 983,
+   "n_docs": 62
+  }
+ },
+ "recalculo_CE": {
+  "G_concordancia_es_pll": {
+   "frac": 0.8888888888888888,
+   "n": 99
+  },
+  "C": {
+   "excesso_tc_mm": [
+    0.11588794448547654,
+    [
+     0.08394687443411682,
+     0.15094495241945083
+    ]
+   ],
+   "excesso_mi_pares_mm": [
+    0.5389571573624357,
+    [
+     0.44686602314203694,
+     0.6408629238122094
+    ]
+   ],
+   "excesso_mi_pares_mm_n_pequeno": [
+    0.4796976979878181,
+    [
+     0.39795873792900033,
+     0.5747421858151501
+    ]
+   ],
+   "excesso_tc_mm_n_pequeno": [
+    0.08375614674670355,
+    [
+     0.058183878086228664,
+     0.11270079332391987
+    ]
+   ],
+   "razao_excesso_mi_pares_N2000": [
+    0.31444334659782697,
+    [
+     0.2541993944578735,
+     0.3814172394100289
+    ],
+    454
+   ],
+   "razao_excesso_mi_pares_N500_vs_ref2000": [
+    0.2770299736404646,
+    [
+     0.22415276718823351,
+     0.335955485381331
+    ],
+    454
+   ],
+   "razao_mi_pares_soma_bruta": null,
+   "h_marg_media_calm": 5.071574959755447,
+   "h_conj_media_calm": 7.8138661149996285,
+   "entropias_ref_exemplo": {
+    "h_marg_soma_mm": 22.708320305254233,
+    "h_conj_mm": 8.05629319855696,
+    "tc_perm_mm": 14.607667845712152,
+    "excesso_tc_mm": 0.04435926098512333,
+    "mi_pares_soma_mm": 22.63183193172535,
+    "excesso_mi_pares_mm": 1.4348302424526893
+   },
+   "distintos_mediana_calm": 1991.5,
+   "frac_pos_distintos_ge_1900": 0.7806451612903226,
+   "pmi_verdadeiro": {
+    "n": 34,
+    "media": 1.4526299665892726,
+    "mediana": 0.8630263225893651
+   }
+  },
+  "E_kv": {
+   "bf16": {
+    "n": 320,
+    "max": 0.012291716411709785,
+    "mediana": 0.004915352910757065,
+    "frac_gt_1e2": 0.0125,
+    "frac_gt_5e2": 0.0,
+    "top1": [
+     0.90625,
+     [
+      0.8625,
+      0.95
+     ]
+    ],
+    "frac_bloco_igual": 0.9091984812170267,
+    "dif_frac_top_cache_menos_full": [
+     -6.093750000000008e-05,
+     [
+      -0.0002640624999999997,
+      8.281250000000024e-05
+     ]
+    ],
+    "ref_bf16_vs_fp32_mediana": 0.004582284716889262,
+    "corr_erro_passo": -0.014171332909336587,
+    "erro_medio_por_passo": [
+     0.0047538077225908635,
+     0.005310002295300364,
+     0.0054130663862451914,
+     0.004682174930348992,
+     0.005732977483421564,
+     0.005350752058438957,
+     0.005134304089006036,
+     0.0057564557297155265,
+     0.0049843593733385205,
+     0.004857618536334485,
+     0.005220081028528512,
+     0.004953618790023029,
+     0.005166770762298256,
+     0.005231022427324206,
+     0.005407845240551978,
+     0.004839390912093222
+    ]
+   },
+   "fp32": {
+    "n": 320,
+    "max": 8.538418683201598e-07,
+    "mediana": 4.598231129193664e-07,
+    "frac_gt_1e2": 0.0,
+    "frac_gt_5e2": 0.0,
+    "top1": [
+     1.0,
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    "frac_bloco_igual": 0.9999796889722348,
+    "dif_frac_top_cache_menos_full": [
+     0.0,
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "ref_bf16_vs_fp32_mediana": 0.004582284716889262,
+    "corr_erro_passo": -0.06877165593069987,
+    "erro_medio_por_passo": [
+     4.992397805381188e-07,
+     4.805809183494603e-07,
+     5.113526114541856e-07,
+     4.374192158707046e-07,
+     5.148063621618349e-07,
+     4.944532875583718e-07,
+     4.912915770205472e-07,
+     5.25014439745064e-07,
+     4.547338491533992e-07,
+     4.532387933409154e-07,
+     4.5148363483349383e-07,
+     4.6982546280105454e-07,
+     4.561986600037926e-07,
+     5.198266322281597e-07,
+     4.570448766116897e-07,
+     4.7666914468891266e-07
+    ]
+   }
+  },
+  "E_cascata": {
+   "m": {
+    "dif_log_passo16": [
+     7.838852976070834,
+     [
+      4.055175891309444,
+      11.098415087727034
+     ]
+    ],
+    "n_prompts": 10,
+    "n_geracoes": 20,
+    "frac_ger_pos": 0.8,
+    "mediana": 9.578954450095807,
+    "frac_humano_no_piso": 0.6,
+    "frac_gerado_no_piso": 0.15
+   },
+   "m_sem_loop": {
+    "dif_log_passo16": [
+     7.697741117141081,
+     [
+      3.8982772223893143,
+      11.04908274643622
+     ]
+    ],
+    "n_prompts": 10,
+    "n_geracoes": 16,
+    "frac_ger_pos": 0.75,
+    "mediana": 9.28641636798424,
+    "frac_humano_no_piso": 0.625,
+    "frac_gerado_no_piso": 0.1875
+   },
+   "m_sem_piso": {
+    "dif": [
+     6.202370565531753,
+     [
+      1.7852303463298715,
+      8.881062315959051
+     ]
+    ],
+    "n_prompts": 4
+   },
+   "m_colisao_media_passo16": {
+    "humano": 0.0009663663663663661,
+    "gerado": 0.32917047047047043,
+    "distintos_humano": 978.8,
+    "distintos_gerado": 495.25
+   },
+   "m_passo1_identico": true,
+   "xl": {
+    "dif_log_passo16": [
+     7.278281030297667,
+     [
+      4.5217138280248825,
+      9.875138271645646
+     ]
+    ],
+    "n_prompts": 10,
+    "n_geracoes": 20,
+    "frac_ger_pos": 0.9,
+    "mediana": 8.742974620717078,
+    "frac_humano_no_piso": 0.3,
+    "frac_gerado_no_piso": 0.0
+   },
+   "xl_sem_loop": {
+    "dif_log_passo16": [
+     7.157563602861851,
+     [
+      4.368353772345556,
+      9.85563716657661
+     ]
+    ],
+    "n_prompts": 8,
+    "n_geracoes": 15,
+    "frac_ger_pos": 0.9333333333333333,
+    "mediana": 7.488852955733458,
+    "frac_humano_no_piso": 0.2,
+    "frac_gerado_no_piso": 0.0
+   },
+   "xl_sem_piso": {
+    "dif": [
+     6.1990561964210125,
+     [
+      2.7131333335748806,
+      9.627725366356456
+     ]
+    ],
+    "n_prompts": 7
+   },
+   "xl_colisao_media_passo16": {
+    "humano": 0.011310510510510508,
+    "gerado": 0.3601962962962963,
+    "distintos_humano": 944.1,
+    "distintos_gerado": 470.45
+   },
+   "xl_passo1_identico": true
+  }
+ }
+}

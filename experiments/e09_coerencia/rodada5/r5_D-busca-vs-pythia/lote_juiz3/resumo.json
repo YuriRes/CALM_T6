@@ -1,0 +1,40 @@
+{
+ "itens": 101,
+ "por_conjunto": {
+  "CRU:XL-MG": 32,
+  "G-P1puro-Pp09-N": 31,
+  "CRU:G-P1puro-Pp09": 32,
+  "CTRL-identico-N": 3,
+  "CTRL-humano-loop-N": 3
+ },
+ "A_por_conjunto": {
+  "CRU:XL-MG": {
+   "calm_xl": 16,
+   "calm_m": 16
+  },
+  "G-P1puro-Pp09-N": {
+   "pythia_p09": 16,
+   "pythia_T1_puro": 15
+  },
+  "CTRL-identico-N": {
+   "pythia_T1_puro": 3
+  },
+  "CRU:G-P1puro-Pp09": {
+   "pythia_T1_puro": 16,
+   "pythia_p09": 16
+  },
+  "CTRL-humano-loop-N": {
+   "loop_sintetico": 1,
+   "humano": 2
+  }
+ },
+ "fonte": "<RAIZ_LINUX>/experimentos/_laco/rodada4/julgamento",
+ "conjuntos": [
+  "CRU:XL-MG",
+  "G-P1puro-Pp09-N",
+  "CRU:G-P1puro-Pp09",
+  "CTRL-humano-loop-N",
+  "CTRL-identico-N"
+ ],
+ "nota": "o W2 deve usar um modelo Claude diferente do dos juízes da R4 e registrar o modelo em notas_juiz3.json"
+}

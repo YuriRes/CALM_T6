@@ -1,0 +1,1 @@
+r5_G-pontuador-nativo|python3 <RAIZ_SPARK>/_laco/rodada5/r5_G-pontuador-nativo/rodar.py --modelo unsloth/Llama-3.2-1B --calm "$SAIDA/r4_C-vazamento-reverso_calm.json" --saida "$SAIDA/r5_G-pontuador-nativo.json"

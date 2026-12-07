@@ -1,0 +1,267 @@
+{
+ "grupos": [
+  {
+   "nome": "G1 — Engenharia: bugs, numérica, tokenização e pareamento (CPU + Spark curto)",
+   "itens": [
+    {
+     "id": "r3_B-ae-embutido-vs-avulso",
+     "ramo": "B",
+     "nivel": "N0",
+     "titulo": "O AE embutido nos checkpoints M/L/XL é o mesmo do CALM-Autoencoder avulso?",
+     "hipotese": "Nula registrada: as chaves ae_model.* do pytorch_model.bin de M, L e XL são idênticas ao AE avulso (checkpoint-30000) usado por carregar_autoencoder nas análises E01, F-dispersão, H-sonda e B-ruido. Se não forem, os alvos z e a unidade σ estão desalinhados com o decoder que de fato gera.",
+     "previsao": "max|Δ| = 0 (ou ≤1e-6, por cast) em todos os tensores ae_model.* de M, L e XL. Falsifica se algum tensor tiver max|Δ| > 1e-4. Nesse caso, mede-se a reconstrução cruzada (encoder avulso → decoder embutido) em 2000 blocos do WikiText; abaixo de 99,9% de acurácia de bloco, E01, F, H-sonda e B-ruido são reabertos.",
+     "metrica_principal": "max|Δ| e norma relativa por tensor (embutido × avulso); se ≠0, acurácia de bloco da reconstrução cruzada × direta",
+     "controle": "Cada AE embutido contra ele mesmo recarregado (Δ=0 por construção). M × L × XL entre si. Na reconstrução cruzada, os mesmos 2000 blocos e o mesmo ε em todos os braços. state_dicts carregados um por vez (23 GB de RAM).",
+     "custo_gpu_min": 1,
+     "maquina": "cpu (M e L no Linux; XL como item de fila de ~1 min na Spark, só CPU, sem Python no login)",
+     "criterio_promocao": "Diagnóstico, não promove. Guarda registrável: Δ>1e-4 com reconstrução cruzada <99,9% → bandeira vermelha, e o sintetizador marca E01/F/H-sonda/B-ruido como 'a reabrir' antes de qualquer outra conclusão do ramo B/F",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r3_B-tokenizacao-recanoniza",
+     "ramo": "B",
+     "nivel": "N0→N1 (estágio N1 condicional)",
+     "titulo": "Ids não canônicos na geração e retokenização canônica antes da realimentação",
+     "hipotese": "Estágio 1 (N0): o decoder do AE gera segmentações que o tokenizer Llama-3 nunca produz (ex.: ' t'+'he'), e elas voltam ao backbone sem retokenização, fora da distribuição de treino. Indício: no B-posicao, só 22/40 textos do M ficaram alinhados após retokenizar. Estágio 2 (N1, só se o estágio 1 der ≥2/100 no M): retokenizar canonicamente a continuação a cada passo, trocando o contexto só quando o comprimento se mantém congruente módulo 4 e com forward completo sem KV-cache. Melhora a coerência?",
+     "previsao": "N0: no M, ≥2 blocos não canônicos por 100, com IC95% (bootstrap por prompt) excluindo 0; ≥30% das continuações de 64 tokens com ≥1 segmento não canônico; XL/M ≤0,75; rep4 nos 4 blocos seguintes a um bloco não canônico maior que após blocos canônicos, com diferença pareada excluindo 0. Falsifica se a taxa no M for <0,5/100 (o estágio 2 é cancelado). N1, previsão registrada conservadora: preferência do juiz pela recanonização entre 50% e 58% (sintoma, não causa). Mecanismo causal só se ≥60% com Wilson excluindo 50%.",
+     "metrica_principal": "N0: blocos não canônicos /100 (decode → encode sem especiais → difflib → blocos de 4 com divergência). N1: preferência do juiz cego pareado (recanoniza × oficial) em pares com coerência ≥2, corrigida pelo controle nulo semente×semente",
+     "controle": "N0: ids humanos verdadeiros (taxa 0, para checar o detector) e a reconstrução do AE a partir de μ dos blocos humanos (<0,2/100), com as fontes r2_D-penalidade (M), r2_G-ancora (XL) e r1_B-thethe. N1: oficial T=1/2, N=2000, 30 prompts, 2 sementes, CRN do r3_G-ruido-comum se estiver disponível, controle nulo oficial×oficial no mesmo lote e A/B por hash.",
+     "custo_gpu_min": 6,
+     "maquina": "cpu (N0) + spark (N1 condicional, CALM-M)",
+     "criterio_promocao": "N1 promove para N2 (R4) só com preferência ≥60% em coerência ≥2, Wilson excluindo 50%, controle nulo em ~50%, rep4 −≥3 p.p. e validação adversarial. Guardas: troca aplicável em ≥70% dos passos (senão inconclusivo); ppl GPT-2 ≤1,3×",
+     "depende_de": "Estágio N1 depende do N0 (≥2/100 no M); usa o CRN de r3_G-ruido-comum-pareado se estiver pronto"
+    },
+    {
+     "id": "r3_E-paridade-maquinas",
+     "ramo": "E",
+     "nivel": "N1",
+     "titulo": "Spark (torch 2.14/GB10) e Linux (torch 2.5.1/3050) dão os mesmos números para o CALM-M?",
+     "hipotese": "As comparações M×L×XL misturam máquinas: M em boa parte no Linux, L e XL só na Spark. Uma diferença numérica sistemática entre as pilhas (sdpa, TF32 implícito, RMSNorm) contaminaria as diferenças de escala.",
+     "previsao": "Nula: em fp32, estados ocultos de 4 docs × 1024 tokens com erro relativo máximo <1e-3; com h e ruído pareados (tensor U(−½,½) gerado em CPU, salvo e lido nas duas máquinas), ≥99,5% dos blocos idênticos; BrierLM de 3 sementes com |Δ| ≤0,06. Falsifica se o erro relativo for >1e-2 ou os blocos idênticos ficarem <98%.",
+     "metrica_principal": "Fração de blocos decodificados idênticos com h e ruído pareados entre as máquinas; erro relativo máximo de h",
+     "controle": "Mesmo checkpoint (hash do .bin), mesmos ids, fp32 sem autocast. Linha de base: duas execuções na mesma máquina (não determinismo de base).",
+     "custo_gpu_min": 2,
+     "maquina": "spark (~2 min) + 3050 (~2 min, CALM-M fp32 ~1,8 GB)",
+     "criterio_promocao": "Guarda, não promove. Falsificação → as comparações entre escalas (XL>M do juiz, MI e lift crescendo) ganham ressalva e passam a ser refeitas numa só máquina. Contingência de teto: se o r3_B-tokenizacao-recanoniza for cancelado, cortar a perna BrierLM (1 min) para manter E ≤40% da GPU efetiva",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r3_C-precisao-bf16",
+     "ramo": "C",
+     "nivel": "N1",
+     "titulo": "O autocast bf16 (e o torch.rand em bf16) da cabeça e do decoder muda os blocos e as votações?",
+     "hipotese": "Quase toda a geração do laço usou autocast bf16. Com pesos bf16, o ruído torch.rand(dtype=hidden.dtype) fica quantizado. A precisão reduzida pode trocar blocos e concentrar votos artificialmente, inflando o 'modo' e a cópia.",
+     "previsao": "Nula: com h e ruído pareados, autocast bf16 × fp32 troca ≤2% dos blocos; com N=2000, a fração do bloco mais votado e o número de blocos distintos têm diferença pareada com IC95% contendo 0; |ΔBrierLM| <0,05 (10 sementes). O braço de pesos bf16 puro também fica ≤2%. Falsifica se algum braço trocar >5% dos blocos ou mudar o BrierLM em >0,1.",
+     "metrica_principal": "Fração de blocos diferentes com h e ruído idênticos (fp32 × autocast bf16 × pesos bf16)",
+     "controle": "Mesmos h (calculados em fp32) e mesmo ruído (gerado em fp32 e convertido) nos 3 braços; ~990 posições do F-dispersão, CALM-M; BrierLM oficial (block_size 8192) com as mesmas sementes.",
+     "custo_gpu_min": 3,
+     "maquina": "spark",
+     "criterio_promocao": "Guarda, não promove. Falsificação → ressalva numérica em C-excesso, E-cascata e votações, e o padrão do laço passa a ser fp32",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r3_G-ruido-comum-pareado",
+     "ramo": "G",
+     "nivel": "N1",
+     "titulo": "Números aleatórios comuns (CRN) por passo tornam as comparações de geração realmente pareadas?",
+     "hipotese": "'Mesma semente' não pareia braços, porque o gerador global e o random.choices são consumidos em ordem diferente em cada braço, e as trajetórias divergem em ~10 palavras. Um torch.Generator semeado por (semente, prompt, t, i), independente do braço, e o mesmo para a escolha na votação, reduzem a variância das diferenças pareadas.",
+     "previsao": "(1) Oficial × oficial com CRN dá saídas idênticas em fp32. (2) Em T=1/2 × T=1/3 (N=2000), o passo mediano de divergência sobe ≥2× e o dp da diferença pareada de rep4 e de log-ppl GPT-2 cai ≥30% (razão de dp com IC por bootstrap de prompts excluindo 1). Falsifica se a divergência subir <1,5× ou a redução de dp for <15%.",
+     "metrica_principal": "dp(Δ métrica | CRN) / dp(Δ métrica | semente global) entre prompts, mais o passo mediano de divergência",
+     "controle": "Mesmos 20 prompts e 2 sementes, CALM-M, os mesmos dois braços com e sem CRN; controle nulo: mesmo braço com duas sementes, com e sem CRN.",
+     "custo_gpu_min": 5,
+     "maquina": "spark",
+     "criterio_promocao": "Instrumento: adotado como padrão de geração pareada (N2 do D-penalidade na R4, recanoniza, N3) se passar a sanidade (1) e reduzir o dp ≥30% com IC excluindo 1, após validação adversarial",
+     "depende_de": "nenhum"
+    }
+   ]
+  },
+  {
+   "nome": "G2 — Cabeça real: dispersão, calibração, escala e teto de oráculo (Spark + 3050)",
+   "itens": [
+    {
+     "id": "r3_C-calibracao-orcamento-M",
+     "ramo": "C",
+     "nivel": "N1",
+     "titulo": "Calibração energética e orçamento de variância da cabeça do CALM-M (fusão de C-calibracao-energia + r3_B-orcamento-variancia + lift M do R3-EMP-08)",
+     "hipotese": "Os 3,38σ do F misturam três fontes: o ruído-alvo proposital do VAE (y=μ+σε), a incerteza intrínseca e a inflação da cabeça (posto 64, cegueira do ES). Se a cabeça for calibrada, y é intercambiável com as amostras (r = E‖X−y‖/E‖X−X′‖ ≈ 1). Nas posições quase determinísticas, tr Cov_cabeça ≈ tr Σ_post; o excesso é inflação. Uma só extração (N=2000 por posição, ~990 posições do F-dispersão) também mede o lift decodificado L_M.",
+     "previsao": "Leitura 'calibrada': r ∈ [0,97; 1,05] e variância do PIT por projeção em [0,9; 1,1]×1/12. Leitura 'inflação': nas determinísticas (GPT-2 p≥0,9 ou cópia), tr Cov_cabeça / tr Σ_post ≥1,5 com IC excluindo 1, com ~64 autovalores <0,1·σ²_post. Leitura 'desenho do VAE': razão em [0,8; 1,25]. Lift: L_M ≤0,5 × L_LM (Pythia/GPT-2 amostrando 4 tokens AR), com IC excluindo 1.",
+     "metrica_principal": "Razão tr(Cov_cabeça)/tr(Σ_post) nas posições determinísticas (IC bootstrap por documento); secundárias: r de calibração com PIT e lift L_M/L_LM",
+     "controle": "Sanidade: y substituído por uma amostra extra da cabeça → r=1 e PIT uniforme por construção. Variante y=μ. Posições abertas estratificadas por entropia do GPT-2 como contraste. Lift: braço 'produto de marginais' (amostras embaralhadas por posição) → L≈1. Mesmo ruído do F-dispersão.",
+     "custo_gpu_min": 6,
+     "maquina": "spark (CALM-M) + 3050 (referência LM do lift, ~2 min, contada no r3_E-escala-cabeca-XL)",
+     "criterio_promocao": "Diagnóstico. Libera o N3 'alvo limpo / noise_size maior' (proposta para o Gustavo) só se a razão for ≥1,5 com IC excluindo 1, a sanidade passar e a validação adversarial confirmar. Guarda: posições determinísticas ≥100, senão inconclusivo",
+     "depende_de": "r3_B-ae-embutido-vs-avulso (se o AE diferir, usar o AE embutido como encoder)"
+    },
+    {
+     "id": "r3_E-escala-cabeca-XL",
+     "ramo": "E",
+     "nivel": "N1",
+     "titulo": "Escala × cabeça: piso de variância, lift e sonda no XL (fusão de r3_E-piso-escala + lacuna 2/H-sonda-escala + lift XL do R3-EMP-08 + R3-EMP-05)",
+     "hipotese": "M e XL compartilham o AE e a arquitetura da cabeça. Se a dispersão for estrutural, o piso nas posições determinísticas é igual nas duas escalas, e a escala só reduz o erro da média nas posições abertas. A sonda ridge/MLP sobre o h do XL diz se a dependência crescente vem do h (R² sobe) ou da cabeça treinada (R² estável). Como parte N0 convergente, o índice J = Brier4/Brier1 por bloco, calculado nos JSONs do BrierLM, mostra o ganho de conjunta com a métrica oficial.",
+     "previsao": "Razão de inflação XL/M ∈ [0,9; 1,1] nas determinísticas; erro da média XL/M ≤0,85 nas abertas, com IC excluindo 1; L_XL/L_M ≥1,2, com IC excluindo 1. Sonda: R² ridge XL/M com IC; subida ≥+0,3 relativa → dependência no h. J_XL/J_M ≥1,15 ajustado por log Brier1 (bootstrap pareado por bloco). Cai se o piso também cair ≥15% com a escala.",
+     "metrica_principal": "Razão XL/M da inflação tr Cov/tr Σ_post nas posições determinísticas (IC bootstrap pareado por posição); secundárias: R² sonda XL vs M, lift XL/M, J ajustado",
+     "controle": "Mesmas posições, documentos, AE, N=2000 e definição de posição determinística (pelo GPT-2) do r3_C-calibracao-orcamento-M; sonda com os mesmos docs de treino e teste do H-sonda; J nos mesmos 35 blocos e sementes 1–10 (M: as 10 primeiras das 840).",
+     "custo_gpu_min": 9,
+     "maquina": "spark (XL; L fica para depois por teto de ramo) + 3050 (referência LM do lift, ~2 min) + cpu (ridge/MLP e J)",
+     "criterio_promocao": "Diagnóstico. Sustenta 'a escala melhora a conjunta' nos slides se o lift e o J tiverem IC excluindo 1, e só depois do r3_E-paridade-maquinas (sem diferença de máquina). Base para N4 só se o R² do XL subir e o r3_F-teto-oraculo der ≥0,25",
+     "depende_de": "r3_C-calibracao-orcamento-M (mesmas posições); r3_E-paridade-maquinas para interpretar"
+    },
+    {
+     "id": "r3_F-teto-oraculo",
+     "ramo": "F",
+     "nivel": "N1",
+     "titulo": "Teto de oráculo: quanto da variância de z é incerteza intrínseca do texto (lacuna 3)",
+     "hipotese": "O R² ~0,11–0,14 das sondas pode ser um teto intrínseco ou desperdício do h e do objetivo. Proposta do oráculo: 64 continuações de 4 tokens da Pythia-410m por posição, retokenizadas para o Llama-3, codificadas e com média dos μ; o R² dessa média contra o μ verdadeiro dá o teto.",
+     "previsao": "R²_oráculo ≤0,15 (IC bootstrap) → teto intrínseco. R²_oráculo ≥0,25 → o h ou o objetivo desperdiçam informação, o que reabre o N4. Na leitura 'intrínseco', E[Var(μ|c)]/Var(μ) explica ≥70% do erro da média da cabeça oficial nas posições abertas.",
+     "metrica_principal": "R² da média do oráculo contra o μ verdadeiro, nas posições de teste do H-sonda, comparado à oficial (0,110) e à MLP (0,142), com correção do ruído de MC",
+     "controle": "Mesmas posições, docs e encoder do H-sonda; ruído de MC da média de 64 corrigido como na validação da R2; dois oráculos (Pythia T=1 puro e top-p 0,9) como sensibilidade.",
+     "custo_gpu_min": 0,
+     "maquina": "3050 (~5 min, Pythia-410m) + cpu (encoder do AE)",
+     "criterio_promocao": "Diagnóstico decisivo para N3 × N4: com ≥0,25 e IC excluindo 0,15, o N4 vai como proposta ao Gustavo; com ≤0,15, o foco fica na forma da conjunta. Guarda: fração de continuações retokenizadas válidas ≥90%",
+     "depende_de": "r3_B-ae-embutido-vs-avulso"
+    }
+   ]
+  },
+  {
+   "nome": "G3 — Objetivo e receita no brinquedo (CPU, antes de qualquer N3)",
+   "itens": [
+    {
+     "id": "r3_F-objetivo-conjunta",
+     "ramo": "F",
+     "nivel": "N0",
+     "titulo": "Que objetivo enxerga a conjunta? ES(β), escore de variograma, cabeça AR e CE marginal no brinquedo (lacuna 7 + r3_F-sensibilidade-escores + R3-EMP-04)",
+     "hipotese": "O ES com β=1 perde a sensibilidade à dependência em dimensão alta (Pinson e Tastu; Scheuerer e Hamill). Escores sensíveis à dependência (variograma p=0,5, ES com β pequeno), uma cabeça AR no bloco ou a CE contra a verossimilhança marginal (logsumexp) corrigiriam a conjunta. Parte 0 (N0 sobre r1_F-dispersao e r2_H-sonda): o ES ordena contextos, mas não ordena cabeças.",
+     "previsao": "Parte 0: Spearman(−ES, acc_tok) entre posições ≥0,4; concordância de sinal ΔES×Δacc_bloco entre cabeças ≤55%. Parte 1: separação padronizada (conjunta × produto de marginais), d=16: ES β=1 <0,5 e VS ≥5× o ES β=1. Parte 2: algum braço (ES β 0,5/0,25, ES+γ·VS, AR, logsumexp) dá fração de moldes ≥+0,2 sobre o ES puro. Cai se nenhum escore separar ≥3× o ES e nenhum braço ganhar ≥0,1.",
+     "metrica_principal": "Diferença pareada na fração de moldes (braço − ES puro, IC bootstrap por semente×contexto, 3 sementes); parte 1: razão de separação VS/ES",
+     "controle": "Gerador, AE congelado, sementes {0,1,2}, passos e fluxo de dados do rodar_n0.py da R2. Produto de marginais com as mesmas marginais exatas. Não usar a razão de MI entre braços (invalidada na R2).",
+     "custo_gpu_min": 0,
+     "maquina": "cpu",
+     "criterio_promocao": "Condição do N3-a (proposta ao Gustavo): braço com ≥+0,2 de moldes e IC excluindo 0, guarda de ES ≤10%, TV conjunta menor, número de blocos distintos ≥80% do controle (sem colapso como no λ=1) e validação adversarial",
+     "depende_de": "nenhum (roda em paralelo com r3_F-receita-posto-brinquedo)"
+    },
+    {
+     "id": "r3_F-receita-posto-brinquedo",
+     "ramo": "F",
+     "nivel": "N0",
+     "titulo": "O déficit de conjunta do ES no brinquedo vem da receita (alvo ruidoso, n_x, subtreino) ou do posto do ruído? (fusão de F-receita-oficial-brinquedo + r3_C-dim-ruido)",
+     "hipotese": "A fração de moldes 0,217 do ES puro, contra ~0,66 do gerador, pode vir de detalhes de engenharia: (a) alvo borrado pelo σ do posterior; (b) n_x=8; (c) subtreino. Também pode vir do posto deficiente da cabeça (noise_size 64 para latente 128: amostras numa variedade de dimensão ≤ d/2). Cada braço tem uma única mudança contra o controle.",
+     "previsao": "Nula principal: nenhum dos braços (a) y=μ, (b) n_x=32, (c) 16000 passos sobe ≥+0,10 de moldes. Alternativas: algum braço com ≥+0,20 indica a causa. Posto: com d=16 e d_ruido ∈ {d/4, d/2, d, 2d}, d_ruido=d/2 dá ≥0,15 de moldes abaixo de 2d e distância RMS ≥1,3× maior, com ES a <2% de diferença. Cai se a diferença for <0,05 com IC contendo 0.",
+     "metrica_principal": "Diferença pareada braço − controle na fração de moldes (IC bootstrap de contextos, 3 sementes)",
+     "controle": "Receita oficial do rodar_n0.py da R2 (mesmo gerador, AE congelado, sementes e dados). Guardas: TV marginal, NLL do gerador e ES de validação contra 64 alvos μ+σε.",
+     "custo_gpu_min": 0,
+     "maquina": "cpu",
+     "criterio_promocao": "Diagnóstico. (c) positivo → qualquer N3 usa mais passos. (a) positivo → N3 com alvo μ. Posto positivo → proposta de N3 com noise_size 64→256 (colunas novas iniciadas em zero). Exige IC excluindo 0, guarda de ES ≤10% e validação adversarial",
+     "depende_de": "nenhum"
+    }
+   ]
+  },
+  {
+   "nome": "G4 — Análises N0 sobre JSONs existentes e lote de juízes",
+   "itens": [
+    {
+     "id": "r3_B-grade-ids-verdadeiros",
+     "ramo": "B",
+     "nivel": "N0",
+     "titulo": "Viés pos4, fronteira × intrabloco e déficit por posição, com ids verdadeiros (fusão de R3-EMP-01 [lacuna 9] + R3-EMP-06 + R3-EMP-07)",
+     "hipotese": "Com os ids verdadeiros já salvos e alinhados à grade (r2_G-busca-x-modelo-v2_{m,l,xl}, r2_D-penalidade, r2_E-cascata): (1) o viés de ' the' na pos4 existe em T=1 e a votação o amplifica; (2) a surpresa excedente do GPT-2 se concentra dentro do bloco (pos2–4), e não na fronteira (pos1); (3) o déficit logp_CALM − logp_GPT2 em texto humano cresce com a posição k no bloco.",
+     "previsao": "(1) R(T=1) ≥1,3 com IC hierárquico (prompt→semente) excluindo 1 em M, L e XL; R_vot/R_T1 (M) ≥1,5 com IC excluindo 1; R_XL/R_M com IC contendo 1. (2) Excesso de surpresa em pos2–4 ≥ pos1 + 0,3 nat no M, com IC excluindo 0. (3) Inclinação ≤ −0,3 nat/posição no M; no XL, encolhe ≥30%. Falsifica cada uma se o respectivo IC contiver 1 ou 0.",
+     "metrica_principal": "R(T=1) por escala e R_vot/R_T1; diferença de excesso de surpresa (pos2–4 − pos1); inclinação do déficit por posição",
+     "controle": "Continuações humanas dos mesmos prompts e da mesma grade (R_humano ≈1); texto embaralhado como teto; humano_S2 para reprodutibilidade; tokens acima do piso RB, com a fração no piso reportada; conferir que 128 tokens ≡ 0 mod 4.",
+     "custo_gpu_min": 0,
+     "maquina": "cpu (GPT-2-small)",
+     "criterio_promocao": "Diagnóstico. Fecha a lacuna 9 (a regeneração N1 de B-posicao só roda na R4 se (1) for inconclusivo). (3) positivo e encolhendo com a escala sustenta o N3 'cabeça AR no bloco' junto com o r3_F-objetivo-conjunta",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r3_C-previsibilidade-copia",
+     "ramo": "C",
+     "nivel": "N0",
+     "titulo": "A concentração da cabeça segue a previsibilidade do contexto dentro de cada tipo de contexto? (R3-EMP-03, lacuna 8)",
+     "hipotese": "A concentração no passo 16 (r2_E-cascata, colisao) é uma função contínua do logp do GPT-2 nos blocos 13–16, e não um efeito do tipo de contexto. A cópia é o caso extremo da previsibilidade.",
+     "previsao": "ρ de Spearman parcial (controlando tipo e cópia de 4-gramas) ≥0,5, com IC bootstrap por prompt excluindo 0,3; ρ ≥0,4 nos contextos sem nenhum 4-grama repetido. Falsifica se ρ_parcial <0,2.",
+     "metrica_principal": "ρ parcial (previsibilidade GPT-2 × log colisão no passo 16), por tipo e agregado",
+     "controle": "Permutação da previsibilidade dentro de cada tipo (ρ nulo); repetição nos passos 2 e 8; GPT-2-small em CPU sobre os 90 textos já salvos.",
+     "custo_gpu_min": 0,
+     "maquina": "cpu",
+     "criterio_promocao": "Diagnóstico. Se confirmado, unifica E-cascata e C-excesso-loop no relatório. O N1 E-cascata-T (contextos Pythia com T variável) só roda na R4 se o ρ ficar em [0,2; 0,5)",
+     "depende_de": "nenhum"
+    },
+    {
+     "id": "r3_G-T1-exato-referencia",
+     "ramo": "G",
+     "nivel": "N0",
+     "titulo": "Busca × modelo pela via exata: CALM-XL T=1 × Pythia-410m T=1 puro, com tabela de referência comum (r3_G-T1-exato + lacuna 1)",
+     "hipotese": "Em T=1, CALM e Pythia amostram exatamente da própria distribuição. Se o déficit de coerência persistir em T=1 puro, ele está no modelo; se sumir, está na busca (falta de truncamento). Como secundária, a tabela Δ_CALM/Δ_LM sobre X comuns (embaralhado, Pythia T=0,5, humano em loop) e o R_self da Pythia resolvem a assimetria do R da R2.",
+     "previsao": "Modelo: Pythia T=1 puro > CALM-XL T=1 em ≥75% (Wilson excluindo 50%). Busca: preferência em 40–60%. Calibração: Pythia T=1 puro × Pythia top-p 0,9 ≤35% para o puro. Lacuna 1: Δ_CALM/Δ_LM ≥0,7 nos X comuns e queda só nas próprias amostras → 'amostrador sobredisperso'; <1/3 também nos X comuns → 'modelo'.",
+     "metrica_principal": "Preferência Pythia T=1 puro sobre CALM-XL T=1 (Wilson por juiz, Holm entre comparações), restrita também a pares com coerência ≥2",
+     "controle": "Mesmos prompts do G-busca-x-modelo-v2 (CALM T=1 já existe); gerações inválidas excluídas em par; Pythia-410m top_k=0, top_p=1, T=1, 200 tokens, 2 sementes (CPU); controle nulo CALM-XL T=1 s0 × s1 no mesmo lote.",
+     "custo_gpu_min": 0,
+     "maquina": "cpu (geração Pythia) + 3050 (~3 min, R_self e tabela) + juízes",
+     "criterio_promocao": "Conclusão para os slides ('modelo' × 'busca') só com o controle nulo em ~50%, IC excluindo o limiar e validação adversarial. Sem isso, a frase continua fora",
+     "depende_de": "nenhum (pares entram no lote de juízes do r3_D-juizes-confundidores)"
+    },
+    {
+     "id": "r3_D-juizes-confundidores",
+     "ramo": "D",
+     "nivel": "N0",
+     "titulo": "Reanálise dos confundidores do juiz e lote de juízes com controle nulo (R3-EMP-02 + lacunas 4, 5 e extra)",
+     "hipotese": "No regime coerência ≤1, a escolha do juiz é quase toda prevista por Δrep4, Δdígitos/pontuação, Δcomprimento e Δ'the the', o que explicaria o pen_0.5 (0,655). Lote novo: controle nulo M_G × M_D (lacuna 4), filtro × oficial com guarda nova (lacuna 5), XL × M_G da mesma execução (extra).",
+     "previsao": "Δrep4 prevê a escolha em ≥75% dos pares com |Δrep4|>0 (coerência ≤1); ajustada, a preferência de pen_0.5 cai para um IC contendo 0,5; XL>M permanece >0,5 com IC excluindo 0,5; em coerência ≥2, os confundidores explicam <55%. Lote: controle nulo ≈50%; filtro ≥60% (Wilson) reabre D-filtro/B-reprojecao; XL × M_G com Wilson excluindo 50% → 'XL>M' deixa de ser só ordinal.",
+     "metrica_principal": "Preferência ajustada (efeito marginal do braço com confundidores = 0, logística de efeitos mistos juiz/prompt), estratificada por coerência",
+     "controle": "Pares idênticos (13/13 empates) e humano×loop como âncoras; validação cruzada deixando um lote fora; pares Pythia–XL, onde o efeito deve sobreviver; todo lote com controle nulo de duas sementes e A/B por hash.",
+     "custo_gpu_min": 0,
+     "maquina": "cpu + juízes (W2)",
+     "criterio_promocao": "O ramo D continua congelado para GPU. Candidato a N2 na R4 (D-penalidade pen_0.5, ≥50 prompts, CRN) só se o controle nulo der ~50% sem correlação com Δrep e a preferência ajustada tiver IC excluindo 0,5. Se XL>M não sobreviver ao ajuste, sai dos slides",
+     "depende_de": "nenhum (o lote de juízes inclui os pares do r3_G-T1-exato-referencia e, se rodar, do r3_B-tokenizacao-recanoniza)"
+    }
+   ]
+  }
+ ],
+ "gpu_spark_min": 32,
+ "gpu_por_ramo_min": {
+  "A": 0,
+  "B": 7,
+  "C": 9,
+  "D": 0,
+  "E": 11,
+  "F": 0,
+  "G": 5,
+  "total_spark": 32,
+  "teto_spark": 60,
+  "pct_do_total_planejado": {
+   "B": "22%",
+   "C": "28%",
+   "E": "34%",
+   "G": "16%"
+  },
+  "pct_do_teto_60": {
+   "B": "12%",
+   "C": "15%",
+   "E": "18%",
+   "G": "8%"
+  },
+  "contingencia": "Se o estágio N1 do r3_B-tokenizacao-recanoniza for cancelado (total de 26 min), cortar a perna BrierLM do r3_E-paridade-maquinas (−1 min): E fica em 10/25 = 40%",
+  "3050_min": {
+   "E-paridade": 2,
+   "E-escala (ref. LM do lift M/XL)": 2,
+   "F-teto-oraculo": 5,
+   "G-T1-referencia": 3,
+   "total": 12
+  },
+  "cpu": "B-ae (M/L), B-tokenizacao N0, F-objetivo-conjunta, F-receita-posto, B-grade-ids, C-previsibilidade, G-T1 (Pythia), D-juizes, ridge/MLP e J do E-escala"
+ },
+ "deixadas_para_depois": [
+  "r3_F-N3-alvo-limpo (N3, ~100 min de Spark): sozinho passaria do teto de 60 min e dos 40% por ramo. Vira proposta para o Gustavo, condicionada a r3_C-calibracao-orcamento-M com razão ≥1,5 ou a r3_F-receita-posto-brinquedo positivo no posto ou em (a)",
+  "N3-a, fine-tune da cabeça com objetivo próprio para a conjunta: proposta para o Gustavo, condicionada a r3_F-objetivo-conjunta (+0,2 de moldes com as guardas)",
+  "N4, LoRA no backbone: só se o R² da sonda subir no XL e o r3_F-teto-oraculo der ≥0,25",
+  "r3_E-piso-escala no CALM-L (~6 min de Spark): fica fora pelo teto de 40% do ramo E. Entra na R4 se o XL for ambíguo",
+  "r3_D-bacia-atrator (N0 CPU, ramo D): adiado por limite de itens. O ramo D já tem um item barato (juízes) e esta é uma hipótese explicativa sem intervenção. Primeiro da fila de N0 da R4",
+  "C-MI-robusta (lacuna 6, regerar blocos da cabeça, NSB/tokens agrupados): adiada porque calibração, orçamento, lift e índice J da R3 dão instrumentos de conjunta e dispersão sem saturação. Reabrir se eles discordarem entre si",
+  "E-cascata-T (N1, contextos Pythia com T variável): só se o r3_C-previsibilidade-copia der ρ em [0,2; 0,5)",
+  "B-posicao N1 (regerar com ids verdadeiros em M/XL, T=1 × votação, ~3 min): só se o r3_B-grade-ids-verdadeiros (1) for inconclusivo",
+  "N2 do D-penalidade (pen_0.5, ≥50 prompts, CRN): R4, condicionado ao controle nulo e à preferência ajustada do r3_D-juizes-confundidores",
+  "Ramo A: segue congelado (2 rodadas sem nada). Nenhuma hipótese nova foi proposta para ele; o crítico pode reabrir"
+ ],
+ "promocoes_n2": [],
+ "justificativa": "Nenhum item da R2 passou no critério E nas validações como intervenção. O G-ancora é instrumento (vira o protocolo de juiz) e o H-sonda é diagnóstico com escopo reduzido. Por isso nada sobe para N2.\n\nRamos e exploração:\n- A: congelado (2 rodadas sem nada); o crítico pode reabrir.\n- D: congelado para GPU (2 rodadas sem promoção). Recebe só o item barato de CPU e juízes, que decide se o N2 do D-penalidade vai para a R4.\n- E: teve 2 rodadas sem promoção própria (E-contexto, E-kvcache, E-cascata), mas foi reaberto pelo crítico. A lacuna 2 e o achado C-quimeras-escala apontam a escala como a única tendência positiva.\n- B, C, F e G: abertos, todos com ≥1 item barato de CPU.\n\nDeduplicação. Das 26 entradas (23 hipóteses novas mais as lacunas e itens da carteira da R2), ficaram 14 itens:\n- calibração + orçamento + lift M fundidos;\n- piso de escala + sonda no XL (lacuna 2) + lift XL + índice J fundidos;\n- lacuna 7 + sensibilidade de escores + ES ordena contextos fundidos;\n- receita + posto do ruído no brinquedo fundidos;\n- pos4 com ids verdadeiros (lacuna 9) + fronteira × intrabloco + déficit por posição, todos sobre os mesmos JSONs e a mesma grade;\n- não canônicos com recanoniza condicional;\n- T1-exato com referência comum (lacuna 1);\n- confundidores com o lote de juízes (lacunas 4, 5 e extra).\n\nTeto de GPU:\n- Spark: 32 min planejados, abaixo do teto de 60. Por ramo: E 11, C 9, B 7, G 5. Nenhum passa de 40% do planejado (E fica em 34%), com contingência registrada caso o N1 condicional seja cancelado.\n- 3050: ~12 min (Pythia, referências LM, paridade).\n- CPU: todo o brinquedo e as reanálises.\n- O L e o N3 ficam fora pelo teto.\n\nO critério de promoção de cada item é registrável. Os itens de engenharia (paridade de máquina, bf16, AE embutido × avulso) são guardas que podem invalidar comparações anteriores e rodam primeiro."
+}

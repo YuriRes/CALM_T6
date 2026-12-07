@@ -1,0 +1,4 @@
+r3_B-ae-embutido-vs-avulso_xl|CUDA_VISIBLE_DEVICES= python3 <RAIZ_SPARK>/_laco/rodada3/B-ae-embutido-vs-avulso/rodar.py --modelos xl m --saida "$SAIDA/r3_B-ae-embutido-vs-avulso_xl.json"
+r3_E-paridade-maquinas_spark|python3 <RAIZ_SPARK>/_laco/rodada3/E-paridade-maquinas/rodar.py --maquina spark --sem-brier --saida "$SAIDA/r3_E-paridade-maquinas_spark.json"
+r3_C-precisao-bf16|python3 <RAIZ_SPARK>/_laco/rodada3/C-precisao-bf16/rodar.py --saida "$SAIDA/r3_C-precisao-bf16.json"
+r3_G-ruido-comum-pareado|python3 <RAIZ_SPARK>/_laco/rodada3/G-ruido-comum-pareado/rodar.py --modelo m --saida "$SAIDA/r3_G-ruido-comum-pareado.json"

@@ -1,0 +1,41 @@
+{
+ "meta": {"rodada": 5, "grupo": "escala-backbone", "fase": "julgamento/analista", "data": "2026-12-07",
+  "recalculo": "efeitos recalculados de por_posicao (sonda, escala) e por reexecução de analisar.py em cópia (dependência); bootstrap por documento, 5000 réplicas, semente 0; números batem com os JSONs originais"},
+ "itens": [
+  {"id": "r5_E-sonda-softmax-v2", "veredito_plano": "intermediario", "veredito": "nao_promove",
+   "fonte": "_spark/calm-fila/r5_E-sonda-softmax-v2.json",
+   "metricas": {
+    "R_p": {"valor": 0.1167, "ic95": [0.0605, 0.2124], "n": 1959, "lado": "nao_lido (<=1, IC sup < 2)"},
+    "delta_k1_nats": {"valor": 1.392, "ic95": [1.269, 1.509], "n": 1781, "lado": "nenhum (entre +0,7 e +1,5)"},
+    "R_p_sem_top20": [0.321, [0.166, 0.577]], "R_p_so_p_hat_pos": [0.071, [0.035, 0.127], 135],
+    "por_token_sonda_sobre_calm": [1.156, [1.085, 1.225]], "sonda_por_token": 0.115, "calm_acc_tok": 0.099,
+    "delta_k2_k3_k4": [2.91, 3.68, 4.03], "frac_p_hat_zero": 0.931},
+   "guardas": {"convergiu": true, "nota_convergencia": "melhor CE val no passo 500 (5,667), depois sobe ate 5,708 em 1250: parada por sobreajuste/early stopping",
+    "placebo": {"ce_k1": 7.691, "so_vies_ce_k1": 7.299, "criterio_ce": "7,69 >= 7,20 ok", "Ep_placebo": 9.839e-10, "Ep_so_vies": 9.839e-10, "criterio_Ep": "ok", "passos_placebo": 692, "passos_real": 1250, "obs": "placebo com mais passos que o melhor estado da real (500): ressalva (a) do revisor mitigada"},
+    "vazamento": 0},
+   "ressalvas": ["p_sonda fatorada por posicao = limite inferior; leitor linear com dependencia intra-bloco poderia dar mais", "sonda com embedding atada (W_k HxH seguido de E^T), nao a sonda linear livre H x V", "R_p dominado pela cauda: 93% das posicoes com p_hat=0 e 20 posicoes ~70% de sum p_hat", "E[p] placebo = E[p] so-vies ate 4 algarismos: coincidencia nao verificavel (so-vies por posicao nao gravado)", "Delta_k1 1,39 com IC sup 1,509: a 0,11 nat do limiar 'nao lido'"],
+   "leitura": "Bloco inteiro NAO e lido linearmente de h melhor que a pipeline oficial (R_p 0,12), mas por token a sonda linear ja supera o CALM (1,16x): as marginais estao linearmente em h; o que o CALM tem a mais e a massa conjunta nas posicoes quase deterministicas. N4 LoRA nao ganha nem perde base por este item."},
+  {"id": "r5_E-escala-por-estrato", "veredito_plano": "nao promove (P1 falha)", "veredito": "nao_promove",
+   "fontes": ["_spark/calm-fila/r5_E-escala-por-estrato_calm.json", "_laco/fila3050/saidas/r5_E-escala-por-estrato.json", "rodada5/r5_E-escala-por-estrato/resultado_n0.json"],
+   "metricas_S1_ipw": {
+    "aberta": {"xl-m": [2.46, [1.99, 2.96]], "l-m": [0.35, [-0.11, 0.79]], "xl-l": [2.12, [1.68, 2.58]], "n": 343},
+    "intermediaria": {"xl-m": [4.67, [3.48, 5.94]], "l-m": [1.38, [0.42, 2.32]], "xl-l": [3.30, [2.16, 4.44]], "n": 103},
+    "topo": {"xl-m": [6.37, [3.91, 9.12]], "l-m": [1.88, [0.19, 4.10]], "xl-l": [4.48, [2.50, 6.38]], "n": 54, "n_kish": 37.4},
+    "I_xl-m": [3.90, [1.44, 6.65]], "I_xl-l": [2.36, [0.39, 4.34]], "I_l-m": [1.54, [-0.14, 3.84]],
+    "lacuna_aberta_vs_pythia410m": {"m": -21.31, "l": -20.96, "xl": -18.87}},
+   "sensibilidades": {"S1_sem_pesos_I_xl-m": [5.93, [3.13, 8.64]], "S2_ipw_I_xl-m": [6.04, [2.97, 9.28]], "S0_I_xl-m": [8.39, [5.63, 11.09]]},
+   "previsoes": {"P1": "falha (I 3,90 < 5; IC > 0)", "P2": "vale (max 2,46 <= 3, IC sup 2,96)", "P3_ordem": "vale (M -25,8 <= L -23,9 <= XL -19,4)", "P3_L-M>=3": "falha (1,88 [0,19; 4,10])", "falsificacao": "nao (ganho aberto 2,46 < 5)"},
+   "guardas": {"reproducao_m_xl": "ok (mediana 0, max 0,018 nat)", "especiais": "m 23, l 26, xl 24 de 32000", "oov_cai_com_escala": true, "blocos_distintos_cai_com_escala_topo": [47.3, 45.7, 38.1]},
+   "ressalvas": ["metade da interacao da R4 vinha da selecao pelo c4 do XL", "IPW principal com n_kish 37 no topo", "XL mais concentrado (menos blocos distintos): mediana do log p pode subir por concentracao", "ganho no aberto vem quase todo de L->XL; M~L"],
+   "leitura": "A escala ajuda mais onde o contexto determina o bloco (interacao real, IC>0), mas menos que o registrado; no aberto todos os CALMs ficam ~19-21 nats/bloco abaixo da Pythia-410m e a escala fecha so ~12% dessa lacuna."},
+  {"id": "r5_E-dependencia-escala-N0", "veredito_plano": "cresce M<L<XL NAO pode ser dito", "veredito": "nao_promove",
+   "fonte": "rodada5/r5_E-dependencia-escala-N0/resultado_n0.json (reexecutado: identico)",
+   "metricas": {"R_emb_xl/l": [0.80, [0.56, 1.07]], "R_emb_l/m": [0.94, [0.65, 1.34]], "R_verd_xl/l": [0.86, [0.68, 1.08]], "R_verd_l/m": [0.88, [0.70, 1.21]], "reproducao_xl/l": [0.81, [0.56, 1.08]], "geom_285pos_l/m": [2.25, [1.86, 2.75]], "geom_285pos_xl/l": [0.87, [0.75, 1.02]],
+    "D_n_xl-l": {"n2": [-0.064, [-0.086, -0.040]], "n3": [-0.117, [-0.158, -0.070]], "n4": [-0.261, [-0.323, -0.194]]},
+    "r_n_xl-l": {"n2": [0.036, [0.031, 0.042]], "n3": [0.028, [0.018, 0.039]], "n4": [-0.004, [-0.018, 0.013]]}},
+   "guardas": {"pseudo_contagem": "nenhuma", "mesmas_posicoes_sementes": true, "precisao": "Brier em autocast bf16 (sem fp32 por n), colisoes fp32"},
+   "ressalvas": ["D_n nao identifica dependencia (B_1 sobe com a escala) -> familia Brier-n nao informativa, nao 'sentido oposto'", "razoes tipo c4/prod c_k tem teto 1/prod c_k, mais baixo no XL concentrado", "R_verd usa so 47-78 posicoes com acc_bloco>0; top-5 posicoes = 35-49% de sum c4", "colisoes de prefixo (desenho original) nao calculaveis; N1 proposto"],
+   "leitura": "Nao ha evidencia de crescimento da dependencia de L para XL; M->L depende do estimador. Frase 'cresce M<L<XL' sai dos slides."}
+ ],
+ "sintese": "Grupo escala-backbone: 0 promovem, 3 nao promovem (nenhuma falsificacao). Escala: interacao estrato x escala real mas metade artefato de selecao; dependencia nao cresce detectavelmente L->XL; sonda linear em h nao le o bloco melhor que o CALM (R_p 0,12) embora leia as marginais por token 16% melhor."
+}

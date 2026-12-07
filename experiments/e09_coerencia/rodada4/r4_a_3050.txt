@@ -1,0 +1,4 @@
+r4_G-deriva-geracao|$PY rodada4/r4_G-deriva-geracao/rodar.py --modelo EleutherAI/pythia-410m --dispositivo cuda --saida "$SAIDA/r4_G-deriva-geracao.json"
+r4_E-cobertura-escala-holdout_lm|$PY rodada4/r4_E-cobertura-escala-holdout/lm_ref.py --saida "$SAIDA/r4_E-cobertura-escala-holdout_lm.json"
+r4_C-vazamento-reverso|$PY rodada4/r4_C-vazamento-reverso/pontuar.py --calm ../_spark/calm-fila/r4_C-vazamento-reverso_calm.json --saida "$SAIDA/r4_C-vazamento-reverso.json"
+r4_C-sensibilidade-ES-a-conjunta|$PY rodada4/r4_C-sensibilidade-ES-a-conjunta/rodar.py --saida "$SAIDA/r4_C-sensibilidade-ES-a-conjunta.json"

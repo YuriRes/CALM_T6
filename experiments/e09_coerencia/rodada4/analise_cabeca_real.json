@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "rodada": 4,
+    "grupo": "cabeca-real",
+    "papel": "analista (W2, modo noturno)",
+    "data": "2026-12-07",
+    "metodo": "Recalculado a partir dos JSONs por posicao (CPU do Linux). Bootstrap por documento com 4000 reamostras (subtreino/dominio) e 5000 por posicao e por documento (sensibilidade). Numerador e denominador usam as mesmas reamostras. Valores batem com os gravados pelos rodar.py ate a 3a casa decimal.",
+    "fontes": [
+      "experimentos/_spark/calm-fila/r4_C-subtreino-cabeca-M.json",
+      "experimentos/_spark/calm-fila/r4_F-dominio-continuacao.json",
+      "experimentos/_laco/fila3050/saidas/r4_C-sensibilidade-ES-a-conjunta.json",
+      "rodada4/r4_*/PLANO.md"
+    ],
+    "nao_rodou": "r4_E-sonda-softmax-em-h (reprovado pelo revisor)"
+  },
+  "itens": {
+    "r4_C-subtreino-cabeca-M": {
+      "veredito": "nao_promove",
+      "rotulo_registrado": "intermediario (timebox: so 2000 passos avaliados; o criterio era a 8k)",
+      "paridade": {"1_forward": "delta 0 (bf16 1,05e-5)", "2_lr0": "hash identico, deltas 0", "3_inicio": "razao 0,99998", "passa": true},
+      "efeitos_2000_passos_wikitext_1959_pos": {
+        "es_rel_b_sobre_a": [0.9928, 0.9914, 0.9942],
+        "acc_bloco_rel": [1.202, 1.108, 1.354],
+        "dif_acc_bloco": [0.00196, 0.00120, 0.00285],
+        "lift_geo_controle_razao_todas": [0.930, 0.862, 1.009],
+        "lift_geo_controle_razao_pi_ck_alto": [0.892, 0.841, 0.953],
+        "lift_geo_controle_razao_pi_ck_baixo": [0.965, 0.850, 1.099],
+        "c4_rel": [1.139, 1.055, 1.260],
+        "c4_emb_rel": [1.165, 1.055, 1.358],
+        "dif_r2": [0.0128, 0.0103, 0.0153],
+        "distintos_rel": [0.9963, 0.9950, 0.9973],
+        "brierlm_aprox_rel": [1.180, 1.114, 1.290]
+      },
+      "aplicacao_do_criterio": "Subtreino exige acc_bloco >= +5% E lift >= +10%, ambos IC>0, a 8k: acc passa (+20%), lift falha (0,93, IC contem 1; no estrato alto cai com IC<1), e 8k nao foi alcancado. Cegueira exige Delta acc com IC contendo 0: falha. ES cai 0,72% (> 0,1%): nao e 'cabeca no otimo'. Resultado: intermediario. Alem disso o r4_F atribui o ganho de acc a dominio, o que bloqueia o N3-s pelo proprio criterio.",
+      "leitura": "O ganho de acc_bloco vem de marginais/media mais nitidas (R2 +0,013; C4_emb sobe mais que C4), nao de dependencia: o lift com controle CAI. Curva validacao_es (WikiText) ainda descendo a 5566 passos (7,094 -> 7,020 a 2k -> 6,998), entao 'sem ganho com lr 1e-5' nao se aplica no dominio de treino; mas ver F: no Pile a cabeca nao se mexe.",
+      "guardas": "BrierLM aprox. sobe 18% (passa); distintos -0,4% (passa); timebox estourado (5566 passos treinados, checkpoint e avaliacao a 2000; .pt confere passos=2000).",
+      "ressalvas": "Avaliado so a 2k; lr 1e-5 pode agir como recozimento; N=512 na avaliacao; BrierLM aproximado, nao o protocolo oficial."
+    },
+    "r4_F-dominio-continuacao": {
+      "veredito": "promove",
+      "rotulo_registrado": "codigo gravou 'inconclusivo' porque o 2o ramo da previsao 'dominio' foi operacionalizado como 'IC de (b) no Pile contem 0' e (b) PIORA com IC<0",
+      "reproducao_a": "passa (|dES| 1,4e-6, dacc 0)",
+      "wikitext_1959_pos": {
+        "razao_ganhos_acc_c_sobre_b": [0.058, 0.013, 0.126],
+        "ganho_b_acc": [0.00196, 0.00120, 0.00285],
+        "ganho_c_acc": [0.000115, 0.000023, 0.000216],
+        "es_rel_c_sobre_a": [1.0000, 0.9998, 1.0002],
+        "razao_ganhos_lift": [0.57, -1.97, 4.20]
+      },
+      "pile_holdout_500_pos_125_docs": {
+        "ganho_b_acc_dif": [-0.00235, -0.00424, -0.00082],
+        "acc_rel_b_sobre_a": [0.964, 0.933, 0.986],
+        "es_rel_b_sobre_a": [1.0090, 1.0076, 1.0105],
+        "dif_r2_b": [-0.0152, -0.0175, -0.0129],
+        "brierlm_aprox_rel_b": [0.960, 0.935, 0.980],
+        "ganho_c_acc_dif": [0.00065, -0.00005, 0.00142],
+        "es_rel_c_sobre_a": [0.9998, 0.9993, 1.0002],
+        "razao_ganhos_acc": [-0.28, -0.86, 0.02],
+        "c_menos_b_acc": [0.0030, 0.0011, 0.0053]
+      },
+      "curva_validacao_es_c_pile": "6,4566 -> 6,4564 em 2000 passos (plana): no dominio de treino do CALM a cabeca oficial ja esta no otimo do ES para lr 1e-5.",
+      "aplicacao_do_criterio": "Previsao 'subtreino' (c >= 50% de b nos dois conjuntos, IC>0): FALSIFICADA (0,058, IC superior 0,126 < 0,5). Previsao 'dominio': ramo 1 (c <= 1/3 de b no WikiText) passa com IC inteiro abaixo de 1/3; ramo 2 ('b nao melhora no Pile') passa no sentido mais forte, pois b piora (IC exclui 0 pelo lado negativo); a parentese 'IC contem 0' falha so por isso. Criterio de promocao registrado: 'se a razao for <= 1/3, o N3-s nao e recomendado e o slide diz adaptacao de dominio' -> aplica-se (WikiText 0,058; Pile -0,28).",
+      "conclusao": "N3-s (continuar a cabeca oficial com ES puro) FICA SEM BASE: o ganho da continuacao em WikiText e adaptacao de dominio (custa no Pile: ES +0,9%, acc -3,6%, R2 -0,015, BrierLM aprox -4%), e continuar no Pile nao move ES nem acc.",
+      "guardas": "BrierLM de (c) no WikiText +0,1% (passa). 'mesmos_tokens_b_c: iguais=false' e artefato de contabilidade: o JSON do item C conta os 5566 passos treinados (11,4 M tokens), mas o checkpoint (b) usado e o de 2000 passos (4,096 M tokens = c); os .pt conferem passos=2000. Reproducao de (a) passa.",
+      "ressalvas": "So 2000 passos e lr 1e-5; holdout do Pile vem do shard 00 visto pelo autoencoder (igual para os 3 bracos); razao em lift nao interpretavel (denominador ~0); 1 semente. O veredito do codigo ('inconclusivo') difere da leitura do criterio de promocao; o validador adversarial deve arbitrar a parentese 'IC contem 0'."
+    },
+    "r4_C-sensibilidade-ES-a-conjunta": {
+      "veredito": "nao_promove",
+      "rotulo_registrado": "intermediario",
+      "controle": "marginais ordenadas identicas (max dif 0,0); 372 posicoes, 62 docs, N=2000, 1000 decodificadas",
+      "perm_total_vs_original": {
+        "dES_rel": {"valor": 0.00108, "ic_pos": [0.00048, 0.00184], "ic_doc": [0.00053, 0.00173]},
+        "dES_mu_rel": {"valor": 0.00226, "ic_pos": [0.00139, 0.00336]},
+        "dVS_rel": {"valor": 0.00182, "ic_pos": [0.00097, 0.00278]},
+        "dacc_bloco_rel": {"valor": -0.004, "ic_pos": [-0.72, 0.23], "ic_doc": [-0.88, 0.23]},
+        "dacc_tok_rel": {"valor": -0.241, "ic_pos": [-0.298, -0.190], "ic_doc": [-0.307, -0.181]},
+        "dmoda_rel": {"valor": -0.249, "ic_pos": [-0.524, -0.054], "ic_doc": [-0.571, -0.046]},
+        "dc4_rel": {"valor": 0.383, "ic_pos": [-0.067, 0.603]},
+        "sensibilidade_acc_bloco_sobre_es": {"valor": 3.65, "ic_pos": [-346, 712]},
+        "sensibilidade_moda_sobre_es": {"valor": 230, "ic_pos": [50, 673]},
+        "sensibilidade_acc_tok_sobre_es_aprox": 223
+      },
+      "perm_bloco32_vs_original": {
+        "dES_rel": [0.00078, 0.00031, 0.00137],
+        "dacc_bloco_rel": [-0.052, -0.50, 0.10],
+        "dacc_tok_rel": [-0.168, -0.205, -0.135],
+        "dmoda_rel": [-0.269, -0.461, -0.131]
+      },
+      "escalas_de_referencia_do_revisor": "dES 0,11% e ~1/3 do limiar de 0,3% ('o treino andou') e ~15% da queda de ES de 2k passos de continuacao (0,72%); em absoluto 0,0076 contra 0,051 de b-a.",
+      "aplicacao_do_criterio": "ES <= 1% com IC: passa. acc_bloco cai >= 30% com IC excluindo 0: FALHA (-0,4%, IC -72%..+23%). VS separa >= 5%: falha (0,18%). Falsificacao (ES >= 5%): nao. Monotonicidade de dose falha em acc_bloco e moda. Pelo criterio registrado: nao promove.",
+      "diagnostico_da_falha": "acc_bloco nao tem poder aqui: so 18 de 372 posicoes tem acc_bloco>0 e 2 posicoes (acc ~0,79) carregam ~99% da soma; nelas a permutacao SOBE a acc (0,79 -> 0,99, posterior quase degenerada); nas outras 16 cai 44%. Metricas com poder (acc_tok -24%, moda -25%) caem com IC excluindo 0, enquanto ES e VS mudam 0,1-0,2%.",
+      "leitura_exploratoria": "Sinal qualitativo de que ES (e tambem o variogram score) e pouco sensivel a estrutura entre dimensoes de z que o decoder usa — mas o ES nao e estritamente cego (IC exclui 0). So pode ir aos slides como exploratorio, com acc_tok/moda, nao como 'medido e promovido'.",
+      "ressalvas": "Denominador do dES relativo inclui o termo irredutivel do alvo ruidoso (dES_mu 0,23%); metrica principal registrada (acc_bloco) mal escolhida para posicoes de baixa acc; 1 semente de ruido; CALM-M apenas."
+    }
+  },
+  "sintese": "N3-s sem base: o ganho da continuacao ES em WikiText (acc_bloco +20%) e adaptacao de dominio — continuar no Pile nao move ES (curva plana) e (b) piora no holdout do Pile — e mesmo no WikiText o ganho e nas marginais (lift com controle cai). Sensibilidade do ES: sinal exploratorio forte (ES +0,1% vs acc_tok -24%), mas nao promove pelo criterio registrado (acc_bloco sem poder)."
+}

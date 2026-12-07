@@ -1,0 +1,4 @@
+r4_C-subtreino-cabeca-M|python3 <RAIZ_SPARK>/_laco/rodada4/r4_C-subtreino-cabeca-M/rodar.py --modo subtreino --parquet-wikitext <RAIZ_SPARK>/_laco/rodada2/H-sonda-cabeca/dados_wikitext/wikitext-103-raw-v1-train.parquet --saida "$SAIDA/r4_C-subtreino-cabeca-M.json"
+r4_E-cobertura-escala-holdout|python3 <RAIZ_SPARK>/_laco/rodada4/r4_E-cobertura-escala-holdout/rodar.py --modelos m l xl --timebox-min 10 --saida "$SAIDA/r4_E-cobertura-escala-holdout.json"
+r4_C-vazamento-reverso_calm|python3 <RAIZ_SPARK>/_laco/rodada4/r4_C-vazamento-reverso/rodar_calm.py --saida "$SAIDA/r4_C-vazamento-reverso_calm.json"
+r4_F-dominio-continuacao|python3 <RAIZ_SPARK>/_laco/rodada4/r4_F-dominio-continuacao/rodar.py --modo dominio --ref-json "$SAIDA/r4_C-subtreino-cabeca-M.json" --cabeca-b "$SAIDA/r4_C-subtreino-cabeca-M_cabeca_final.pt" --saida "$SAIDA/r4_F-dominio-continuacao.json"

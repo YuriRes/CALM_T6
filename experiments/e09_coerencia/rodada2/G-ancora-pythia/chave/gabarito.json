@@ -1,0 +1,594 @@
+{
+ "descricao": "Gabarito dos pares da âncora (rodada 2). NÃO mostrar aos juízes.",
+ "sal": "calm-r2-ancora-pares-20261206",
+ "pipeline": "detok (montar_pares.detok) -> espaço único -> 96 palavras (ou o mínimo dos dois lados)",
+ "resumo": {
+  "pares_por_conjunto": {
+   "H-P": 32
+  },
+  "conjuntos_pendentes": [
+   "P-XL",
+   "P-M",
+   "XL-M",
+   "D-centroide-oficial",
+   "D-medoide-oficial",
+   "D-pen0.5-oficial",
+   "D-pen1-oficial"
+  ],
+  "pares_cortados_abaixo_de_96_palavras": {},
+  "marcas_por_1000_caracteres_por_condicao": {
+   "humano": {
+    "@": 0.0,
+    "=": 0.0,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 0.537,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   },
+   "pythia_p09": {
+    "@": 0.0,
+    "=": 0.0,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 0.687,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   }
+  },
+  "guarda_formatacao_ok": true,
+  "guarda": "zero ocorrências de @, =, quebra de linha, <|, espaço duplo e espaço antes de pontuação em todas as condições; não-ASCII só relatado",
+  "a_b": {
+   "H-P": {
+    "humano": 16,
+    "pythia_p09": 16
+   }
+  }
+ },
+ "gabarito": {
+  "p09d3386e": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a00",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 0
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p2598ca3d": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a00",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 0
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p9388c7a4": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a01",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 20
+   }
+  },
+  "pcc4308c1": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a01",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 20
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "pd0c2d1a2": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a02",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 40
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p3f730023": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a02",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 40
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "pdcc0aec8": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a03",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 1
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p4f4d3caf": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a03",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 1
+   }
+  },
+  "p9fa1fc53": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a04",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 10
+   }
+  },
+  "p210e025f": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a04",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 10
+   }
+  },
+  "p0272c4a6": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a05",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 23
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p085c15c4": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a05",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 23
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p288491bf": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a06",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 34
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "pf0894f09": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a06",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 34
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p729f3c82": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a07",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 44
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p47d8fc79": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a07",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 44
+   }
+  },
+  "p15c01b84": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a08",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 35
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "pff1a711a": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a08",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 35
+   }
+  },
+  "pda4058ca": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a09",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 38
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p659e6f6c": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a09",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 38
+   }
+  },
+  "pf2106324": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a10",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 41
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p4f46111e": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a10",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 41
+   }
+  },
+  "pe82ffa54": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a11",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 47
+   }
+  },
+  "pd1ee7cb6": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a11",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 47
+   }
+  },
+  "pb75f800a": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a12",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 50
+   }
+  },
+  "p8ab14d6b": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a12",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 50
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "p37d18d3c": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a13",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 53
+   }
+  },
+  "pc1cd5e4a": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a13",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 53
+   }
+  },
+  "pc05811ec": {
+   "conjunto": "H-P",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a14",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 56
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "pde7ca804": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a14",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 56
+   }
+  },
+  "pafe84b19": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a15",
+   "semente": 0,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 59
+   }
+  },
+  "p832170a5": {
+   "conjunto": "H-P",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a15",
+   "semente": 1,
+   "palavras": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 59
+   }
+  }
+ }
+}

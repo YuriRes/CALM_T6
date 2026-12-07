@@ -1,0 +1,409 @@
+{
+  "meta": {
+    "experimento": "r3 analise grupo brinquedo-objetivo",
+    "data_hora": "2026-12-07T03:37:55-03:00",
+    "comando": "python grava_analise_brinquedo_objetivo.py",
+    "commit_repositorio": "ecb1dd042d248e7f751b7475b5d830dca602f692",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64"
+    }
+  },
+  "fontes": [
+    "<RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-objetivo-conjunta.json",
+    "<RAIZ_LINUX>/experimentos/_laco/fila3050/saidas/r3_F-receita-posto-brinquedo.json",
+    "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/parte0.json",
+    "<RAIZ_LINUX>/experimentos/_laco/rodada3/F-objetivo-conjunta/parte1.json",
+    "<RAIZ_LINUX>/experimentos/_laco/rodada3/reconf_objetivo.json",
+    "<RAIZ_LINUX>/experimentos/_laco/rodada3/reconf_receita.json"
+  ],
+  "metodo_reconferencia": "rodada3/reconf_brinquedo_objetivo.py: dif pareada braco-controle por contexto (media das 3 sementes), bootstrap de 64 contextos (10000, semente 12345); reproduz agregar.py ate a 3a casa.",
+  "controle_es_moldes": 0.2137,
+  "controle_por_semente": [
+    0.20258593749999998,
+    0.230140625,
+    0.20847656250000002
+  ],
+  "gerador_moldes": 0.6634,
+  "gerador_distintos": 625.1,
+  "controle_distintos": 1462.8,
+  "objetivo": {
+    "bracos": {
+      "es_b0.5": {
+        "moldes_braco": 0.3586692708333333,
+        "dif_moldes": 0.14493489583333335,
+        "ic95_ctx": [
+          0.13445833333333335,
+          0.15548203125
+        ],
+        "dif_por_semente": [
+          0.149375,
+          0.1414453125,
+          0.143984375
+        ],
+        "tv_conjunta_dif": -0.12233231726748635,
+        "tv_conjunta_ic95": [
+          -0.1328412322181168,
+          -0.11240424905114967
+        ],
+        "nll_gerador_dif": -2.408324147349548,
+        "acc_tok_dif": 0.010654947916666668,
+        "tv_marginal_dif": -0.069060546875,
+        "piora_rel_es_val": -0.0023303289521938255,
+        "razao_distintos": 0.8122983799181057,
+        "ic95_razao_distintos": [
+          0.8005054059567513,
+          0.8236490640545225
+        ],
+        "p_boot_dif_ge_0_2": 0.0
+      },
+      "es_b0.25": {
+        "moldes_braco": 0.4080807291666666,
+        "dif_moldes": 0.19434635416666665,
+        "ic95_ctx": [
+          0.18164583333333334,
+          0.20652356770833336
+        ],
+        "dif_por_semente": [
+          0.2029296875,
+          0.1832578125,
+          0.1968515625
+        ],
+        "tv_conjunta_dif": -0.16172627777306134,
+        "tv_conjunta_ic95": [
+          -0.17311537096926444,
+          -0.1502937035047347
+        ],
+        "nll_gerador_dif": -3.182695702783347,
+        "acc_tok_dif": 0.013193359375000002,
+        "tv_marginal_dif": -0.08805338541666667,
+        "piora_rel_es_val": -0.002974003977394653,
+        "razao_distintos": 0.7510307993590885,
+        "ic95_razao_distintos": [
+          0.7387039265696553,
+          0.7630233192944922
+        ],
+        "p_boot_dif_ge_0_2": 0.1829
+      },
+      "es_vs": {
+        "moldes_braco": 0.3276588541666667,
+        "dif_moldes": 0.11392447916666666,
+        "ic95_ctx": [
+          0.10427070312499999,
+          0.12387565104166666
+        ],
+        "dif_por_semente": [
+          0.1308671875,
+          0.0880703125,
+          0.12283593749999999
+        ],
+        "tv_conjunta_dif": -0.09128667538658732,
+        "tv_conjunta_ic95": [
+          -0.10016331527091892,
+          -0.08270731623453878
+        ],
+        "nll_gerador_dif": -2.2211353446756625,
+        "acc_tok_dif": 0.012151041666666666,
+        "tv_marginal_dif": -0.05919986979166668,
+        "piora_rel_es_val": -0.00011334024641806707,
+        "razao_distintos": 0.8122805768203667,
+        "ic95_razao_distintos": [
+          0.8009252055647064,
+          0.824004831833052
+        ],
+        "p_boot_dif_ge_0_2": 0.0
+      },
+      "es_lse": {
+        "moldes_braco": 0.26532031250000004,
+        "dif_moldes": 0.0515859375,
+        "ic95_ctx": [
+          0.03639765625,
+          0.06699752604166667
+        ],
+        "dif_por_semente": [
+          0.0787109375,
+          0.04309375,
+          0.032953125
+        ],
+        "tv_conjunta_dif": -0.04684147631546232,
+        "tv_conjunta_ic95": [
+          -0.06249016578317379,
+          -0.031866411981013434
+        ],
+        "nll_gerador_dif": -2.732158068454394,
+        "acc_tok_dif": 0.022457031250000002,
+        "tv_marginal_dif": 0.002542317708333335,
+        "piora_rel_es_val": 0.08505250646619106,
+        "razao_distintos": 0.23536407334876266,
+        "ic95_razao_distintos": [
+          0.2287935998477581,
+          0.24194136389530896
+        ],
+        "p_boot_dif_ge_0_2": 0.0
+      },
+      "ar": {
+        "moldes_braco": 0.3574661458333333,
+        "dif_moldes": 0.14373177083333333,
+        "ic95_ctx": [
+          0.12947135416666666,
+          0.15719557291666666
+        ],
+        "dif_por_semente": [
+          0.152234375,
+          0.1209921875,
+          0.15796875000000002
+        ],
+        "tv_conjunta_dif": -0.10279656181781181,
+        "tv_conjunta_ic95": [
+          -0.1170698000189105,
+          -0.08855809841833373
+        ],
+        "nll_gerador_dif": -2.0751230052860796,
+        "acc_tok_dif": -0.006563151041666666,
+        "tv_marginal_dif": -0.015499999999999996,
+        "piora_rel_es_val": 0.010494777050116944,
+        "razao_distintos": 0.8585721915613317,
+        "ic95_razao_distintos": [
+          0.8434475626148469,
+          0.8756359957199114
+        ],
+        "p_boot_dif_ge_0_2": 0.0
+      }
+    },
+    "parte0": {
+      "spearman_menosES_acc_tok": 0.736,
+      "ic95": [
+        0.709,
+        0.762
+      ],
+      "previsao_ge_0_4": true,
+      "concordancia_sinal_acc_bloco_amostra": 0.604,
+      "ic95_conc": [
+        0.558,
+        0.648
+      ],
+      "previsao_le_55pc": false
+    },
+    "parte1": {
+      "es_b1_sep_m8_d16": 0.102,
+      "razao_max_sobre_es_b1": 1.96,
+      "previsao_es_b1_lt_0_5": true,
+      "previsao_vs_ge_5x": false,
+      "algum_escore_ge_3x": false
+    },
+    "previsao_algum_braco_ge_0_2": false,
+    "cai_parte1_e_parte2": false,
+    "condicao_N3a": {
+      "es_b0.5": false,
+      "es_b0.25": false,
+      "es_vs": false,
+      "es_lse": false,
+      "ar": false
+    },
+    "veredito": "nao_promove"
+  },
+  "receita": {
+    "bracos": {
+      "alvo_mu": {
+        "moldes_braco": 0.32151822916666667,
+        "dif_moldes": 0.10778385416666666,
+        "ic95_ctx": [
+          0.10079908854166668,
+          0.11500013020833336
+        ],
+        "dif_por_semente": [
+          0.1076015625,
+          0.0911796875,
+          0.1245703125
+        ],
+        "tv_conjunta_dif": -0.06408075371554274,
+        "tv_conjunta_ic95": [
+          -0.07138211120724271,
+          -0.05708216119240899
+        ],
+        "nll_gerador_dif": -1.5841845149587004,
+        "acc_tok_dif": 0.006897135416666667,
+        "tv_marginal_dif": -0.025375651041666666,
+        "piora_rel_es_val": 0.0006118274594402451,
+        "razao_distintos": 0.8580523411073526,
+        "ic95_razao_distintos": [
+          0.8480928850605318,
+          0.867366589849313
+        ],
+        "p_boot_dif_ge_0_2": 0.0
+      },
+      "nx32": {
+        "moldes_braco": 0.2899140625,
+        "dif_moldes": 0.07617968750000001,
+        "ic95_ctx": [
+          0.06932272135416667,
+          0.08361731770833333
+        ],
+        "dif_por_semente": [
+          0.0848515625,
+          0.0672734375,
+          0.0764140625
+        ],
+        "tv_conjunta_dif": -0.06576480632713116,
+        "tv_conjunta_ic95": [
+          -0.0730485085539739,
+          -0.05901192546422101
+        ],
+        "nll_gerador_dif": -1.3128637583135232,
+        "acc_tok_dif": 0.005526041666666667,
+        "tv_marginal_dif": -0.04029557291666667,
+        "piora_rel_es_val": -0.0019032809620121993,
+        "razao_distintos": 0.902025992522699,
+        "ic95_razao_distintos": [
+          0.8929963980404148,
+          0.9104777321057438
+        ],
+        "p_boot_dif_ge_0_2": 0.0
+      },
+      "passos16k": {
+        "moldes_braco": 0.4989166666666667,
+        "dif_moldes": 0.28518229166666664,
+        "ic95_ctx": [
+          0.26988795572916663,
+          0.3004586588541667
+        ],
+        "dif_por_semente": [
+          0.3278203125,
+          0.27161718749999997,
+          0.256109375
+        ],
+        "tv_conjunta_dif": -0.2322230237425959,
+        "tv_conjunta_ic95": [
+          -0.24783688860769873,
+          -0.21676408643249478
+        ],
+        "nll_gerador_dif": -4.4999691161279545,
+        "acc_tok_dif": 0.015109375000000001,
+        "tv_marginal_dif": -0.12306510416666668,
+        "piora_rel_es_val": -0.003960301205229746,
+        "razao_distintos": 0.62118212568987,
+        "ic95_razao_distintos": [
+          0.6074871551608573,
+          0.634837417315867
+        ],
+        "p_boot_dif_ge_0_2": 1.0
+      },
+      "ruido4": {
+        "moldes_braco": 0.37461197916666666,
+        "dif_moldes": 0.16087760416666666,
+        "ic95_ctx": [
+          0.15220032552083335,
+          0.16925540364583333
+        ],
+        "dif_por_semente": [
+          0.12750781249999998,
+          0.173890625,
+          0.181234375
+        ],
+        "tv_conjunta_dif": -0.11253209911985265,
+        "tv_conjunta_ic95": [
+          -0.12047249308553669,
+          -0.10459904514617628
+        ],
+        "nll_gerador_dif": -2.9961571160042286,
+        "acc_tok_dif": 0.008619140625,
+        "tv_marginal_dif": -0.04510351562500001,
+        "piora_rel_es_val": 0.00017319622254558442,
+        "razao_distintos": 0.6166743813423535,
+        "ic95_razao_distintos": [
+          0.6093927250735469,
+          0.6240828085010816
+        ],
+        "p_boot_dif_ge_0_2": 0.0
+      },
+      "ruido8": {
+        "moldes_braco": 0.32428125,
+        "dif_moldes": 0.11054687499999999,
+        "ic95_ctx": [
+          0.1044029296875,
+          0.11667975260416666
+        ],
+        "dif_por_semente": [
+          0.1513515625,
+          0.0691953125,
+          0.11109375000000002
+        ],
+        "tv_conjunta_dif": -0.0823164377045547,
+        "tv_conjunta_ic95": [
+          -0.08859496477277551,
+          -0.0759556463842828
+        ],
+        "nll_gerador_dif": -2.2253445307342368,
+        "acc_tok_dif": 0.006276692708333333,
+        "tv_marginal_dif": -0.041769531250000005,
+        "piora_rel_es_val": 0.0002839412703965275,
+        "razao_distintos": 0.7953961189246928,
+        "ic95_razao_distintos": [
+          0.789080959636605,
+          0.8020314817820662
+        ],
+        "p_boot_dif_ge_0_2": 0.0
+      },
+      "ruido16": {
+        "moldes_braco": 0.25690885416666664,
+        "dif_moldes": 0.04317447916666667,
+        "ic95_ctx": [
+          0.036372330729166666,
+          0.050578125
+        ],
+        "dif_por_semente": [
+          0.0663359375,
+          0.028734375,
+          0.034453125
+        ],
+        "tv_conjunta_dif": -0.03596558371059064,
+        "tv_conjunta_ic95": [
+          -0.04274055544453567,
+          -0.029705260049793687
+        ],
+        "nll_gerador_dif": -0.7982293879052715,
+        "acc_tok_dif": 0.0023404947916666665,
+        "tv_marginal_dif": -0.019647786458333337,
+        "piora_rel_es_val": -0.0005939997608939414,
+        "razao_distintos": 0.9359836211500802,
+        "ic95_razao_distintos": [
+          0.9268036717517154,
+          0.9446854280458595
+        ],
+        "p_boot_dif_ge_0_2": 0.0
+      }
+    },
+    "nula_principal_nenhum_abc_ge_0_10": false,
+    "alternativa_algum_abc_ge_0_20": true,
+    "posto_ruido8_previsao": false,
+    "curva_posto_moldes": {
+      "ruido4": 0.375,
+      "ruido8": 0.324,
+      "ruido16": 0.257,
+      "ruido32_controle": 0.214
+    },
+    "veredito": "promove (diagnostico, com ressalva): subtreino e a maior causa; posto falsificado (direcao inversa)"
+  },
+  "decisao_N3a": {
+    "entra_na_rodada4": false,
+    "motivo": "nenhum braco atinge +0,2 com guardas; maior ganho de objetivo (es_b0.25 +0,194) falha distintos>=80% e e menor que o de so treinar 8x mais (passos16k +0,285): os ganhos a 2000 passos estao confundidos com velocidade de convergencia, e a cabeca oficial do CALM foi treinada ate o fim.",
+    "proximo_passo": "N1-brinquedo na 3050 (~25-30 min): es, es_b0.25, ar, ruido4 a 16000 passos, 3 sementes, mesmo AE/contextos. Gatilho do N3-a: braco - es_16k >= +0,10 moldes, IC exclui 0, TV conjunta menor, ES<=10%.",
+    "previsao_honesta": "ganho de es_b0.25 sobre es a 16k encolhe para +0,03 a +0,10 (P(>=+0,10) ~35%, P(>=+0,2) ~10%); ar abaixo de es_b0.25. Se N3-a vier, a forma mais barata e plausivel e ES com beta pequeno (escore ainda proprio para beta em (0,2), muda so a perda), nao cabeca AR."
+  }
+}

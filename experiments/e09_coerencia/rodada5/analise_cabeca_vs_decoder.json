@@ -1,0 +1,372 @@
+{
+ "meta": {
+  "rodada": 5,
+  "grupo": "cabeca-vs-decoder",
+  "fase": "julgamento/analista",
+  "data": "2026-12-07",
+  "metodo": "Critérios e guardas dos PLANO.md aplicados como registrados; efeitos pareados recalculados a partir de por_posicao (bootstrap por documento, 5000 réplicas, semente 0) e conferidos com os JSONs (iguais até a 3ª casa). 60 posições abertas = 38 documentos.",
+  "fontes": [
+   "fila3050/saidas/r5_B-cabeca-vs-decoder.json",
+   "fila3050/saidas/r5_B-decodificacao-conjunta.json (v2)",
+   "rodada5/r5_C-alvo-modo-treino/resultado_n0.json",
+   "rodada5/r5_B-quase-acerto-hamming/resultado_n0.json"
+  ]
+ },
+ "itens": {
+  "r5_C-alvo-modo-treino": {
+   "veredito": "nao_promove (higiene; nulo confirmado)",
+   "efeitos": {
+    "T_oficial_mediana_r": [
+     0.0123,
+     [
+      0.0121,
+      0.0125
+     ]
+    ],
+    "T_oficial_abs_dlogsigma": 0.0021,
+    "T_oficial_cuda_mediana_r": [
+     0.0126,
+     [
+      0.0123,
+      0.0127
+     ]
+    ],
+    "T_cast": [
+     0.0045,
+     [
+      0.0044,
+      0.0046
+     ]
+    ],
+    "E_autocast": [
+     0.0114,
+     [
+      0.0113,
+      0.0116
+     ]
+    ],
+    "frac_argmax_dec_mu_muda": 0.0
+   },
+   "criterio": "previsão nula (<0,05 e <0,02) confirmada; longe do limiar de correção (0,2)",
+   "guardas": "piso exatamente 0; Dropout no encoder = 0; dtype e encoder.training conferidos em cada braço; cuda confere CPU — todas OK",
+   "consequencia": "μ_true = encoder eval fp32 vale para os itens do G1; a diferença vem do autocast bf16, não do modo treino"
+  },
+  "r5_B-quase-acerto-hamming": {
+   "veredito": "nao_promove (intermediário em M e XL)",
+   "efeitos": {
+    "E1_M": {
+     "aberta": [
+      1.53,
+      [
+       0.88,
+       2.8
+      ]
+     ],
+     "intermediaria": [
+      1.25,
+      [
+       1.11,
+       1.61
+      ]
+     ],
+     "topo": [
+      1.04,
+      [
+       0.96,
+       1.15
+      ]
+     ]
+    },
+    "E1_XL": {
+     "aberta": [
+      2.99,
+      [
+       2.41,
+       3.87
+      ]
+     ],
+     "intermediaria": [
+      1.22,
+      [
+       1.1,
+       1.42
+      ]
+     ],
+     "topo": [
+      0.83,
+      [
+       0.74,
+       0.92
+      ]
+     ]
+    },
+    "P_H_ge3_aberta": {
+     "M": 0.979,
+     "XL": 0.956
+    },
+    "frac_k4_em_H1_topo_inter": {
+     "M": 0.708,
+     "XL": 0.711
+    },
+    "E1_XL_menos_M": {
+     "aberta": [
+      1.47,
+      [
+       0.21,
+       2.66
+      ]
+     ],
+     "intermediaria": [
+      -0.03,
+      [
+       -0.28,
+       0.12
+      ]
+     ],
+     "topo": [
+      -0.21,
+      [
+       -0.3,
+       -0.14
+      ]
+     ]
+    }
+   },
+   "criterio": "dispersão+decoder exige E1≥1,5 com IC>1 no topo E intermediário: falha (topo ~1 ou <1). Salada exige E1∈[0,8;1,2] e P(H≥3)≥0,8 no aberto: P(H≥3) passa, mas E1 aberto fica fora (M 1,53, XL 2,99) → intermediário. Promoção (E1≥1,5 c/ IC>1 em 2 estratos e 2 modelos) não ocorre.",
+   "guardas": "sha256 Linux=Spark; acc_tok 64×2000 Pearson 0,996/0,997, |dif| <0,001; bloco verdadeiro 100% igual; especiais 0,07%; 0 posições descartadas; nulo por permutação ≈1,00 — OK",
+   "ressalvas": "E1 aberto com P_ind≈0 (Σ 0,08 M / 0,37 XL; 8 e 71 casos) tem pouco poder, como registrado; o excesso do XL no aberto é real no IC mas descreve uma fração ínfima das amostras. Topo do XL: déficit de H=1 (tudo-ou-nada), e mais que o M.",
+   "leitura": "erros não são quase-acertos por posição: nas abertas ≥96% das amostras erram ≥3 de 4 tokens; o k=4 só domina dentro dos raros H=1, como prevê a marginal."
+  },
+  "r5_B-cabeca-vs-decoder (a)–(e)": {
+   "veredito": "nao_promove (intermediário pela regra registrada, na fronteira)",
+   "efeitos": {
+    "e-c": [
+     3.09,
+     [
+      2.07,
+      4.15
+     ]
+    ],
+    "b-c": [
+     22.24,
+     [
+      20.32,
+      24.08
+     ]
+    ],
+    "b2-c": [
+     13.77,
+     [
+      12.18,
+      15.33
+     ]
+    ],
+    "a-c": [
+     10.61,
+     [
+      9.17,
+      11.86
+     ],
+     "n=52"
+    ],
+    "e-b2": [
+     -10.67,
+     [
+      -12.15,
+      -9.16
+     ]
+    ],
+    "b-b2": [
+     8.47,
+     [
+      6.61,
+      10.39
+     ]
+    ],
+    "c-verdadeiro": [
+     -23.09,
+     [
+      -24.77,
+      -21.4
+     ]
+    ],
+    "e-verdadeiro": [
+     -19.99,
+     [
+      -21.11,
+      -18.9
+     ]
+    ],
+    "b-verdadeiro": [
+     -0.85,
+     [
+      -1.71,
+      -0.22
+     ]
+    ],
+    "d-verdadeiro": [
+     0.0,
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "decomposicao_do_deficit_c_vs_verdadeiro_23_1_nats": {
+    "localizacao (c→e)": 3.1,
+    "forma, mesmo tamanho (e→b2)": 10.7,
+    "tamanho isotrópico raio ~10,2 (b2→verdadeiro)": 9.3,
+    "nota": "identidade por construção (soma telescópica); proporções ~13% / 46% / 40%"
+   },
+   "raio": {
+    "trS_cab/trS_post_mediana": [
+     6.35,
+     [
+      5.74,
+      6.89
+     ]
+    ],
+    "vies_frac": [
+     0.466,
+     [
+      0.447,
+      0.485
+     ]
+    ],
+    "spearman_var_cab_sigma2": [
+     -0.052,
+     [
+      -0.076,
+      -0.029
+     ]
+    ],
+    "PR": 81.2,
+    "fronteira_mu": {
+     "dir_cabeca": 7.74,
+     "aleatoria": 9.86
+    },
+    "fronteira_m_cab": {
+     "dir_cabeca": 0.76,
+     "aleatoria": 1.04
+    },
+    "dec_m_cab_correto": 0.0,
+    "exato": {
+     "b": 0.677,
+     "b2": 0.414,
+     "e": 0.123,
+     "c": 0.0,
+     "d": 1.0
+    },
+    "controle_mu+sigma_eps": {
+     "vies": 0.0005,
+     "razao": 0.999
+    }
+   },
+   "criterio": "localização falha (e−c 3,09 <10). 'Forma' exige e−c ≤3: o ponto é 3,09 (IC 2,07–4,15 contém 3), então cai em 'intermediário' por 0,09 nat; b−c >5 com IC>0 passaria. (d) 100% exato confirma o pontuador. Previsões do seletor: (e)≥10 falha; (b) a ≤5 de (c) falha (22); razão em [0,7;1,4] falha (6,35, falha declarada antes); Spearman ≥0,5 falha (−0,05); viés ≥50% falha (47%); PR ≤64 falha (81); 'dispersão excessiva' dispara mecanicamente (ler com a ressalva da R3: tr Σ_cab inclui Var(μ|h)). As 2 previsões principais fixadas pelo quase-acerto ((e) perto de (c); (b) melhor que (c)) se confirmam.",
+   "guardas": "posições conferidas (sha256); amostras r4 idênticas 0,75 (GB10×3050, polo c regenerado, fora de critério); VRAM pico 2,53 GB; inválidos 13% só no braço (a) (n=52); OOV c 6,1% vs b 1,2%; tokens/bloco 4,05–4,24",
+   "ressalvas": "(1) Veredito registrado = intermediário; a leitura 'forma' é exploratória (e−b2 −10,7 com IC longe de 0, como o revisor previu). (2) Identificabilidade: (e) transplanta para μ_true os desvios da cabeça, que numa cabeça calibrada também apontam para outros blocos plausíveis (direções sensíveis ao decoder por construção); 'forma pior que isotrópica' não equivale a 'forma errada'. (3) b→b2 custa 8,5 nats com só ~11% a mais de raio: penhasco do decoder (E01), então 'tamanho' é muito sensível ao raio escolhido. (4) Só CALM-M, só abertas, 1 pontuador.",
+   "leitura": "localização explica pouco; a nuvem da cabeça espalha nas direções em que o decoder é sensível (fronteira 7,7 nas direções da cabeça vs 9,9 aleatórias), e o mesmo tamanho isotrópico seria quase inofensivo. O centro m_cab decodifica errado em 100% e fica a 0,76 de uma fronteira."
+  },
+  "r5_B-cabeca-vs-decoder / reprojecao": {
+   "veredito": "promove (pelo critério: filtro por reprojeção vai a N1 na R6)",
+   "efeitos": {
+    "spearman_intra_posicao": [
+     -0.433,
+     [
+      -0.469,
+      -0.397
+     ]
+    ],
+    "agrupado": -0.518
+   },
+   "criterio": "Spearman <0 com IC excluindo 0 → N1 na R6: satisfeito",
+   "ressalvas": "correlação, não intervenção; pode ter confusão com nº de tokens Pythia/OOV (não controlado); a R1 congelou B-reprojecao/D-filtro com juiz (filtro×oficial 0,633 [0,46;0,78]). O N1 deve medir o ganho de log p reverso com o pareamento por tokens e a cobertura como guarda, e passar por juiz cego."
+  },
+  "r5_B-cabeca-vs-decoder / (f) desconvolução": {
+   "veredito": "falsificada",
+   "efeitos": {
+    "f-c": [
+     1.63,
+     [
+      1.38,
+      1.89
+     ]
+    ],
+    "f-f_iso": [
+     0.04,
+     [
+      -0.02,
+      0.1
+     ]
+    ],
+    "f_iso-c": [
+     1.59,
+     [
+      1.33,
+      1.86
+     ]
+    ],
+    "cobertura128": {
+     "oficial": 0.112,
+     "f": 0.122,
+     "f_iso": 0.118
+    },
+    "delta_rep4": 0.0
+   },
+   "criterio": "gate rodou (6,35≥0,7). Falsifica se ganho <1 OU igual à régua: f ≈ f_iso (IC contém 0) → falsificada; ganho <3 → não é candidata a N2.",
+   "leitura": "o pouco ganho vem só de encolher (fator ~0,92), não da forma por dimensão."
+  },
+  "r5_B-decodificacao-conjunta": {
+   "veredito": "nao_promove (intermediário: decoder contribui pouco, mas não sai dos suspeitos)",
+   "efeitos": {
+    "conjunta-argmax_bloco": [
+     2.42,
+     [
+      2.0,
+      2.79
+     ]
+    ],
+    "conjunta-argmax_por_amostra": [
+     1.28,
+     [
+      1.01,
+      1.53
+     ]
+    ],
+    "conjunta-argmax_por_token": [
+     0.41,
+     [
+      0.3,
+      0.52
+     ]
+    ],
+    "placebo2-argmax_bloco": [
+     -2.11,
+     [
+      -2.44,
+      -1.78
+     ]
+    ],
+    "placebo2_por_token": [
+     -0.45,
+     [
+      -0.53,
+      -0.37
+     ]
+    ],
+    "frac_amostras_trocadas": 0.84,
+    "exato_c": 0.0
+   },
+   "criterio": "Δ≥+3 com IC>0: falha (IC superior 2,79 <3). |Δ|<1: falha. → intermediário. Por token o IC exclui 0 (0,30–0,52), então o ganho por bloco não é só blocos mais curtos (nota do revisor satisfeita).",
+   "guardas": "μ_true e μ+σε 100% exato nas 3 regras; placebo 1 = 100%; tokens/bloco 3,99 vs 4,08 (dif. 0,085 <0,1, perto do limite); OOV cai 6,1%→3,7%; cobertura 0,93 (13 vs 14 de 60 — pouco poder); controle positivo 1,5σ: 99,71%→100% corrige. Todas passam. Rodou na v2 após OOM; JSON às 08:45, PLANO editado às 08:40 só com a nota do orquestrador.",
+   "leitura": "ler o bloco pelo posterior do encoder (com σ por candidato) recupera ~2,4 dos 23 nats (~10%); trocar σ por constante piora (−2,1), então o ganho vem da geometria do posterior, não do vizinho mais próximo. Exato continua 0: as amostras estão longe de qualquer bloco certo."
+  }
+ },
+ "sintese_pergunta_central": "Localização × forma × decoder no CALM-M (60 abertas, Pythia-1b reverso). Déficit das amostras: −23,1 [−24,8;−21,4] nats/bloco vs verdadeiro. (1) Localização: pôr a nuvem centrada em μ_true recupera só +3,1 [2,1;4,1] (~13%); o centro m_cab decodifica errado em 100% e está a 0,76 de uma fronteira, mas isso não é o que estraga as amostras. (2) Forma/tamanho: no mesmo tamanho, ruído isotrópico fica 10,7 [9,2;12,1] nats acima da nuvem da cabeça; isotrópico de raio 9,2 fica a só −0,85 [−1,7;−0,2] do verdadeiro (68% exato). A nuvem espalha nas direções sensíveis ao decoder (fronteira 7,7 vs 9,9), sem alinhamento com σ do posterior (Spearman −0,05; PR 81). (3) Decoder: a leitura conjunta pelo posterior ganha +2,4 [2,0;2,8] (+0,41/token), abaixo do +3 registrado; os erros não são quase-acertos (P(H≥3) 0,96–0,98 nas abertas). Pelas regras registradas: alvo nulo; Hamming intermediário; cabeça×decoder intermediário (na fronteira, 0,09 nat); (f) falsificada; conjunta intermediária. Promove apenas a reprojeção (ρ −0,43 [−0,47;−0,40]) para N1 na R6. Leitura exploratória: o problema está na forma da distribuição da cabeça em relação à geometria do decoder, mais que no centro ou no argmax; isso não separa 'cabeça errada' de 'decoder com margem estreita nas direções entre blocos plausíveis'. Para slides: 'centralizar a nuvem no lugar certo recupera ~3 de 23 nats; o mesmo ruído espalhado ao acaso seria quase inofensivo'. NÃO dizer: 'é a localização', 'é o argmax por posição', 'erra por um token', 'forma' como veredito registrado.",
+ "pendencias": [
+  "N1 R6: filtro por reprojeção (pareado por nº de tokens Pythia, juiz cego, cobertura como guarda)",
+  "separar Var(μ|h) da dispersão da cabeça: comparar a forma de (e) com os desvios μ(bloco plausível)−m (ex.: amostras de Pythia codificadas)",
+  "repetir (b)/(b2)/(e) no XL",
+  "decodificação conjunta não sobe para N2"
+ ]
+}

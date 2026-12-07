@@ -1,0 +1,3 @@
+r3_C-calibracao-orcamento-M|python3 <RAIZ_SPARK>/_laco/rodada3/C-calibracao-orcamento-M/rodar.py --modelo m --por-doc 32 --saida "$SAIDA/r3_C-calibracao-orcamento-M.json"
+r3_E-escala-cabeca-XL|python3 <RAIZ_SPARK>/_laco/rodada3/C-calibracao-orcamento-M/rodar.py --modelo xl --por-doc 32 --saida "$SAIDA/r3_E-escala-cabeca-XL.json"
+r3_E-escala-cabeca-XL_sonda|python3 <RAIZ_SPARK>/_laco/rodada3/E-escala-cabeca-XL/sonda.py --modelo xl --parquet <RAIZ_SPARK>/_laco/rodada2/H-sonda-cabeca/dados_wikitext/wikitext-103-raw-v1-train.parquet --saida "$SAIDA/r3_E-escala-cabeca-XL_sonda.json"

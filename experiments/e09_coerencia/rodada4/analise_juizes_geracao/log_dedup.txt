@@ -1,0 +1,101 @@
+R2: 440 observações (7s)
+R3: 195 observações (7s)
+R4: 444 observações (7s)
+{
+ "principal_todos_sem_identicos": {
+  "conjunto": "todos (sem CTRL-identico)",
+  "n": 1079,
+  "n_prompts": 48,
+  "conc_bruta": 0.5755329008341057,
+  "conc_bruta_ic95": [
+   0.49631186609838535,
+   0.6734545162499331
+  ],
+  "conc_dedup": 0.7395736793327155,
+  "conc_dedup_ic95": [
+   0.6821528988156765,
+   0.8046850894998193
+  ],
+  "dif_dedup_menos_bruta": 0.16404077849860976,
+  "dif_ic95": [
+   0.10822356215213358,
+   0.21266048076117022
+  ],
+  "conc_rep4": 0.4198331788693234,
+  "conc_rep4_ic95": [
+   0.30487830297937557,
+   0.5109596555862469
+  ],
+  "conc_combinada_cv_prompt": 0.5023169601482854,
+  "conc_combinada_ic95": [
+   0.4528458184383065,
+   0.5484555863256616
+  ]
+ },
+ "so_experimentais": {
+  "conjunto": "experimentais",
+  "n": 1006,
+  "n_prompts": 48,
+  "conc_bruta": 0.617296222664016,
+  "conc_bruta_ic95": [
+   0.5413983521299597,
+   0.7089837164159652
+  ],
+  "conc_dedup": 0.7415506958250497,
+  "conc_dedup_ic95": [
+   0.6834462729912875,
+   0.8076497726043146
+  ],
+  "dif_dedup_menos_bruta": 0.12425447316103377,
+  "dif_ic95": [
+   0.08043101484966983,
+   0.16462010821609363
+  ],
+  "conc_rep4": 0.37773359840954274,
+  "conc_rep4_ic95": [
+   0.26948669273081327,
+   0.46794271291298606
+  ],
+  "conc_combinada_cv_prompt": 0.5,
+  "conc_combinada_ic95": [
+   0.4485550480372023,
+   0.5471547724070496
+  ]
+ },
+ "abs_delta_rep4_le_0.05": {
+  "conjunto": "|\u0394rep4|<=0,05",
+  "n": 578,
+  "n_prompts": 48,
+  "conc_bruta": 0.8356401384083045,
+  "conc_bruta_ic95": [
+   0.7808677536231884,
+   0.8862876254180602
+  ],
+  "conc_dedup": 0.8391003460207612,
+  "conc_dedup_ic95": [
+   0.7842045662937832,
+   0.8905660377358491
+  ],
+  "dif_dedup_menos_bruta": 0.0034602076124566894,
+  "dif_ic95": [
+   0.0,
+   0.010989515072083842
+  ],
+  "conc_rep4": 0.07439446366782007,
+  "conc_rep4_ic95": [
+   0.03283858689977885,
+   0.1264455962202948
+  ],
+  "conc_combinada_cv_prompt": 0.49653979238754326,
+  "conc_combinada_ic95": [
+   0.43338804186763963,
+   0.5561143367962438
+  ]
+ },
+ "veredito_previsao": {
+  "dedup_ge_0.75": false,
+  "bruta_le_0.60": true,
+  "dif_ic_exclui_0": true,
+  "combinada_ge_0.80": false
+ }
+}

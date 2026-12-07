@@ -1,0 +1,445 @@
+{
+ "juizes": [
+  "0",
+  "1"
+ ],
+ "cobertura": {
+  "0": 257,
+  "1": 257,
+  "itens": 257
+ },
+ "a_concordancia_R4": {
+  "experimentais": {
+   "n": 231,
+   "concordancia_3cat": 0.8658008658008658,
+   "ic95_prompt": [
+    0.8099538162372387,
+    0.918552036199095
+   ],
+   "kappa": 0.7739583333333334,
+   "n_sem_empate_nos_dois": 195,
+   "concordancia_sem_empate": 0.9435897435897436
+  },
+  "por_conjunto": {
+   "CRU:CTRL-humano-loop": {
+    "n": 4,
+    "concordancia_3cat": 1.0,
+    "ic95_prompt": [
+     1.0,
+     1.0
+    ],
+    "kappa": 1.0,
+    "n_sem_empate_nos_dois": 4,
+    "concordancia_sem_empate": 1.0
+   },
+   "CRU:CTRL-identico": {
+    "n": 3,
+    "concordancia_3cat": 1.0,
+    "ic95_prompt": [
+     1.0,
+     1.0
+    ],
+    "kappa": null,
+    "n_sem_empate_nos_dois": 0,
+    "concordancia_sem_empate": null
+   },
+   "CRU:G-P1puro-Pp09": {
+    "n": 32,
+    "concordancia_3cat": 0.71875,
+    "ic95_prompt": [
+     0.5625,
+     0.875
+    ],
+    "kappa": 0.5,
+    "n_sem_empate_nos_dois": 28,
+    "concordancia_sem_empate": 0.8214285714285714
+   },
+   "CRU:G-P1puro-XLT1": {
+    "n": 61,
+    "concordancia_3cat": 1.0,
+    "ic95_prompt": [
+     1.0,
+     1.0
+    ],
+    "kappa": 1.0,
+    "n_sem_empate_nos_dois": 59,
+    "concordancia_sem_empate": 1.0
+   },
+   "CRU:XL-MG": {
+    "n": 32,
+    "concordancia_3cat": 0.6875,
+    "ic95_prompt": [
+     0.46875,
+     0.875
+    ],
+    "kappa": 0.5259259259259259,
+    "n_sem_empate_nos_dois": 18,
+    "concordancia_sem_empate": 0.9444444444444444
+   },
+   "CTRL-humano-loop-N": {
+    "n": 13,
+    "concordancia_3cat": 1.0,
+    "ic95_prompt": [
+     1.0,
+     1.0
+    ],
+    "kappa": 1.0,
+    "n_sem_empate_nos_dois": 13,
+    "concordancia_sem_empate": 1.0
+   },
+   "CTRL-identico-N": {
+    "n": 6,
+    "concordancia_3cat": 1.0,
+    "ic95_prompt": [
+     1.0,
+     1.0
+    ],
+    "kappa": null,
+    "n_sem_empate_nos_dois": 0,
+    "concordancia_sem_empate": null
+   },
+   "D-XL-MG-x-rep": {
+    "n": 5,
+    "concordancia_3cat": 0.8,
+    "ic95_prompt": [
+     0.4,
+     1.0
+    ],
+    "kappa": 0.6875000000000001,
+    "n_sem_empate_nos_dois": 2,
+    "concordancia_sem_empate": 1.0
+   },
+   "D-pen05-of-rep": {
+    "n": 10,
+    "concordancia_3cat": 0.9,
+    "ic95_prompt": [
+     0.7,
+     1.0
+    ],
+    "kappa": 0.8245614035087719,
+    "n_sem_empate_nos_dois": 4,
+    "concordancia_sem_empate": 1.0
+   },
+   "G-P1puro-Pp09-N": {
+    "n": 31,
+    "concordancia_3cat": 0.6774193548387096,
+    "ic95_prompt": [
+     0.5161290322580645,
+     0.8387096774193549
+    ],
+    "kappa": 0.46459412780656295,
+    "n_sem_empate_nos_dois": 25,
+    "concordancia_sem_empate": 0.8
+   },
+   "G-P1puro-XLT1-N": {
+    "n": 60,
+    "concordancia_3cat": 1.0,
+    "ic95_prompt": [
+     1.0,
+     1.0
+    ],
+    "kappa": 1.0,
+    "n_sem_empate_nos_dois": 59,
+    "concordancia_sem_empate": 1.0
+   }
+  },
+  "juiz1_R3_x_0_cru": {
+   "n": 125,
+   "concordancia_3cat": 0.864,
+   "ic95_prompt": [
+    0.7903225806451613,
+    0.9285714285714286
+   ],
+   "kappa": 0.7540793889596112,
+   "n_sem_empate_nos_dois": 113,
+   "concordancia_sem_empate": 0.9380530973451328
+  },
+  "juiz1_R3_x_1_cru": {
+   "n": 125,
+   "concordancia_3cat": 0.824,
+   "ic95_prompt": [
+    0.7577802309782609,
+    0.8861788617886179
+   ],
+   "kappa": 0.6885617214043034,
+   "n_sem_empate_nos_dois": 110,
+   "concordancia_sem_empate": 0.9181818181818182
+  }
+ },
+ "b_normalizacao": {
+  "XLT1_normalizado": {
+   "por_juiz": {
+    "0": {
+     "vitorias": 59,
+     "derrotas": 0,
+     "empates": 1,
+     "pref": 1.0,
+     "wilson": [
+      0.9388685202159079,
+      1.0000000000000002
+     ]
+    },
+    "1": {
+     "vitorias": 59,
+     "derrotas": 0,
+     "empates": 1,
+     "pref": 1.0,
+     "wilson": [
+      0.9388685202159079,
+      1.0000000000000002
+     ]
+    }
+   },
+   "pref_empilhada": 1.0,
+   "boot_prompt_ic95": [
+    1.0,
+    1.0
+   ],
+   "taxa_empate": 0.01666666666666672,
+   "n_julgamentos": 120
+  },
+  "XLT1_cru": {
+   "por_juiz": {
+    "0": {
+     "vitorias": 59,
+     "derrotas": 0,
+     "empates": 2,
+     "pref": 1.0,
+     "wilson": [
+      0.9388685202159079,
+      1.0000000000000002
+     ]
+    },
+    "1": {
+     "vitorias": 59,
+     "derrotas": 0,
+     "empates": 2,
+     "pref": 1.0,
+     "wilson": [
+      0.9388685202159079,
+      1.0000000000000002
+     ]
+    }
+   },
+   "pref_empilhada": 1.0,
+   "boot_prompt_ic95": [
+    1.0,
+    1.0
+   ],
+   "taxa_empate": 0.032786885245901676,
+   "n_julgamentos": 122
+  },
+  "Pp09_normalizado": {
+   "por_juiz": {
+    "0": {
+     "vitorias": 6,
+     "derrotas": 24,
+     "empates": 1,
+     "pref": 0.2,
+     "wilson": [
+      0.09504978102401236,
+      0.37306047381027446
+     ]
+    },
+    "1": {
+     "vitorias": 8,
+     "derrotas": 17,
+     "empates": 6,
+     "pref": 0.32,
+     "wilson": [
+      0.17204987516891146,
+      0.515900862654233
+     ]
+    }
+   },
+   "pref_empilhada": 0.2545454545454545,
+   "boot_prompt_ic95": [
+    0.12727272727272726,
+    0.39655172413793105
+   ],
+   "taxa_empate": 0.11290322580645162,
+   "n_julgamentos": 62
+  },
+  "Pp09_cru": {
+   "por_juiz": {
+    "0": {
+     "vitorias": 6,
+     "derrotas": 26,
+     "empates": 0,
+     "pref": 0.1875,
+     "wilson": [
+      0.08889423936162782,
+      0.3530949575492244
+     ]
+    },
+    "1": {
+     "vitorias": 8,
+     "derrotas": 20,
+     "empates": 4,
+     "pref": 0.2857142857142857,
+     "wilson": [
+      0.15253815848329966,
+      0.47059635737017497
+     ]
+    }
+   },
+   "pref_empilhada": 0.23333333333333334,
+   "boot_prompt_ic95": [
+    0.11475409836065574,
+    0.36666666666666664
+   ],
+   "taxa_empate": 0.0625,
+   "n_julgamentos": 64
+  },
+  "nulo_XLs0s1_cru": {
+   "pref_s0": null,
+   "wilson": [
+    null,
+    null
+   ],
+   "taxa_empate": 1.0
+  },
+  "XL_MG_cru": {
+   "por_juiz": {
+    "0": {
+     "vitorias": 18,
+     "derrotas": 4,
+     "empates": 10,
+     "pref": 0.8181818181818182,
+     "wilson": [
+      0.6148297802336214,
+      0.9269323397589488
+     ]
+    },
+    "1": {
+     "vitorias": 19,
+     "derrotas": 4,
+     "empates": 9,
+     "pref": 0.8260869565217391,
+     "wilson": [
+      0.6286194521470434,
+      0.9302145964938723
+     ]
+    }
+   },
+   "pref_empilhada": 0.8222222222222222,
+   "boot_prompt_ic95": [
+    0.6511627906976745,
+    0.9545707070707072
+   ],
+   "taxa_empate": 0.296875,
+   "n_julgamentos": 64
+  },
+  "nulo_MG_MD_cru": {
+   "por_juiz": {},
+   "pref_empilhada": null,
+   "boot_prompt_ic95": [
+    null,
+    null
+   ],
+   "taxa_empate": null,
+   "n_julgamentos": 0
+  },
+  "filtro_cru": {
+   "por_juiz": {},
+   "pref_empilhada": null,
+   "boot_prompt_ic95": [
+    null,
+    null
+   ],
+   "taxa_empate": null,
+   "n_julgamentos": 0
+  },
+  "concordancia_normalizado": {
+   "n": 60,
+   "concordancia_3cat": 1.0,
+   "ic95_prompt": [
+    1.0,
+    1.0
+   ],
+   "kappa": 1.0,
+   "n_sem_empate_nos_dois": 59,
+   "concordancia_sem_empate": 1.0
+  },
+  "dif_norm_menos_cru_empate_0.5": {
+   "n_pares": 60,
+   "media": 0.0,
+   "boot_prompt_ic95": [
+    0.0,
+    0.0
+   ]
+  },
+  "previsao": {
+   "pref_ge_0.95": true,
+   "wilson_inf_ge_0.85_nos_2": true,
+   "concordancia_norm_ge_0.8": true,
+   "slide": "G-T1 mantido"
+  }
+ },
+ "guardas": {
+  "CRU:CTRL-humano-loop": {
+   "0": {
+    "corretas": 4,
+    "n": 4
+   },
+   "1": {
+    "corretas": 4,
+    "n": 4
+   }
+  },
+  "CTRL-humano-loop-N": {
+   "0": {
+    "corretas": 13,
+    "n": 13
+   },
+   "1": {
+    "corretas": 13,
+    "n": 13
+   }
+  },
+  "CRU:CTRL-identico": {
+   "0": {
+    "empates": 3,
+    "n": 3
+   },
+   "1": {
+    "empates": 3,
+    "n": 3
+   }
+  },
+  "CTRL-identico-N": {
+   "0": {
+    "empates": 6,
+    "n": 6
+   },
+   "1": {
+    "empates": 6,
+    "n": 6
+   }
+  },
+  "vies_AB": {
+   "0": {
+    "frac_A": 0.4951923076923077,
+    "n": 208,
+    "wilson": [
+     0.4279507128820141,
+     0.5626082708114626
+    ]
+   },
+   "1": {
+    "frac_A": 0.48514851485148514,
+    "n": 202,
+    "wilson": [
+     0.41714916086335385,
+     0.5537022122312977
+    ]
+   }
+  },
+  "nota_media_por_conjunto_lado": {},
+  "ancoras_100pct": true
+ },
+ "criterio_slides": {
+  "concordancia_ge_0.8": true,
+  "efeito_G-T1": "G-T1 mantido"
+ }
+}

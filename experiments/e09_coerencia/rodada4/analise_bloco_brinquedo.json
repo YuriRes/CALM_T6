@@ -1,0 +1,36 @@
+{
+ "rodada": 4, "grupo": "bloco-brinquedo", "data": "2026-12-07", "analista": "subagente W2 r4",
+ "recalculo": "rodada4/recalc_bloco_brinquedo_f.py (bootstrap 5000 por contexto, refit da reta trivial s0) reproduz exatamente os números do rodar.py; IC de a1 reconferido por bootstrap de posição (495 posições).",
+ "itens": {
+  "r4_F-convergencia-brinquedo": {
+   "veredito": "falsificada",
+   "previsao_principal": "residuo AR a 16k >= +0,10 com IC>0 (eixo P = nll_gerador)",
+   "resultado_principal": {"ar16k_residuo_P": [-0.0138, [-0.0198, -0.0075]], "ar16k_menos_passos16k_P": [-0.059, [-0.0622, -0.056]], "ar16k_menos_passos16k_dist_sigma": [-0.0733, [-0.1089, -0.0397]], "ar16k_menos_passos16k_distintos": [0.0052, [-0.0004, 0.011]], "ar16k_residuo_distintos": [0.1247, [0.1157, 0.1339]], "passos16k_residuo_distintos": [0.1195, [0.1089, 0.1306]]},
+   "guardas_pareadas_ar16k_vs_passos16k_s0": {"frac_moldes": [-0.0337, [-0.0453, -0.0224]], "tv_conjunta": [-0.0257, [-0.0353, -0.0155]], "piora_rel_es": -0.0011, "es_val_dif": [0.0068, [-0.0133, 0.0274]], "distintos": [133.1, [110.9, 155.2]], "tv_marginal": [-0.035, [-0.0427, -0.0273]]},
+   "previsoes": {
+     "E0-1 AR >= +0,05 eixo P": "falha (+0,027 [0,023;0,031]; positivo mas abaixo de 0,05)",
+     "E0-2 passos16k sobre a reta": "falha (+0,034 [0,031;0,038], acima da AR)",
+     "E0-3 CV ES >= 1,5x gerador": "ok (24,2 [19,5;30,3])",
+     "criterio etapa 0 (IC do residuo AR contem 0 nos 3 eixos)": "nao disparou: residuo AR 2k exclui 0 em P, A1, A2",
+     "E1-1 encolher nao aumenta moldes": "ok nos 4 bracos",
+     "E1-2 AR precisao sem perder cobertura": "ok (tv_cob ar-es -0,162 [-0,184;-0,139]; n_efetivo +9,4 [8,6;10,2])",
+     "E1-3 es_b0.25 perde cobertura": "falsificada (tv_cob b0.25-es -0,127 [-0,143;-0,111], ganha cobertura)",
+     "E2 residuo AR 16k >= +0,10 IC>0": "FALSIFICADA (-0,014, IC<0)",
+     "E2 TV conjunta ar16k < passos16k": "ok (-0,026 [-0,035;-0,015])",
+     "E2 ES ar16k <= 10% pior": "ok (-0,1%)",
+     "adendo revisor: dif ar16k-passos16k IC>0 em nll E dist_sigma": "falha nos dois (negativa com IC<0)"
+   },
+   "sem_previsao": {"es_rep8_vs_passos16k_frac": [-0.031, [-0.044, -0.018]], "es_rep8_vs_es2k_frac": [0.297, [0.281, 0.313]], "ar16k_vs_ar2k_frac": [0.142, [0.131, 0.152]], "leitura": "~91% do ganho 2k->16k do ES vem de passos sobre o mesmo pool de 2000 lotes; dados novos dao so +0,03. A vantagem da AR a 2k (+0,152 moldes) some a 16k (-0,034): era velocidade de convergencia, nao teto."},
+   "N3a": "SEM BASE. Criterio registrado (residuo >= +0,10 com IC>0 a 16k) falha com sinal oposto; o componente B-intrabloco (a) foi reprovado e nao rodou; a condicao conjunta nao pode ser satisfeita.",
+   "ressalvas": "1 semente (s0); IC so de contexto, nao captura variancia de semente (residuo passos16k variou 0,022-0,045 entre sementes na R3, ainda pequeno perto de -0,059). Residuos a 16k sao extrapolacao da reta trivial (x de 9,4 fora da faixa 12,2-15,0 em nll; 2,41 fora de 3,03-3,40 em dist_sigma). tv_cobertura e calculada entre acertos: bracos com mais acertos tem frequencia menos ruidosa (vies mecanico a favor de quem acerta mais). AR a 16k mantem melhor TV conjunta/marginal e cobertura, mas pior frac_moldes."
+  },
+  "r4_B-saida-ae": {
+   "veredito": "nao_promove",
+   "a_especiais": {"a1_frac_blocos_especial_M": [0.00133, [0.00095, 0.00174]], "composicao": "25 pad (128256) + 18 EOS (128001), 0 BOS, 0 reservados, em 31.680 blocos", "ids_salvos_M_L_XL_T1": "0,07-0,20% dos blocos (so EOS); r2_D-penalidade e r2_G-ancora 0", "a2_bos_apos_1o_bloco": 0.0, "a3_norma_pad_sobre_mediana": 1.163, "controle_encode_decode": "0 especiais, 100% corretos", "previsoes": "a1 ok, a2 ok, a3 FALHA (pad nao esta zerado: 116% da mediana, mas e emitido em 0,08% dos blocos)", "criterio": "nao dispara N1 de mascara (BOS 0% < 5%; especial 0,13% < 0,5%) -> slide 'nao e bug' passa a cobrir a saida; EOS/pad raros podem ser mascarados por higiene sem efeito esperado"},
+   "b_metrica": {"rho_spearman_dist_mu_hamming": [0.901, [0.898, 0.904]], "rho_controle_emb_concat": 0.918, "razao_mediana_h1_h4": [0.490, [0.487, 0.494]], "razao_h1_h4_emb_sem_AE": 0.482, "b3_razao_t_cabeca_sobre_aleatoria": [0.791, [0.769, 0.810]], "t_mediano_cabeca": 7.70, "raio_mediano_nuvem_cabeca": 9.20, "censura": 0.0, "previsoes": "b1 (rho<0,35) falsa, b2 (>=0,7) falsa, b3 (<0,5) falsa", "criterio": "rho >= 0,6 -> retira a explicacao geometrica; condicao para r4_F-ES-espaco-decoder na R5 NAO satisfeita. Regra formal de falsificacao (rho>=0,6 E razao<=0,4) nao atingida por pouco (0,49) -> 'intermediario' estrito"},
+   "leitura": "z euclidiano acompanha o Hamming tanto quanto os embeddings crus (o AE preserva a geometria dos tokens); direcoes da cabeca atingem a fronteira so 21% antes de direcoes aleatorias. Achado lateral: o raio mediano da nuvem da cabeca (9,2) excede a distancia mediana ate a fronteira nas direcoes da propria cabeca (7,7) -> a amostra tipica da cabeca esta alem da fronteira de decisao a partir de mu verdadeiro, coerente com E01 (margem ~1,5 sigma) e com o fallback/votacao.",
+   "ressalvas": "b1 e quase mecanico (Hamming de 4 niveis; controle sem AE da 0,918), entao rho alto pouco informa; b3 e o teste informativo. 60 posicoes e 8 direcoes por tipo; t* medido a partir de mu verdadeiro, nao do centro da nuvem da cabeca. So CALM-M para (a) amostrado; L/XL so via ids salvos."
+  }
+ },
+ "conclusao_grupo": "N3-a nao ganha base: a cabeca AR no brinquedo, perto da convergencia, fica abaixo do ES com 16k passos em frac_moldes (residuo -0,014 [-0,020;-0,008]; dif. -0,059 [-0,062;-0,056]). A vantagem da R3 era de convergencia. No brinquedo, passos (mesmo sobre dados repetidos) dao quase todo o ganho -> reforca indiretamente a logica do N3-s (continuar treino), que depende do r4_C-subtreino-cabeca-M no CALM real. Saida do AE: sem bug de tokens especiais; sem desalinhamento geometrico z x decoder."
+}

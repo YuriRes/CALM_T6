@@ -1,0 +1,1 @@
+r5_F-beta-real-pile|python3 <RAIZ_SPARK>/_laco/rodada5/r5_F-beta-real-pile/rodar.py --condicao <RAIZ_SPARK>/_laco/fila3050/saidas/r5_F-beta-pequeno-16k.json --saida "$SAIDA/r5_F-beta-real-pile.json"

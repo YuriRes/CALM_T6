@@ -1,0 +1,955 @@
+{
+ "descricao": "Lote do juiz 3 (outro modelo Claude), itens da R4 com textos e A/B idênticos. NÃO mostrar.",
+ "sal": "calm-r5-D-busca-vs-pythia-20261207",
+ "gabarito": {
+  "r5j3ce1cc964fe": {
+   "id": "r5j3ce1cc964fe",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j28bbfcbc62",
+   "esperado": null
+  },
+  "r5j33f3ce6e256": {
+   "id": "r5j33f3ce6e256",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4j20a42273cf",
+   "esperado": null
+  },
+  "r5j350f54535ee": {
+   "id": "r5j350f54535ee",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j97548efaf3",
+   "esperado": null
+  },
+  "r5j3636b2ac6b0": {
+   "id": "r5j3636b2ac6b0",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j217fb86cc2",
+   "esperado": null
+  },
+  "r5j381f5cece79": {
+   "id": "r5j381f5cece79",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j1839f45cfa",
+   "esperado": null
+  },
+  "r5j344c132898b": {
+   "id": "r5j344c132898b",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4jbcbaeb13e0",
+   "esperado": null
+  },
+  "r5j34808e518d4": {
+   "id": "r5j34808e518d4",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j2f0d59ed96",
+   "esperado": null
+  },
+  "r5j320ed2a40d0": {
+   "id": "r5j320ed2a40d0",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4jb86c77ad39",
+   "esperado": null
+  },
+  "r5j3748c7faed8": {
+   "id": "r5j3748c7faed8",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j682922d229",
+   "esperado": null
+  },
+  "r5j369b9dff6da": {
+   "id": "r5j369b9dff6da",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j32efafbd23",
+   "esperado": null
+  },
+  "r5j30797b1a5a7": {
+   "id": "r5j30797b1a5a7",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jae180b76c6",
+   "esperado": null
+  },
+  "r5j36a4e562a3d": {
+   "id": "r5j36a4e562a3d",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jd320dbeb0d",
+   "esperado": null
+  },
+  "r5j36ae7b340ca": {
+   "id": "r5j36ae7b340ca",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j896eaa1942",
+   "esperado": null
+  },
+  "r5j36ec24fed4b": {
+   "id": "r5j36ec24fed4b",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4jf8bd531a2a",
+   "esperado": null
+  },
+  "r5j364ec77c9fb": {
+   "id": "r5j364ec77c9fb",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jf2260bd724",
+   "esperado": null
+  },
+  "r5j3550fd072af": {
+   "id": "r5j3550fd072af",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j3357364495",
+   "esperado": null
+  },
+  "r5j38906845780": {
+   "id": "r5j38906845780",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j3673ac80eb",
+   "esperado": null
+  },
+  "r5j3c21bd4c215": {
+   "id": "r5j3c21bd4c215",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4j16c30278fe",
+   "esperado": null
+  },
+  "r5j32ca01ac283": {
+   "id": "r5j32ca01ac283",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jf51dd5cccf",
+   "esperado": null
+  },
+  "r5j3fa67c5ce51": {
+   "id": "r5j3fa67c5ce51",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4jdc6c945d92",
+   "esperado": null
+  },
+  "r5j3be72b0ee73": {
+   "id": "r5j3be72b0ee73",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4j3456681d14",
+   "esperado": null
+  },
+  "r5j3a4ce25872c": {
+   "id": "r5j3a4ce25872c",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4jeca6b5a846",
+   "esperado": null
+  },
+  "r5j3acc74cca0d": {
+   "id": "r5j3acc74cca0d",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4jf32d1111d6",
+   "esperado": null
+  },
+  "r5j36f850b8264": {
+   "id": "r5j36f850b8264",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j491b8312dc",
+   "esperado": null
+  },
+  "r5j3bce1b14c9b": {
+   "id": "r5j3bce1b14c9b",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jc4e29144d3",
+   "esperado": null
+  },
+  "r5j346f8db6c93": {
+   "id": "r5j346f8db6c93",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j1fcc4095f5",
+   "esperado": null
+  },
+  "r5j30787b392c0": {
+   "id": "r5j30787b392c0",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jc9d353abc4",
+   "esperado": null
+  },
+  "r5j3bf8e9d4058": {
+   "id": "r5j3bf8e9d4058",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4jc6a573cc20",
+   "esperado": null
+  },
+  "r5j32b47794868": {
+   "id": "r5j32b47794868",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jb95284d122",
+   "esperado": null
+  },
+  "r5j3d491f18034": {
+   "id": "r5j3d491f18034",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j60e1fd41fb",
+   "esperado": null
+  },
+  "r5j342e38ebf3b": {
+   "id": "r5j342e38ebf3b",
+   "conjunto": "CTRL-identico-N",
+   "tipo": "controle",
+   "A": "pythia_T1_puro",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j1ce4a81e94",
+   "esperado": "indiferente (texto_A == texto_B)"
+  },
+  "r5j36271b6ef59": {
+   "id": "r5j36271b6ef59",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4ja3a6848c60",
+   "esperado": null
+  },
+  "r5j3bbab7363c9": {
+   "id": "r5j3bbab7363c9",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j15121febae",
+   "esperado": null
+  },
+  "r5j3f192c1b58f": {
+   "id": "r5j3f192c1b58f",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jad86b25937",
+   "esperado": null
+  },
+  "r5j312fa82610e": {
+   "id": "r5j312fa82610e",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4je9af48b7ac",
+   "esperado": null
+  },
+  "r5j3d21d2a77b1": {
+   "id": "r5j3d21d2a77b1",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j07877966f5",
+   "esperado": null
+  },
+  "r5j389cb9ed07c": {
+   "id": "r5j389cb9ed07c",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4j285d426b54",
+   "esperado": null
+  },
+  "r5j319ba52ef9a": {
+   "id": "r5j319ba52ef9a",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j8bc721a449",
+   "esperado": null
+  },
+  "r5j326de89207d": {
+   "id": "r5j326de89207d",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j9ad16e55a4",
+   "esperado": null
+  },
+  "r5j36491cbaa65": {
+   "id": "r5j36491cbaa65",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j1dd16bf362",
+   "esperado": null
+  },
+  "r5j341ca3f17ae": {
+   "id": "r5j341ca3f17ae",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jb21d7107d5",
+   "esperado": null
+  },
+  "r5j3b63e02fc3f": {
+   "id": "r5j3b63e02fc3f",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j16d8833d9d",
+   "esperado": null
+  },
+  "r5j3c62dafc167": {
+   "id": "r5j3c62dafc167",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4j8ab514f039",
+   "esperado": null
+  },
+  "r5j391dc715bee": {
+   "id": "r5j391dc715bee",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j8093e337b9",
+   "esperado": null
+  },
+  "r5j3d89391d366": {
+   "id": "r5j3d89391d366",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j912a3889a6",
+   "esperado": null
+  },
+  "r5j3de26bec0c4": {
+   "id": "r5j3de26bec0c4",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4jc5c40e92f8",
+   "esperado": null
+  },
+  "r5j3e87f269293": {
+   "id": "r5j3e87f269293",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j9a95503706",
+   "esperado": null
+  },
+  "r5j37692c353f0": {
+   "id": "r5j37692c353f0",
+   "conjunto": "CTRL-humano-loop-N",
+   "tipo": "controle",
+   "A": "loop_sintetico",
+   "B": "humano",
+   "id_r4": "r4j1ae209594f",
+   "esperado": "humano"
+  },
+  "r5j3fb54671f19": {
+   "id": "r5j3fb54671f19",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j0684c65bbb",
+   "esperado": null
+  },
+  "r5j3be1fba8af0": {
+   "id": "r5j3be1fba8af0",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j8d7ea82262",
+   "esperado": null
+  },
+  "r5j36f86191f4b": {
+   "id": "r5j36f86191f4b",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j9ac04489e1",
+   "esperado": null
+  },
+  "r5j3833d54e477": {
+   "id": "r5j3833d54e477",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j4ce9888f10",
+   "esperado": null
+  },
+  "r5j3b2106d8be1": {
+   "id": "r5j3b2106d8be1",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4je3388a920d",
+   "esperado": null
+  },
+  "r5j3ff12f8ea53": {
+   "id": "r5j3ff12f8ea53",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j1483054905",
+   "esperado": null
+  },
+  "r5j397dee5c83e": {
+   "id": "r5j397dee5c83e",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j8e1ad320cc",
+   "esperado": null
+  },
+  "r5j3486e609bf5": {
+   "id": "r5j3486e609bf5",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jd59610e82a",
+   "esperado": null
+  },
+  "r5j3f1832669d1": {
+   "id": "r5j3f1832669d1",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4j92cb791818",
+   "esperado": null
+  },
+  "r5j3cefe0c4c77": {
+   "id": "r5j3cefe0c4c77",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j3824479106",
+   "esperado": null
+  },
+  "r5j3fd4fd6d05c": {
+   "id": "r5j3fd4fd6d05c",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j861eab6dd9",
+   "esperado": null
+  },
+  "r5j3f3b87b1c65": {
+   "id": "r5j3f3b87b1c65",
+   "conjunto": "CTRL-humano-loop-N",
+   "tipo": "controle",
+   "A": "humano",
+   "B": "loop_sintetico",
+   "id_r4": "r4ja339857d51",
+   "esperado": "humano"
+  },
+  "r5j35b056c6e00": {
+   "id": "r5j35b056c6e00",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j51f93e3c84",
+   "esperado": null
+  },
+  "r5j38963e78d83": {
+   "id": "r5j38963e78d83",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j70394fa8c1",
+   "esperado": null
+  },
+  "r5j31eaefeb309": {
+   "id": "r5j31eaefeb309",
+   "conjunto": "CTRL-humano-loop-N",
+   "tipo": "controle",
+   "A": "humano",
+   "B": "loop_sintetico",
+   "id_r4": "r4j8ff89630c3",
+   "esperado": "humano"
+  },
+  "r5j33c9bb0c945": {
+   "id": "r5j33c9bb0c945",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j299a8b2dfb",
+   "esperado": null
+  },
+  "r5j3785944a41d": {
+   "id": "r5j3785944a41d",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jc619bfe1b0",
+   "esperado": null
+  },
+  "r5j36915258235": {
+   "id": "r5j36915258235",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4j7c5f99f4b4",
+   "esperado": null
+  },
+  "r5j3bfd717cb7e": {
+   "id": "r5j3bfd717cb7e",
+   "conjunto": "CTRL-identico-N",
+   "tipo": "controle",
+   "A": "pythia_T1_puro",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j823b13d589",
+   "esperado": "indiferente (texto_A == texto_B)"
+  },
+  "r5j3372443d968": {
+   "id": "r5j3372443d968",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4jf0b40d070e",
+   "esperado": null
+  },
+  "r5j3c9c373c35a": {
+   "id": "r5j3c9c373c35a",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jb036ffb871",
+   "esperado": null
+  },
+  "r5j30ac6c72474": {
+   "id": "r5j30ac6c72474",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j5cdd641a23",
+   "esperado": null
+  },
+  "r5j30fa55ae4c8": {
+   "id": "r5j30fa55ae4c8",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4j65f3a5cbf3",
+   "esperado": null
+  },
+  "r5j326f67ee30d": {
+   "id": "r5j326f67ee30d",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jfaa58c4176",
+   "esperado": null
+  },
+  "r5j35ff2eb0309": {
+   "id": "r5j35ff2eb0309",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j976d0f8b7c",
+   "esperado": null
+  },
+  "r5j332ea98f24b": {
+   "id": "r5j332ea98f24b",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j5a1cf81a6b",
+   "esperado": null
+  },
+  "r5j32a9b5fb242": {
+   "id": "r5j32a9b5fb242",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4j4732a122ec",
+   "esperado": null
+  },
+  "r5j3e1652141d5": {
+   "id": "r5j3e1652141d5",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jed58dac22c",
+   "esperado": null
+  },
+  "r5j377e917cb61": {
+   "id": "r5j377e917cb61",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j1016f0edc0",
+   "esperado": null
+  },
+  "r5j3eb6b8a390e": {
+   "id": "r5j3eb6b8a390e",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jc50acc89e2",
+   "esperado": null
+  },
+  "r5j33e49d3ad6b": {
+   "id": "r5j33e49d3ad6b",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j3c342cd06b",
+   "esperado": null
+  },
+  "r5j3f7c7ae4b79": {
+   "id": "r5j3f7c7ae4b79",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jd1d24986b1",
+   "esperado": null
+  },
+  "r5j3d3fd9c4ea5": {
+   "id": "r5j3d3fd9c4ea5",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j2aa57fe900",
+   "esperado": null
+  },
+  "r5j32c4d3bff15": {
+   "id": "r5j32c4d3bff15",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j0ecb6b4532",
+   "esperado": null
+  },
+  "r5j3cda0ae6b6a": {
+   "id": "r5j3cda0ae6b6a",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jbb4a321ded",
+   "esperado": null
+  },
+  "r5j3d5aeea447f": {
+   "id": "r5j3d5aeea447f",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jfb18b86c1a",
+   "esperado": null
+  },
+  "r5j32760ed9342": {
+   "id": "r5j32760ed9342",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_m",
+   "B": "calm_xl",
+   "id_r4": "r4j60029e49eb",
+   "esperado": null
+  },
+  "r5j3519381fe23": {
+   "id": "r5j3519381fe23",
+   "conjunto": "CRU:XL-MG",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m",
+   "id_r4": "r4j70f0373370",
+   "esperado": null
+  },
+  "r5j3de95030330": {
+   "id": "r5j3de95030330",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j9eca747fcd",
+   "esperado": null
+  },
+  "r5j31e09ac9293": {
+   "id": "r5j31e09ac9293",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jfd500b8b9d",
+   "esperado": null
+  },
+  "r5j3bb2c386115": {
+   "id": "r5j3bb2c386115",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jdff8b9b49b",
+   "esperado": null
+  },
+  "r5j3380930da6f": {
+   "id": "r5j3380930da6f",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4ja26b0bb1ce",
+   "esperado": null
+  },
+  "r5j3eca307763b": {
+   "id": "r5j3eca307763b",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j0da9b5e49b",
+   "esperado": null
+  },
+  "r5j3511065bcf5": {
+   "id": "r5j3511065bcf5",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j1e9e53c24d",
+   "esperado": null
+  },
+  "r5j3307f3ba885": {
+   "id": "r5j3307f3ba885",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j522ba878f7",
+   "esperado": null
+  },
+  "r5j381ffadeb1b": {
+   "id": "r5j381ffadeb1b",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jecf49b45e2",
+   "esperado": null
+  },
+  "r5j32cc8bff471": {
+   "id": "r5j32cc8bff471",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jda33ebd5b2",
+   "esperado": null
+  },
+  "r5j3e262ec1f93": {
+   "id": "r5j3e262ec1f93",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jf3e244d9b5",
+   "esperado": null
+  },
+  "r5j3d170e3ea45": {
+   "id": "r5j3d170e3ea45",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j9fcb3bbd74",
+   "esperado": null
+  },
+  "r5j3584d2fc981": {
+   "id": "r5j3584d2fc981",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4jf02142acfe",
+   "esperado": null
+  },
+  "r5j300d7d35f81": {
+   "id": "r5j300d7d35f81",
+   "conjunto": "G-P1puro-Pp09-N",
+   "tipo": "experimental",
+   "A": "pythia_T1_puro",
+   "B": "pythia_p09",
+   "id_r4": "r4j7e12f30c52",
+   "esperado": null
+  },
+  "r5j3504846afbb": {
+   "id": "r5j3504846afbb",
+   "conjunto": "CRU:G-P1puro-Pp09",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4j9c6effd703",
+   "esperado": null
+  },
+  "r5j34997f5409e": {
+   "id": "r5j34997f5409e",
+   "conjunto": "CTRL-identico-N",
+   "tipo": "controle",
+   "A": "pythia_T1_puro",
+   "B": "pythia_T1_puro",
+   "id_r4": "r4jb1a2e219de",
+   "esperado": "indiferente (texto_A == texto_B)"
+  }
+ },
+ "resumo": {
+  "itens": 101,
+  "por_conjunto": {
+   "CRU:XL-MG": 32,
+   "G-P1puro-Pp09-N": 31,
+   "CRU:G-P1puro-Pp09": 32,
+   "CTRL-identico-N": 3,
+   "CTRL-humano-loop-N": 3
+  },
+  "A_por_conjunto": {
+   "CRU:XL-MG": {
+    "calm_xl": 16,
+    "calm_m": 16
+   },
+   "G-P1puro-Pp09-N": {
+    "pythia_p09": 16,
+    "pythia_T1_puro": 15
+   },
+   "CTRL-identico-N": {
+    "pythia_T1_puro": 3
+   },
+   "CRU:G-P1puro-Pp09": {
+    "pythia_T1_puro": 16,
+    "pythia_p09": 16
+   },
+   "CTRL-humano-loop-N": {
+    "loop_sintetico": 1,
+    "humano": 2
+   }
+  },
+  "fonte": "<RAIZ_LINUX>/experimentos/_laco/rodada4/julgamento",
+  "conjuntos": [
+   "CRU:XL-MG",
+   "G-P1puro-Pp09-N",
+   "CRU:G-P1puro-Pp09",
+   "CTRL-humano-loop-N",
+   "CTRL-identico-N"
+  ],
+  "nota": "o W2 deve usar um modelo Claude diferente do dos juízes da R4 e registrar o modelo em notas_juiz3.json"
+ }
+}

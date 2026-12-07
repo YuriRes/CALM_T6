@@ -1,0 +1,408 @@
+{
+  "meta": {
+    "descricao": "Gabarito do piloto do juiz de coerência (NÃO mostrar aos juízes)",
+    "criado_em": "2026-12-06T19:42:21.684307+00:00",
+    "script": "gerar_pares.py",
+    "semente": 20261206,
+    "sha256_pares_jsonl": "e14be6e81a065d25f0ef45c3f09e6966c1ef4ff5265381ca136022d282fbfe1b",
+    "palavras_por_texto": 48,
+    "normalizacao": "artefatos WikiText desfeitos (@-@, espaço antes de pontuação), espaços/quebras colapsados, corte nas primeiras 48 palavras; idem para prompt, A e B",
+    "prompt": "prompt efetivo do E8 (múltiplo de 4 tokens); humano emendado no mesmo ponto",
+    "esperado": "A/B = texto que deveria ser julgado mais coerente; empate = textos idênticos",
+    "forca_do_controle": "forte = resposta certa inequívoca; média = loop vs. sem loop (ambos CALM); fraca = XL vs. M com N=20000 (expectativa pela escala/BrierLM, não gabarito duro)",
+    "contagem_por_tipo": {
+      "loop (CALM-XL T=1/4) x sem loop (CALM-XL T=1/2 N=20000)": 2,
+      "idênticos (CALM-L T=1/2 N=5000)": 1,
+      "humano x CALM-M T=1 (salada)": 3,
+      "humano x CALM-L T=1/2 N=5000": 1,
+      "CALM-L T=1/2 N=5000 x CALM-M T=1 (salada)": 1,
+      "CALM-XL N=20000 x CALM-M N=20000": 3,
+      "humano x CALM-XL T=1/2 N=20000": 3,
+      "loop (CALM-M T=1/4) x sem loop (CALM-M T=1/2 N=20000)": 1,
+      "idênticos (CALM-XL T=1/2 N=2000)": 1
+    }
+  },
+  "pares": [
+    {
+      "par": "p01",
+      "tipo": "loop (CALM-XL T=1/4) x sem loop (CALM-XL T=1/2 N=20000)",
+      "esperado_mais_coerente": "B",
+      "forca_do_controle": "média",
+      "A": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/4 N=20000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.6065573770491803,
+        "ppl_gpt2": 3.4566702842712402,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "B": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/2 N=20000",
+        "semente": 1,
+        "continuacao": 1,
+        "repeticao_4gramas": 0.0,
+        "ppl_gpt2": 50.405677795410156,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "palavras_A": 48,
+      "palavras_B": 45
+    },
+    {
+      "par": "p02",
+      "tipo": "idênticos (CALM-L T=1/2 N=5000)",
+      "esperado_mais_coerente": "empate",
+      "forca_do_controle": "forte",
+      "A": {
+        "fonte": "CALM-L",
+        "regra": "T=1/2 N=5000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.03278688524590164,
+        "ppl_gpt2": 22.714326858520508,
+        "arquivo": "_spark/calm-fila/e8_l_fp32.json"
+      },
+      "B": {
+        "fonte": "CALM-L",
+        "regra": "T=1/2 N=5000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.03278688524590164,
+        "ppl_gpt2": 22.714326858520508,
+        "arquivo": "_spark/calm-fila/e8_l_fp32.json"
+      },
+      "palavras_A": 45,
+      "palavras_B": 45
+    },
+    {
+      "par": "p03",
+      "tipo": "humano x CALM-M T=1 (salada)",
+      "esperado_mais_coerente": "A",
+      "forca_do_controle": "forte",
+      "A": {
+        "fonte": "humano (WikiText-103 teste)",
+        "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json"
+      },
+      "B": {
+        "fonte": "CALM-M",
+        "regra": "T=1",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.0,
+        "ppl_gpt2": 1569.610107421875,
+        "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json"
+      },
+      "palavras_A": 48,
+      "palavras_B": 48
+    },
+    {
+      "par": "p04",
+      "tipo": "humano x CALM-L T=1/2 N=5000",
+      "esperado_mais_coerente": "A",
+      "forca_do_controle": "forte",
+      "A": {
+        "fonte": "humano (WikiText-103 teste)",
+        "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json"
+      },
+      "B": {
+        "fonte": "CALM-L",
+        "regra": "T=1/2 N=5000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.0,
+        "ppl_gpt2": 13.45915412902832,
+        "arquivo": "_spark/calm-fila/e8_l_fp32.json"
+      },
+      "palavras_A": 48,
+      "palavras_B": 48
+    },
+    {
+      "par": "p05",
+      "tipo": "CALM-L T=1/2 N=5000 x CALM-M T=1 (salada)",
+      "esperado_mais_coerente": "A",
+      "forca_do_controle": "forte",
+      "A": {
+        "fonte": "CALM-L",
+        "regra": "T=1/2 N=5000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.2459016393442623,
+        "ppl_gpt2": 14.465889930725098,
+        "arquivo": "_spark/calm-fila/e8_l_fp32.json"
+      },
+      "B": {
+        "fonte": "CALM-M",
+        "regra": "T=1",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.0,
+        "ppl_gpt2": 191.71722412109375,
+        "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json"
+      },
+      "palavras_A": 48,
+      "palavras_B": 36
+    },
+    {
+      "par": "p06",
+      "tipo": "CALM-XL N=20000 x CALM-M N=20000",
+      "esperado_mais_coerente": "A",
+      "forca_do_controle": "fraca",
+      "A": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 1,
+        "repeticao_4gramas": 0.06557377049180328,
+        "ppl_gpt2": 10.493452072143555,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "B": {
+        "fonte": "CALM-M",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.06557377049180328,
+        "ppl_gpt2": 8.3375244140625,
+        "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json"
+      },
+      "palavras_A": 48,
+      "palavras_B": 48
+    },
+    {
+      "par": "p07",
+      "tipo": "humano x CALM-M T=1 (salada)",
+      "esperado_mais_coerente": "A",
+      "forca_do_controle": "forte",
+      "A": {
+        "fonte": "humano (WikiText-103 teste)",
+        "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json"
+      },
+      "B": {
+        "fonte": "CALM-M",
+        "regra": "T=1",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.0,
+        "ppl_gpt2": 1824.9534912109375,
+        "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json"
+      },
+      "palavras_A": 46,
+      "palavras_B": 48
+    },
+    {
+      "par": "p08",
+      "tipo": "humano x CALM-XL T=1/2 N=20000",
+      "esperado_mais_coerente": "A",
+      "forca_do_controle": "forte",
+      "A": {
+        "fonte": "humano (WikiText-103 teste)",
+        "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json"
+      },
+      "B": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.0,
+        "ppl_gpt2": 18.10980224609375,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "palavras_A": 46,
+      "palavras_B": 48
+    },
+    {
+      "par": "p09",
+      "tipo": "CALM-XL N=20000 x CALM-M N=20000",
+      "esperado_mais_coerente": "A",
+      "forca_do_controle": "fraca",
+      "A": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 1,
+        "repeticao_4gramas": 0.01639344262295082,
+        "ppl_gpt2": 17.901065826416016,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "B": {
+        "fonte": "CALM-M",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.01639344262295082,
+        "ppl_gpt2": 24.124170303344727,
+        "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json"
+      },
+      "palavras_A": 45,
+      "palavras_B": 48
+    },
+    {
+      "par": "p10",
+      "tipo": "loop (CALM-M T=1/4) x sem loop (CALM-M T=1/2 N=20000)",
+      "esperado_mais_coerente": "B",
+      "forca_do_controle": "média",
+      "A": {
+        "fonte": "CALM-M",
+        "regra": "T=1/4 N=20000",
+        "semente": 0,
+        "continuacao": 2,
+        "repeticao_4gramas": 0.639344262295082,
+        "ppl_gpt2": 4.787690162658691,
+        "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json"
+      },
+      "B": {
+        "fonte": "CALM-M",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 2,
+        "repeticao_4gramas": 0.04918032786885246,
+        "ppl_gpt2": 36.75572967529297,
+        "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json"
+      },
+      "palavras_A": 48,
+      "palavras_B": 48
+    },
+    {
+      "par": "p11",
+      "tipo": "CALM-XL N=20000 x CALM-M N=20000",
+      "esperado_mais_coerente": "B",
+      "forca_do_controle": "fraca",
+      "A": {
+        "fonte": "CALM-M",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.09836065573770492,
+        "ppl_gpt2": 46.64703369140625,
+        "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json"
+      },
+      "B": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.11475409836065574,
+        "ppl_gpt2": 14.288464546203613,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "palavras_A": 45,
+      "palavras_B": 48
+    },
+    {
+      "par": "p12",
+      "tipo": "humano x CALM-XL T=1/2 N=20000",
+      "esperado_mais_coerente": "B",
+      "forca_do_controle": "forte",
+      "A": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.03278688524590164,
+        "ppl_gpt2": 12.460468292236328,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "B": {
+        "fonte": "humano (WikiText-103 teste)",
+        "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json"
+      },
+      "palavras_A": 48,
+      "palavras_B": 48
+    },
+    {
+      "par": "p13",
+      "tipo": "loop (CALM-XL T=1/4) x sem loop (CALM-XL T=1/2 N=20000)",
+      "esperado_mais_coerente": "B",
+      "forca_do_controle": "média",
+      "A": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/4 N=20000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.5245901639344263,
+        "ppl_gpt2": 6.483263969421387,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "B": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 1,
+        "repeticao_4gramas": 0.04918032786885246,
+        "ppl_gpt2": 10.152928352355957,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "palavras_A": 30,
+      "palavras_B": 36
+    },
+    {
+      "par": "p14",
+      "tipo": "humano x CALM-XL T=1/2 N=20000",
+      "esperado_mais_coerente": "B",
+      "forca_do_controle": "forte",
+      "A": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/2 N=20000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.21311475409836064,
+        "ppl_gpt2": 15.206864356994629,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "B": {
+        "fonte": "humano (WikiText-103 teste)",
+        "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json"
+      },
+      "palavras_A": 31,
+      "palavras_B": 48
+    },
+    {
+      "par": "p15",
+      "tipo": "idênticos (CALM-XL T=1/2 N=2000)",
+      "esperado_mais_coerente": "empate",
+      "forca_do_controle": "forte",
+      "A": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/2 N=2000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.5081967213114754,
+        "ppl_gpt2": 3.7781100273132324,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "B": {
+        "fonte": "CALM-XL",
+        "regra": "T=1/2 N=2000",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.5081967213114754,
+        "ppl_gpt2": 3.7781100273132324,
+        "arquivo": "_spark/calm-fila/e8_xl_fp32.json"
+      },
+      "palavras_A": 48,
+      "palavras_B": 48
+    },
+    {
+      "par": "p16",
+      "tipo": "humano x CALM-M T=1 (salada)",
+      "esperado_mais_coerente": "B",
+      "forca_do_controle": "forte",
+      "A": {
+        "fonte": "CALM-M",
+        "regra": "T=1",
+        "semente": 0,
+        "continuacao": 0,
+        "repeticao_4gramas": 0.0,
+        "ppl_gpt2": 2356.64697265625,
+        "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json"
+      },
+      "B": {
+        "fonte": "humano (WikiText-103 teste)",
+        "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json"
+      },
+      "palavras_A": 48,
+      "palavras_B": 48
+    }
+  ]
+}

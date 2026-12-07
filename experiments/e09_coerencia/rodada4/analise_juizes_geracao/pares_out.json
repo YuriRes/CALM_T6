@@ -1,0 +1,526 @@
+{
+ "descricao": "r4_D-pares-e-voto (a): preferência do braço nos pares com |Δrep4| <= 0,05 (empates fora)",
+ "limite_rep4": 0.05,
+ "R2": {
+  "pen0.5_x_oficial": {
+   "n_julgamentos_total": 58,
+   "n_pares_total": 29,
+   "n_pares_rep_igual": 3,
+   "n_prompts_rep_igual": 3,
+   "vitorias": 1,
+   "derrotas": 3,
+   "empates": 2,
+   "pref_braco": 0.25,
+   "boot_prompt_ic95": [
+    0.0,
+    1.0
+   ],
+   "por_juiz": {
+    "0": {
+     "k": 1,
+     "n": 3,
+     "pref": 0.3333333333333333,
+     "wilson": [
+      0.061490315276160515,
+      0.7923450448735121
+     ]
+    },
+    "1": {
+     "k": 0,
+     "n": 1,
+     "pref": 0.0,
+     "wilson": [
+      0.0,
+      0.7934567085261071
+     ]
+    }
+   },
+   "baixo_poder": true,
+   "pares": [
+    {
+     "juiz": "0",
+     "id": "je1e9dd9b09",
+     "prompt": "a02",
+     "delta_rep4": 0.0,
+     "escolha": "A",
+     "lado": "B"
+    },
+    {
+     "juiz": "1",
+     "id": "je1e9dd9b09",
+     "prompt": "a02",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "0",
+     "id": "j908d8b539e",
+     "prompt": "a14",
+     "delta_rep4": 0.0,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "j908d8b539e",
+     "prompt": "a14",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "jc81aee5858",
+     "prompt": "a13",
+     "delta_rep4": 0.0,
+     "escolha": "B",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "jc81aee5858",
+     "prompt": "a13",
+     "delta_rep4": 0.0,
+     "escolha": "B",
+     "lado": "A"
+    }
+   ]
+  },
+  "XL_x_M(R2)": {
+   "n_julgamentos_total": 58,
+   "n_pares_total": 29,
+   "n_pares_rep_igual": 0,
+   "n_prompts_rep_igual": 0,
+   "vitorias": 0,
+   "derrotas": 0,
+   "empates": 0,
+   "pref_braco": null,
+   "boot_prompt_ic95": [
+    NaN,
+    NaN
+   ],
+   "por_juiz": {},
+   "baixo_poder": true,
+   "pares": []
+  }
+ },
+ "R3": {
+  "XL_x_M_G": {
+   "n_julgamentos_total": 32,
+   "n_pares_total": 32,
+   "n_pares_rep_igual": 3,
+   "n_prompts_rep_igual": 3,
+   "vitorias": 3,
+   "derrotas": 0,
+   "empates": 0,
+   "pref_braco": 1.0,
+   "boot_prompt_ic95": [
+    1.0,
+    1.0
+   ],
+   "por_juiz": {
+    "0": {
+     "k": 3,
+     "n": 3,
+     "pref": 1.0,
+     "wilson": [
+      0.4384939195509822,
+      1.0
+     ]
+    }
+   },
+   "baixo_poder": true,
+   "pares": [
+    {
+     "juiz": "0",
+     "id": "r3j29f41712a4",
+     "prompt": "p16:a13",
+     "delta_rep4": -0.010752688172043015,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r3jd5ded4eefa",
+     "prompt": "p16:a09",
+     "delta_rep4": -0.03225806451612903,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r3jb438dfde5e",
+     "prompt": "p16:a08",
+     "delta_rep4": 0.0,
+     "escolha": "A",
+     "lado": "A"
+    }
+   ]
+  }
+ },
+ "R4": {
+  "pen0.5_x_oficial": {
+   "n_julgamentos_total": 20,
+   "n_pares_total": 10,
+   "n_pares_rep_igual": 10,
+   "n_prompts_rep_igual": 6,
+   "vitorias": 3,
+   "derrotas": 6,
+   "empates": 11,
+   "pref_braco": 0.3333333333333333,
+   "boot_prompt_ic95": [
+    0.0,
+    1.0
+   ],
+   "por_juiz": {
+    "0": {
+     "k": 1,
+     "n": 4,
+     "pref": 0.25,
+     "wilson": [
+      0.045586062644636216,
+      0.6993639475573634
+     ]
+    },
+    "1": {
+     "k": 2,
+     "n": 5,
+     "pref": 0.4,
+     "wilson": [
+      0.11761823115925325,
+      0.769280067791163
+     ]
+    }
+   },
+   "baixo_poder": true,
+   "pares": [
+    {
+     "juiz": "0",
+     "id": "r4j2bd98f5546",
+     "prompt": "p16:a02",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j2bd98f5546",
+     "prompt": "p16:a02",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j9d62e3edd1",
+     "prompt": "p16:a14",
+     "delta_rep4": -0.010752688172043008,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j9d62e3edd1",
+     "prompt": "p16:a14",
+     "delta_rep4": -0.010752688172043008,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "0",
+     "id": "r4jc4ff6e1fe7",
+     "prompt": "p16:a00",
+     "delta_rep4": 0.0,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4jc4ff6e1fe7",
+     "prompt": "p16:a00",
+     "delta_rep4": 0.0,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j2feee69377",
+     "prompt": "p16:a01",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j2feee69377",
+     "prompt": "p16:a01",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r4jf440cc1735",
+     "prompt": "p16:a13",
+     "delta_rep4": -0.016129032258064516,
+     "escolha": "B",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4jf440cc1735",
+     "prompt": "p16:a13",
+     "delta_rep4": -0.016129032258064516,
+     "escolha": "B",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j59c292d501",
+     "prompt": "p16:a15",
+     "delta_rep4": -0.02150537634408602,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j59c292d501",
+     "prompt": "p16:a15",
+     "delta_rep4": -0.02150537634408602,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j8a6d05957a",
+     "prompt": "p16:a14",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j8a6d05957a",
+     "prompt": "p16:a14",
+     "delta_rep4": 0.0,
+     "escolha": "B",
+     "lado": "B"
+    },
+    {
+     "juiz": "0",
+     "id": "r4jcc3403e7db",
+     "prompt": "p16:a02",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "1",
+     "id": "r4jcc3403e7db",
+     "prompt": "p16:a02",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "0",
+     "id": "r4jfd5f78e841",
+     "prompt": "p16:a13",
+     "delta_rep4": 0.0,
+     "escolha": "B",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4jfd5f78e841",
+     "prompt": "p16:a13",
+     "delta_rep4": 0.0,
+     "escolha": "B",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j7b8cbe5d75",
+     "prompt": "p16:a00",
+     "delta_rep4": -0.021505376344086023,
+     "escolha": "B",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j7b8cbe5d75",
+     "prompt": "p16:a00",
+     "delta_rep4": -0.021505376344086023,
+     "escolha": "B",
+     "lado": "A"
+    }
+   ]
+  },
+  "XL_x_M_G": {
+   "n_julgamentos_total": 74,
+   "n_pares_total": 37,
+   "n_pares_rep_igual": 8,
+   "n_prompts_rep_igual": 6,
+   "vitorias": 11,
+   "derrotas": 0,
+   "empates": 5,
+   "pref_braco": 1.0,
+   "boot_prompt_ic95": [
+    1.0,
+    1.0
+   ],
+   "por_juiz": {
+    "0": {
+     "k": 5,
+     "n": 5,
+     "pref": 1.0,
+     "wilson": [
+      0.565508505247919,
+      1.0000000000000002
+     ]
+    },
+    "1": {
+     "k": 6,
+     "n": 6,
+     "pref": 1.0,
+     "wilson": [
+      0.6096569663469354,
+      1.0
+     ]
+    }
+   },
+   "baixo_poder": true,
+   "pares": [
+    {
+     "juiz": "0",
+     "id": "r4j86ff8549ab",
+     "prompt": "p16:a12",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j86ff8549ab",
+     "prompt": "p16:a12",
+     "delta_rep4": 0.0,
+     "escolha": "empate",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j682922d229",
+     "prompt": "p16:a13",
+     "delta_rep4": -0.010752688172043015,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j682922d229",
+     "prompt": "p16:a13",
+     "delta_rep4": -0.010752688172043015,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j894588cc19",
+     "prompt": "p16:a08",
+     "delta_rep4": 0.013513513513513514,
+     "escolha": "B",
+     "lado": "B"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j894588cc19",
+     "prompt": "p16:a08",
+     "delta_rep4": 0.013513513513513514,
+     "escolha": "B",
+     "lado": "B"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j22e305325b",
+     "prompt": "p16:a03",
+     "delta_rep4": -0.026666666666666644,
+     "escolha": "empate",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j22e305325b",
+     "prompt": "p16:a03",
+     "delta_rep4": -0.026666666666666644,
+     "escolha": "empate",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j2f0d59ed96",
+     "prompt": "p16:a09",
+     "delta_rep4": -0.03225806451612903,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j2f0d59ed96",
+     "prompt": "p16:a09",
+     "delta_rep4": -0.03225806451612903,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r4ja1be242e36",
+     "prompt": "p16:a09",
+     "delta_rep4": -0.010752688172043015,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4ja1be242e36",
+     "prompt": "p16:a09",
+     "delta_rep4": -0.010752688172043015,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j3673ac80eb",
+     "prompt": "p16:a08",
+     "delta_rep4": 0.0,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j3673ac80eb",
+     "prompt": "p16:a08",
+     "delta_rep4": 0.0,
+     "escolha": "A",
+     "lado": "A"
+    },
+    {
+     "juiz": "0",
+     "id": "r4j5c59ffe565",
+     "prompt": "p16:a02",
+     "delta_rep4": -0.043010752688172005,
+     "escolha": "empate",
+     "lado": "B"
+    },
+    {
+     "juiz": "1",
+     "id": "r4j5c59ffe565",
+     "prompt": "p16:a02",
+     "delta_rep4": -0.043010752688172005,
+     "escolha": "B",
+     "lado": "B"
+    }
+   ]
+  }
+ }
+}

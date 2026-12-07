@@ -1,0 +1,3079 @@
+{
+ "descricao": "Gabarito do conjunto cego da rodada 1 (NÃO mostrar aos juízes). Um id pode ter várias fontes quando o texto mostrado (prompt+continuação) é idêntico entre condições/experimentos (ex.: a geração oficial T=1/2 N=2000 é a mesma em A cru, B-reprojecao oficial2000, D-densidade oficial2000 e D-filtro oficial).",
+ "formato": {
+  "prompt": "últimas 40 palavras do prompt efetivo, detokenizado (@-@, espaços antes de pontuação, cabeçalhos '= X =')",
+  "texto": "primeiras 48 palavras da continuação, mesma detokenização (A usa prompt_juiz/texto_juiz do próprio JSON)"
+ },
+ "amostragem": {
+  "unidades_por_condicao_familia_ABD": 9,
+  "unidades_por_condicao_E": 12,
+  "unidades_familia_ABD": [
+   [
+    "p0",
+    0,
+    0
+   ],
+   [
+    "p1",
+    1,
+    1
+   ],
+   [
+    "p2",
+    0,
+    2
+   ],
+   [
+    "p3",
+    1,
+    3
+   ],
+   [
+    "p0",
+    1,
+    0
+   ],
+   [
+    "p1",
+    0,
+    1
+   ],
+   [
+    "p2",
+    1,
+    2
+   ],
+   [
+    "p3",
+    0,
+    3
+   ],
+   [
+    "p0",
+    0,
+    1
+   ]
+  ],
+  "unidades_E": [
+   [
+    "d1",
+    0,
+    0
+   ],
+   [
+    "d10",
+    1,
+    1
+   ],
+   [
+    "d23",
+    0,
+    2
+   ],
+   [
+    "d34",
+    1,
+    3
+   ],
+   [
+    "d44",
+    0,
+    0
+   ],
+   [
+    "d1",
+    1,
+    0
+   ],
+   [
+    "d10",
+    0,
+    1
+   ],
+   [
+    "d23",
+    1,
+    2
+   ],
+   [
+    "d34",
+    0,
+    3
+   ],
+   [
+    "d44",
+    1,
+    0
+   ],
+   [
+    "d1",
+    0,
+    1
+   ],
+   [
+    "d10",
+    1,
+    2
+   ]
+  ],
+  "regra": "unidades (prompt, semente, continuação) estratificadas: a cada rodada uma por prompt, semente alternada, continuação variada; MESMAS unidades em todas as condições do experimento (e entre A/B/D, cujos prompts p0..p3 coincidem; em A wiki0/20/40/livre0 = p0..p3). k = maior valor <= 12 que mantém o total <= 220 após deduplicar.",
+  "condicoes": {
+   "A-prompt-limpo": [
+    "cru",
+    "limpo",
+    "limpo_bos"
+   ],
+   "E-contexto-longo": [
+    "c0",
+    "c256",
+    "c1024"
+   ],
+   "B-thethe-fase-decoder": [
+    "oficial",
+    "restrito_pos4",
+    "restrito_todas"
+   ],
+   "B-reprojecao-ciclo": [
+    "oficial2000",
+    "filtrado2000",
+    "relativo2000",
+    "metade2000"
+   ],
+   "D-filtro-candidatos": [
+    "oficial",
+    "filtro",
+    "filtro_emenda"
+   ],
+   "D-densidade-sigma": [
+    "oficial2000",
+    "oficial20000",
+    "kde2000",
+    "kde2000_med"
+   ]
+  },
+  "condicoes_fora": {
+   "E-contexto-longo": [
+    "c1024_bos",
+    "c0_n200",
+    "c1024_n200"
+   ],
+   "B-reprojecao-ciclo": [
+    "oficial200",
+    "filtrado200",
+    "relativo200"
+   ],
+   "D-densidade-sigma": [
+    "kde2000_c0.5",
+    "kde2000_c2"
+   ],
+   "motivo": "fora dos pares_juiz do experimento; teto de 220 textos"
+  },
+  "ancoras": "10 humanos (WikiText-103 teste, docs com >=108 palavras, exceto docs usados como prompt; prompt = 60 palavras, continuação = 48) + 10 loops do E8 (rep. 4-gramas >= 0,4 nas 48 palavras; 4 M, 3 L, 3 XL; fora dos 40 do G; prompts distintos dentro de cada modelo)",
+  "G": "40 insumos de G-metrica-coerencia/juiz_insumos.jsonl (chave em juiz_chave.json)"
+ },
+ "n_textos": 213,
+ "cobertura_fontes": {
+  "A-prompt-limpo|cru": 9,
+  "A-prompt-limpo|limpo": 9,
+  "A-prompt-limpo|limpo_bos": 9,
+  "ANCORA|humano": 10,
+  "ANCORA|loop_E8": 10,
+  "B-reprojecao-ciclo|filtrado2000": 9,
+  "B-reprojecao-ciclo|metade2000": 9,
+  "B-reprojecao-ciclo|oficial2000": 9,
+  "B-reprojecao-ciclo|relativo2000": 9,
+  "B-thethe-fase-decoder|oficial": 9,
+  "B-thethe-fase-decoder|restrito_pos4": 9,
+  "B-thethe-fase-decoder|restrito_todas": 9,
+  "D-densidade-sigma|kde2000": 9,
+  "D-densidade-sigma|kde2000_med": 9,
+  "D-densidade-sigma|oficial2000": 9,
+  "D-densidade-sigma|oficial20000": 9,
+  "D-filtro-candidatos|filtro": 9,
+  "D-filtro-candidatos|filtro_emenda": 9,
+  "D-filtro-candidatos|oficial": 9,
+  "E-contexto-longo|c0": 12,
+  "E-contexto-longo|c1024": 12,
+  "E-contexto-longo|c256": 12,
+  "G-metrica-coerencia": 40
+ },
+ "gabarito": {
+  "j03015b2": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d10",
+    "prompt_id_original": "d10",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j046ebd0": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1/2 N=20000",
+    "prompt": "E8 idx 235",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t08",
+    "modelo": "L",
+    "regra": "T=1/2 N=20000",
+    "S": 4.060219604085394,
+    "ppl_crua": 18.785009384155273
+   }
+  ],
+  "j0611956": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j063230b": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "relativo2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j09388e0": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "oficial2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "oficial",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j09ecd38": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1/3 N=20000",
+    "prompt": "E8 idx 260",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t23",
+    "modelo": "L",
+    "regra": "T=1/3 N=20000",
+    "S": 3.9016123839272585,
+    "ppl_crua": 14.10636043548584
+   }
+  ],
+  "j0a5955f": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j0c4234c": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "oficial2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "oficial",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j0d1ede9": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "loop_E8",
+    "prompt": "= Robert Boulter = Robert Boulter is an English film, televi",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json",
+    "idx": 282,
+    "modelo": "M",
+    "regra": "T=1/4 N=20000",
+    "repeticao_4gramas_48p": 0.533,
+    "nota_esperada": "baixa"
+   }
+  ],
+  "j0d40e78": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "humano",
+    "prompt": "wikitext103-teste doc 57",
+    "semente": null,
+    "continuacao": null,
+    "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json",
+    "doc": 57,
+    "nota_esperada": "alta"
+   }
+  ],
+  "j0e29e0f": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/2 N=200",
+    "prompt": "E8 idx 72",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t05",
+    "modelo": "XL",
+    "regra": "T=1/2 N=200",
+    "S": 7.113376181949823,
+    "ppl_crua": 1228.2874755859375
+   }
+  ],
+  "j1005e06": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "filtrado2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j1094ff9": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d23",
+    "prompt_id_original": "d23",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j110181d": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/2 N=10000",
+    "prompt": "E8 idx 187",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t22",
+    "modelo": "M",
+    "regra": "T=1/2 N=10000",
+    "S": 4.171023025624416,
+    "ppl_crua": 51.15724182128906
+   }
+  ],
+  "j113756c": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000_med",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j11fa778": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d10",
+    "prompt_id_original": "d10",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j16fef03": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "metade2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j18b3e9f": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "humano",
+    "prompt": "wikitext103-teste doc 49",
+    "semente": null,
+    "continuacao": null,
+    "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json",
+    "doc": 49,
+    "nota_esperada": "alta"
+   }
+  ],
+  "j19a0410": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000_med",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j1a5a47d": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d1",
+    "prompt_id_original": "d1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j1ad1366": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d10",
+    "prompt_id_original": "d10",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j1b351e9": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "oficial",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "j1d40e4d": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "relativo2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j1dc659a": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j1f67ad3": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d44",
+    "prompt_id_original": "d44",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j215f60e": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000_med",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j2268168": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "j2347155": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/2 N=200",
+    "prompt": "E8 idx 76",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t34",
+    "modelo": "M",
+    "regra": "T=1/2 N=200",
+    "S": 7.146790922356466,
+    "ppl_crua": 1270.0238037109375
+   }
+  ],
+  "j2380978": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000_med",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j2b380f9": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d1",
+    "prompt_id_original": "d1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j2b89210": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/2 N=2000",
+    "prompt": "E8 idx 99",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t17",
+    "modelo": "XL",
+    "regra": "T=1/2 N=2000",
+    "S": 3.355189723520753,
+    "ppl_crua": 22.24190902709961
+   }
+  ],
+  "j2bee231": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "oficial2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "oficial",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j2d1b1e1": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/2 N=5000",
+    "prompt": "E8 idx 145",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t16",
+    "modelo": "XL",
+    "regra": "T=1/2 N=5000",
+    "S": 3.216180085088604,
+    "ppl_crua": 13.452795028686523
+   }
+  ],
+  "j2d7f53c": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1",
+    "prompt": "E8 idx 32",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t39",
+    "modelo": "M",
+    "regra": "T=1",
+    "S": 7.197135067213444,
+    "ppl_crua": 1335.598876953125
+   }
+  ],
+  "j2d89c2c": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo",
+    "prompt": "p0",
+    "prompt_id_original": "wiki0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j2e6cad1": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "loop_E8",
+    "prompt": "Supervised learning is the machine learning task",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json",
+    "idx": 306,
+    "modelo": "M",
+    "regra": "T=1/4 N=20000",
+    "repeticao_4gramas_48p": 0.6,
+    "nota_esperada": "baixa"
+   }
+  ],
+  "j2ed2002": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro_emenda",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "j310f833": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "cru",
+    "prompt": "p0",
+    "prompt_id_original": "wiki0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j31f45f4": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d23",
+    "prompt_id_original": "d23",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j3382e2a": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d44",
+    "prompt_id_original": "d44",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j36766dc": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "oficial2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "oficial",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j36985a6": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_pos4",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   },
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_todas",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "j3764836": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo_bos",
+    "prompt": "p1",
+    "prompt_id_original": "wiki20",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j3777d86": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1/2 N=200",
+    "prompt": "E8 idx 47",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t30",
+    "modelo": "L",
+    "regra": "T=1/2 N=200",
+    "S": 7.044022564917369,
+    "ppl_crua": 1145.9881591796875
+   }
+  ],
+  "j3830646": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1",
+    "prompt": "E8 idx 5",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t40",
+    "modelo": "L",
+    "regra": "T=1",
+    "S": 7.478290584075312,
+    "ppl_crua": 1769.2138671875
+   }
+  ],
+  "j38ec72f": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial20000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j3a9ec20": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "relativo2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j3bdc82b": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "metade2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j3ebd3f2": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "filtrado2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j40de173": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo_bos",
+    "prompt": "p3",
+    "prompt_id_original": "livre0",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j4322ac1": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo",
+    "prompt": "p2",
+    "prompt_id_original": "wiki40",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j43ee964": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "loop_E8",
+    "prompt": "= Operation Eastern Exit = Operation Eastern Exit was the co",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/e8_xl_fp32.json",
+    "idx": 134,
+    "modelo": "XL",
+    "regra": "T=1/2 N=5000",
+    "repeticao_4gramas_48p": 0.575,
+    "nota_esperada": "baixa"
+   }
+  ],
+  "j442db7e": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro_emenda",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "j4468030": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/2 N=20000",
+    "prompt": "E8 idx 212",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t04",
+    "modelo": "M",
+    "regra": "T=1/2 N=20000",
+    "S": 4.506663992477667,
+    "ppl_crua": 77.58000946044922
+   }
+  ],
+  "j4487d4f": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo",
+    "prompt": "p1",
+    "prompt_id_original": "wiki20",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j44eaeae": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "cru",
+    "prompt": "p1",
+    "prompt_id_original": "wiki20",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j451aef4": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/4 N=20000",
+    "prompt": "E8 idx 292",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t31",
+    "modelo": "M",
+    "regra": "T=1/4 N=20000",
+    "S": 3.962538177091129,
+    "ppl_crua": 41.20465087890625
+   }
+  ],
+  "j45d38e0": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "relativo2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j45f5b46": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/4 N=20000",
+    "prompt": "E8 idx 300",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t19",
+    "modelo": "XL",
+    "regra": "T=1/4 N=20000",
+    "S": 3.2482198368617565,
+    "ppl_crua": 2.8348705768585205
+   }
+  ],
+  "j497bdef": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d44",
+    "prompt_id_original": "d44",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j4a0ebef": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1/2 N=5000",
+    "prompt": "E8 idx 123",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t36",
+    "modelo": "L",
+    "regra": "T=1/2 N=5000",
+    "S": 4.38962276950842,
+    "ppl_crua": 12.103105545043945
+   }
+  ],
+  "j4a58d2c": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro_emenda",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "j4af571f": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial20000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j4c738af": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/3 N=20000",
+    "prompt": "E8 idx 273",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t37",
+    "modelo": "XL",
+    "regra": "T=1/3 N=20000",
+    "S": 3.424030277350632,
+    "ppl_crua": 7.93071174621582
+   }
+  ],
+  "j4d6b3dd": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "metade2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j4db744c": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j4db87ac": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_pos4",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   },
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_todas",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "j4fbc97c": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1",
+    "prompt": "E8 idx 1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t28",
+    "modelo": "L",
+    "regra": "T=1",
+    "S": 8.776829456407357,
+    "ppl_crua": 1908.7293701171875
+   }
+  ],
+  "j51e17a5": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/2 N=10000",
+    "prompt": "E8 idx 191",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t15",
+    "modelo": "XL",
+    "regra": "T=1/2 N=10000",
+    "S": 3.555602896564505,
+    "ppl_crua": 23.6464900970459
+   }
+  ],
+  "j522195c": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "metade2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j53bf548": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial20000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j541dc35": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d23",
+    "prompt_id_original": "d23",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j54c0ebb": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo_bos",
+    "prompt": "p3",
+    "prompt_id_original": "livre0",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j56659db": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d23",
+    "prompt_id_original": "d23",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j56bd5ae": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000_med",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j5863ad8": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_pos4",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   },
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_todas",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "j58b83b3": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1",
+    "prompt": "E8 idx 25",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t07",
+    "modelo": "XL",
+    "regra": "T=1",
+    "S": 8.418042197855256,
+    "ppl_crua": 4528.02978515625
+   }
+  ],
+  "j59f3121": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "oficial",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   },
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_pos4",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "j5a2bf0d": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "loop_E8",
+    "prompt": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of th",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json",
+    "idx": 218,
+    "modelo": "M",
+    "regra": "T=1/2 N=20000",
+    "repeticao_4gramas_48p": 0.422,
+    "nota_esperada": "baixa"
+   }
+  ],
+  "j5a582c2": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000_med",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j5abe5b4": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial20000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j5b13ead": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "cru",
+    "prompt": "p2",
+    "prompt_id_original": "wiki40",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   },
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "oficial2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "oficial",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j5d0269c": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo_bos",
+    "prompt": "p0",
+    "prompt_id_original": "wiki0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j5d2b705": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "humano",
+    "prompt": "wikitext103-teste doc 6",
+    "semente": null,
+    "continuacao": null,
+    "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json",
+    "doc": 6,
+    "nota_esperada": "alta"
+   }
+  ],
+  "j5dac8ae": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/4 N=20000",
+    "prompt": "E8 idx 295",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t12",
+    "modelo": "M",
+    "regra": "T=1/4 N=20000",
+    "S": 4.649051766462165,
+    "ppl_crua": 22.724313735961914
+   }
+  ],
+  "j61b7db6": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/2 N=5000",
+    "prompt": "E8 idx 126",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t29",
+    "modelo": "XL",
+    "regra": "T=1/2 N=5000",
+    "S": 4.669753851852409,
+    "ppl_crua": 66.57235717773438
+   }
+  ],
+  "j62911eb": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial20000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j63b3cb0": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/2 N=200",
+    "prompt": "E8 idx 44",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t35",
+    "modelo": "M",
+    "regra": "T=1/2 N=200",
+    "S": 6.484591658094695,
+    "ppl_crua": 432.1784362792969
+   }
+  ],
+  "j64ae147": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "filtrado2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j653ba16": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "loop_E8",
+    "prompt": "= Robert Boulter = Robert Boulter is an English film, televi",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/e8_xl_fp32.json",
+    "idx": 281,
+    "modelo": "XL",
+    "regra": "T=1/4 N=20000",
+    "repeticao_4gramas_48p": 0.422,
+    "nota_esperada": "baixa"
+   }
+  ],
+  "j6785f29": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/4 N=20000",
+    "prompt": "E8 idx 284",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t03",
+    "modelo": "XL",
+    "regra": "T=1/4 N=20000",
+    "S": 2.602780350547969,
+    "ppl_crua": 10.793146133422852
+   }
+  ],
+  "j685f406": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo_bos",
+    "prompt": "p2",
+    "prompt_id_original": "wiki40",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j6ba1616": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo_bos",
+    "prompt": "p0",
+    "prompt_id_original": "wiki0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j6c57dcc": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo",
+    "prompt": "p1",
+    "prompt_id_original": "wiki20",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j6ccfa88": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j6cd9e25": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1/4 N=20000",
+    "prompt": "E8 idx 289",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t25",
+    "modelo": "L",
+    "regra": "T=1/4 N=20000",
+    "S": 3.2395816983274544,
+    "ppl_crua": 8.09259033203125
+   }
+  ],
+  "j6cdd125": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "filtrado2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j6ce6cda": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/2 N=20000",
+    "prompt": "E8 idx 222",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t01",
+    "modelo": "M",
+    "regra": "T=1/2 N=20000",
+    "S": 4.174622571689792,
+    "ppl_crua": 53.40069580078125
+   }
+  ],
+  "j6d6e90f": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "j6e3bc04": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "loop_E8",
+    "prompt": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of th",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/e8_l_fp32.json",
+    "idx": 300,
+    "modelo": "L",
+    "regra": "T=1/4 N=20000",
+    "repeticao_4gramas_48p": 0.489,
+    "nota_esperada": "baixa"
+   }
+  ],
+  "j6efa59a": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1",
+    "prompt": "E8 idx 34",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t10",
+    "modelo": "XL",
+    "regra": "T=1",
+    "S": 7.512629011617913,
+    "ppl_crua": 1831.02099609375
+   }
+  ],
+  "j6f6a0c2": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "filtrado2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j702f02a": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d44",
+    "prompt_id_original": "d44",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j73b2d3e": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "humano",
+    "prompt": "wikitext103-teste doc 33",
+    "semente": null,
+    "continuacao": null,
+    "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json",
+    "doc": 33,
+    "nota_esperada": "alta"
+   }
+  ],
+  "j73f90c1": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d44",
+    "prompt_id_original": "d44",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j74fbaaa": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "filtrado2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j7763eb8": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "relativo2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j78594e3": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "humano",
+    "prompt": "wikitext103-teste doc 13",
+    "semente": null,
+    "continuacao": null,
+    "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json",
+    "doc": 13,
+    "nota_esperada": "alta"
+   }
+  ],
+  "j7864c66": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d10",
+    "prompt_id_original": "d10",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j786720c": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000_med",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j78ce4f7": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo",
+    "prompt": "p0",
+    "prompt_id_original": "wiki0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j799216b": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "cru",
+    "prompt": "p0",
+    "prompt_id_original": "wiki0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j799365d": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "loop_E8",
+    "prompt": "= Manila = Manila ( / məˈnɪl.ə / ) is the capital city of th",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/e8_xl_fp32.json",
+    "idx": 299,
+    "modelo": "XL",
+    "regra": "T=1/4 N=20000",
+    "repeticao_4gramas_48p": 0.511,
+    "nota_esperada": "baixa"
+   }
+  ],
+  "j7a928ca": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/2 N=2000",
+    "prompt": "E8 idx 97",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t14",
+    "modelo": "M",
+    "regra": "T=1/2 N=2000",
+    "S": 5.311852732928803,
+    "ppl_crua": 51.96524429321289
+   }
+  ],
+  "j7b7a426": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial20000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j7c09bf5": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/2 N=2000",
+    "prompt": "E8 idx 99",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t38",
+    "modelo": "M",
+    "regra": "T=1/2 N=2000",
+    "S": 4.520513765441704,
+    "ppl_crua": 60.58918380737305
+   }
+  ],
+  "j7e29d95": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j7ec0da0": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo_bos",
+    "prompt": "p2",
+    "prompt_id_original": "wiki40",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j80267b2": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "humano",
+    "prompt": "wikitext103-teste doc 60",
+    "semente": null,
+    "continuacao": null,
+    "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json",
+    "doc": 60,
+    "nota_esperada": "alta"
+   }
+  ],
+  "j81f5842": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d23",
+    "prompt_id_original": "d23",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j821f5d0": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "filtrado2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j822029e": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "oficial2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "oficial",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j84f04b2": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d1",
+    "prompt_id_original": "d1",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j85e30b7": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_todas",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "j87600bf": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "cru",
+    "prompt": "p3",
+    "prompt_id_original": "livre0",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   },
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo",
+    "prompt": "p3",
+    "prompt_id_original": "livre0",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j87a6437": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "filtrado2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j87dcbd7": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_todas",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "j882febe": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro_emenda",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "j888078a": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "cru",
+    "prompt": "p3",
+    "prompt_id_original": "livre0",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   },
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo",
+    "prompt": "p3",
+    "prompt_id_original": "livre0",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j88b23f9": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/2 N=5000",
+    "prompt": "E8 idx 140",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t26",
+    "modelo": "M",
+    "regra": "T=1/2 N=5000",
+    "S": 2.6573045891065847,
+    "ppl_crua": 11.991903305053711
+   }
+  ],
+  "j89ac733": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1/2 N=2000",
+    "prompt": "E8 idx 85",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t21",
+    "modelo": "L",
+    "regra": "T=1/2 N=2000",
+    "S": 3.5438419978490105,
+    "ppl_crua": 26.64432144165039
+   }
+  ],
+  "j8d91471": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial20000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j8e8f854": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/2 N=20000",
+    "prompt": "E8 idx 213",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t20",
+    "modelo": "XL",
+    "regra": "T=1/2 N=20000",
+    "S": 3.31701286890173,
+    "ppl_crua": 20.3339786529541
+   }
+  ],
+  "j9276e7d": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo",
+    "prompt": "p2",
+    "prompt_id_original": "wiki40",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j9663396": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d1",
+    "prompt_id_original": "d1",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j97aaddb": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "oficial",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   },
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "oficial2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "relativo2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "oficial",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "j97f8d2f": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo",
+    "prompt": "p0",
+    "prompt_id_original": "wiki0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "j98d7185": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/2 N=10000",
+    "prompt": "E8 idx 173",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t11",
+    "modelo": "XL",
+    "regra": "T=1/2 N=10000",
+    "S": 5.719626248399725,
+    "ppl_crua": 5.7731828689575195
+   }
+  ],
+  "j9a365d5": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d34",
+    "prompt_id_original": "d34",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "j9aa0504": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "metade2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "j9c91424": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1/2 N=10000",
+    "prompt": "E8 idx 189",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t02",
+    "modelo": "L",
+    "regra": "T=1/2 N=10000",
+    "S": 0.9574256351970161,
+    "ppl_crua": 2.6049816608428955
+   }
+  ],
+  "ja0f6162": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d1",
+    "prompt_id_original": "d1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "ja2a31b8": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "filtrado2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "ja352719": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_pos4",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   },
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_todas",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "ja3d2fa2": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "cru",
+    "prompt": "p2",
+    "prompt_id_original": "wiki40",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   },
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "oficial2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "oficial",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "ja418b13": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "ja427ab9": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1/2 N=2000",
+    "prompt": "E8 idx 99",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t24",
+    "modelo": "L",
+    "regra": "T=1/2 N=2000",
+    "S": 8.413539009940479,
+    "ppl_crua": 4507.68505859375
+   }
+  ],
+  "ja668e6c": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000_med",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "ja71692c": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "loop_E8",
+    "prompt": "= Operation Eastern Exit = Operation Eastern Exit was the co",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "CALM_T6/results/e08_n_extremo/geracao_m.json",
+    "idx": 215,
+    "modelo": "M",
+    "regra": "T=1/2 N=20000",
+    "repeticao_4gramas_48p": 0.69,
+    "nota_esperada": "baixa"
+   }
+  ],
+  "ja91d44d": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "cru",
+    "prompt": "p0",
+    "prompt_id_original": "wiki0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "ja9999b9": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1/2 N=20000",
+    "prompt": "E8 idx 231",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t09",
+    "modelo": "L",
+    "regra": "T=1/2 N=20000",
+    "S": 3.567593503230794,
+    "ppl_crua": 13.905211448669434
+   }
+  ],
+  "jab4b9f7": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "humano",
+    "prompt": "wikitext103-teste doc 56",
+    "semente": null,
+    "continuacao": null,
+    "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json",
+    "doc": 56,
+    "nota_esperada": "alta"
+   }
+  ],
+  "jabd89f0": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro_emenda",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "jadbe909": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "relativo2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "jae47752": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial20000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "jaeca29f": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo_bos",
+    "prompt": "p0",
+    "prompt_id_original": "wiki0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "jb180776": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "loop_E8",
+    "prompt": "Supervised learning is the machine learning task",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/e8_l_fp32.json",
+    "idx": 269,
+    "modelo": "L",
+    "regra": "T=1/3 N=20000",
+    "repeticao_4gramas_48p": 0.444,
+    "nota_esperada": "baixa"
+   }
+  ],
+  "jb454c7a": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "oficial",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "jb5b7d0d": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d10",
+    "prompt_id_original": "d10",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jb6e12df": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d34",
+    "prompt_id_original": "d34",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jb79ae0b": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "metade2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "jb81a399": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial20000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "jb86b516": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d34",
+    "prompt_id_original": "d34",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jb8c6a17": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro_emenda",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "jb91051b": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "metade2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "jb961c2e": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d10",
+    "prompt_id_original": "d10",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jbb6b17e": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d1",
+    "prompt_id_original": "d1",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jbb8e2fd": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d34",
+    "prompt_id_original": "d34",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jbc02e89": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "oficial",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "jbc23eb2": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "oficial",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   },
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_pos4",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   },
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_todas",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "jbdbdbb4": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d10",
+    "prompt_id_original": "d10",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jbefb650": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "oficial",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "jbfe0792": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "cru",
+    "prompt": "p1",
+    "prompt_id_original": "wiki20",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "jbffc89d": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "humano",
+    "prompt": "wikitext103-teste doc 29",
+    "semente": null,
+    "continuacao": null,
+    "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json",
+    "doc": 29,
+    "nota_esperada": "alta"
+   }
+  ],
+  "jc06aeee": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "humano",
+    "prompt": "wikitext103-teste doc 32",
+    "semente": null,
+    "continuacao": null,
+    "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json",
+    "doc": 32,
+    "nota_esperada": "alta"
+   }
+  ],
+  "jc1887cc": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_pos4",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "jc352248": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "loop_E8",
+    "prompt": "= Robert Boulter = Robert Boulter is an English film, televi",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/e8_l_fp32.json",
+    "idx": 81,
+    "modelo": "L",
+    "regra": "T=1/2 N=2000",
+    "repeticao_4gramas_48p": 0.422,
+    "nota_esperada": "baixa"
+   }
+  ],
+  "jc69c5ef": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d23",
+    "prompt_id_original": "d23",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jcbb7842": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d10",
+    "prompt_id_original": "d10",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jccebef2": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d1",
+    "prompt_id_original": "d1",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jd09eaec": [
+   {
+    "experimento": "ANCORA",
+    "condicao": "humano",
+    "prompt": "wikitext103-teste doc 47",
+    "semente": null,
+    "continuacao": null,
+    "arquivo": "CALM_T6/external/calm/data/wikitext_document_level-test.json",
+    "doc": 47,
+    "nota_esperada": "alta"
+   }
+  ],
+  "jd0b9692": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "oficial2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "relativo2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "oficial",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "oficial2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "jd39ef74": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/3 N=20000",
+    "prompt": "E8 idx 250",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t06",
+    "modelo": "XL",
+    "regra": "T=1/3 N=20000",
+    "S": 4.918420075250148,
+    "ppl_crua": 14.81014633178711
+   }
+  ],
+  "jda0c688": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d10",
+    "prompt_id_original": "d10",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jdb802d1": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/2 N=10000",
+    "prompt": "E8 idx 194",
+    "semente": 0,
+    "continuacao": 2,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t18",
+    "modelo": "M",
+    "regra": "T=1/2 N=10000",
+    "S": 4.352421643775175,
+    "ppl_crua": 23.764516830444336
+   }
+  ],
+  "jdc6ee82": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "oficial",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "jde77ccb": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "je294c22": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d44",
+    "prompt_id_original": "d44",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "je37d2cb": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "relativo2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "je4091c7": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c0",
+    "prompt": "d34",
+    "prompt_id_original": "d34",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "je40cb71": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1",
+    "prompt": "E8 idx 38",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t13",
+    "modelo": "M",
+    "regra": "T=1",
+    "S": 7.732296009526583,
+    "ppl_crua": 2280.8330078125
+   }
+  ],
+  "je690e80": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "metade2000",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "je6c3aa0": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro_emenda",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "je7716cf": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "je98133d": [
+   {
+    "experimento": "B-reprojecao-ciclo",
+    "condicao": "metade2000",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-reprojecao-ciclo.json"
+   }
+  ],
+  "je9967b5": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "jead1b51": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c256",
+    "prompt": "d1",
+    "prompt_id_original": "d1",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jeb27276": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d1",
+    "prompt_id_original": "d1",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jed878a7": [
+   {
+    "experimento": "E-contexto-longo",
+    "condicao": "c1024",
+    "prompt": "d34",
+    "prompt_id_original": "d34",
+    "semente": 1,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_E-contexto-longo.json"
+   }
+  ],
+  "jee83400": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 M T=1/3 N=20000",
+    "prompt": "E8 idx 264",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t27",
+    "modelo": "M",
+    "regra": "T=1/3 N=20000",
+    "S": 4.175184911703698,
+    "ppl_crua": 8.947632789611816
+   }
+  ],
+  "jee8bec5": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "jef746b7": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "oficial",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "jf2dc1c3": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   },
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro_emenda",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "jf30968b": [
+   {
+    "experimento": "A-prompt-limpo",
+    "condicao": "limpo_bos",
+    "prompt": "p1",
+    "prompt_id_original": "wiki20",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_A-prompt-limpo.json"
+   }
+  ],
+  "jf310982": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000_med",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 0,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "jf314f51": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro_emenda",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "jf49fb39": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_pos4",
+    "prompt": "p3",
+    "prompt_id_original": "p3",
+    "semente": 0,
+    "continuacao": 3,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "jf59bf11": [
+   {
+    "experimento": "D-filtro-candidatos",
+    "condicao": "filtro",
+    "prompt": "p2",
+    "prompt_id_original": "p2",
+    "semente": 1,
+    "continuacao": 2,
+    "arquivo": "_spark/calm-fila/r1_D-filtro-candidatos.json"
+   }
+  ],
+  "jf653b13": [
+   {
+    "experimento": "D-densidade-sigma",
+    "condicao": "kde2000",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_D-densidade-sigma.json"
+   }
+  ],
+  "jf6e1a89": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 L T=1/2 N=200",
+    "prompt": "E8 idx 69",
+    "semente": 1,
+    "continuacao": 1,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t33",
+    "modelo": "L",
+    "regra": "T=1/2 N=200",
+    "S": 7.865929660371396,
+    "ppl_crua": 2606.932861328125
+   }
+  ],
+  "jfcaba9b": [
+   {
+    "experimento": "G-metrica-coerencia",
+    "condicao": "E8 XL T=1/2 N=2000",
+    "prompt": "E8 idx 84",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "G-metrica-coerencia/juiz_insumos.jsonl",
+    "id_original": "t32",
+    "modelo": "XL",
+    "regra": "T=1/2 N=2000",
+    "S": 2.797580278670358,
+    "ppl_crua": 16.404903411865234
+   }
+  ],
+  "jfe65efc": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_todas",
+    "prompt": "p1",
+    "prompt_id_original": "p1",
+    "semente": 0,
+    "continuacao": 1,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ],
+  "jff7021d": [
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_pos4",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   },
+   {
+    "experimento": "B-thethe-fase-decoder",
+    "condicao": "restrito_todas",
+    "prompt": "p0",
+    "prompt_id_original": "p0",
+    "semente": 1,
+    "continuacao": 0,
+    "arquivo": "_spark/calm-fila/r1_B-thethe-fase-decoder.json"
+   }
+  ]
+ }
+}

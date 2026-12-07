@@ -1,0 +1,26 @@
+We detected that you are passing `past_key_values` as a tuple and this is deprecated and will be removed in v4.43. Please use an appropriate `Cache` class (https://huggingface.co/docs/transformers/v4.41.3/en/internal/generation_utils#transformers.Cache)
+calm ok 34.31606984138489 sigma_const 0.3458186686038971 dmaha 56.22071356773377 dsig -8.689386876424154
+conjunta-argmax cond (dif medianas) {'ponto': 2.42065749168396, 'ic95': [1.996107367524561, 2.7919311718642708], 'mediana': 2.4593982696533203, 'n': 60}
+conjunta-argmax inc (dif medianas) {'ponto': 2.308244244257609, 'ic95': [2.002998011928884, 2.606879278421402], 'mediana': 2.384601593017578, 'n': 60}
+conjunta-argmax pmi (dif medianas) {'ponto': 0.13279798825581868, 'ic95': [-0.13529617488384246, 0.3735785813291743], 'mediana': 0.22427797317504883, 'n': 60}
+conjunta-argmax cond (mediana dif por amostra) {'ponto': 1.279085397720337, 'ic95': [1.01383063018322, 1.5285251786752092], 'mediana': 1.1540441513061523, 'n': 60}
+conjunta-argmax pmi (mediana dif por amostra) {'ponto': 0.09142311414082845, 'ic95': [0.0028327387860474854, 0.19300170508126469], 'mediana': 0.0, 'n': 60}
+placebo2-argmax cond (dif medianas) {'ponto': -2.1084676424662274, 'ic95': [-2.4448315468496977, -1.78275595000812], 'mediana': -1.9999866485595703, 'n': 60}
+placebo2-argmax inc (dif medianas) {'ponto': -2.072689978281657, 'ic95': [-2.40053535203139, -1.736333092757634], 'mediana': -2.043063163757324, 'n': 60}
+placebo2-argmax pmi (dif medianas) {'ponto': -0.3221606254577637, 'ic95': [-0.6087487648005473, -0.060141224861145266], 'mediana': -0.3466634750366211, 'n': 60}
+placebo2-argmax cond (mediana dif por amostra) {'ponto': -0.9390411853790284, 'ic95': [-1.223884492562205, -0.6736774524205041], 'mediana': -0.5253534317016602, 'n': 60}
+placebo2-argmax pmi (mediana dif por amostra) {'ponto': -0.024432277679443358, 'ic95': [-0.08925562915268477, 0.034600903167099246], 'mediana': 0.0, 'n': 60}
+sig_only-argmax cond (dif medianas) {'ponto': -15.940322224299113, 'ic95': [-17.442420890927316, -14.723346767067742], 'mediana': -14.780123710632324, 'n': 60}
+sig_only-argmax inc (dif medianas) {'ponto': -10.11117795308431, 'ic95': [-10.658759621790477, -9.614341971423698], 'mediana': -9.992286682128906, 'n': 60}
+sig_only-argmax pmi (dif medianas) {'ponto': -6.216615438461304, 'ic95': [-7.799408718399612, -4.89257076200267], 'mediana': -4.552951335906982, 'n': 60}
+sig_only-argmax cond (mediana dif por amostra) {'ponto': -15.638445949554443, 'ic95': [-17.132568782580524, -14.459001400665056], 'mediana': -14.478973388671875, 'n': 60}
+sig_only-argmax pmi (mediana dif por amostra) {'ponto': -5.628793859481812, 'ic95': [-7.077738090683432, -4.431212355989843], 'mediana': -4.000221252441406, 'n': 60}
+maha-argmax cond (dif medianas) {'ponto': 2.8374584674835206, 'ic95': [2.4511825477142692, 3.1830918694272463], 'mediana': 2.8592824935913086, 'n': 60}
+maha-argmax inc (dif medianas) {'ponto': 2.667187976837158, 'ic95': [2.338628833698014, 2.9841496102546214], 'mediana': 2.708637237548828, 'n': 60}
+maha-argmax pmi (dif medianas) {'ponto': 0.26063010692596433, 'ic95': [-0.03113531384171481, 0.5059076349582773], 'mediana': 0.32497358322143555, 'n': 60}
+maha-argmax cond (mediana dif por amostra) {'ponto': 1.82181449731191, 'ic95': [1.5020630506360149, 2.1074571860493285], 'mediana': 1.8402447700500488, 'n': 60}
+maha-argmax pmi (mediana dif por amostra) {'ponto': 0.137027637163798, 'ic95': [0.04065197820008386, 0.2372725896892093], 'mediana': 0.0, 'n': 60}
+igual_conj_sig_only 0.0
+troca_conj 0.8424479166666666
+ntok {'argmax': 4.076361740943446, 'conjunta': 3.990866388308977, 'placebo2': 4.1167101827676245, 'sig_only': 4.437288135593221, 'maha': 3.9812157578919907}
+decomp_score_conj_vs_argmax {'dmaha': 56.22071356773377, 'dsig': -8.689386876424154}

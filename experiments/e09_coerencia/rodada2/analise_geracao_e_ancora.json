@@ -1,0 +1,845 @@
+{
+ "descricao": "Análise do grupo geracao-e-ancora (rodada 2, W2 noturno): D-centroide-medoide, D-penalidade-latente, G-ancora-pythia",
+ "metodo": "Efeitos pareados recalculados a partir dos JSONs da fila (r2_D-centroide-medoide.json, r2_D-penalidade-latente.json v2) e das notas dos 2 juízes cegos com o gabarito; empate do juiz = 0,5; IC por bootstrap cluster por prompt (16, 10000 reamostragens) e Wilson por juiz (n=29/30). Script: rodada2/julgamento/_ana_gea.py; números brutos: rodada2/_analise_gea_bruta.json.",
+ "itens": [
+  {
+   "id": "D-centroide-medoide",
+   "veredito": "falsificada",
+   "achado": "Centróide: preferência 3,3% (média dos 2 juízes; juiz1 0/30, juiz2 0 vitórias/26 derrotas/4 empates; Wilson juiz1 [0;0,11]) — muito PIOR que o oficial; rep4 +52 p.p. [+45;+60] (0,91 vs 0,39), diversidade de blocos −0,59, ppl GPT-2 0,20× (degeneração, ppl enganada por repetição). Medoide: preferência 20% [cluster 0,11;0,29; Wilson juiz1 0,13–0,43, juiz2 0,06–0,32], rep4 +12 p.p. [+0,6;+22], ppl 0,72× [0,45;1,24]. Previsões registradas confirmadas (centróide <55%, rep ≥ +5 p.p., medoide entre os dois). A hipótese de que o ganho de teacher forcing da média chega à geração é falsificada: IC exclui 50% para BAIXO nos dois braços.",
+   "efeito_coerencia_juiz": "centroide x oficial: 0,033 [0,008;0,063] (cluster, média 2 juízes), concordância 87%; medoide x oficial: 0,20 [0,11;0,29], concordância 73%, kappa 0,38. Ambos excluem 50% abaixo.",
+   "guardas": "Centróide: rep ≤ oficial+5 p.p. VIOLADA (+52 p.p.); ppl ≤1,3× cumprida (0,20×, artefato de repetição); fallback relatado (contrafactual 4,5%; bloco do centróide entre os N candidatos em 90% dos passos). Medoide: rep VIOLADA (+12 p.p.); ppl cumprida (0,72×); fallback 7,8%. Determinismo: oficial idêntico ao do D-penalidade nas 32 gerações.",
+   "ressalvas": "30 pares por braço (2 removidos pelo teto de 260); 3 (centróide) e 6 (medoide) pares com corte desigual por texto curto (<40 palavras) e 12/25 pares abaixo de 96 palavras — o comprimento curto do centróide/medoide pode denunciar o braço, mas a direção é tão forte que não muda a conclusão. Busca do modo (centróide) colapsa em loop: confirma que a superdispersão da cabeça não é corrigível por média no amostrador.",
+   "importante": true
+  },
+  {
+   "id": "D-penalidade-latente",
+   "veredito": "inconclusivo",
+   "achado": "pen_0.5: preferência 65,5% (média 2 juízes; juiz1 62,1% Wilson [0,44;0,77]; juiz2 69,0% Wilson [0,51;0,83]); cluster por prompt da média [0,509;0,795]; Wilson com k médio 19/29 = [0,47;0,80] NÃO exclui 50%. Guardas cumpridas (ppl 1,00× [0,63;1,69]; fallback −1,8 p.p.). Mas a repetição quase não cai (−5,2 p.p. [−13,5;+3,4]; redução 13% [−9%;+33%], abaixo da previsão 20–50%). pen_1: preferência 63,8% (juiz1 62,1% [0,44;0,77], com 14 empates; juiz2 65,5% [0,47;0,80]); rep −12 p.p. [−22;−3] (redução 31% [9%;51%], previsão ≥50% FALHOU); ppl 1,31× [0,74;2,32] VIOLA a guarda de 1,3× na estimativa pontual. Filtro (referência, sem par de juiz): rep 0, ppl 4,5× (réplica do D-filtro). Nenhum braço cumpre o critério registrado; pen_0.5 é o único com sinal na direção certa e guardas ok — prevista <60%, ficou 62–69% nos dois juízes.",
+   "efeito_coerencia_juiz": "pen_0.5 x oficial: 0,655, cluster [0,509;0,795], Wilson juiz a juiz [0,44;0,77] e [0,51;0,83]; concordância 76%, kappa 0,60. pen_1 x oficial: 0,638, cluster [0,509;0,758], Wilson [0,44;0,77] e [0,47;0,80]; concordância 72%, kappa 0,58. Com os 2 empates por construção (a07) como 0,5: pen_0.5 61–68%, pen_1 61–65%. Preferência correlaciona com queda de rep (r = −0,45 pen_0.5; −0,38 pen_1): em pen_0.5, pares onde a rep cai → 76% (n=19), onde não cai → 45% (n=10).",
+   "guardas": "pen_0.5: ppl ≤1,3× OK (1,003×; IC superior 1,69); fallback 11,95% vs 13,75% (não sobe) OK; diversidade +0,063 [−0,05;+0,17] relatada. pen_1: ppl 1,314× VIOLA (pontual >1,3); fallback 14,06% (+0,3 p.p.) OK; diversidade +0,14 [+0,02;+0,25]. Diagnóstico: peso médio 0,83/0,73, massa do bloco escolhido quase inalterada (0,572→0,573; 0,521→0,522). Reexecução v2 após correção bf16→float no quantile do diagnóstico: oficial idêntico ao do D-centroide (32/32) — a correção não mudou a lógica.",
+   "ressalvas": "Critério registrado (Wilson exclui 50%) não passa com n=29: só o juiz2 em pen_0.5 exclui, por margem mínima (0,508). Muitos empates (juiz1: 14/29 em pen_1) e 18/29 (pen_0.5) pares cortados abaixo de 96 palavras; textos compartilham prefixo mediano de ~10 palavras com o oficial (mesmo RNG). Notas absolutas de coerência continuam no piso (~1,1–1,2 do escolhido): mesmo vencendo, os textos são incoerentes. Candidato a replicação N2 (≥50 prompts, pen_0.5 e λ intermediário ~0,7) antes de qualquer promoção.",
+   "importante": true
+  },
+  {
+   "id": "G-ancora-pythia",
+   "veredito": "promove",
+   "achado": "A âncora funciona pelo critério registrado: humano > Pythia-410m em 99,1% (juiz1 28V/0D/1E, Wilson [0,85;1,00]; juiz2 29/29 [0,88;1,00]) e Pythia > CALM-XL em 96,6% (ambos 28/29, Wilson [0,83;0,99]); Pythia > CALM-M 100% (29/29, [0,88;1,00]); CALM-XL > CALM-M 75% (juiz1 75,9% Wilson [0,58;0,88]; juiz2 74,1% [0,56;0,87]; cluster [0,63;0,87]). Todas as 4 previsões numéricas (≥85, ≥75, ≥85, ≥65%) cumpridas. Nota de coerência do escolhido: humano 5,0; Pythia 3,4–3,9; CALM-XL 1,5–1,6 → Pythia fica no meio da escala 1–5 e tira o juiz do piso; XL>M é a primeira evidência julgada às cegas de ganho de coerência com a escala.",
+   "efeito_coerencia_juiz": "H-P 0,991 [0,973;1,00]; P-XL 0,966 [0,893;1,00]; P-M 1,00; XL-M 0,75 [0,633;0,866] (cluster por prompt, média 2 juízes). Concordância: H-P 97%, P-XL 100%, P-M 100%, XL-M 72% (kappa 0,42; 3 discordâncias opostas). Kappa ~0 em H-P é artefato de prevalência (quase tudo 'humano').",
+   "guardas": "Formatação: guarda_formatacao_ok = true (zero @, =, quebras, espaço duplo, espaço antes de pontuação; '@'/'=' residuais do CALM são conteúdo gerado). A/B balanceado por conjunto (14–15 cada). Lotes sem prompt repetido. Controles: CTRL-humano-loop 13/13 humano nos dois juízes; CTRL-idêntico 13/13 'empate' nos dois (sem viés de posição); escolhas A/B nos experimentais 100/102 e 112/100. Pares abaixo de 96 palavras: P-XL 6, P-M 7, XL-M 12.",
+   "ressalvas": "29 pares por conjunto (3 removidos pelo teto). Os lados de Pythia × CALM estão perto do teto (96–100%): a âncora ordena bem mas Pythia está longe dos dois extremos; para graduar diferenças dentro do CALM, usar escala 1–5 ou comparações CALM×CALM como XL-M. CALM-M do arquivo G coincide com o oficial do D só em 8/32 gerações (não determinismo da Spark entre execuções); XL-M usa M do D-centroide e XL do G (mesma configuração, execuções diferentes). Humano aparece em 2 pares por prompt (IC cluster n=16 relatado).",
+   "importante": true
+  }
+ ],
+ "bruto": {
+  "meta": {
+   "autor": "analista geracao-e-ancora (W2 r2)",
+   "bootstrap": "cluster por prompt (16 grupos), 10000 reamostragens, semente 20261207",
+   "data": "2026-12-07"
+  },
+  "metricas_automaticas": {
+   "centroide-oficial": {
+    "n": 32,
+    "rep4_a": 0.9120222929936306,
+    "rep4_b": 0.3881369426751592,
+    "dif_rep4": 0.5238853503184714,
+    "dif_rep4_ic95": [
+     0.4454617834394905,
+     0.6039012738853503
+    ],
+    "reducao_relativa_rep4": -1.34974358974359,
+    "reducao_relativa_ic95": [
+     -1.9758850442029396,
+     -0.9438232276979625
+    ],
+    "razao_ppl_geom": 0.1956267080919365,
+    "razao_ppl_ic95": [
+     0.09447355960277154,
+     0.42743289881219115
+    ],
+    "dif_diversidade": -0.5921875,
+    "dif_diversidade_ic95": [
+     -0.67890625,
+     -0.5054492187500003
+    ]
+   },
+   "medoide-oficial": {
+    "n": 32,
+    "rep4_a": 0.5095541401273885,
+    "rep4_b": 0.3881369426751592,
+    "dif_rep4": 0.12141719745222931,
+    "dif_rep4_ic95": [
+     0.005568272292993641,
+     0.223328025477707
+    ],
+    "reducao_relativa_rep4": -0.31282051282051304,
+    "reducao_relativa_ic95": [
+     -0.6909315291991961,
+     -0.01222844846183714
+    ],
+    "razao_ppl_geom": 0.7220021664395406,
+    "razao_ppl_ic95": [
+     0.44508136945528737,
+     1.2394785717630217
+    ],
+    "dif_diversidade": -0.16875,
+    "dif_diversidade_ic95": [
+     -0.26171875,
+     -0.061718749999999996
+    ]
+   },
+   "_fallback_r2_D-centroide-medoide.json": {
+    "oficial": {
+     "fallback_oficial_contrafactual": 0.1375,
+     "escolhido_entre_candidatos": 1.0,
+     "escolhido_e_o_mais_votado": 0.8421875,
+     "contagem_escolhido_mediana": 16.0,
+     "diversidade_blocos_media": 0.7,
+     "fallback_total": 0.1375
+    },
+    "centroide": {
+     "fallback_oficial_contrafactual": 0.0453125,
+     "escolhido_entre_candidatos": 0.9,
+     "escolhido_e_o_mais_votado": 0.878125,
+     "contagem_escolhido_mediana": 1315.5,
+     "diversidade_blocos_media": 0.10781249999999999,
+     "norma_centroide_sobre_media_mediana": 0.7169261276721954
+    },
+    "medoide": {
+     "fallback_oficial_contrafactual": 0.078125,
+     "escolhido_entre_candidatos": 1.0,
+     "escolhido_e_o_mais_votado": 0.68359375,
+     "contagem_escolhido_mediana": 763.0,
+     "diversidade_blocos_media": 0.53125,
+     "medoide_dist_sobre_media": 0.8032087557122263
+    }
+   },
+   "pen_0.5-oficial": {
+    "n": 32,
+    "rep4_a": 0.33618630573248404,
+    "rep4_b": 0.3881369426751592,
+    "dif_rep4": -0.05195063694267515,
+    "dif_rep4_ic95": [
+     -0.13495222929936304,
+     0.03363853503184713
+    ],
+    "reducao_relativa_rep4": 0.13384615384615384,
+    "reducao_relativa_ic95": [
+     -0.09414650526831846,
+     0.32892680104426925
+    ],
+    "razao_ppl_geom": 1.0033676501694002,
+    "razao_ppl_ic95": [
+     0.6331167180029695,
+     1.6905846777516755
+    ],
+    "dif_diversidade": 0.06328125,
+    "dif_diversidade_ic95": [
+     -0.04609375,
+     0.16796875
+    ]
+   },
+   "pen_1-oficial": {
+    "n": 32,
+    "rep4_a": 0.26632165605095537,
+    "rep4_b": 0.3881369426751592,
+    "dif_rep4": -0.12181528662420382,
+    "dif_rep4_ic95": [
+     -0.22352707006369427,
+     -0.02945362261146504
+    ],
+    "reducao_relativa_rep4": 0.3138461538461539,
+    "reducao_relativa_ic95": [
+     0.08677569450811416,
+     0.5122246293439467
+    ],
+    "razao_ppl_geom": 1.3138204457122205,
+    "razao_ppl_ic95": [
+     0.7439920534384984,
+     2.320150886694622
+    ],
+    "dif_diversidade": 0.13828125,
+    "dif_diversidade_ic95": [
+     0.019531249999999986,
+     0.253125
+    ]
+   },
+   "filtro-oficial": {
+    "n": 32,
+    "rep4_a": 0.0,
+    "rep4_b": 0.3881369426751592,
+    "dif_rep4": -0.3881369426751592,
+    "dif_rep4_ic95": [
+     -0.47253184713375795,
+     -0.3041351512738854
+    ],
+    "reducao_relativa_rep4": 1.0,
+    "reducao_relativa_ic95": [
+     1.0,
+     1.0
+    ],
+    "razao_ppl_geom": 4.517379324850652,
+    "razao_ppl_ic95": [
+     3.0570443932030806,
+     6.898591463965676
+    ],
+    "dif_diversidade": 0.3,
+    "dif_diversidade_ic95": [
+     0.21169921875,
+     0.3921875
+    ]
+   },
+   "_fallback_r2_D-penalidade-latente.json": {
+    "oficial": {
+     "fallback_total": 0.1375,
+     "fallback_oficial_contrafactual": 0.1375,
+     "diversidade_blocos_media": 0.7,
+     "peso_medio": null,
+     "p_escolhido_repesado": null,
+     "p_escolhido_sem_peso": null,
+     "maxcos_media_candidatos": 0.40573526940361493,
+     "fracao_candidatos_cos_gt_0_9": 0.2036498496673187
+    },
+    "pen_0.5": {
+     "fallback_total": 0.11953125,
+     "fallback_oficial_contrafactual": 0.11953125,
+     "diversidade_blocos_media": 0.76328125,
+     "peso_medio": 0.8315573861432524,
+     "p_escolhido_repesado": 0.5715689394326444,
+     "p_escolhido_sem_peso": 0.5728270667643691,
+     "maxcos_media_candidatos": 0.39341313791896354,
+     "fracao_candidatos_cos_gt_0_9": 0.15124720269746972
+    },
+    "pen_1": {
+     "fallback_total": 0.140625,
+     "fallback_oficial_contrafactual": 0.140625,
+     "diversidade_blocos_media": 0.83828125,
+     "peso_medio": 0.7340966594541828,
+     "p_escolhido_repesado": 0.5211046480947704,
+     "p_escolhido_sem_peso": 0.5219824267555805,
+     "maxcos_media_candidatos": 0.34585818445712224,
+     "fracao_candidatos_cos_gt_0_9": 0.10031370677862493
+    },
+    "filtro": {
+     "fallback_total": 0.21640625,
+     "fallback_oficial_contrafactual": 0.1578125,
+     "diversidade_blocos_media": 1.0,
+     "peso_medio": null,
+     "p_escolhido_repesado": null,
+     "p_escolhido_sem_peso": null,
+     "maxcos_media_candidatos": 0.26895286165698706,
+     "fracao_candidatos_cos_gt_0_9": 0.01131650693647456
+    }
+   },
+   "determinismo_oficial_iguais": 32
+  },
+  "julgamento": {
+   "H-P": {
+    "n_pares": 29,
+    "alvo": "humano",
+    "juiz1": {
+     "pref_alvo_empate_meio": 0.9827586206896551,
+     "k": 28.5,
+     "vitorias": 28,
+     "derrotas": 0,
+     "empates": 1,
+     "wilson95": [
+      0.8543835228240829,
+      0.9981973598098082
+     ],
+     "cluster95": [
+      0.9464285714285714,
+      1.0
+     ],
+     "so_decisivos": {
+      "n": 28,
+      "pref": 1.0,
+      "wilson95": [
+       0.8793566935605294,
+       1.0
+      ]
+     },
+     "coerencia_media_escolhido": 5.0,
+     "loop_frac": 0.0
+    },
+    "juiz2": {
+     "pref_alvo_empate_meio": 1.0,
+     "k": 29.0,
+     "vitorias": 29,
+     "derrotas": 0,
+     "empates": 0,
+     "wilson95": [
+      0.8830301998708162,
+      1.0
+     ],
+     "cluster95": [
+      1.0,
+      1.0
+     ],
+     "so_decisivos": {
+      "n": 29,
+      "pref": 1.0,
+      "wilson95": [
+       0.8830301998708162,
+       1.0
+      ]
+     },
+     "coerencia_media_escolhido": 5.0,
+     "loop_frac": 0.0
+    },
+    "concordancia_3cat": 0.9655172413793104,
+    "kappa_cohen_3cat": 0.0,
+    "discordancia_oposta": 0,
+    "media_2_juizes": {
+     "pref_alvo": 0.9913793103448276,
+     "cluster95": [
+      0.9732142857142857,
+      1.0
+     ],
+     "wilson_pooled_2n": [
+      0.9226124218400236,
+      0.9990993396727645
+     ]
+    }
+   },
+   "P-XL": {
+    "n_pares": 29,
+    "alvo": "pythia_p09",
+    "juiz1": {
+     "pref_alvo_empate_meio": 0.9655172413793104,
+     "k": 28.0,
+     "vitorias": 28,
+     "derrotas": 1,
+     "empates": 0,
+     "wilson95": [
+      0.8282447796220433,
+      0.9938867857749234
+     ],
+     "cluster95": [
+      0.8928571428571429,
+      1.0
+     ],
+     "so_decisivos": {
+      "n": 29,
+      "pref": 0.9655172413793104,
+      "wilson95": [
+       0.8282447796220433,
+       0.9938867857749234
+      ]
+     },
+     "coerencia_media_escolhido": 3.7241379310344827,
+     "loop_frac": 0.0
+    },
+    "juiz2": {
+     "pref_alvo_empate_meio": 0.9655172413793104,
+     "k": 28.0,
+     "vitorias": 28,
+     "derrotas": 1,
+     "empates": 0,
+     "wilson95": [
+      0.8282447796220433,
+      0.9938867857749234
+     ],
+     "cluster95": [
+      0.8928571428571429,
+      1.0
+     ],
+     "so_decisivos": {
+      "n": 29,
+      "pref": 0.9655172413793104,
+      "wilson95": [
+       0.8282447796220433,
+       0.9938867857749234
+      ]
+     },
+     "coerencia_media_escolhido": 3.5172413793103448,
+     "loop_frac": 0.0
+    },
+    "concordancia_3cat": 1.0,
+    "kappa_cohen_3cat": 1.0,
+    "discordancia_oposta": 0,
+    "media_2_juizes": {
+     "pref_alvo": 0.9655172413793104,
+     "cluster95": [
+      0.8928571428571429,
+      1.0
+     ],
+     "wilson_pooled_2n": [
+      0.8827085444155524,
+      0.9904920717544576
+     ]
+    }
+   },
+   "P-M": {
+    "n_pares": 29,
+    "alvo": "pythia_p09",
+    "juiz1": {
+     "pref_alvo_empate_meio": 1.0,
+     "k": 29.0,
+     "vitorias": 29,
+     "derrotas": 0,
+     "empates": 0,
+     "wilson95": [
+      0.8830301998708162,
+      1.0
+     ],
+     "cluster95": [
+      1.0,
+      1.0
+     ],
+     "so_decisivos": {
+      "n": 29,
+      "pref": 1.0,
+      "wilson95": [
+       0.8830301998708162,
+       1.0
+      ]
+     },
+     "coerencia_media_escolhido": 3.896551724137931,
+     "loop_frac": 0.0
+    },
+    "juiz2": {
+     "pref_alvo_empate_meio": 1.0,
+     "k": 29.0,
+     "vitorias": 29,
+     "derrotas": 0,
+     "empates": 0,
+     "wilson95": [
+      0.8830301998708162,
+      1.0
+     ],
+     "cluster95": [
+      1.0,
+      1.0
+     ],
+     "so_decisivos": {
+      "n": 29,
+      "pref": 1.0,
+      "wilson95": [
+       0.8830301998708162,
+       1.0
+      ]
+     },
+     "coerencia_media_escolhido": 3.413793103448276,
+     "loop_frac": 0.0
+    },
+    "concordancia_3cat": 1.0,
+    "kappa_cohen_3cat": null,
+    "discordancia_oposta": 0,
+    "media_2_juizes": {
+     "pref_alvo": 1.0,
+     "cluster95": [
+      1.0,
+      1.0
+     ],
+     "wilson_pooled_2n": [
+      0.9378821432937142,
+      0.9999999999999998
+     ]
+    }
+   },
+   "XL-M": {
+    "n_pares": 29,
+    "alvo": "calm_xl",
+    "juiz1": {
+     "pref_alvo_empate_meio": 0.7586206896551724,
+     "k": 22.0,
+     "vitorias": 20,
+     "derrotas": 5,
+     "empates": 4,
+     "wilson95": [
+      0.5789239823169033,
+      0.877815776236967
+     ],
+     "cluster95": [
+      0.625,
+      0.8833333333333333
+     ],
+     "so_decisivos": {
+      "n": 25,
+      "pref": 0.8,
+      "wilson95": [
+       0.6086904946512341,
+       0.9113941536925313
+      ]
+     },
+     "coerencia_media_escolhido": 1.5862068965517242,
+     "loop_frac": 0.5517241379310345
+    },
+    "juiz2": {
+     "pref_alvo_empate_meio": 0.7413793103448276,
+     "k": 21.5,
+     "vitorias": 20,
+     "derrotas": 6,
+     "empates": 3,
+     "wilson95": [
+      0.5607493914635545,
+      0.8655410498533913
+     ],
+     "cluster95": [
+      0.6290322580645161,
+      0.86
+     ],
+     "so_decisivos": {
+      "n": 26,
+      "pref": 0.7692307692307693,
+      "wilson95": [
+       0.5794844576151241,
+       0.889661506584867
+      ]
+     },
+     "coerencia_media_escolhido": 1.4827586206896552,
+     "loop_frac": 0.4827586206896552
+    },
+    "concordancia_3cat": 0.7241379310344828,
+    "kappa_cohen_3cat": 0.41854636591478683,
+    "discordancia_oposta": 3,
+    "media_2_juizes": {
+     "pref_alvo": 0.75,
+     "cluster95": [
+      0.6333333333333333,
+      0.8660714285714286
+     ],
+     "wilson_pooled_2n": [
+      0.6254372271969361,
+      0.8435038444499211
+     ]
+    }
+   },
+   "D-centroide-oficial": {
+    "n_pares": 30,
+    "alvo": "centroide",
+    "juiz1": {
+     "pref_alvo_empate_meio": 0.0,
+     "k": 0.0,
+     "vitorias": 0,
+     "derrotas": 30,
+     "empates": 0,
+     "wilson95": [
+      0.0,
+      0.11351339476145204
+     ],
+     "cluster95": [
+      0.0,
+      0.0
+     ],
+     "so_decisivos": {
+      "n": 30,
+      "pref": 0.0,
+      "wilson95": [
+       0.0,
+       0.11351339476145204
+      ]
+     },
+     "coerencia_media_escolhido": 1.1333333333333333,
+     "loop_frac": 0.3333333333333333
+    },
+    "juiz2": {
+     "pref_alvo_empate_meio": 0.06666666666666667,
+     "k": 2.0,
+     "vitorias": 0,
+     "derrotas": 26,
+     "empates": 4,
+     "wilson95": [
+      0.018477023624516812,
+      0.21323458516874166
+     ],
+     "cluster95": [
+      0.016666666666666666,
+      0.125
+     ],
+     "so_decisivos": {
+      "n": 26,
+      "pref": 0.0,
+      "wilson95": [
+       0.0,
+       0.12872892362858793
+      ]
+     },
+     "coerencia_media_escolhido": 1.0666666666666667,
+     "loop_frac": 0.4
+    },
+    "concordancia_3cat": 0.8666666666666667,
+    "kappa_cohen_3cat": 0.0,
+    "discordancia_oposta": 0,
+    "media_2_juizes": {
+     "pref_alvo": 0.03333333333333333,
+     "cluster95": [
+      0.008333333333333333,
+      0.0625
+     ],
+     "wilson_pooled_2n": [
+      0.00918931917345028,
+      0.11363774365849509
+     ]
+    }
+   },
+   "D-medoide-oficial": {
+    "n_pares": 30,
+    "alvo": "medoide",
+    "juiz1": {
+     "pref_alvo_empate_meio": 0.25,
+     "k": 7.5,
+     "vitorias": 5,
+     "derrotas": 20,
+     "empates": 5,
+     "wilson95": [
+      0.12975435267301696,
+      0.42700234470770904
+     ],
+     "cluster95": [
+      0.14995370370370373,
+      0.35
+     ],
+     "so_decisivos": {
+      "n": 25,
+      "pref": 0.2,
+      "wilson95": [
+       0.08860584630746873,
+       0.3913095053487659
+      ]
+     },
+     "coerencia_media_escolhido": 1.0333333333333334,
+     "loop_frac": 0.26666666666666666
+    },
+    "juiz2": {
+     "pref_alvo_empate_meio": 0.15,
+     "k": 4.5,
+     "vitorias": 3,
+     "derrotas": 24,
+     "empates": 3,
+     "wilson95": [
+      0.06303554483741379,
+      0.31642383149560266
+     ],
+     "cluster95": [
+      0.05352524630541876,
+      0.25
+     ],
+     "so_decisivos": {
+      "n": 27,
+      "pref": 0.1111111111111111,
+      "wilson95": [
+       0.038520347982447405,
+       0.2805780098213858
+      ]
+     },
+     "coerencia_media_escolhido": 1.0666666666666667,
+     "loop_frac": 0.3
+    },
+    "concordancia_3cat": 0.7333333333333333,
+    "kappa_cohen_3cat": 0.38461538461538436,
+    "discordancia_oposta": 0,
+    "media_2_juizes": {
+     "pref_alvo": 0.2,
+     "cluster95": [
+      0.10833333333333334,
+      0.29310344827586204
+     ],
+     "wilson_pooled_2n": [
+      0.11828505273280938,
+      0.3178180590877269
+     ]
+    }
+   },
+   "D-pen0.5-oficial": {
+    "n_pares": 29,
+    "alvo": "pen_0.5",
+    "juiz1": {
+     "pref_alvo_empate_meio": 0.6206896551724138,
+     "k": 18.0,
+     "vitorias": 14,
+     "derrotas": 7,
+     "empates": 8,
+     "wilson95": [
+      0.44002544069485433,
+      0.7731197799636185
+     ],
+     "cluster95": [
+      0.46551724137931033,
+      0.7758620689655172
+     ],
+     "so_decisivos": {
+      "n": 21,
+      "pref": 0.6666666666666666,
+      "wilson95": [
+       0.4537345181271754,
+       0.82805247487711
+      ]
+     },
+     "coerencia_media_escolhido": 1.206896551724138,
+     "loop_frac": 0.2413793103448276,
+     "com_empates_construcao_0.5": {
+      "pref": 0.6129032258064516,
+      "n": 31,
+      "wilson95_aprox": [
+       0.43824108487672686,
+       0.7626689867666229
+      ]
+     }
+    },
+    "juiz2": {
+     "pref_alvo_empate_meio": 0.6896551724137931,
+     "k": 20.0,
+     "vitorias": 17,
+     "derrotas": 6,
+     "empates": 6,
+     "wilson95": [
+      0.5076986562257293,
+      0.8272438333804424
+     ],
+     "cluster95": [
+      0.5333333333333333,
+      0.8392857142857143
+     ],
+     "so_decisivos": {
+      "n": 23,
+      "pref": 0.7391304347826086,
+      "wilson95": [
+       0.5352999499700668,
+       0.8745138402805502
+      ]
+     },
+     "coerencia_media_escolhido": 1.103448275862069,
+     "loop_frac": 0.27586206896551724,
+     "com_empates_construcao_0.5": {
+      "pref": 0.6774193548387096,
+      "n": 31,
+      "wilson95_aprox": [
+       0.5014100916911381,
+       0.8143057351769827
+      ]
+     }
+    },
+    "concordancia_3cat": 0.7586206896551724,
+    "kappa_cohen_3cat": 0.6042884990253411,
+    "discordancia_oposta": 1,
+    "media_2_juizes": {
+     "pref_alvo": 0.6551724137931034,
+     "cluster95": [
+      0.5086206896551724,
+      0.7946428571428571
+     ],
+     "wilson_pooled_2n": [
+      0.5266777646337232,
+      0.7643891074229467
+     ]
+    }
+   },
+   "D-pen1-oficial": {
+    "n_pares": 29,
+    "alvo": "pen_1",
+    "juiz1": {
+     "pref_alvo_empate_meio": 0.6206896551724138,
+     "k": 18.0,
+     "vitorias": 11,
+     "derrotas": 4,
+     "empates": 14,
+     "wilson95": [
+      0.44002544069485433,
+      0.7731197799636185
+     ],
+     "cluster95": [
+      0.4827586206896552,
+      0.75
+     ],
+     "so_decisivos": {
+      "n": 15,
+      "pref": 0.7333333333333333,
+      "wilson95": [
+       0.4804956574844798,
+       0.8910254675038264
+      ]
+     },
+     "coerencia_media_escolhido": 1.206896551724138,
+     "loop_frac": 0.2413793103448276,
+     "com_empates_construcao_0.5": {
+      "pref": 0.6129032258064516,
+      "n": 31,
+      "wilson95_aprox": [
+       0.43824108487672686,
+       0.7626689867666229
+      ]
+     }
+    },
+    "juiz2": {
+     "pref_alvo_empate_meio": 0.6551724137931034,
+     "k": 19.0,
+     "vitorias": 16,
+     "derrotas": 7,
+     "empates": 6,
+     "wilson95": [
+      0.4734510394985797,
+      0.8005928156337425
+     ],
+     "cluster95": [
+      0.5166666666666667,
+      0.7931034482758621
+     ],
+     "so_decisivos": {
+      "n": 23,
+      "pref": 0.6956521739130435,
+      "wilson95": [
+       0.49134243571216435,
+       0.8439597563110677
+      ]
+     },
+     "coerencia_media_escolhido": 1.1379310344827587,
+     "loop_frac": 0.2413793103448276,
+     "com_empates_construcao_0.5": {
+      "pref": 0.6451612903225806,
+      "n": 31,
+      "wilson95_aprox": [
+       0.469479539287137,
+       0.7888334099685982
+      ]
+     }
+    },
+    "concordancia_3cat": 0.7241379310344828,
+    "kappa_cohen_3cat": 0.5804701627486437,
+    "discordancia_oposta": 0,
+    "media_2_juizes": {
+     "pref_alvo": 0.6379310344827587,
+     "cluster95": [
+      0.5089208743842364,
+      0.7583333333333333
+     ],
+     "wilson_pooled_2n": [
+      0.5092752360284275,
+      0.7494508724663903
+     ]
+    }
+   }
+  },
+  "controles_juiz": {
+   "CTRL-humano-loop": {
+    "n": 13,
+    "juiz1_acerto_humano": 1.0,
+    "juiz2_acerto_humano": 1.0
+   },
+   "CTRL-identico": {
+    "n": 13,
+    "juiz1_escolhas": {
+     "A": 0,
+     "B": 0,
+     "empate": 13
+    },
+    "juiz2_escolhas": {
+     "A": 0,
+     "B": 0,
+     "empate": 13
+    }
+   },
+   "juiz1_A_B_empate_experimentais": {
+    "A": 100,
+    "B": 102,
+    "empate": 32
+   },
+   "juiz2_A_B_empate_experimentais": {
+    "A": 112,
+    "B": 100,
+    "empate": 22
+   },
+   "concordancia_geral_experimentais": 0.8461538461538461
+  }
+ }
+}

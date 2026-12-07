@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "grupo": "escore-e-sonda",
+    "rodada": 2,
+    "fase": "julgamento (analista)",
+    "data": "2026-12-07",
+    "metodo": "Releitura dos PLANO.md (previsões e critérios registrados antes) e recálculo independente dos efeitos pareados a partir dos JSONs por prompt/documento/posição; bootstrap 10.000 reamostras (2.000 no cluster por documento do C), sementes próprias; razões como razão de médias/somas com reamostragem pareada de numerador e denominador.",
+    "fontes": {
+      "G": ["_spark/calm-fila/r2_G-busca-x-modelo-v2_{m,l,xl}.json", "_laco/fila3050/saidas/r2_G-busca-x-modelo-v2_lm.json (item em fila3050/feitos; falhas vazio)"],
+      "A": "_spark/calm-fila/r2_A-fase-grade.json",
+      "C": ["_spark/calm-fila/r2_C-quimeras-escala.json", "_laco/rodada2/C-quimeras-escala/referencia.json"],
+      "E": "_spark/calm-fila/r2_E-cascata-controle.json",
+      "H": "_spark/calm-fila/r2_H-sonda-cabeca.json"
+    }
+  },
+  "itens": [
+    {
+      "id": "G-busca-x-modelo-v2",
+      "veredito": "nao_promove",
+      "previsao_principal": "confirmada ('modelo' nas três escalas), mas a promoção fica bloqueada pela guarda 1 como registrada",
+      "efeitos": {
+        "R_car": {"m": [0.169, [0.101, 0.223]], "l": [0.258, [0.207, 0.302]], "xl": [0.328, [0.274, 0.374]]},
+        "R_tok": {"m": [0.078, [-0.012, 0.154]], "l": [0.186, [0.125, 0.245]], "xl": [0.297, [0.242, 0.353]]},
+        "delta_calm_car_humano_menos_T1": {"m": [0.220, [0.124, 0.310]], "l": [0.343, [0.267, 0.419]], "xl": [0.412, [0.325, 0.497]]},
+        "delta_lm_car": {"m": 1.307, "l": 1.332, "xl": 1.257},
+        "R_xl_menos_R_m_car": [0.159, [0.115, 0.211]],
+        "R_l_menos_R_m_car": [0.089, [0.044, 0.151]],
+        "R_xl_menos_R_l_car": [0.070, [0.027, 0.111]],
+        "R_xl_menos_R_m_tok": [0.219, [0.166, 0.288]],
+        "sanidade_embaralhado_R_car": {"m": [0.738, [0.652, 0.837]], "l": [0.847, [0.744, 0.971]], "xl": [1.010, [0.928, 1.104]]},
+        "autopreferencia_pythiaT05_R_car": {"m": 1.786, "l": 1.624, "xl": 1.520},
+        "concordancia_sinal_calm_gpt2": {"car": 0.781, "tok": 0.938}
+      },
+      "guardas": {
+        "1_piso_rb_le_10pct": {"passa": false, "valor": "54–58% (máx. por candidata: M 0,580, L 0,542, XL 0,543)", "nota": "como antecipado pelo revisor: com o estimador suavizado são probabilidades pequenas de verdade, não piso; mas a guarda foi registrada como impeditiva"},
+        "2_humano_S_menos_S2_ic_contem_0": {"passa": true, "m_car": [-0.009, [-0.020, 0.001]], "l_car": [0.004, [-0.008, 0.016]], "xl_car": [0.002, [-0.007, 0.011]]},
+        "3_embaralhado_abaixo_ic_exclui_0": {"passa": true},
+        "4_sensibilidade_M": {"passa": true, "spearman": 0.976, "abs_dR_tok": 0.027},
+        "5_freq_com_piso_relatado": {"passa": true}
+      },
+      "leitura": "O CALM separa o texto humano do próprio T=1 só 17% (M) a 33% (XL) do quanto GPT-2/Pythia separam os mesmos textos; o sinal é robusto à normalização (por token R ainda menor) e ao N (guarda 4). A sanidade (embaralhado) passa com folga: o estimador vê estrutura local, e o CALM até prefere o texto fluente do Pythia T=0,5 mais que os LMs (R 1,5–1,8). XL fica na fronteira: ponto 0,328 contra 1/3, IC [0,274; 0,374] contém 1/3 (só o limite superior < 0,5 é robusto). R cresce com a escala com IC que exclui 0 (+0,16 de M para XL).",
+      "ressalvas": [
+        "Guarda 1 falha por desenho do estimador (E_z[softmax], não a probabilidade do gerador por argmax): veredito formal 'nao_promove', embora a validade numérica (guarda 4) passe.",
+        "XL: 'R < 1/3' só no ponto; com a tendência de +0,08 por degrau de escala, a leitura 'modelo' é de 'limite nas escalas públicas', não de teto absoluto.",
+        "Normalização por caractere favorece o humano (textos humanos têm mais caracteres: ex. 292 vs 260–273); por token o R de M fica ~0,08 com IC tocando 0.",
+        "T=1 é o da própria escala; Δ_LM é estável (1,26–1,33), então o aumento de R vem do CALM, não de T=1 'melhor'."
+      ],
+      "importante": true
+    },
+    {
+      "id": "A-fase-grade",
+      "veredito": "nao_promove",
+      "previsao_principal": "nula não confirmada estritamente (fase 1 dispara o critério 'fase importa' por pouco), mas efeito frágil; promoção bloqueada pela guarda do piso",
+      "efeitos": {
+        "dPLL_rb_fase1_menos_0": [-0.175, [-0.318, -0.009]],
+        "dPLL_rb_fase1_IC_Bonferroni_3": [-0.345, 0.033],
+        "dPLL_rb_fase2_menos_0": [-0.021, [-0.213, 0.162]],
+        "dPLL_rb_fase3_menos_0": [-0.035, [-0.195, 0.112]],
+        "dPLL_freq_fase1_menos_0": [-0.090, [-0.213, 0.045]],
+        "dP_the_pos4_fase_k_menos_0": {"1": -0.0003, "2": -0.0008, "3": 0.0000, "ic_todos_contem_0": true},
+        "vies_posicional_the_TF": {
+          "P_rb_pos4_menos_media_pos1a3": [0.0132, [0.0096, 0.0167]],
+          "humano_pos4_menos_media_pos1a3": [-0.0007, [-0.0025, 0.0007]],
+          "P_rb_pos4_menos_humano_pos4": [0.0351, [0.0249, 0.0459]],
+          "P_rb_pos1a3_menos_humano_pos1a3": [0.0212, [0.0119, 0.0308]],
+          "P_rb_pos4_por_fase": {"0": 0.0854, "1": 0.0851, "2": 0.0846, "3": 0.0854}
+        },
+        "pll_rb_por_posicao_no_bloco_fase0": [-5.16, -6.62, -7.12, -8.00]
+      },
+      "guardas": {
+        "sementes_S_menos_S2_ic_contem_0": {"passa": true, "valor": [-0.020, [-0.069, 0.029]]},
+        "mesmo_n_tokens": {"passa": true, "valor": 64},
+        "piso_rb_le_10pct": {"passa": false, "valor": "média 0,387; máx. por doc 0,56"}
+      },
+      "leitura": "Só a fase 1 tem |Δ| ≥ 0,1 com IC excluindo 0, e por margem mínima (limite superior −0,009); fases 2 e 3 nulas, padrão não monotônico, desaparece com correção para 3 comparações e no estimador de frequência. Melhor leitura: a fase da grade não muda a verossimilhança de forma robusta. Achado lateral útil: P_RB(' the') na 4ª posição fica 0,085 em TODAS as fases, enquanto a frequência humana nessa posição gira (0,024–0,068): o excesso de ' the' na pos4 é viés da posição no bloco (cabeça/decoder), presente também em teacher forcing (+0,013 sobre as pos1–3, IC exclui 0), mas pequeno perto do 0,285 da geração com votação. A PLL piora monotonicamente da pos1 para a pos4.",
+      "ressalvas": [
+        "A fase k também tira k tokens do início do contexto (confusão mínima, mas existe).",
+        "20 documentos: contagens de ' the' por posição pequenas (~7–20 ocorrências por célula).",
+        "O critério 'muda ≥ 0,1 em P(the|pos4)' era inalcançável em TF (valores ~0,085), como o revisor previu."
+      ],
+      "importante": false
+    },
+    {
+      "id": "C-quimeras-escala",
+      "veredito": "falsificada",
+      "previsao_principal": "falsificada: razão < 0,5 nas três escalas com XL − M < 0,15 NÃO se cumpre; dispara a alternativa 'escala resolve' (XL ≥ 0,6 e XL − M ≥ 0,2 com IC excluindo 0)",
+      "efeitos": {
+        "razao_exc_mi_N2000": {"m": [0.332, [0.276, 0.395], "ic_doc", [0.266, 0.408]], "l": [0.559, [0.492, 0.631], "ic_doc", [0.480, 0.645]], "xl": [0.688, [0.609, 0.776], "ic_doc", [0.604, 0.782]]},
+        "razao_exc_mi_N500": {"m": [0.480, [0.397, 0.573]], "l": [0.749, [0.650, 0.859]], "xl": [0.929, [0.810, 1.058]]},
+        "xl_menos_m_N2000": [0.356, [0.299, 0.419], "ic_doc", [0.302, 0.421]],
+        "l_menos_m_N2000": [0.227, [0.188, 0.269]],
+        "xl_menos_m_N500": [0.449, [0.367, 0.539]],
+        "razao_exc_tc_N2000": {"m": 0.924, "l": 1.384, "xl": 1.671},
+        "controle_gpt2_razao_exc_mi_N2000": [1.378, [1.193, 1.596], "109 posições, tokenizador próprio, não pareado"],
+        "posicoes": 348,
+        "documentos": 62
+      },
+      "guardas": {
+        "referencia_pareada_em_N": {"passa": true},
+        "ge_300_posicoes": {"passa": true, "valor": 348},
+        "tc_e_mi_juntas": {"passa": true, "nota": "TC cresce com a escala na mesma direção (0,92 → 1,38 → 1,67)"},
+        "conclusao_igual_N500": {"passa": true, "nota": "N500: M 0,48 < 0,5, mas L 0,75 e XL 0,93; XL − M +0,45 IC exclui 0"}
+      },
+      "leitura": "O déficit de dependência entre as 4 posições do bloco (M 0,33, reproduz o r1 0,31) diminui fortemente com a escala: L 0,56, XL 0,69, com XL − M +0,36 [0,30; 0,42], robusto por posição e por documento. Pelo critério registrado: abre hipótese no ramo E. Calibração: o controle discreto GPT-2 dá 1,38 (não 1,0), então o teto de um modelo 'correto' nesta medida está acima de 1; em relação ao GPT-2, XL fica em ~0,5 e M em ~0,24. O déficit não some, mas é em boa parte função da escala.",
+      "ressalvas": [
+        "Cada checkpoint tem backbone E cabeça próprios: a escala não separa backbone de cabeça. Combinado com H-sonda (cabeça 4× no h do M não ajuda) e B-ruido-z-mi, a leitura mais coerente é 'o h maior carrega mais dependência intra-bloco', não 'cabeça maior'.",
+        "TC em M (0,92) quase não mostra déficit, ao contrário do MI por pares (0,33): as duas medidas não concordam no nível, só na direção.",
+        "XL concentra mais massa (bloco mais votado 0,58% vs 0,15% em M, menos blocos distintos); o controle de colunas permutadas corrige o viés do plug-in, mas a comparação de concentrações diferentes merece um teste com N maior.",
+        "Contradiz em parte a leitura da rodada 1/B-ruido ('é a cabeça/objetivo, independente de escala'): o pedido de N3 'ES+λ·CE' perde a principal justificativa de escala."
+      ],
+      "importante": true
+    },
+    {
+      "id": "E-cascata-controle",
+      "veredito": "falsificada",
+      "previsao_principal": "falsificada (autoconsistência) e o padrão 'cópia' também não se cumpre; surge um terceiro padrão: a concentração acompanha a previsibilidade/baixa temperatura do contexto, venha de onde vier",
+      "efeitos": {
+        "log_colisao_passo16_menos_humano": {
+          "calm_t1_semloop": [-1.61, [-3.87, 0.29]],
+          "pythia_t05": [7.92, [4.63, 11.07]],
+          "calm_t05": [6.62, [2.70, 10.08]],
+          "humano_rep2": [0.31, [-2.79, 3.49]],
+          "humano_loop": [10.47, [6.62, 13.36]]
+        },
+        "pythia_t05_menos_calm_t05": [1.30, [-1.24, 3.97]],
+        "pythia_t05_sem_loop_menos_humano": [7.91, [4.64, 11.02]],
+        "media_passos_13a16": {"calm_t1_semloop": [-1.81, [-3.21, -0.44]], "humano_rep2": [1.39, [0.26, 2.58]], "pythia_t05": [6.53, [3.79, 9.46]]},
+        "prompts": 10
+      },
+      "guardas": {
+        "piso_colisao_le_40pct": {"passa": true, "valores": {"humano": 0.30, "humano_rep2": 0.30, "humano_loop": 0.0, "calm_t1_semloop": 0.40, "pythia_t05": 0.05, "calm_t05": 0.15}, "nota": "calm_t1_semloop no limite exato (0,40)"},
+        "tres_metricas_concordam": {"passa": true}
+      },
+      "leitura": "Autoconsistência: T=1 sem loop do próprio CALM NÃO concentra a cabeça (−1,6, IC contém 0; nos passos 13–16 até desconcentra, IC exclui 0). Cópia: 2 blocos repetidos não bastam (+0,3); só o loop pesado (+10,5) concentra. O contexto Pythia T=0,5 concentra tanto quanto o CALM T=0,5 (+7,9 vs +6,6; diferença +1,3 com IC contendo 0), mesmo sem loop. Logo a 'cascata ×2500' do r1 não é estilo próprio do CALM: é a cabeça respondendo a contexto de baixa entropia/previsível (texto de baixa temperatura de qualquer modelo), com cópia literal como caso extremo.",
+      "ressalvas": [
+        "10 prompts; ICs largos (±3) no passo 16.",
+        "O 'terceiro padrão' não foi registrado antes: é leitura post hoc, precisa de teste próprio (ex.: Pythia em T=0,5/0,8/1,0 com a mesma medida, prevendo concentração monotônica em 1/T).",
+        "Para o D-penalidade: penalizar repetição literal ataca só o caso extremo; o mecanismo geral é realimentação de baixa entropia."
+      ],
+      "importante": true
+    },
+    {
+      "id": "H-sonda-cabeca",
+      "veredito": "promove",
+      "previsao_principal": "confirmada: 'limite no h' (as 3 condições) e nenhuma condição de 'gargalo na cabeça'; veredito automático 'limite_no_h' confere com o PLANO",
+      "efeitos": {
+        "ES_4x_sobre_1x": [0.9980, [0.9975, 0.9984]],
+        "ES_2x_sobre_1x": [0.9991, [0.9986, 0.9995]],
+        "ES_4x_sobre_oficial": [0.9964, [0.9946, 0.9983]],
+        "ES_1x_retreinada_sobre_oficial": [0.9985, [0.9966, 1.0004]],
+        "R2": {"oficial_media64": 0.110, "ridge": 0.118, "mlp": 0.142, "cabeca_1x": 0.118, "cabeca_2x": 0.120, "cabeca_4x": 0.122},
+        "R2_mlp_menos_ridge": [0.0238, [0.0221, 0.0257]],
+        "R2_mlp_menos_oficial": [0.0323, [0.0297, 0.0351]],
+        "acc_bloco_media_mlp_menos_oficial": [0.0011, [-0.0001, 0.0022]],
+        "acc_tok_media_mlp_menos_oficial": [0.026, [0.024, 0.029]],
+        "acc_bloco_amostra": {"oficial": 0.0088, "cabeca_1x": 0.0018, "cabeca_4x": 0.0022},
+        "parametros": {"oficial_1x": 27497600, "2x": 52692096, "4x": 103081088, "mlp": 2363520}
+      },
+      "condicoes_registradas": {
+        "limite_1_ES_4x_nao_melhor_que_oficial_por_mais_de_2pc": true,
+        "limite_2_R2_mlp_menos_ridge_lt_0_03": "true (0,0238; IC inteiro abaixo de 0,03, mas perto do limiar)",
+        "limite_3_acc_bloco_melhor_sonda_le_oficial_mais_1pp": "true (+0,11 p.p.)",
+        "gargalo_a": "false (4× melhora 0,2%, não 5%)",
+        "gargalo_b": "false (+0,11 p.p., não +3 p.p.)"
+      },
+      "guardas": {
+        "1_alinhamento": {"passa": true, "acc_tok_oficial_teste": [0.0969, [0.0865, 0.1074]], "r1F": 0.0967, "deslocado": 0.0128},
+        "2_vazamento": {"passa": true},
+        "3_memorizacao": {"passa": true, "delta_rel": 0.005},
+        "4_curvas": {"passa": true, "var_rel_max": 0.0013},
+        "5_tempo": {"passa": false, "valor_s": 993, "limite_s": 900, "nota": "guarda de custo, não de validade; não muda a leitura"}
+      },
+      "leitura": "Com o h do CALM-M congelado, quadruplicar a cabeça (103M parâmetros) no mesmo orçamento melhora o ES em 0,2% (IC exclui a melhora de 5% com folga), e uma cabeça 1× retreinada por só 2500 passos já empata com a oficial. A cabeça não é o gargalo sob o energy score. A MLP extrai algo além do linear (R² +0,024 sobre ridge, +0,032 sobre a média da oficial; +2,6 p.p. por token), mas isso não vira blocos certos (+0,1 p.p.).",
+      "ressalva_incerteza_intrinseca": "'Limite no h' aqui quer dizer 'o h não contém mais informação que estas sondas consigam extrair para prever z', NÃO 'o h é pobre'. O R² ~0,11–0,14 tem um teto bem abaixo de 1 dado pela incerteza intrínseca do texto: R²_max = 1 − E[Var(z|contexto)]/Var(z). O próximo bloco de 4 tokens tem ~10+ nats de entropia condicional mesmo para um LM perfeito (um bom LM discreto acerta ~35–40% dos tokens e poucos % dos blocos), então mesmo um h ótimo deixaria a maior parte da variância de μ sem explicar. O ES com alvo ruidoso tem ainda uma parte irredutível (σ do encoder) que comprime todas as razões perto de 1. Para separar 'h pobre' de 'texto imprevisível' falta um teto: estimar E[z|contexto] sob um LM discreto (amostrar blocos de GPT-2/Pythia no mesmo contexto, codificar com o encoder do CALM, tirar a média) e medir o R² desse 'oráculo' nas mesmas posições. Se o oráculo der R² ≈ 0,15, o h do CALM-M está perto do teto; se der ≫ 0,15, o h é pobre de fato. Coerente com isso, o C-quimeras mostra que backbones maiores (h maiores) carregam mais dependência intra-bloco, o que aponta o backbone/escala, não a cabeça, como alavanca.",
+      "ressalvas": [
+        "Conclusão vale para o objetivo ES e orçamento curto; as cabeças retreinadas empatam no ES mas decodificam blocos 4× pior que a oficial por amostra (0,2% vs 0,9%): o ES é pouco sensível ao que importa para gerar (decodificabilidade), um argumento a favor de mexer no objetivo, não na capacidade.",
+        "Condição 2 passou perto do limiar (0,024 vs 0,03).",
+        "Contexto de 512 tokens (train) vs 1024 (teste): guarda 3 passou, então não pesa.",
+        "Previsão 1 era quase certa por construção (registrado no próprio PLANO); o peso está na curva 1×/2×/4× e na condição 3."
+      ],
+      "importante": true
+    }
+  ],
+  "sintese_grupo": "Quadro coerente: (1) G: o CALM separa humano de T=1 só 17–33% do que LMs discretos separam, com R crescendo com a escala; (2) C: o déficit de dependência intra-bloco também encolhe com a escala (0,33 → 0,69); (3) H: no M, uma cabeça 4× sobre o mesmo h não ganha nada → a alavanca é o h/backbone (escala), não a capacidade da cabeça; (4) E: a concentração em contexto gerado é resposta genérica a contexto de baixa entropia, não autoconsistência nem cópia; (5) A: a fase da grade não importa de forma robusta, mas há um viés posicional pequeno de ' the' na pos4 também em teacher forcing. Implicação para N3: aumentar a cabeça é baixa prioridade; ES+λ·CE ingênuo já previsto ineficaz (F-brinquedo). Próximo teste barato: teto 'oráculo LM' do R² para separar 'h pobre' de 'texto imprevisível'."
+}

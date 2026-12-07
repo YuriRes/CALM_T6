@@ -1,0 +1,6283 @@
+{
+ "descricao": "Gabarito do julgamento cego da rodada 2. NÃO mostrar aos juízes.",
+ "sal": "calm-r2-julgamento-20261207",
+ "limpeza": "montar_pares.detok -> espaço único -> 96 palavras; lados iguais se o menor tiver >= 40 palavras, senão cada lado até 96 (desvio registrado); prompt = últimas 40 palavras",
+ "notas": [
+  "CALM-M = braço 'oficial' do r2_D-centroide-medoide.json (idêntico ao oficial do D-penalidade-latente nas 32 gerações). O calm_m do r2_G-ancora-pythia.json coincide em só 8/32 (não determinismo) e não foi usado.",
+  "O mesmo texto (humano, oficial) aparece em vários pares do mesmo prompt: IC por prompt (cluster, n=16) além do Wilson.",
+  "Controles: CTRL-humano-loop (esperado: humano) e CTRL-identico (texto_A == texto_B; mede viés de posição)."
+ ],
+ "resumo": {
+  "n_itens": 260,
+  "n_experimentais": 234,
+  "n_controles": 26,
+  "por_conjunto": {
+   "H-P": 29,
+   "D-pen0.5-oficial": 29,
+   "CTRL-humano-loop": 13,
+   "XL-M": 29,
+   "D-centroide-oficial": 30,
+   "D-pen1-oficial": 29,
+   "D-medoide-oficial": 30,
+   "P-XL": 29,
+   "P-M": 29,
+   "CTRL-identico": 13
+  },
+  "empates_por_construcao (texto idêntico após limpeza; fora do conjunto experimental; contar como empate 0,5)": {
+   "D-pen0.5-oficial": 2,
+   "D-pen1-oficial": 2
+  },
+  "empates_detalhe": [
+   {
+    "conjunto": "D-pen0.5-oficial",
+    "prompt_id": "a07",
+    "semente": 0,
+    "usado_como_controle": true
+   },
+   {
+    "conjunto": "D-pen0.5-oficial",
+    "prompt_id": "a07",
+    "semente": 1,
+    "usado_como_controle": true
+   },
+   {
+    "conjunto": "D-pen1-oficial",
+    "prompt_id": "a07",
+    "semente": 0,
+    "usado_como_controle": true
+   },
+   {
+    "conjunto": "D-pen1-oficial",
+    "prompt_id": "a07",
+    "semente": 1,
+    "usado_como_controle": true
+   }
+  ],
+  "removidos_pelo_teto_260": [
+   {
+    "conjunto": "XL-M",
+    "prompt_id": "a06",
+    "semente": 0
+   },
+   {
+    "conjunto": "P-XL",
+    "prompt_id": "a06",
+    "semente": 0
+   },
+   {
+    "conjunto": "P-M",
+    "prompt_id": "a06",
+    "semente": 0
+   },
+   {
+    "conjunto": "H-P",
+    "prompt_id": "a13",
+    "semente": 1
+   },
+   {
+    "conjunto": "D-medoide-oficial",
+    "prompt_id": "a09",
+    "semente": 0
+   },
+   {
+    "conjunto": "D-centroide-oficial",
+    "prompt_id": "a14",
+    "semente": 0
+   },
+   {
+    "conjunto": "XL-M",
+    "prompt_id": "a11",
+    "semente": 1
+   },
+   {
+    "conjunto": "P-XL",
+    "prompt_id": "a13",
+    "semente": 1
+   },
+   {
+    "conjunto": "P-M",
+    "prompt_id": "a11",
+    "semente": 1
+   },
+   {
+    "conjunto": "H-P",
+    "prompt_id": "a06",
+    "semente": 0
+   },
+   {
+    "conjunto": "D-medoide-oficial",
+    "prompt_id": "a12",
+    "semente": 1
+   },
+   {
+    "conjunto": "D-centroide-oficial",
+    "prompt_id": "a00",
+    "semente": 0
+   },
+   {
+    "conjunto": "XL-M",
+    "prompt_id": "a04",
+    "semente": 0
+   },
+   {
+    "conjunto": "P-XL",
+    "prompt_id": "a15",
+    "semente": 1
+   },
+   {
+    "conjunto": "P-M",
+    "prompt_id": "a03",
+    "semente": 1
+   },
+   {
+    "conjunto": "H-P",
+    "prompt_id": "a02",
+    "semente": 0
+   },
+   {
+    "conjunto": "D-pen1-oficial",
+    "prompt_id": "a08",
+    "semente": 1
+   },
+   {
+    "conjunto": "D-pen0.5-oficial",
+    "prompt_id": "a11",
+    "semente": 1
+   }
+  ],
+  "pares_desiguais_piso": {
+   "D-centroide-oficial": 3,
+   "D-medoide-oficial": 6
+  },
+  "pares_cortados_abaixo_de_96": {
+   "D-pen0.5-oficial": 18,
+   "D-pen1-oficial": 15,
+   "D-medoide-oficial": 25,
+   "XL-M": 12,
+   "D-centroide-oficial": 12,
+   "P-M": 7,
+   "CTRL-identico": 2,
+   "P-XL": 6
+  },
+  "posicao_A_por_conjunto": {
+   "D-medoide-oficial": {
+    "calm_m_oficial": 15,
+    "medoide": 15
+   },
+   "D-pen1-oficial": {
+    "pen_1": 15,
+    "calm_m_oficial": 14
+   },
+   "D-centroide-oficial": {
+    "calm_m_oficial": 15,
+    "centroide": 15
+   },
+   "CTRL-identico": {
+    "calm_m_oficial": 4,
+    "pen_0.5": 1,
+    "medoide": 1,
+    "humano": 1,
+    "pythia_p09": 2,
+    "pen_1": 2,
+    "calm_xl": 2
+   },
+   "XL-M": {
+    "calm_xl": 15,
+    "calm_m_oficial": 14
+   },
+   "P-XL": {
+    "pythia_p09": 15,
+    "calm_xl": 14
+   },
+   "H-P": {
+    "humano": 15,
+    "pythia_p09": 14
+   },
+   "CTRL-humano-loop": {
+    "loop_sintetico": 7,
+    "humano": 6
+   },
+   "P-M": {
+    "calm_m_oficial": 14,
+    "pythia_p09": 15
+   },
+   "D-pen0.5-oficial": {
+    "pen_0.5": 14,
+    "calm_m_oficial": 15
+   }
+  },
+  "lotes": {
+   "n": 18,
+   "tamanhos": [
+    14,
+    14,
+    15,
+    14,
+    15,
+    15,
+    14,
+    14,
+    15,
+    15,
+    14,
+    15,
+    14,
+    15,
+    14,
+    15,
+    14,
+    14
+   ],
+   "regra": "textos.jsonl está em ordem de lote: blocos consecutivos (ver 'linha'/'lote'); nenhum lote repete prompt_id. Cada lote vai para um juiz/contexto separado."
+  },
+  "marcas_por_1000_caracteres_por_condicao": {
+   "humano": {
+    "@": 0.0,
+    "=": 0.0,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 0.583,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   },
+   "pythia_p09": {
+    "@": 0.0,
+    "=": 0.0,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 0.672,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   },
+   "pen_0.5": {
+    "@": 0.0,
+    "=": 0.197,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 0.066,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   },
+   "calm_m_oficial": {
+    "@": 0.178,
+    "=": 0.0,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 0.256,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   },
+   "loop_sintetico": {
+    "@": 0.0,
+    "=": 0.0,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 0.0,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   },
+   "calm_xl": {
+    "@": 0.0,
+    "=": 0.0,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 0.869,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   },
+   "centroide": {
+    "@": 0.0,
+    "=": 0.0,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 0.089,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   },
+   "pen_1": {
+    "@": 0.063,
+    "=": 0.126,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 1.45,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   },
+   "medoide": {
+    "@": 0.104,
+    "=": 0.104,
+    "quebra": 0.0,
+    "<|": 0.0,
+    "nao_ascii": 0.311,
+    "espaco_duplo": 0.0,
+    "espaco_antes_pontuacao": 0.0
+   }
+  },
+  "guarda_formatacao_ok": false,
+  "guarda_nota": "artefatos do WikiText (@-@, '= T =', quebras, espaço antes de pontuação) zerados em todas as condições; '@' e '=' residuais nos textos do CALM são conteúdo gerado pelo modelo (citações/markdown estilo Pile, ex.: [@pone...], {width=...}) e foram mantidos"
+ },
+ "gabarito": {
+  "j2613a50f62": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a02",
+   "semente": 1,
+   "lote": 0,
+   "linha": 1,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 40
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jb0af0dbbe5": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a15",
+   "semente": 0,
+   "lote": 0,
+   "linha": 2,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j15e9f7b811": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "loop_sintetico",
+   "B": "humano",
+   "prompt_id": "a07",
+   "semente": 1,
+   "lote": 0,
+   "linha": 3,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "loop sintético"
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 44
+   },
+   "esperado": "humano"
+  },
+  "j8b5cef7eed": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a10",
+   "semente": 1,
+   "lote": 0,
+   "linha": 4,
+   "regra_corte": "igual",
+   "palavras_A": 70,
+   "palavras_B": 70,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j99219fafd1": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a05",
+   "semente": 0,
+   "lote": 0,
+   "linha": 5,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jaeb0989005": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a00",
+   "semente": 1,
+   "lote": 0,
+   "linha": 6,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j139c833b24": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a09",
+   "semente": 1,
+   "lote": 0,
+   "linha": 7,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "j4b1adb62a3": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a04",
+   "semente": 1,
+   "lote": 0,
+   "linha": 8,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j4f1c0d052a": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a08",
+   "semente": 0,
+   "lote": 0,
+   "linha": 9,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "jcda8caf3ff": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "loop_sintetico",
+   "B": "humano",
+   "prompt_id": "a13",
+   "semente": 0,
+   "lote": 0,
+   "linha": 10,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "loop sintético"
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 53
+   },
+   "esperado": "humano"
+  },
+  "ja481115c4a": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a01",
+   "semente": 1,
+   "lote": 0,
+   "linha": 11,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "jdd9e7657cc": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a06",
+   "semente": 1,
+   "lote": 0,
+   "linha": 12,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "j032efdca20": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a12",
+   "semente": 1,
+   "lote": 0,
+   "linha": 13,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "jd05cd88e78": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a14",
+   "semente": 0,
+   "lote": 0,
+   "linha": 14,
+   "regra_corte": "igual",
+   "palavras_A": 68,
+   "palavras_B": 68,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j28ac3b4f84": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a03",
+   "semente": 0,
+   "lote": 1,
+   "linha": 15,
+   "regra_corte": "igual",
+   "palavras_A": 84,
+   "palavras_B": 84,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "jab0189a1c4": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a10",
+   "semente": 0,
+   "lote": 1,
+   "linha": 16,
+   "regra_corte": "igual",
+   "palavras_A": 94,
+   "palavras_B": 94,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j7e6b3c2722": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a06",
+   "semente": 1,
+   "lote": 1,
+   "linha": 17,
+   "regra_corte": "igual",
+   "palavras_A": 81,
+   "palavras_B": 81,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jdb736fa269": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a00",
+   "semente": 0,
+   "lote": 1,
+   "linha": 18,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 0
+   }
+  },
+  "j00ccb37ff2": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a09",
+   "semente": 0,
+   "lote": 1,
+   "linha": 19,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "je22487de0e": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a05",
+   "semente": 1,
+   "lote": 1,
+   "linha": 20,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 23
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j7ab7b67d2d": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a12",
+   "semente": 1,
+   "lote": 1,
+   "linha": 21,
+   "regra_corte": "igual",
+   "palavras_A": 56,
+   "palavras_B": 56,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j6631afcdc3": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a01",
+   "semente": 1,
+   "lote": 1,
+   "linha": 22,
+   "regra_corte": "desigual_piso",
+   "palavras_A": 96,
+   "palavras_B": 5,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "j4550def935": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a02",
+   "semente": 0,
+   "lote": 1,
+   "linha": 23,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "j0d0c8fb1bb": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a14",
+   "semente": 1,
+   "lote": 1,
+   "linha": 24,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jd9f58bcc4d": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a15",
+   "semente": 1,
+   "lote": 1,
+   "linha": 25,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j076102b5da": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a13",
+   "semente": 1,
+   "lote": 1,
+   "linha": 26,
+   "regra_corte": "igual",
+   "palavras_A": 66,
+   "palavras_B": 66,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j4168dcd983": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a08",
+   "semente": 0,
+   "lote": 1,
+   "linha": 27,
+   "regra_corte": "igual",
+   "palavras_A": 78,
+   "palavras_B": 78,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "jaad1ddaf7d": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a07",
+   "semente": 1,
+   "lote": 1,
+   "linha": 28,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jf5ad3cfc4a": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a14",
+   "semente": 1,
+   "lote": 2,
+   "linha": 29,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "jccf85bfca4": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a01",
+   "semente": 1,
+   "lote": 2,
+   "linha": 30,
+   "regra_corte": "igual",
+   "palavras_A": 69,
+   "palavras_B": 69,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "je271e0ef9a": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a15",
+   "semente": 1,
+   "lote": 2,
+   "linha": 31,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j868edbd600": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a13",
+   "semente": 1,
+   "lote": 2,
+   "linha": 32,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "ja6a6e9642f": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a12",
+   "semente": 0,
+   "lote": 2,
+   "linha": 33,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j86e735ec03": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a03",
+   "semente": 0,
+   "lote": 2,
+   "linha": 34,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j4d4a2b8d89": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a08",
+   "semente": 0,
+   "lote": 2,
+   "linha": 35,
+   "regra_corte": "igual",
+   "palavras_A": 90,
+   "palavras_B": 90,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "j8ce50acbd7": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a06",
+   "semente": 0,
+   "lote": 2,
+   "linha": 36,
+   "regra_corte": "igual",
+   "palavras_A": 81,
+   "palavras_B": 81,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "j2ddb8ccc78": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "humano",
+   "B": "loop_sintetico",
+   "prompt_id": "a05",
+   "semente": 0,
+   "lote": 2,
+   "linha": 37,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 23
+   },
+   "meta_B": {
+    "fonte": "loop sintético"
+   },
+   "esperado": "humano"
+  },
+  "jd816c91000": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a10",
+   "semente": 1,
+   "lote": 2,
+   "linha": 38,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "jdf0769b504": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a07",
+   "semente": 1,
+   "lote": 2,
+   "linha": 39,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jc74621b04c": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a09",
+   "semente": 1,
+   "lote": 2,
+   "linha": 40,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j899fb1353c": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a04",
+   "semente": 1,
+   "lote": 2,
+   "linha": 41,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 10
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jac44af80c1": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "loop_sintetico",
+   "B": "humano",
+   "prompt_id": "a02",
+   "semente": 1,
+   "lote": 2,
+   "linha": 42,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "loop sintético"
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 40
+   },
+   "esperado": "humano"
+  },
+  "j9bd5d618e3": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a11",
+   "semente": 0,
+   "lote": 2,
+   "linha": 43,
+   "regra_corte": "igual",
+   "palavras_A": 76,
+   "palavras_B": 76,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "jcc1b2422f4": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a12",
+   "semente": 0,
+   "lote": 3,
+   "linha": 44,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j856c2b4c30": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a05",
+   "semente": 0,
+   "lote": 3,
+   "linha": 45,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "je62e2dccec": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a07",
+   "semente": 0,
+   "lote": 3,
+   "linha": 46,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j19e39c48c7": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a10",
+   "semente": 0,
+   "lote": 3,
+   "linha": 47,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j6cc4fc2dd6": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a06",
+   "semente": 1,
+   "lote": 3,
+   "linha": 48,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "jc8ac1d8be5": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a15",
+   "semente": 1,
+   "lote": 3,
+   "linha": 49,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 59
+   }
+  },
+  "j73a2190b33": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a14",
+   "semente": 1,
+   "lote": 3,
+   "linha": 50,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 56
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "je94ce4f700": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a03",
+   "semente": 0,
+   "lote": 3,
+   "linha": 51,
+   "regra_corte": "igual",
+   "palavras_A": 58,
+   "palavras_B": 58,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "j22d466d013": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a04",
+   "semente": 0,
+   "lote": 3,
+   "linha": 52,
+   "regra_corte": "desigual_piso",
+   "palavras_A": 35,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jebe5229b6e": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a09",
+   "semente": 0,
+   "lote": 3,
+   "linha": 53,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "je1e9dd9b09": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a02",
+   "semente": 1,
+   "lote": 3,
+   "linha": 54,
+   "regra_corte": "igual",
+   "palavras_A": 64,
+   "palavras_B": 64,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j841875a69c": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a13",
+   "semente": 0,
+   "lote": 3,
+   "linha": 55,
+   "regra_corte": "desigual_piso",
+   "palavras_A": 29,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j6d45f0bf8b": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a11",
+   "semente": 1,
+   "lote": 3,
+   "linha": 56,
+   "regra_corte": "igual",
+   "palavras_A": 50,
+   "palavras_B": 50,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jc622f18b12": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a01",
+   "semente": 1,
+   "lote": 3,
+   "linha": 57,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j79f87a3331": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a06",
+   "semente": 0,
+   "lote": 4,
+   "linha": 58,
+   "regra_corte": "igual",
+   "palavras_A": 81,
+   "palavras_B": 81,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "j055b4fa970": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a15",
+   "semente": 0,
+   "lote": 4,
+   "linha": 59,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "jf13dfc6875": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a08",
+   "semente": 0,
+   "lote": 4,
+   "linha": 60,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 35
+   }
+  },
+  "jd3c53a0b68": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a05",
+   "semente": 0,
+   "lote": 4,
+   "linha": 61,
+   "regra_corte": "igual",
+   "palavras_A": 82,
+   "palavras_B": 82,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "jbc69fcb819": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a12",
+   "semente": 1,
+   "lote": 4,
+   "linha": 62,
+   "regra_corte": "igual",
+   "palavras_A": 56,
+   "palavras_B": 56,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "jbec9347509": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a11",
+   "semente": 0,
+   "lote": 4,
+   "linha": 63,
+   "regra_corte": "igual",
+   "palavras_A": 83,
+   "palavras_B": 83,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j20f92fa596": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a14",
+   "semente": 0,
+   "lote": 4,
+   "linha": 64,
+   "regra_corte": "igual",
+   "palavras_A": 68,
+   "palavras_B": 68,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jf15068c339": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a03",
+   "semente": 1,
+   "lote": 4,
+   "linha": 65,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "jad88cf918a": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "calm_m_oficial",
+   "B": "calm_m_oficial",
+   "prompt_id": "a04",
+   "semente": 1,
+   "lote": 4,
+   "linha": 66,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "duplicado de oficial"
+  },
+  "jda23534529": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a02",
+   "semente": 0,
+   "lote": 4,
+   "linha": 67,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j9c5ca1eb30": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a07",
+   "semente": 1,
+   "lote": 4,
+   "linha": 68,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jbbf27b79d5": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a10",
+   "semente": 0,
+   "lote": 4,
+   "linha": 69,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j0b3a90bc43": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a00",
+   "semente": 0,
+   "lote": 4,
+   "linha": 70,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j464f4e758c": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a09",
+   "semente": 1,
+   "lote": 4,
+   "linha": 71,
+   "regra_corte": "igual",
+   "palavras_A": 58,
+   "palavras_B": 58,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "j8beb71ce49": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a01",
+   "semente": 0,
+   "lote": 4,
+   "linha": 72,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "j6b17fda4bc": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a15",
+   "semente": 1,
+   "lote": 5,
+   "linha": 73,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jd6082d8401": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a02",
+   "semente": 0,
+   "lote": 5,
+   "linha": 74,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j6a92666b70": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a04",
+   "semente": 0,
+   "lote": 5,
+   "linha": 75,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j93b510f1fa": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a13",
+   "semente": 1,
+   "lote": 5,
+   "linha": 76,
+   "regra_corte": "igual",
+   "palavras_A": 81,
+   "palavras_B": 81,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j77644c7ed3": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a03",
+   "semente": 0,
+   "lote": 5,
+   "linha": 77,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "ja5996f4add": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a09",
+   "semente": 0,
+   "lote": 5,
+   "linha": 78,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j8f546ac098": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "humano",
+   "B": "loop_sintetico",
+   "prompt_id": "a01",
+   "semente": 1,
+   "lote": 5,
+   "linha": 79,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 20
+   },
+   "meta_B": {
+    "fonte": "loop sintético"
+   },
+   "esperado": "humano"
+  },
+  "jf60dacfdb2": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a00",
+   "semente": 0,
+   "lote": 5,
+   "linha": 80,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j1e37bad189": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a12",
+   "semente": 0,
+   "lote": 5,
+   "linha": 81,
+   "regra_corte": "desigual_piso",
+   "palavras_A": 96,
+   "palavras_B": 19,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "j373d744285": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a05",
+   "semente": 0,
+   "lote": 5,
+   "linha": 82,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j98a3032291": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a07",
+   "semente": 0,
+   "lote": 5,
+   "linha": 83,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j88f19b4d3a": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a08",
+   "semente": 1,
+   "lote": 5,
+   "linha": 84,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "j78876848d0": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a06",
+   "semente": 1,
+   "lote": 5,
+   "linha": 85,
+   "regra_corte": "igual",
+   "palavras_A": 67,
+   "palavras_B": 67,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "ja6099eb474": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a10",
+   "semente": 1,
+   "lote": 5,
+   "linha": 86,
+   "regra_corte": "igual",
+   "palavras_A": 58,
+   "palavras_B": 58,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "j754f55c702": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a11",
+   "semente": 1,
+   "lote": 5,
+   "linha": 87,
+   "regra_corte": "desigual_piso",
+   "palavras_A": 5,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jc3f71d2d44": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a10",
+   "semente": 1,
+   "lote": 6,
+   "linha": 88,
+   "regra_corte": "igual",
+   "palavras_A": 70,
+   "palavras_B": 70,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j3a94fb432e": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a02",
+   "semente": 0,
+   "lote": 6,
+   "linha": 89,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jb09d6ba733": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a12",
+   "semente": 1,
+   "lote": 6,
+   "linha": 90,
+   "regra_corte": "igual",
+   "palavras_A": 56,
+   "palavras_B": 56,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j40f28989e8": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a13",
+   "semente": 0,
+   "lote": 6,
+   "linha": 91,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jb1339dea9d": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a03",
+   "semente": 0,
+   "lote": 6,
+   "linha": 92,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j2f51ea5411": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a15",
+   "semente": 1,
+   "lote": 6,
+   "linha": 93,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j908d8b539e": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a14",
+   "semente": 1,
+   "lote": 6,
+   "linha": 94,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jba07c38d68": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a08",
+   "semente": 1,
+   "lote": 6,
+   "linha": 95,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 35
+   }
+  },
+  "j06ded0cefd": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a00",
+   "semente": 1,
+   "lote": 6,
+   "linha": 96,
+   "regra_corte": "igual",
+   "palavras_A": 92,
+   "palavras_B": 92,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "j28b41d2336": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a01",
+   "semente": 1,
+   "lote": 6,
+   "linha": 97,
+   "regra_corte": "igual",
+   "palavras_A": 93,
+   "palavras_B": 93,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j1e810edd9e": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a07",
+   "semente": 1,
+   "lote": 6,
+   "linha": 98,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "empate por construção em D-pen0.5-oficial (pen_0.5 == oficial após limpeza)"
+  },
+  "j0213b67489": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a05",
+   "semente": 0,
+   "lote": 6,
+   "linha": 99,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 23
+   }
+  },
+  "j392420d982": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a04",
+   "semente": 0,
+   "lote": 6,
+   "linha": 100,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j1e6fc623f6": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a11",
+   "semente": 0,
+   "lote": 6,
+   "linha": 101,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 47
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jd849de1224": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a15",
+   "semente": 0,
+   "lote": 7,
+   "linha": 102,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j37081acf2c": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a01",
+   "semente": 1,
+   "lote": 7,
+   "linha": 103,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "j6ef05a1a23": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a07",
+   "semente": 0,
+   "lote": 7,
+   "linha": 104,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "empate por construção em D-pen0.5-oficial (pen_0.5 == oficial após limpeza)"
+  },
+  "jef55685b2a": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a03",
+   "semente": 1,
+   "lote": 7,
+   "linha": 105,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jeba7f6b129": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a09",
+   "semente": 0,
+   "lote": 7,
+   "linha": 106,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jf5729774d4": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a13",
+   "semente": 0,
+   "lote": 7,
+   "linha": 107,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 53
+   }
+  },
+  "j78c72a9143": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a12",
+   "semente": 0,
+   "lote": 7,
+   "linha": 108,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 50
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j107fac23ae": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a04",
+   "semente": 1,
+   "lote": 7,
+   "linha": 109,
+   "regra_corte": "desigual_piso",
+   "palavras_A": 22,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jf4f2910180": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a05",
+   "semente": 1,
+   "lote": 7,
+   "linha": 110,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "jd4f735f37d": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a14",
+   "semente": 1,
+   "lote": 7,
+   "linha": 111,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "jf7319267cf": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a00",
+   "semente": 1,
+   "lote": 7,
+   "linha": 112,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 0
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j1554fedfd5": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "medoide",
+   "B": "medoide",
+   "prompt_id": "a06",
+   "semente": 0,
+   "lote": 7,
+   "linha": 113,
+   "regra_corte": "igual",
+   "palavras_A": 81,
+   "palavras_B": 81,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "duplicado de medoide"
+  },
+  "je126902648": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a08",
+   "semente": 1,
+   "lote": 7,
+   "linha": 114,
+   "regra_corte": "igual",
+   "palavras_A": 90,
+   "palavras_B": 90,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j6b4888e254": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a10",
+   "semente": 1,
+   "lote": 7,
+   "linha": 115,
+   "regra_corte": "igual",
+   "palavras_A": 51,
+   "palavras_B": 51,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j4148d7d41b": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a05",
+   "semente": 1,
+   "lote": 8,
+   "linha": 116,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j929ba91321": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a13",
+   "semente": 1,
+   "lote": 8,
+   "linha": 117,
+   "regra_corte": "igual",
+   "palavras_A": 82,
+   "palavras_B": 82,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "je44efe62ae": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a02",
+   "semente": 1,
+   "lote": 8,
+   "linha": 118,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j00fc4259d4": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a10",
+   "semente": 0,
+   "lote": 8,
+   "linha": 119,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "ja96d620d75": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a04",
+   "semente": 1,
+   "lote": 8,
+   "linha": 120,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jab96b13d7a": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a06",
+   "semente": 1,
+   "lote": 8,
+   "linha": 121,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j3d70aaff49": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a03",
+   "semente": 1,
+   "lote": 8,
+   "linha": 122,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "jc43e0f0209": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a00",
+   "semente": 1,
+   "lote": 8,
+   "linha": 123,
+   "regra_corte": "desigual_piso",
+   "palavras_A": 15,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "ja5c2d10ae6": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "humano",
+   "B": "humano",
+   "prompt_id": "a09",
+   "semente": 0,
+   "lote": 8,
+   "linha": 124,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 38
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 38
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "duplicado de humano"
+  },
+  "j9e4d91b8cf": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a01",
+   "semente": 0,
+   "lote": 8,
+   "linha": 125,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j5f9a98f2ee": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a11",
+   "semente": 0,
+   "lote": 8,
+   "linha": 126,
+   "regra_corte": "igual",
+   "palavras_A": 43,
+   "palavras_B": 43,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jd0762fe4fd": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a08",
+   "semente": 1,
+   "lote": 8,
+   "linha": 127,
+   "regra_corte": "igual",
+   "palavras_A": 77,
+   "palavras_B": 77,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j4504baed46": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a14",
+   "semente": 0,
+   "lote": 8,
+   "linha": 128,
+   "regra_corte": "igual",
+   "palavras_A": 68,
+   "palavras_B": 68,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j8827a4a85c": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a07",
+   "semente": 0,
+   "lote": 8,
+   "linha": 129,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j4744e130d5": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a15",
+   "semente": 0,
+   "lote": 8,
+   "linha": 130,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 59
+   }
+  },
+  "jf360bea561": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a10",
+   "semente": 0,
+   "lote": 9,
+   "linha": 131,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 41
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j995df4370f": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a05",
+   "semente": 0,
+   "lote": 9,
+   "linha": 132,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j57b0e0d69f": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a08",
+   "semente": 0,
+   "lote": 9,
+   "linha": 133,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j8410dc33c9": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a14",
+   "semente": 0,
+   "lote": 9,
+   "linha": 134,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 56
+   }
+  },
+  "j32ddad426b": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a06",
+   "semente": 1,
+   "lote": 9,
+   "linha": 135,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jcfd6da1249": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a00",
+   "semente": 1,
+   "lote": 9,
+   "linha": 136,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jd32fd9c847": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a15",
+   "semente": 1,
+   "lote": 9,
+   "linha": 137,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jec601b9449": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a03",
+   "semente": 0,
+   "lote": 9,
+   "linha": 138,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j255fd35621": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a04",
+   "semente": 1,
+   "lote": 9,
+   "linha": 139,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jdacdb6f187": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "pythia_p09",
+   "B": "pythia_p09",
+   "prompt_id": "a13",
+   "semente": 0,
+   "lote": 9,
+   "linha": 140,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "duplicado de pythia_p09"
+  },
+  "j9575e463f7": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a12",
+   "semente": 1,
+   "lote": 9,
+   "linha": 141,
+   "regra_corte": "igual",
+   "palavras_A": 56,
+   "palavras_B": 56,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j2727b8044c": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a11",
+   "semente": 1,
+   "lote": 9,
+   "linha": 142,
+   "regra_corte": "igual",
+   "palavras_A": 67,
+   "palavras_B": 67,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j731e3dd038": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a01",
+   "semente": 0,
+   "lote": 9,
+   "linha": 143,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 20
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j9b2e7044fb": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a09",
+   "semente": 1,
+   "lote": 9,
+   "linha": 144,
+   "regra_corte": "igual",
+   "palavras_A": 91,
+   "palavras_B": 91,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j535aefa384": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a02",
+   "semente": 1,
+   "lote": 9,
+   "linha": 145,
+   "regra_corte": "igual",
+   "palavras_A": 64,
+   "palavras_B": 64,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jdb0ee75a37": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a10",
+   "semente": 1,
+   "lote": 10,
+   "linha": 146,
+   "regra_corte": "igual",
+   "palavras_A": 70,
+   "palavras_B": 70,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j8a3f26f1b7": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "humano",
+   "B": "loop_sintetico",
+   "prompt_id": "a06",
+   "semente": 1,
+   "lote": 10,
+   "linha": 147,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 34
+   },
+   "meta_B": {
+    "fonte": "loop sintético"
+   },
+   "esperado": "humano"
+  },
+  "j35087bdd69": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a09",
+   "semente": 1,
+   "lote": 10,
+   "linha": 148,
+   "regra_corte": "igual",
+   "palavras_A": 91,
+   "palavras_B": 91,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j6111da7ac2": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a12",
+   "semente": 0,
+   "lote": 10,
+   "linha": 149,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jfdfd608603": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a03",
+   "semente": 1,
+   "lote": 10,
+   "linha": 150,
+   "regra_corte": "igual",
+   "palavras_A": 77,
+   "palavras_B": 77,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j48fafb22d7": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a02",
+   "semente": 0,
+   "lote": 10,
+   "linha": 151,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "ja799e2537a": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a01",
+   "semente": 0,
+   "lote": 10,
+   "linha": 152,
+   "regra_corte": "igual",
+   "palavras_A": 91,
+   "palavras_B": 91,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jc9c0640b02": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a00",
+   "semente": 1,
+   "lote": 10,
+   "linha": 153,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "j9b13edf7d6": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a14",
+   "semente": 1,
+   "lote": 10,
+   "linha": 154,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "jf9f0e2ab45": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a07",
+   "semente": 0,
+   "lote": 10,
+   "linha": 155,
+   "regra_corte": "igual",
+   "palavras_A": 82,
+   "palavras_B": 82,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j602bd058b1": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a08",
+   "semente": 0,
+   "lote": 10,
+   "linha": 156,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "j6a5481486c": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a04",
+   "semente": 0,
+   "lote": 10,
+   "linha": 157,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 10
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j08f2911dc5": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a05",
+   "semente": 1,
+   "lote": 10,
+   "linha": 158,
+   "regra_corte": "igual",
+   "palavras_A": 81,
+   "palavras_B": 81,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j21d9c7cdc1": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a15",
+   "semente": 0,
+   "lote": 10,
+   "linha": 159,
+   "regra_corte": "igual",
+   "palavras_A": 78,
+   "palavras_B": 78,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "jd40a3b75b0": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a14",
+   "semente": 0,
+   "lote": 11,
+   "linha": 160,
+   "regra_corte": "igual",
+   "palavras_A": 68,
+   "palavras_B": 68,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "j06d566bc4b": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a08",
+   "semente": 0,
+   "lote": 11,
+   "linha": 161,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jd7c299d974": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a07",
+   "semente": 1,
+   "lote": 11,
+   "linha": 162,
+   "regra_corte": "igual",
+   "palavras_A": 85,
+   "palavras_B": 85,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "j197a800b0d": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "pythia_p09",
+   "B": "pythia_p09",
+   "prompt_id": "a11",
+   "semente": 1,
+   "lote": 11,
+   "linha": 163,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "duplicado de pythia_p09"
+  },
+  "j5752d6a840": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a04",
+   "semente": 1,
+   "lote": 11,
+   "linha": 164,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jc75fe5d62c": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a03",
+   "semente": 1,
+   "lote": 11,
+   "linha": 165,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j1829158dbc": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a02",
+   "semente": 1,
+   "lote": 11,
+   "linha": 166,
+   "regra_corte": "igual",
+   "palavras_A": 64,
+   "palavras_B": 64,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "ja527a0c40f": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a15",
+   "semente": 0,
+   "lote": 11,
+   "linha": 167,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j04e30b5baf": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a13",
+   "semente": 0,
+   "lote": 11,
+   "linha": 168,
+   "regra_corte": "igual",
+   "palavras_A": 85,
+   "palavras_B": 85,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "j4e2b0fef92": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a01",
+   "semente": 0,
+   "lote": 11,
+   "linha": 169,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j2c9f0ee4fc": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a05",
+   "semente": 1,
+   "lote": 11,
+   "linha": 170,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j12cd3b8d03": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a10",
+   "semente": 0,
+   "lote": 11,
+   "linha": 171,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j651b4eff0c": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a09",
+   "semente": 1,
+   "lote": 11,
+   "linha": 172,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 38
+   }
+  },
+  "j1e252f5b08": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a06",
+   "semente": 0,
+   "lote": 11,
+   "linha": 173,
+   "regra_corte": "igual",
+   "palavras_A": 81,
+   "palavras_B": 81,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j84152a2747": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a00",
+   "semente": 0,
+   "lote": 11,
+   "linha": 174,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j0a2368cab1": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a14",
+   "semente": 1,
+   "lote": 12,
+   "linha": 175,
+   "regra_corte": "igual",
+   "palavras_A": 54,
+   "palavras_B": 54,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "jbd8c7a09bb": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a03",
+   "semente": 0,
+   "lote": 12,
+   "linha": 176,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j49ae56b07e": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a00",
+   "semente": 1,
+   "lote": 12,
+   "linha": 177,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jdf59160be6": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a07",
+   "semente": 0,
+   "lote": 12,
+   "linha": 178,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 44
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j99f80a12c1": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a05",
+   "semente": 0,
+   "lote": 12,
+   "linha": 179,
+   "regra_corte": "igual",
+   "palavras_A": 82,
+   "palavras_B": 82,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j263da6c8c7": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "loop_sintetico",
+   "B": "humano",
+   "prompt_id": "a04",
+   "semente": 1,
+   "lote": 12,
+   "linha": 180,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "loop sintético"
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 10
+   },
+   "esperado": "humano"
+  },
+  "j8169ff801f": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a02",
+   "semente": 0,
+   "lote": 12,
+   "linha": 181,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jc81aee5858": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a13",
+   "semente": 0,
+   "lote": 12,
+   "linha": 182,
+   "regra_corte": "igual",
+   "palavras_A": 65,
+   "palavras_B": 65,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j3c349ea81a": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "humano",
+   "B": "loop_sintetico",
+   "prompt_id": "a08",
+   "semente": 0,
+   "lote": 12,
+   "linha": 183,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 35
+   },
+   "meta_B": {
+    "fonte": "loop sintético"
+   },
+   "esperado": "humano"
+  },
+  "j46666f598e": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "pen_1",
+   "B": "pen_1",
+   "prompt_id": "a01",
+   "semente": 1,
+   "lote": 12,
+   "linha": 184,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "duplicado de pen_1"
+  },
+  "je459aef18f": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a10",
+   "semente": 1,
+   "lote": 12,
+   "linha": 185,
+   "regra_corte": "igual",
+   "palavras_A": 70,
+   "palavras_B": 70,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "j09f330586b": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a15",
+   "semente": 1,
+   "lote": 12,
+   "linha": 186,
+   "regra_corte": "desigual_piso",
+   "palavras_A": 35,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jf74b477e20": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a11",
+   "semente": 1,
+   "lote": 12,
+   "linha": 187,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 47
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "je7693db936": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "loop_sintetico",
+   "B": "humano",
+   "prompt_id": "a12",
+   "semente": 1,
+   "lote": 12,
+   "linha": 188,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "loop sintético"
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 50
+   },
+   "esperado": "humano"
+  },
+  "j38df8a9a9b": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a06",
+   "semente": 1,
+   "lote": 13,
+   "linha": 189,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 34
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jbbd9c09c45": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a03",
+   "semente": 1,
+   "lote": 13,
+   "linha": 190,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 1
+   }
+  },
+  "j121acc8766": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a13",
+   "semente": 1,
+   "lote": 13,
+   "linha": 191,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j1f5420032f": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a14",
+   "semente": 1,
+   "lote": 13,
+   "linha": 192,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j38bcd75488": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a12",
+   "semente": 0,
+   "lote": 13,
+   "linha": 193,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "ja7af0eb5b6": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a07",
+   "semente": 1,
+   "lote": 13,
+   "linha": 194,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "empate por construção em D-pen1-oficial (pen_1 == oficial após limpeza)"
+  },
+  "j340095ae35": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a05",
+   "semente": 1,
+   "lote": 13,
+   "linha": 195,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jbb63677e99": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a00",
+   "semente": 1,
+   "lote": 13,
+   "linha": 196,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j8dcf7887d4": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a11",
+   "semente": 0,
+   "lote": 13,
+   "linha": 197,
+   "regra_corte": "igual",
+   "palavras_A": 75,
+   "palavras_B": 75,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j13c0729945": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a08",
+   "semente": 1,
+   "lote": 13,
+   "linha": 198,
+   "regra_corte": "igual",
+   "palavras_A": 77,
+   "palavras_B": 77,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j01ad9e76a6": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "loop_sintetico",
+   "B": "humano",
+   "prompt_id": "a10",
+   "semente": 1,
+   "lote": 13,
+   "linha": 199,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "loop sintético"
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 41
+   },
+   "esperado": "humano"
+  },
+  "j322fdf12ae": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a02",
+   "semente": 1,
+   "lote": 13,
+   "linha": 200,
+   "regra_corte": "igual",
+   "palavras_A": 64,
+   "palavras_B": 64,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "j0669100c1a": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a09",
+   "semente": 0,
+   "lote": 13,
+   "linha": 201,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 38
+   }
+  },
+  "j5cf2051714": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a04",
+   "semente": 0,
+   "lote": 13,
+   "linha": 202,
+   "regra_corte": "igual",
+   "palavras_A": 51,
+   "palavras_B": 51,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j66d0440e7e": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a01",
+   "semente": 0,
+   "lote": 13,
+   "linha": 203,
+   "regra_corte": "igual",
+   "palavras_A": 86,
+   "palavras_B": 86,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "jdcb97bb321": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a05",
+   "semente": 1,
+   "lote": 14,
+   "linha": 204,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jeded40b5a3": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a11",
+   "semente": 0,
+   "lote": 14,
+   "linha": 205,
+   "regra_corte": "igual",
+   "palavras_A": 83,
+   "palavras_B": 83,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j7c8eea447d": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a13",
+   "semente": 0,
+   "lote": 14,
+   "linha": 206,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jc0b6f61ecc": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a12",
+   "semente": 1,
+   "lote": 14,
+   "linha": 207,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 50
+   }
+  },
+  "j26cd8efe1b": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a14",
+   "semente": 0,
+   "lote": 14,
+   "linha": 208,
+   "regra_corte": "igual",
+   "palavras_A": 68,
+   "palavras_B": 68,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jb404e51b28": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a09",
+   "semente": 1,
+   "lote": 14,
+   "linha": 209,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j091570e621": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "loop_sintetico",
+   "B": "humano",
+   "prompt_id": "a15",
+   "semente": 1,
+   "lote": 14,
+   "linha": 210,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "loop sintético"
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 59
+   },
+   "esperado": "humano"
+  },
+  "j405e7ac9f9": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a00",
+   "semente": 0,
+   "lote": 14,
+   "linha": 211,
+   "regra_corte": "desigual_piso",
+   "palavras_A": 30,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jbdc9038015": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a07",
+   "semente": 1,
+   "lote": 14,
+   "linha": 212,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j58416d848f": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a04",
+   "semente": 0,
+   "lote": 14,
+   "linha": 213,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "j914a588476": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_1",
+   "prompt_id": "a08",
+   "semente": 0,
+   "lote": 14,
+   "linha": 214,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   }
+  },
+  "j5a2c2927eb": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a03",
+   "semente": 0,
+   "lote": 14,
+   "linha": 215,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 1
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jcfde04272a": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "calm_xl",
+   "B": "calm_xl",
+   "prompt_id": "a02",
+   "semente": 0,
+   "lote": 14,
+   "linha": 216,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "duplicado de calm_xl"
+  },
+  "j6b7f9b44cf": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a01",
+   "semente": 0,
+   "lote": 14,
+   "linha": 217,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j6f1217787b": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "centroide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a12",
+   "semente": 0,
+   "lote": 15,
+   "linha": 218,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jf9b33f718d": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a07",
+   "semente": 0,
+   "lote": 15,
+   "linha": 219,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "empate por construção em D-pen1-oficial (pen_1 == oficial após limpeza)"
+  },
+  "j1f2d4eb237": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a11",
+   "semente": 1,
+   "lote": 15,
+   "linha": 220,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j6298433b95": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a01",
+   "semente": 1,
+   "lote": 15,
+   "linha": 221,
+   "regra_corte": "igual",
+   "palavras_A": 69,
+   "palavras_B": 69,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j55cabf2ae0": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a06",
+   "semente": 0,
+   "lote": 15,
+   "linha": 222,
+   "regra_corte": "igual",
+   "palavras_A": 81,
+   "palavras_B": 81,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j2cc6f674ba": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "humano",
+   "B": "loop_sintetico",
+   "prompt_id": "a03",
+   "semente": 0,
+   "lote": 15,
+   "linha": 223,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 1
+   },
+   "meta_B": {
+    "fonte": "loop sintético"
+   },
+   "esperado": "humano"
+  },
+  "jdaa8fb2087": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a15",
+   "semente": 0,
+   "lote": 15,
+   "linha": 224,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j8cf11d5f70": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a10",
+   "semente": 0,
+   "lote": 15,
+   "linha": 225,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j82a88d5cb6": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a02",
+   "semente": 1,
+   "lote": 15,
+   "linha": 226,
+   "regra_corte": "igual",
+   "palavras_A": 64,
+   "palavras_B": 64,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "j80c5aece23": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a08",
+   "semente": 1,
+   "lote": 15,
+   "linha": 227,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j1f6122488e": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pythia_p09",
+   "prompt_id": "a04",
+   "semente": 0,
+   "lote": 15,
+   "linha": 228,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jb35b8ab81b": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a09",
+   "semente": 0,
+   "lote": 15,
+   "linha": 229,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j54bcc0e0b9": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a00",
+   "semente": 0,
+   "lote": 15,
+   "linha": 230,
+   "regra_corte": "igual",
+   "palavras_A": 88,
+   "palavras_B": 88,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "jc23bae1654": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a13",
+   "semente": 0,
+   "lote": 15,
+   "linha": 231,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j7db8383fe6": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a14",
+   "semente": 0,
+   "lote": 15,
+   "linha": 232,
+   "regra_corte": "igual",
+   "palavras_A": 82,
+   "palavras_B": 82,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "jc7d00d9ca1": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a05",
+   "semente": 1,
+   "lote": 16,
+   "linha": 233,
+   "regra_corte": "igual",
+   "palavras_A": 83,
+   "palavras_B": 83,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jad510ab14c": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a06",
+   "semente": 1,
+   "lote": 16,
+   "linha": 234,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jc90982eb58": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a07",
+   "semente": 0,
+   "lote": 16,
+   "linha": 235,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "jbdb4ad10b4": {
+   "conjunto": "CTRL-humano-loop",
+   "tipo": "controle",
+   "A": "humano",
+   "B": "loop_sintetico",
+   "prompt_id": "a14",
+   "semente": 0,
+   "lote": 16,
+   "linha": 236,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "loop": "primeiras 12 palavras limpas do CALM-M oficial (mesmo prompt/semente) repetidas até 96",
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 56
+   },
+   "meta_B": {
+    "fonte": "loop sintético"
+   },
+   "esperado": "humano"
+  },
+  "j499f6bcc3e": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a12",
+   "semente": 1,
+   "lote": 16,
+   "linha": 237,
+   "regra_corte": "igual",
+   "palavras_A": 56,
+   "palavras_B": 56,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "j0066f20b34": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "pen_0.5",
+   "prompt_id": "a10",
+   "semente": 0,
+   "lote": 16,
+   "linha": 238,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   }
+  },
+  "j74b19c3555": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "calm_m_oficial",
+   "B": "calm_m_oficial",
+   "prompt_id": "a15",
+   "semente": 0,
+   "lote": 16,
+   "linha": 239,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "duplicado de oficial"
+  },
+  "jb31755768a": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a13",
+   "semente": 1,
+   "lote": 16,
+   "linha": 240,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j57ccaa9f3b": {
+   "conjunto": "D-pen1-oficial",
+   "tipo": "experimental",
+   "A": "pen_1",
+   "B": "calm_m_oficial",
+   "prompt_id": "a02",
+   "semente": 1,
+   "lote": 16,
+   "linha": 241,
+   "regra_corte": "igual",
+   "palavras_A": 64,
+   "palavras_B": 64,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_1"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jbccded0171": {
+   "conjunto": "D-pen0.5-oficial",
+   "tipo": "experimental",
+   "A": "pen_0.5",
+   "B": "calm_m_oficial",
+   "prompt_id": "a09",
+   "semente": 0,
+   "lote": 16,
+   "linha": 242,
+   "regra_corte": "igual",
+   "palavras_A": 79,
+   "palavras_B": 79,
+   "meta_A": {
+    "fonte": "r2_D-penalidade-latente.json",
+    "modelo": "CALM-M",
+    "condicao_original": "pen_0.5"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jf513879731": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_xl",
+   "prompt_id": "a11",
+   "semente": 0,
+   "lote": 16,
+   "linha": 243,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "je9cb33c80d": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a08",
+   "semente": 1,
+   "lote": 16,
+   "linha": 244,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "j277ad1b3aa": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a04",
+   "semente": 1,
+   "lote": 16,
+   "linha": 245,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j030c697d6b": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "humano",
+   "B": "pythia_p09",
+   "prompt_id": "a01",
+   "semente": 1,
+   "lote": 16,
+   "linha": 246,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "WikiText-103 teste",
+    "documento": 20
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j5a748d5dd0": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a00",
+   "semente": 0,
+   "lote": 17,
+   "linha": 247,
+   "regra_corte": "igual",
+   "palavras_A": 88,
+   "palavras_B": 88,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j9fc3fc157c": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a07",
+   "semente": 1,
+   "lote": 17,
+   "linha": 248,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 44
+   }
+  },
+  "j065041eca5": {
+   "conjunto": "P-M",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "calm_m_oficial",
+   "prompt_id": "a11",
+   "semente": 0,
+   "lote": 17,
+   "linha": 249,
+   "regra_corte": "igual",
+   "palavras_A": 83,
+   "palavras_B": 83,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "je4eb8aa9c9": {
+   "conjunto": "D-centroide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "centroide",
+   "prompt_id": "a15",
+   "semente": 0,
+   "lote": 17,
+   "linha": 250,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "centroide"
+   }
+  },
+  "jd206e542dd": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "medoide",
+   "prompt_id": "a05",
+   "semente": 0,
+   "lote": 17,
+   "linha": 251,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   }
+  },
+  "ja7a8660782": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a09",
+   "semente": 1,
+   "lote": 17,
+   "linha": 252,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j3e44afae3f": {
+   "conjunto": "D-medoide-oficial",
+   "tipo": "experimental",
+   "A": "medoide",
+   "B": "calm_m_oficial",
+   "prompt_id": "a02",
+   "semente": 0,
+   "lote": 17,
+   "linha": 253,
+   "regra_corte": "igual",
+   "palavras_A": 57,
+   "palavras_B": 57,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "medoide"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "jd939a15e2c": {
+   "conjunto": "CTRL-identico",
+   "tipo": "controle",
+   "A": "calm_xl",
+   "B": "calm_xl",
+   "prompt_id": "a08",
+   "semente": 1,
+   "lote": 17,
+   "linha": 254,
+   "regra_corte": "igual",
+   "palavras_A": 77,
+   "palavras_B": 77,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "esperado": "indiferente (texto_A == texto_B)",
+   "origem_identico": "duplicado de calm_xl"
+  },
+  "j104b51c81d": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a01",
+   "semente": 0,
+   "lote": 17,
+   "linha": 255,
+   "regra_corte": "igual",
+   "palavras_A": 91,
+   "palavras_B": 91,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "jf5a280073f": {
+   "conjunto": "H-P",
+   "tipo": "experimental",
+   "A": "pythia_p09",
+   "B": "humano",
+   "prompt_id": "a10",
+   "semente": 1,
+   "lote": 17,
+   "linha": 256,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   },
+   "meta_B": {
+    "fonte": "WikiText-103 teste",
+    "documento": 41
+   }
+  },
+  "j6e0e956c60": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "calm_m_oficial",
+   "prompt_id": "a04",
+   "semente": 1,
+   "lote": 17,
+   "linha": 257,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   }
+  },
+  "j32edee40db": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a13",
+   "semente": 0,
+   "lote": 17,
+   "linha": 258,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  },
+  "j37481245fe": {
+   "conjunto": "XL-M",
+   "tipo": "experimental",
+   "A": "calm_m_oficial",
+   "B": "calm_xl",
+   "prompt_id": "a03",
+   "semente": 1,
+   "lote": 17,
+   "linha": 259,
+   "regra_corte": "igual",
+   "palavras_A": 77,
+   "palavras_B": 77,
+   "meta_A": {
+    "fonte": "r2_D-centroide-medoide.json",
+    "modelo": "CALM-M",
+    "condicao_original": "oficial"
+   },
+   "meta_B": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   }
+  },
+  "ja21748520d": {
+   "conjunto": "P-XL",
+   "tipo": "experimental",
+   "A": "calm_xl",
+   "B": "pythia_p09",
+   "prompt_id": "a12",
+   "semente": 0,
+   "lote": 17,
+   "linha": 260,
+   "regra_corte": "igual",
+   "palavras_A": 96,
+   "palavras_B": 96,
+   "meta_A": {
+    "fonte": "r2_G-ancora-pythia.json",
+    "modelo": "CALM-XL",
+    "regra": "oficial T=1/2 N=2000"
+   },
+   "meta_B": {
+    "fonte": "EleutherAI/pythia-410m",
+    "temperatura": 1.0,
+    "top_p": 0.9
+   }
+  }
+ }
+}
