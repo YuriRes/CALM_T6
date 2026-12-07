@@ -116,3 +116,12 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
   juntas no script de execução.
 - Próximo: referência discreta (Pythia-410M) com os mesmos prompts e métricas, para separar "problema do CALM" de
   "comportamento normal de um modelo deste tamanho".
+
+## 07/12/2026: E8 com o CALM-L e o CALM-XL (Gustavo)
+
+- O CALM-L e o CALM-XL rodaram numa DGX Spark (GB10), em fp32, com as mesmas regras e sementes do M e o
+  repositório limpo no commit 23eaa40 (L 29 min, XL 32 min). Isso substitui o L em bf16 que tinha sido cancelado.
+- Única edição nos arquivos de resultado: o prefixo pessoal do caminho de saída foi retirado do `comando`.
+- Resultado: com a escala, a temperatura atua com N menor (fallback com N = 2.000: 26% → 15% → 8%) e a
+  perplexidade cai mais rápido (127 → 30 → 17), mas o texto continua genérico, com erros factuais e repetição alta
+  com T ≤ 1/3. O "the the" cai com a escala.

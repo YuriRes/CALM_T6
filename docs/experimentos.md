@@ -21,7 +21,7 @@ Os números com vírgula decimal (5,713) são os mesmos dos JSONs (5.713).
 | [E1b](#e1b-autoencoder) | Reconstrução e robustez do autoencoder | concluído |
 | [E1c](#e1c-geração-de-texto) | Geração de texto com T = 1, 1/2 e 1/3 | concluído |
 | [E1d](#e1d-a-temperatura-funciona) | A temperatura funciona no checkpoint real? | concluído |
-| [E8](#e8-n-extremo) | N extremo: com N até 20.000 a temperatura atua e o texto fica coerente? | concluído |
+| [E8](#e8-n-extremo) | N extremo: com N até 20.000 a temperatura atua e o texto fica coerente? (M, L e XL) | concluído |
 
 ---
 
@@ -399,9 +399,9 @@ contexto verdadeiro. Ou seja, o código de geração está certo; o problema é 
 | **Responde a** | issues #14 e #18 ("use T ≤ 0,5 para texto legível"); E1c/E1d; abre a investigação "por que o CALM não gera texto coerente" (E8–E12) |
 | **Bishop** | §12.3.2 (temperatura), §14.1.3 (amostragem por rejeição); E0.3 |
 | **Script** | `experiments/e08_n_extremo/gerar.py`, `experiments/e08_n_extremo/figuras.py`; regra em `src/calm_t6/temperatura.py` |
-| **Comando** | `python experiments/e08_n_extremo/gerar.py --modelo m --sementes 0 1` (regras padrão: `1:1 2:200 2:2000 2:5000 2:10000 2:20000 3:20000 4:20000`) (o comando do CALM-L, `--modelo l --dtype-pesos bf16 --sementes 0 --regras 1:1 2:200 2:20000`, foi cancelado antes de rodar) |
-| **Tempo** | 91 min (só o CALM-M) numa RTX 3050 Laptop 4 GB; pico de 2,96 GB |
-| **Saídas** | `results/e08_n_extremo/geracao_m.json` e `.md`, `n_extremo.png` |
+| **Comando** | `python experiments/e08_n_extremo/gerar.py --modelo m --sementes 0 1` (regras padrão: `1:1 2:200 2:2000 2:5000 2:10000 2:20000 3:20000 4:20000`); CALM-L e CALM-XL: o mesmo, com `--modelo l --dtype-pesos fp32` e `--modelo xl --dtype-pesos fp32` (mais `--saida`) |
+| **Tempo** | CALM-M: 91 min numa RTX 3050 Laptop 4 GB (pico de 2,96 GB). CALM-L: 29 min; CALM-XL: 32 min, numa DGX Spark (GB10; picos de 5,0 e 11,5 GB) |
+| **Saídas** | `results/e08_n_extremo/geracao_{m,l,xl}.json` e `.md`, `n_extremo.png` |
 
 **Hipótese** (escrita antes de rodar, 06/12/2026). A aproximação em lote converge para p(bloco)^(1/T)
 quando N → ∞ (Teorema 3 do paper). Se o texto coerente estiver na distribuição do modelo, ele aparece
@@ -421,9 +421,10 @@ com N grande. Esperamos:
   `calm_t6.temperatura` para sortear as N amostras da cabeça **oficial** em pedaços de 1.250 (com N = 20.000 e
   4 continuações, o código oficial montaria ≈ 80 GB de logits) e para registrar o diagnóstico de cada passo.
 - **Regras:** CALM-M com T = 1 e T = 1/2 com N ∈ {200, 2.000, 5.000, 10.000, 20.000}, além de T = 1/3 e 1/4 com
-  N = 20.000, sementes 0 e 1. CALM-L com T = 1 e T = 1/2 com N ∈ {200, 20.000}, semente 0 (checagem de escala).
-- **Pesos:** CALM-M em fp32 com autocast bf16 (como o E1). CALM-L em **bf16**: em fp32 não cabe na GPU de 4 GB
-  (os pesos ocupam ≈ 3,2 GB); a diferença fica registrada no JSON.
+  N = 20.000, sementes 0 e 1. O plano original previa o CALM-L só com T = 1 e T = 1/2 com N ∈ {200, 20.000}, semente 0,
+  em bf16; ele foi cancelado e depois rodado, junto com o XL, com **as mesmas regras e sementes do M** (07/12).
+- **Pesos:** os três em fp32 com autocast bf16 (como o E1). O CALM-L em fp32 não cabe na GPU de 4 GB (os pesos
+  ocupam ≈ 3,2 GB); por isso L e XL rodaram numa DGX Spark, com o mesmo commit e o repositório limpo.
 - **Métricas:** perplexidade da continuação sob o GPT-2 (124M), condicionada ao prompt (média geométrica);
   repetição de 4-gramas; distinct-2 entre as 4 continuações; "the the" por 100 palavras; tokens por segundo;
   por passo, fallback, fração de N do bloco mais votado e blocos distintos. Referência humana: perplexidade
@@ -456,6 +457,31 @@ com N grande. Esperamos:
   three elements in the…"*. Prompt "Robert Boulter", T = 1/3: *"…He was also located in the United States, the United
   States, the United States and the United Kingdom…"*.
 
+**Resultado com o CALM-L e o CALM-XL** (mesmo protocolo; DGX Spark, commit 23eaa40 com o repositório limpo).
+Cada célula traz M / L / XL.
+
+| Regra | ppl GPT-2 | temperatura não atuou | distinct-2 | repetição 4-gramas |
+|---|---|---|---|---|
+| T = 1 | 2.197 / 2.328 / 2.180 | — | 0,960 / 0,970 / 0,974 | 0,2 / 0,0 / 0,0% |
+| T = 1/2, N = 200 (padrão) | 1.197 / 1.274 / 716 | 79,8 / 83,4 / 70,5% | 0,889 / 0,919 / 0,872 | 4,4 / 2,9 / 5,7% |
+| T = 1/2, N = 2.000 | 127 / 30,2 / **17,1** | 26,3 / 14,5 / 8,0% | 0,704 / 0,603 / 0,566 | 10,5 / 17,3 / 17,9% |
+| T = 1/2, N = 5.000 | 55,3 / 17,1 / 15,0 | 8,1 / 3,0 / 3,9% | 0,619 / 0,554 / 0,549 | 15,5 / 16,6 / 18,1% |
+| T = 1/2, N = 10.000 | 37,6 / 16,9 / 11,6 | 1,1 / 1,4 / 0,5% | 0,568 / 0,548 / 0,551 | 10,7 / 15,6 / 17,7% |
+| T = 1/2, N = 20.000 | 25,6 / 16,0 / 13,1 | 0,2 / 0,2 / 0,2% | 0,526 / 0,515 / 0,544 | 20,1 / 20,0 / 14,7% |
+| T = 1/3, N = 20.000 | 16,1 / 10,5 / 6,9 | 0,0 / 0,2 / 0,2% | 0,467 / 0,458 / 0,425 | 23,2 / 25,2 / 28,4% |
+| T = 1/4, N = 20.000 | 16,2 / 7,2 / 6,0 | 0,2 / 0,5 / 0,0% | 0,443 / 0,383 / 0,348 | 23,7 / 34,6 / 34,3% |
+| *texto humano* | *21,8* | | | |
+
+- Com N = 20.000, o bloco mais votado aparece 35 / 68,5 / 74 vezes (mediana): a distribuição concentra um pouco
+  mais com a escala, mas continua espalhada (blocos distintos ≈ 17.000 de 20.000 nos três).
+- "the the" por 100 palavras com N = 20.000: 3,3 / 1,1 / 0,46 (com T = 1: 0,83 / 0,61 / 0,11).
+- Tokens por segundo com N = 20.000: L 6,1 e XL 5,4 na Spark, contra 1.242 e 637 com T = 1 na mesma máquina
+  (~200× e ~120× mais lento).
+- **Textos do XL** (`geracao_xl.md`, N = 20.000, T = 1/2, semente 0). Prompt "Manila": *"…In the United States, the
+  city is located in the United States United States. The city is located in the southern coast of the
+  Philippines…"*. Prompt "Goiânia": *"…It is a town of Argentina, in the population of 100,000, and is the most
+  largest town in the state of Hiara…"*.
+
 **Leitura**
 - **A salada de palavras era problema de amostragem.** Com N grande a temperatura passa a atuar em praticamente
   todos os passos e o texto fica gramatical e no assunto geral do prompt (Manila → Filipinas, Goiânia → Brasil, ator →
@@ -473,14 +499,19 @@ com N grande. Esperamos:
 - **Pergunta em aberto:** texto genérico e repetitivo com temperatura baixa é comum em qualquer LM pequeno. Para
   saber se é "do CALM" ou "do tamanho", falta a mesma medida num modelo discreto de porte parecido treinado no
   Pile (Pythia-410M), que junta com o E6.
-- **CALM-L:** planejado como checagem de escala (pesos bf16), **cancelado** antes de rodar por decisão de focar no
-  CALM-M. Não há resultado do L.
+- **Escala (L e XL) ajuda a amostragem, não o conteúdo.** Com o modelo maior a temperatura passa a atuar com N
+  menor (com N = 2.000, o fallback cai de 26% no M para 8% no XL, e a perplexidade de 127 para 17). Mas o texto
+  continua genérico e factualmente solto (Goiânia vira "cidade da Argentina"; Manila fica "nos Estados Unidos"),
+  e com T ≤ 1/3 a repetição de 4-gramas sobe para 25–35%. É o que a hipótese previa para o L ("melhor que o M,
+  mas não coerente"), agora também no XL.
+- **O "the the" cai com a escala** (3,3 → 0,46 por 100 palavras com N = 20.000): a hipótese da fronteira entre
+  blocos, se valer, pesa menos nos modelos maiores.
 
 **Cuidados**
 - A perplexidade sob outro modelo favorece repetição (copiar o prompt dá valor baixíssimo); os textos no `.md`
   fazem parte da evidência.
-- 5 prompts e 2 sementes (1 no CALM-L): o objetivo é a tendência com N, não uma estimativa precisa.
-- CALM-L com pesos bf16, fora do protocolo fp32; não comparar o L com números do E1.
+- 5 prompts e 2 sementes: o objetivo é a tendência com N, não uma estimativa precisa.
+- L e XL rodaram em outro hardware (GB10): os tokens por segundo só se comparam dentro da mesma máquina.
 
 ---
 
