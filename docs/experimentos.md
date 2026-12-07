@@ -21,6 +21,7 @@ Os números com vírgula decimal (5,713) são os mesmos dos JSONs (5.713).
 | [E1b](#e1b-autoencoder) | Reconstrução e robustez do autoencoder | concluído |
 | [E1c](#e1c-geração-de-texto) | Geração de texto com T = 1, 1/2 e 1/3 | concluído |
 | [E1d](#e1d-a-temperatura-funciona) | A temperatura funciona no checkpoint real? | concluído |
+| [E2](#e2-barras-de-erro-e-comparação-pareada) | Barras de erro e comparação pareada M × L × XL | em andamento |
 | [E8](#e8-n-extremo) | N extremo: com N até 20.000 a temperatura atua e o texto fica coerente? (M, L e XL) | concluído |
 
 ---
@@ -388,6 +389,39 @@ contexto verdadeiro. Ou seja, o código de geração está certo; o problema é 
   para T = 1. Isso explica o E1c e contradiz a recomendação "use T ≤ 0,5 para texto legível".
 - Aumentar N ajuda, mas devagar. É o ponto de partida do E5, a temperatura aplicada por prefixo de
   tokens.
+
+---
+
+## E2: barras de erro e comparação pareada
+
+| | |
+|---|---|
+| **Pergunta** | Qual é o IC 95% da diferença de BrierLM entre CALM-M, L e XL quando a comparação é pareada (mesmos blocos de teste)? Quanto ele é mais estreito que o IC de cada modelo isolado? |
+| **Responde a** | Wiky (barras de erro); issue #20; leitura do E1 ("comparações precisam ser pareadas") |
+| **Bishop** | §14.1.1 (Monte Carlo), §1.2.6 (seleção de modelos) |
+| **Script** | `experiments/e01_piloto/avaliar_brierlm.py` (gera os JSONs) e `experiments/e02_barras_de_erro/comparar.py` (análise, sem modelo) |
+| **Comando** | `python experiments/e01_piloto/avaliar_brierlm.py --modelo {m,l,xl} --sementes 1 2 3 4 5 6 7 8 9 10 --verificar --saida <arquivo>`; sementes extras do M em lotes de 10 (`--sementes 11 … 20`, …, até 840, sem `--verificar`); depois `python experiments/e02_barras_de_erro/comparar.py` |
+| **Tempo** | |
+| **Saídas** | `results/e02_barras_de_erro/brierlm/*.json` (um por execução do avaliador), `comparacao.json` e `comparacao.png` |
+
+**Hipótese** (do plano, escrita antes de rodar). O IC da diferença M × L sai bem mais estreito que o IC de
+cada modelo, porque os mesmos blocos fáceis e difíceis afetam os dois modelos do mesmo jeito. Isso mostra como o
+paper deveria ter reportado as comparações.
+
+**Desenho**
+- **Avaliação:** o protocolo do E1 sem mudança (WikiText-103 teste, block_size 8192, 35 blocos, 2 amostras por
+  posição, pesos fp32 com autocast bf16), com `--verificar` nas execuções das sementes 1 a 10.
+- **Comparação:** as sementes 1 a 10 nos três modelos. Para cada modelo, a média das 10 sementes em cada bloco dá
+  uma matriz 35 × 4 (Brier-1..4).
+- **Bootstrap pareado:** 10.000 reamostragens dos 35 blocos (semente 0), com **os mesmos índices** nos três
+  modelos; em cada uma, calcula-se o BrierLM de cada modelo e as diferenças. Como controle, o mesmo cálculo com um
+  sorteio independente de blocos para cada modelo (o que equivale a comparar dois ICs isolados).
+- **Ruído de Monte Carlo:** no CALM-M, todas as sementes disponíveis, para medir o desvio entre sementes com
+  precisão e conferir que mais sementes não estreitam o IC dos blocos.
+- **Fora deste experimento:** a curva BrierLM × block_size (1024 a 8192) do plano. Só há o ponto de 1024 com
+  3 sementes, que já está no E1.
+
+**Resultado.** (a preencher depois da execução)
 
 ---
 
