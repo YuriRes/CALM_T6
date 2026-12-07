@@ -1,0 +1,1401 @@
+{
+  "meta": {
+    "experimento": "e02_barras_de_erro",
+    "data_hora": "2026-12-07T12:24:17-03:00",
+    "comando": "python experiments/e02_barras_de_erro/comparar.py",
+    "commit_repositorio": "b5817545fbe2fa8e878c99d5238490a8d40791b4",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+      "cpu": "x86_64",
+      "threads_torch": 8,
+      "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "gpu_memoria_gb": 3.95,
+      "cuda": "12.4"
+    }
+  },
+  "config": {
+    "block_size": 8192,
+    "modelos": [
+      "m",
+      "l",
+      "xl"
+    ],
+    "sementes_pareadas": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "bootstrap": {
+      "n_reamostras": 10000,
+      "semente": 0
+    },
+    "n_blocos": 35,
+    "paper": {
+      "m": 5.72,
+      "l": 6.58,
+      "xl": 8.53
+    },
+    "entradas": {
+      "m_bs1024": [
+        {
+          "arquivo": "e1_bs1024_s1-3.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        }
+      ],
+      "m_bs8192": [
+        {
+          "arquivo": "e1_bs8192_s1-10.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s101-110.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s11-20.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s111-120.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s21-30.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s31-40.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s41-50.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s51-60.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s61-70.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s71-80.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s81-90.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_bs8192_s91-100.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s121-130.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s131-140.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s141-150.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s151-160.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s161-170.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s171-180.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s181-190.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s191-200.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s201-210.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s211-220.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s221-230.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s231-240.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s241-250.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s251-260.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s261-270.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s271-280.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s281-290.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s291-300.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s301-310.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s311-320.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s321-330.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s331-340.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s341-350.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s351-360.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s361-370.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s371-380.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s381-390.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s391-400.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s401-410.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s411-420.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s421-430.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s431-440.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s441-450.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s451-460.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s461-470.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s471-480.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s481-490.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s491-500.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s501-510.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s511-520.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s521-530.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s531-540.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s541-550.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s551-560.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s561-570.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s571-580.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s581-590.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s591-600.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s601-610.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s611-620.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s621-630.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s631-640.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s641-650.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s651-660.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s661-670.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s671-680.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s681-690.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s691-700.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s701-710.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s711-720.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s721-730.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s731-740.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s741-750.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s751-760.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s761-770.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s771-780.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s781-790.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s791-800.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s801-810.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s811-820.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s821-830.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        },
+        {
+          "arquivo": "espera_m_bs8192_s831-840.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 333744128,
+            "compressor_entrada_embed_proj": 10490880,
+            "cabeca_geradora": 27497600,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 371732608,
+            "total": 447564672
+          }
+        }
+      ],
+      "l_bs8192": [
+        {
+          "arquivo": "e2_l_bs8192_s1-10.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 650038272,
+            "compressor_entrada_embed_proj": 23600640,
+            "cabeca_geradora": 61693568,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 735332480,
+            "total": 811164544
+          }
+        }
+      ],
+      "xl_bs8192": [
+        {
+          "arquivo": "e2_xl_bs8192_s1-10.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "parametros": {
+            "backbone_transformer": 1593267200,
+            "compressor_entrada_embed_proj": 65548800,
+            "cabeca_geradora": 170979968,
+            "autoencoder": 75832064,
+            "total_sem_autoencoder": 1829795968,
+            "total": 1905628032
+          }
+        }
+      ]
+    }
+  },
+  "modelos": {
+    "m": {
+      "brierlm_agregado": 5.6639812758374,
+      "brier_n_agregado": [
+        0.2469634989755494,
+        0.0816260725312999,
+        0.032588456921013344,
+        0.015666131536542838
+      ],
+      "brierlm_por_semente": [
+        5.6111028090663835,
+        5.708168449269229,
+        5.696179209512051,
+        5.633010810979725,
+        5.633150700509597,
+        5.673998027513296,
+        5.785420347429545,
+        5.6096068508146635,
+        5.663604154839633,
+        5.620730105262103
+      ],
+      "dp_sementes": 0.055144117475814644,
+      "paper": 5.72,
+      "bootstrap_blocos": {
+        "ic95": [
+          4.836693193847739,
+          6.510812961391986
+        ],
+        "erro_padrao": 0.4259391161274002
+      }
+    },
+    "l": {
+      "brierlm_agregado": 6.527890265436226,
+      "brier_n_agregado": [
+        0.2742857125827245,
+        0.09476865063820568,
+        0.03787982404764209,
+        0.01844231964787468
+      ],
+      "brierlm_por_semente": [
+        6.560570654336015,
+        6.509572834262698,
+        6.508976429616342,
+        6.530405443916785,
+        6.555138744806871,
+        6.4792883386385665,
+        6.479833782155149,
+        6.527310233296444,
+        6.583391262085338,
+        6.540961582808872
+      ],
+      "dp_sementes": 0.03404574007630688,
+      "paper": 6.58,
+      "bootstrap_blocos": {
+        "ic95": [
+          5.653439051124238,
+          7.426971292967648
+        ],
+        "erro_padrao": 0.45397917445225844
+      }
+    },
+    "xl": {
+      "brierlm_agregado": 8.450312323563077,
+      "brier_n_agregado": [
+        0.3191541618960244,
+        0.12180752266730586,
+        0.05209714546001384,
+        0.025176913774505795
+      ],
+      "brierlm_por_semente": [
+        8.394091290184125,
+        8.346890999411736,
+        8.530965372772755,
+        8.474993546952462,
+        8.528135362568905,
+        8.415893474210392,
+        8.509822155311,
+        8.433791232574473,
+        8.512323873473276,
+        8.35362611834649
+      ],
+      "dp_sementes": 0.07088275532421341,
+      "paper": 8.53,
+      "bootstrap_blocos": {
+        "ic95": [
+          7.475086772675393,
+          9.440013321998663
+        ],
+        "erro_padrao": 0.5027676698752199
+      }
+    }
+  },
+  "pares": {
+    "l-m": {
+      "diferenca": 0.8639089895988263,
+      "diferenca_paper": 0.8600000000000003,
+      "pareado": {
+        "ic95": [
+          0.7685507517552034,
+          0.9610889376851299
+        ],
+        "erro_padrao": 0.04897348458017593,
+        "fracao_reamostras_positivas": 1.0
+      },
+      "independente": {
+        "ic95": [
+          -0.405628245526955,
+          2.0741999290999913
+        ],
+        "erro_padrao": 0.6329025295475075
+      },
+      "razao_larguras_independente_sobre_pareado": 12.879669363507293,
+      "correlacao_entre_blocos": 0.9953588629368503
+    },
+    "xl-m": {
+      "diferenca": 2.7863310477256773,
+      "diferenca_paper": 2.8099999999999996,
+      "pareado": {
+        "ic95": [
+          2.5569344652887374,
+          3.0310243956520586
+        ],
+        "erro_padrao": 0.12032361396163431,
+        "fracao_reamostras_positivas": 1.0
+      },
+      "independente": {
+        "ic95": [
+          1.456885259588834,
+          4.0839137998380455
+        ],
+        "erro_padrao": 0.6688706338127333
+      },
+      "razao_larguras_independente_sobre_pareado": 5.541202991246776,
+      "correlacao_entre_blocos": 0.9816771716134728
+    },
+    "xl-l": {
+      "diferenca": 1.922422058126851,
+      "diferenca_paper": 1.9499999999999993,
+      "pareado": {
+        "ic95": [
+          1.75436298309999,
+          2.097917165722246
+        ],
+        "erro_padrao": 0.08756553302368024,
+        "fracao_reamostras_positivas": 1.0
+      },
+      "independente": {
+        "ic95": [
+          0.5821228560816729,
+          3.2707597271532958
+        ],
+        "erro_padrao": 0.6761790965252141
+      },
+      "razao_larguras_independente_sobre_pareado": 7.825947134597479,
+      "correlacao_entre_blocos": 0.9894528148147159
+    }
+  },
+  "ruido_monte_carlo_m": {
+    "n_sementes": 840,
+    "sementes": [
+      1,
+      840
+    ],
+    "media": 5.698928184109428,
+    "dp": 0.055102240211081024,
+    "quantis_2_5_50_97_5": [
+      5.5964775581533,
+      5.698075751534862,
+      5.812781376755334
+    ],
+    "min_max": [
+      5.4849039760482805,
+      5.869019981522657
+    ],
+    "erro_padrao_da_media_10_sementes": 0.017424858324473328,
+    "brierlm_agregado_todas": 5.699306906972509,
+    "bootstrap_blocos_todas": {
+      "ic95": [
+        4.869748385864599,
+        6.551154461238181
+      ],
+      "erro_padrao": 0.42785763917185654
+    }
+  },
+  "protocolo": {
+    "m_block_size_1024": {
+      "sementes": [
+        1,
+        2,
+        3
+      ],
+      "brierlm_por_semente": [
+        3.867125934486488,
+        4.147201996561392,
+        3.995372840320895
+      ]
+    }
+  }
+}
