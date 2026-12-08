@@ -12,7 +12,7 @@ que não expressa o que o backbone sabe ou **(B)** o próprio h que é pobre. Tr
 (um backbone que sabidamente "sabe"). A leitura vai direto de h para tokens, com entropia cruzada, sem passar pelo
 autoencoder. A avaliação usa um conjunto **inédito de 2026** (posterior ao treino dos dois modelos) e o WikiText-103.
 O [PLANO.md](PLANO.md) foi registrado antes de qualquer código; cada versão nova entrou como adendo gravado **antes de
-rodar** (Adendos 1 a 9 e 9a), com o critério de decisão de cada uma.
+rodar** (Adendos 1 a 9 e 9a, e os complementos 1 a 5 do Adendo 9), com o critério de decisão de cada uma.
 
 ## Versões
 
@@ -25,10 +25,14 @@ rodar** (Adendos 1 a 9 e 9a), com o critério de decisão de cada uma.
 | v5 | 7 | as sondas da v4 com 5× mais passos (3500) | `treinar_v4.py`, `avaliar_v4.py`, `fila_dec_v5.txt` |
 | v6 | 8 | matriz de vocabulário treinável (mesma classe de funções nos dois braços) | `sonda_v6.py`, `treinar_v6.py`, `avaliar_v6.py`, `fila_dec_v6.txt` |
 | 9a | 9a | julgamento cego exploratório dos textos gerados pela v3 | `montar_juiz_v3.py`, `analisar_juiz_v3.py`, `julgamento_v3/` |
-| v7 | 9 | leitura com decoder pré-treinado (**em andamento**) | fora desta pasta; entra num PR próprio |
+| v7 | 9 e complementos 1 e 2 | leitura com decoder pré-treinado (Llama-3.2-1B congelado + LoRA + prefixo de h), 2.000 passos, mais o piso sem h | `leitura_v7.py`, `treinar_v7.py`, `avaliar_v7.py`, `gerar_v7.py`, `fila_dec_v7.txt` |
+| v7L | complemento 3 | a mesma leitura até o platô (até 6.000 passos) | os mesmos scripts, `fila_dec_v7L.txt` |
+| braço Llama | 9 e complemento 5 | a mesma leitura sobre o vetor único do próprio Llama-1B (qualificação) | os mesmos scripts, `fila_dec_v7.txt`; a corrida longa da referência está em `fila_dec_v7L_llama.txt` (em andamento) |
+| julgamentos v7 e v7L | complemento 4 | julgamento cego das gerações da v7 e da v7L | `montar_juiz_v7.py`, `analisar_juiz_v7.py`, `julgamento_v7/`, `julgamento_v7L/` |
 
 Outros arquivos:
-- `LEIAME.md`: notas do implementador e dos revisores, por versão (inclui a seção da v7, gravada antes de rodar);
+- `LEIAME.md`: notas do implementador e dos revisores, por versão (inclui a seção da v7, gravada antes de rodar; não
+  mudou depois disso);
 - `NOTA_V2_EXPLORATORIA.md`, `NOTA_V3_EXPLORATORIA.md`: leitura das versões com controle reprovado;
 - `analise_tendencia_v4_v5.{py,json,md}`: extrapolação da tendência de Δ_k entre a v4 e a v5 (N0 na CPU);
 - `analise_curvas.py`: trajetória de R na validação do Pile, pedida pelo revisor (Adendo 2); `g3_comum.py`: cópia da
@@ -48,8 +52,14 @@ O que ficou fora do git está em `results/e10_decisivo/MANIFESTO_fora_do_git.md`
   `repositorio_modificado: false`; esse é o commit da biblioteca, não o do script.
 - Para rodar de novo é preciso trocar os marcadores por caminhos reais, recriar `dados_ineditos/textos.jsonl` (com
   `baixar.py` e `selecionar.py`, conferindo o sha256 do `manifesto.json`) e regenerar `dec_dados/`.
-- O PLANO e o LEIAME entram inteiros, com o Adendo 9 e a seção da v7, porque são registro prévio. Os scripts da v7
-  (`*_v7.py`) e a `fila_dec_v7.txt` ficaram de fora.
+- Os scripts da v7 (`leitura_v7.py`, `treinar_v7.py`, `avaliar_v7.py`, `gerar_v7.py`) são as versões **anteriores ao
+  complemento 6** do Adendo 9, guardadas pelo orquestrador em `_saida_teste/v7/antes_complemento6/` às 17:06 de 08/12.
+  Foram essas que rodaram a v7, a v7L e o braço Llama (o último resultado, `dec_aval_v7_llama.json`, é das 16:19). A cópia
+  da pasta do laço já traz o complemento 6 (braços CALM-L e CALM-XL), que ainda não rodou e entra num PR próprio.
+- O `PLANO.md` também é a versão anterior ao complemento 6: tem os complementos 1 a 5 do Adendo 9. Em relação à versão
+  do PR anterior, ganhou os complementos 3 (11:12), 4 (11:55) e 5 (16:25), todos marcados "ANTES" de rodar ou de julgar, e
+  teve **uma linha antiga editada**: o horário do complemento 2 passou de "10:40" para "~10:12" (o `ESTADO_LACO.md`
+  registra a revisão do complemento 2 às 10:15).
 
 ## Sanitização
 
@@ -68,10 +78,16 @@ pseudo-URL inventada pelo modelo com "@"; não é endereço real e não foi edit
 ## Pastas renomeadas
 
 - `julgamento_v3/_chave` → `julgamento_v3/chave` (gabarito do julgamento cego 9a).
+- `julgamento_v7/_chave` → `julgamento_v7/chave` e `julgamento_v7L/_chave` → `julgamento_v7L/chave` (gabaritos dos
+  julgamentos das gerações da v7 e da v7L).
 
 ## O que ficou de fora e por quê
 
-- **v7** (em andamento): `avaliar_v7.py`, `gerar_v7.py`, `leitura_v7.py`, `treinar_v7.py` e `fila_dec_v7.txt`.
+- **Complemento 6** (CALM-L e CALM-XL, ainda não rodou): as versões atuais dos scripts da v7, a `fila_dec_v7L_escala.txt`
+  e o trecho do PLANO com o complemento 6.
+- **Corrida longa da referência** (`dec_leit7L_llama`, `dec_aval_v7L_llama`): ainda rodando; entra num complemento.
+- **Prévia da v7 na CPU** (`_saida_teste/v7/`, não registrada) e os checkpoints da v7 (nenhum `.pt` da v7 está na cópia
+  local da fila).
 - **`dados_ineditos/textos.jsonl`** (1,1 MB): é texto de terceiros (notícias de The Conversation, Global Voices, Grist e
   KFF Health News, mais Wikipedia e Wikinews, com licenças CC BY, CC BY-ND, CC BY-NC-ND e outras). Vai para o manifesto
   com sha256. O `manifesto.json` e o `prompts.json` entraram; o `prompts.json` traz trechos curtos dos 64 documentos de
