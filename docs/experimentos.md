@@ -587,6 +587,30 @@ Cada célula traz M / L / XL.
 - 5 prompts e 2 sementes: o objetivo é a tendência com N, não uma estimativa precisa.
 - L e XL rodaram em outro hardware (GB10): os tokens por segundo só se comparam dentro da mesma máquina.
 
+### E8, ampliação para 64 prompts
+
+| | |
+|---|---|
+| **Pergunta** | O padrão do E8 (5 prompts) se mantém com 64 prompts? |
+| **Script** | gerações: `experiments/e09_coerencia/backlog/bk_e8-{m,l,xl}-64/gerar.py` (cópia do `gerar.py` do E8, rodada fora do repositório com a biblioteca no commit 23eaa40); agregação: `experiments/e08_n_extremo/ampliacao_64.py` |
+| **Comando** | gerações: ver `bk_spark.txt` no backlog do E9 (`--modelo l --inicio 0/32 --n-prompts 32`; `--modelo xl` em duas partes por regra); agregação: `python experiments/e08_n_extremo/ampliacao_64.py` |
+| **Saídas** | `results/e08_n_extremo/ampliacao_64/` (`bk_e8-*.json` e `.md` das gerações; `resumo.json` e `resumo.md`) |
+
+**Por que existe.** As gerações foram feitas no backlog do laço do E9 para montar pares cegos para o juiz (XL com voto
+contra a Pythia; escada M < L < XL). Os pares ainda não foram julgados. Aqui entram só as métricas automáticas do E8. Não
+houve hipótese registrada para esta agregação: o objetivo é conferir se o padrão do E8 se mantém numa amostra maior.
+
+**Desenho.** O mesmo do E8 (pesos fp32 com autocast bf16, 4 continuações, 64 tokens novos, semente 0, temperatura oficial
+em pedaços, ppl GPT-2), com três diferenças:
+- **Prompts:** os 64 primeiros da lista `prompts_320.json` (sha256 `ca0b98ac…fa03f`), cada um com 128 tokens de um
+  documento do WikiText-103 teste, sem prompts livres. A referência humana são os 64 tokens seguintes. Não são os 5
+  prompts do E8; os números absolutos não se comparam um a um.
+- **Regras:** T = 1, T = 1/2 com N ∈ {2.000; 20.000} e T = 1/4 com N = 20.000.
+- **Partes:** cada modelo rodou em duas partes (L: 32 + 32 prompts; XL: uma parte por grupo de regras), juntadas pelo
+  `ampliacao_64.py`, que refaz a ppl geométrica a partir de cada geração e confere com o resumo de cada parte.
+
+**Resultado.** (a preencher)
+
 ---
 
 ## E9: investigação de coerência
