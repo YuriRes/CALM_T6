@@ -1,0 +1,2127 @@
+{
+ "experimento": "decisivo (leitura discreta AR: CALM-M x Pythia-410m)",
+ "congelado_em": "2026-12-07",
+ "arquivo_textos": "textos.jsonl",
+ "sha256_textos_jsonl": "debf59275c755569de7cd3714aada1058396916d9fd84e0d266f2217b6e618b7",
+ "sha256_prompts_json": "ccde9924beeffd39a49f33a486c843441c880a08c819e299afd7b7db751c3359",
+ "n_docs": 205,
+ "n_bpb": 141,
+ "n_prompt": 64,
+ "por_fonte": {
+  "globalvoices": {
+   "total": 40,
+   "prompt": 13
+  },
+  "grist": {
+   "total": 40,
+   "prompt": 12
+  },
+  "kffhealthnews": {
+   "total": 40,
+   "prompt": 12
+  },
+  "theconversation": {
+   "total": 40,
+   "prompt": 12
+  },
+  "wikinews": {
+   "total": 5,
+   "prompt": 3
+  },
+  "wikipedia_2026": {
+   "total": 40,
+   "prompt": 12
+  }
+ },
+ "bytes_total": 1090005,
+ "bytes_bpb": 750577,
+ "datas": {
+  "min": "2026-01-03",
+  "max": "2026-12-07"
+ },
+ "criterios": {
+  "data_min": "2026-01-01",
+  "max_bytes": 6000,
+  "min_bytes": 2000,
+  "min_palavras": 400,
+  "max_por_fonte": 40,
+  "n_prompts": 64,
+  "prompts_rodizio_por_fonte": true,
+  "limite_13g_wikitext_por_doc": 0.01,
+  "limite_quase_duplicata": 0.2,
+  "semente": 0,
+  "prompt_bytes": 240,
+  "continuacao_bytes": 400
+ },
+ "contaminacao_wikitext": {
+  "frac_13g_global_final": 0.0,
+  "docs_descartados": 0,
+  "max_frac_doc_final": 0.0,
+  "docs_com_algum_13g": 0
+ },
+ "quase_duplicatas_descartadas": [
+  "https://globalvoices.org/2026/04/03/support-our-first-global-voices-spotlight-issue-human-perspectives-on-ai/",
+  "https://globalvoices.org/2026/10/28/support-global-voices-spotlight-justice-as-infrastructure/",
+  "https://globalvoices.org/2026/11/19/support-global-voices-december-spotlight-digital-communities/",
+  "https://globalvoices.org/2026/11/26/support-global-voices-january-spotlight-independent-journalism/",
+  "https://theconversation.com/nvidias-jensen-huang-is-getting-his-ceo-job-back-but-history-shows-companies-perform-better-when-corporate-boards-take-executive-misbehavior-seriously-281689",
+  "https://theconversation.com/why-the-us-ranks-17th-in-human-development-but-124th-in-its-relationship-with-nature-297278"
+ ],
+ "motivos_descarte": {
+  "curto": 45,
+  "republicacao_antiga": 4,
+  "nao_ingles": 15
+ },
+ "docs": [
+  {
+   "id": "gv_000",
+   "fonte": "globalvoices",
+   "data": "2026-04-07",
+   "url": "https://globalvoices.org/2026/04/07/awami-leagues-art-of-non-apology-a-conversation-with-former-bangladesh-home-minister-asaduzzaman-khan-kamal/",
+   "papel": "bpb",
+   "n_bytes": 5894,
+   "n_palavras": 935,
+   "sha256": "55e03fd4254556fa06853d19650209a70cab6a96cf092a4bb6bf6cfcca5a1710"
+  },
+  {
+   "id": "gv_001",
+   "fonte": "globalvoices",
+   "data": "2026-04-09",
+   "url": "https://globalvoices.org/2026/04/09/australian-creatives-push-back-against-ai-theft/",
+   "papel": "bpb",
+   "n_bytes": 5350,
+   "n_palavras": 847,
+   "sha256": "790b3606217a047c3ef10251b71b16608d273a570139349543b913b27f8d66e0"
+  },
+  {
+   "id": "gv_002",
+   "fonte": "globalvoices",
+   "data": "2026-05-14",
+   "url": "https://globalvoices.org/2026/05/14/how-climate-stress-is-reshaping-the-fishing-sector-in-barbados/",
+   "papel": "prompt",
+   "n_bytes": 5939,
+   "n_palavras": 850,
+   "sha256": "3dbba80a12db8f0aa1882b15e4b4db4e6261c030126466824049aa160f04d357"
+  },
+  {
+   "id": "gv_003",
+   "fonte": "globalvoices",
+   "data": "2026-05-17",
+   "url": "https://globalvoices.org/2026/05/17/how-nature-based-solutions-can-help-vulnerable-and-marginalized-communities-overcome-climate-injustice/",
+   "papel": "bpb",
+   "n_bytes": 5974,
+   "n_palavras": 810,
+   "sha256": "a8c01714eee9abe94a1f3354d104f8cdc590f6ec4871cf173c7adf3d58da52d5"
+  },
+  {
+   "id": "gv_004",
+   "fonte": "globalvoices",
+   "data": "2026-05-18",
+   "url": "https://globalvoices.org/2026/05/18/how-russians-used-to-protest-and-managed-to-prevent-some-ecological-disasters/",
+   "papel": "bpb",
+   "n_bytes": 5758,
+   "n_palavras": 850,
+   "sha256": "c9f260a9ed4d2fdd507a519e5e72cc18bbfc3cb53b71bb2e6f75fda4c6fe0755"
+  },
+  {
+   "id": "gv_005",
+   "fonte": "globalvoices",
+   "data": "2026-05-18",
+   "url": "https://globalvoices.org/2026/05/18/human-rights-concerns-abound-over-chinas-state-secrets-regulation-in-the-uyghur-region/",
+   "papel": "bpb",
+   "n_bytes": 5964,
+   "n_palavras": 809,
+   "sha256": "9db22ae9e6e5e795e9b94ba1df7d386ddf83b9ee76b462083054064934d61c51"
+  },
+  {
+   "id": "gv_006",
+   "fonte": "globalvoices",
+   "data": "2026-06-27",
+   "url": "https://globalvoices.org/2026/06/27/when-surveillance-becomes-part-of-the-landscape/",
+   "papel": "prompt",
+   "n_bytes": 5978,
+   "n_palavras": 961,
+   "sha256": "519d2e8dbc403955b8a81459c2d5b6432fc19be6c4107c1ed5fcc3fd7d0c97e0"
+  },
+  {
+   "id": "gv_007",
+   "fonte": "globalvoices",
+   "data": "2026-06-28",
+   "url": "https://globalvoices.org/2026/06/28/how-europe-ships-its-waste-to-morocco-and-calls-it-recycling/",
+   "papel": "bpb",
+   "n_bytes": 5673,
+   "n_palavras": 846,
+   "sha256": "258bc832a330005b1bb5917edd8876f37fa03687cd460f23be8d36fa239a3a7c"
+  },
+  {
+   "id": "gv_008",
+   "fonte": "globalvoices",
+   "data": "2026-06-29",
+   "url": "https://globalvoices.org/2026/06/29/gender-bending-in-balkan-history-and-folklore-sworn-virgins-ritual-roles-and-women-warriors-in-drag/",
+   "papel": "bpb",
+   "n_bytes": 5683,
+   "n_palavras": 887,
+   "sha256": "331aebcccdc899aacb788a3d31e2849dcaf284a48817ddce74aabda44fac7c1a"
+  },
+  {
+   "id": "gv_009",
+   "fonte": "globalvoices",
+   "data": "2026-08-04",
+   "url": "https://globalvoices.org/2026/08/04/a-stateless-travelers-journey-through-ignorance-and-misinformation/",
+   "papel": "bpb",
+   "n_bytes": 5852,
+   "n_palavras": 1031,
+   "sha256": "aaaf1764c1724a4b476942e8ac9fbcea750d24e9ad61ce317aad1f1f2fde30de"
+  },
+  {
+   "id": "gv_010",
+   "fonte": "globalvoices",
+   "data": "2026-08-31",
+   "url": "https://globalvoices.org/2026/08/31/how-croatian-communities-are-taking-on-planned-poultry-slaughterhouses/",
+   "papel": "bpb",
+   "n_bytes": 5748,
+   "n_palavras": 858,
+   "sha256": "a9ddd35aef4cff08e37c68b9a6dc23acd9524840c359fbe657a372af375a22aa"
+  },
+  {
+   "id": "gv_011",
+   "fonte": "globalvoices",
+   "data": "2026-09-03",
+   "url": "https://globalvoices.org/2026/09/03/indigenous-plants-offer-ghanaians-an-alternative-to-costly-western-medicine/",
+   "papel": "prompt",
+   "n_bytes": 4633,
+   "n_palavras": 744,
+   "sha256": "5709e3ecc0afca0993b360f3949047e31c058f705e623e375b0a820e2e036fa3"
+  },
+  {
+   "id": "gv_012",
+   "fonte": "globalvoices",
+   "data": "2026-09-05",
+   "url": "https://globalvoices.org/2026/09/05/in-turbulent-times-football-brings-haiti-hope/",
+   "papel": "bpb",
+   "n_bytes": 5700,
+   "n_palavras": 900,
+   "sha256": "752fc6bbb89cecd2d53e1840c70b58eb777d14c65fc58474d6e7c5c6b093e4eb"
+  },
+  {
+   "id": "gv_013",
+   "fonte": "globalvoices",
+   "data": "2026-09-06",
+   "url": "https://globalvoices.org/2026/09/06/north-macedonias-independence-should-not-be-commemorated-by-glorifying-war-criminals/",
+   "papel": "bpb",
+   "n_bytes": 5189,
+   "n_palavras": 820,
+   "sha256": "1c1592b91c65d62b870919a109e4a8b079a2ebd08a990ae47ec00ddb9d906e8b"
+  },
+  {
+   "id": "gv_014",
+   "fonte": "globalvoices",
+   "data": "2026-09-08",
+   "url": "https://globalvoices.org/2026/09/08/what-remains-after-nepals-gen-z-protests-survivors-reflect-one-year-later/",
+   "papel": "bpb",
+   "n_bytes": 5983,
+   "n_palavras": 975,
+   "sha256": "87cb595f0a09ba467fd249cac47e0fd0bddfc67b2cc956a6c27fffba5309aade"
+  },
+  {
+   "id": "gv_015",
+   "fonte": "globalvoices",
+   "data": "2026-10-05",
+   "url": "https://globalvoices.org/2026/10/05/too-young-to-run-old-enough-to-protest-west-africas-unfinished-democratic-bargain/",
+   "papel": "bpb",
+   "n_bytes": 5824,
+   "n_palavras": 914,
+   "sha256": "b1661e44e44d5a828eb0062e3845da303f80c3d124f5eb6226c3756871c1858e"
+  },
+  {
+   "id": "gv_016",
+   "fonte": "globalvoices",
+   "data": "2026-10-08",
+   "url": "https://globalvoices.org/2026/10/08/alibaba-sues-pentagon-to-denounce-being-classified-as-a-chinese-military-affiliate/",
+   "papel": "prompt",
+   "n_bytes": 5134,
+   "n_palavras": 725,
+   "sha256": "c5e0b2878ccb3dfc561d96f739f9407dc9071da49deb03bf10f59cd50024f133"
+  },
+  {
+   "id": "gv_017",
+   "fonte": "globalvoices",
+   "data": "2026-10-08",
+   "url": "https://globalvoices.org/2026/10/08/el-nino-speeds-climate-crisis-and-tests-latin-americas-food-security/",
+   "papel": "bpb",
+   "n_bytes": 5782,
+   "n_palavras": 903,
+   "sha256": "d1d9bfa7e5535769719d388938803fca91e6f3bd1e33a4e65c7d89cc14d9f0bd"
+  },
+  {
+   "id": "gv_018",
+   "fonte": "globalvoices",
+   "data": "2026-10-09",
+   "url": "https://globalvoices.org/2026/10/09/subsea-cables-and-oil-pipelines-the-infrastructure-linking-ai-empire-and-occupation/",
+   "papel": "prompt",
+   "n_bytes": 5764,
+   "n_palavras": 870,
+   "sha256": "81876ad22cc9699978c7b2cc7821bec23062e731892112f3762522e786f75c80"
+  },
+  {
+   "id": "gv_019",
+   "fonte": "globalvoices",
+   "data": "2026-10-09",
+   "url": "https://globalvoices.org/2026/10/09/trumps-agreements-on-reciprocal-trade-arts-threaten-equitable-access-to-the-internet-in-global-south/",
+   "papel": "prompt",
+   "n_bytes": 5877,
+   "n_palavras": 880,
+   "sha256": "8ba892ed363b5db78fb338487c01b15ff02e5df80037c0fd03f74b36a9402073"
+  },
+  {
+   "id": "gv_020",
+   "fonte": "globalvoices",
+   "data": "2026-10-10",
+   "url": "https://globalvoices.org/2026/10/10/how-ecuador-is-fighting-to-keep-industrial-trans-fats-off-the-food-shelf/",
+   "papel": "bpb",
+   "n_bytes": 5748,
+   "n_palavras": 877,
+   "sha256": "a8d073056210db77d3d314b80324c5bace3c3f3ffa3fc44f682cdcf42b35ea53"
+  },
+  {
+   "id": "gv_021",
+   "fonte": "globalvoices",
+   "data": "2026-10-12",
+   "url": "https://globalvoices.org/2026/10/12/what-african-elections-can-learn-from-the-borana-gadaa-system/",
+   "papel": "bpb",
+   "n_bytes": 5988,
+   "n_palavras": 898,
+   "sha256": "cc143235a88891a3ab726912837f6f51d6a68923c110fe7afa7cbe018ba8fb96"
+  },
+  {
+   "id": "gv_022",
+   "fonte": "globalvoices",
+   "data": "2026-10-30",
+   "url": "https://globalvoices.org/2026/10/30/how-one-haitian-entrepreneur-found-success-by-supporting-all-things-local/",
+   "papel": "bpb",
+   "n_bytes": 5828,
+   "n_palavras": 933,
+   "sha256": "c4563306b89309470e0383f996301bd6b7cbcece52cd7d6d1f4e2364c98f8d9b"
+  },
+  {
+   "id": "gv_023",
+   "fonte": "globalvoices",
+   "data": "2026-10-30",
+   "url": "https://globalvoices.org/2026/10/30/how-the-streets-and-a-social-media-army-led-lula-to-a-historic-win-in-brazil/",
+   "papel": "bpb",
+   "n_bytes": 5496,
+   "n_palavras": 891,
+   "sha256": "41c17888dbe440948b9efa5447548af49b99e15d1464cfd145ad01325e10f532"
+  },
+  {
+   "id": "gv_024",
+   "fonte": "globalvoices",
+   "data": "2026-11-04",
+   "url": "https://globalvoices.org/2026/11/04/the-scandals-and-suspects-surrounding-flavio-bolsonaro-according-to-the-brazilian-press/",
+   "papel": "prompt",
+   "n_bytes": 5677,
+   "n_palavras": 874,
+   "sha256": "9209ad9e240f01936594fff4ccc571dea83c73916ad48a85d25ca0374b157b05"
+  },
+  {
+   "id": "gv_025",
+   "fonte": "globalvoices",
+   "data": "2026-11-07",
+   "url": "https://globalvoices.org/2026/11/07/how-people-in-montenegro-are-making-their-country-cleaner/",
+   "papel": "prompt",
+   "n_bytes": 5853,
+   "n_palavras": 953,
+   "sha256": "25f32991e44ee402e2ba6e36f784acc7d01a2518b1185146a66e9ad3611eb076"
+  },
+  {
+   "id": "gv_026",
+   "fonte": "globalvoices",
+   "data": "2026-11-09",
+   "url": "https://globalvoices.org/2026/11/09/the-dreamer-who-wants-the-world-to-read-nepali-literature/",
+   "papel": "prompt",
+   "n_bytes": 5733,
+   "n_palavras": 850,
+   "sha256": "e0943e808f90a6cf7e2a869e071aa9c8642a9d5b0cb7e5ebbce344e388d60944"
+  },
+  {
+   "id": "gv_027",
+   "fonte": "globalvoices",
+   "data": "2026-11-11",
+   "url": "https://globalvoices.org/2026/11/11/estoring-social-media-access-comes-at-a-cost-in-gabon/",
+   "papel": "bpb",
+   "n_bytes": 5808,
+   "n_palavras": 817,
+   "sha256": "443c0b9cc8176af8297676faa5b6f9f83aff236c60f216b8aba9534d36001576"
+  },
+  {
+   "id": "gv_028",
+   "fonte": "globalvoices",
+   "data": "2026-11-11",
+   "url": "https://globalvoices.org/2026/11/11/justice-is-the-infrastructure-the-world-keeps-forgetting/",
+   "papel": "prompt",
+   "n_bytes": 5875,
+   "n_palavras": 797,
+   "sha256": "752a5c3b70886078fe27aee576dab79a3ab806cea01fe7b8c91ff9aeabd7b134"
+  },
+  {
+   "id": "gv_029",
+   "fonte": "globalvoices",
+   "data": "2026-11-13",
+   "url": "https://globalvoices.org/2026/11/13/while-russia-tries-to-manipulate-information-local-civil-society-is-teaching-armenians-media-literacy/",
+   "papel": "bpb",
+   "n_bytes": 5971,
+   "n_palavras": 839,
+   "sha256": "a681a8ec17e063784f4f9ea34d6b00a085b4e49ea6bf4fa2d11d91433a0c49a4"
+  },
+  {
+   "id": "gv_030",
+   "fonte": "globalvoices",
+   "data": "2026-11-16",
+   "url": "https://globalvoices.org/2026/11/16/making-injustice-legal-how-israeli-law-legitimizes-apartheid-genocide-and-impunity/",
+   "papel": "prompt",
+   "n_bytes": 5989,
+   "n_palavras": 923,
+   "sha256": "811acbd004a58cabfa6a03ad2394b2b59b1b92dde3af82e67903866a0c3868c4"
+  },
+  {
+   "id": "gv_031",
+   "fonte": "globalvoices",
+   "data": "2026-11-17",
+   "url": "https://globalvoices.org/2026/11/17/street-medicine-vendors-are-dangerously-filling-haitis-healthcare-gaps/",
+   "papel": "prompt",
+   "n_bytes": 5785,
+   "n_palavras": 893,
+   "sha256": "879414a535a5e10b81ca2ba24b8b8c9d7e284df815decdf38c24ad7ce4634f21"
+  },
+  {
+   "id": "gv_032",
+   "fonte": "globalvoices",
+   "data": "2026-11-18",
+   "url": "https://globalvoices.org/2026/11/18/diversifying-funding-was-supposed-to-protect-civil-society-it-did-not/",
+   "papel": "prompt",
+   "n_bytes": 5868,
+   "n_palavras": 892,
+   "sha256": "03cb1ebc7ed9f124f7c405e3cf9665e53d6a95a130b88654ee3f37f6a727c399"
+  },
+  {
+   "id": "gv_033",
+   "fonte": "globalvoices",
+   "data": "2026-11-20",
+   "url": "https://globalvoices.org/2026/11/20/why-japans-anti-hate-measures-fall-short/",
+   "papel": "bpb",
+   "n_bytes": 5708,
+   "n_palavras": 849,
+   "sha256": "8a6121f02b6d49d1cf7605ee46dff09d33672b7289fc47cd8f4f4c918b5b2ce4"
+  },
+  {
+   "id": "gv_034",
+   "fonte": "globalvoices",
+   "data": "2026-11-21",
+   "url": "https://globalvoices.org/2026/11/21/growing-up-displaced-in-cameroon-after-ten-years-of-conflict/",
+   "papel": "bpb",
+   "n_bytes": 5894,
+   "n_palavras": 905,
+   "sha256": "936589fda62aa983c6ba6f3d69f794c7bb297c7041a2f16dd1ce614fdedc5f2d"
+  },
+  {
+   "id": "gv_035",
+   "fonte": "globalvoices",
+   "data": "2026-11-24",
+   "url": "https://globalvoices.org/2026/11/24/in-kyrgyzstan-public-meetings-with-the-president-turn-into-a-quest-to-seek-justice/",
+   "papel": "bpb",
+   "n_bytes": 3865,
+   "n_palavras": 607,
+   "sha256": "d0c191a468b711ccfaa725ae3f42c9129270f8144ca88c9fbe97b9a0ffba3d7c"
+  },
+  {
+   "id": "gv_036",
+   "fonte": "globalvoices",
+   "data": "2026-11-27",
+   "url": "https://globalvoices.org/2026/11/27/international-court-of-justice-rules-myanmar-committed-genocide-against-the-rohingya-people/",
+   "papel": "bpb",
+   "n_bytes": 5524,
+   "n_palavras": 861,
+   "sha256": "19c55e92737907482ba1dbbd148e559d9759ff76d2921bd6da6713186dc05c78"
+  },
+  {
+   "id": "gv_037",
+   "fonte": "globalvoices",
+   "data": "2026-12-01",
+   "url": "https://globalvoices.org/2026/12/01/a-year-after-losing-hospital-coverage-syrian-refugees-in-lebanon-still-struggle-for-care/",
+   "papel": "bpb",
+   "n_bytes": 5917,
+   "n_palavras": 840,
+   "sha256": "8c55b31c248fdb4df920bd7e1668babf7d733399f33ad7f48d3db25323515326"
+  },
+  {
+   "id": "gv_038",
+   "fonte": "globalvoices",
+   "data": "2026-12-03",
+   "url": "https://globalvoices.org/2026/12/03/from-techno-dance-parties-to-podcasting-multitalented-cuan-de-burcas-efforts-to-revitalize-the-irish-language/",
+   "papel": "bpb",
+   "n_bytes": 4854,
+   "n_palavras": 821,
+   "sha256": "ca23b1240ea02df81090feefa98f9c09f0ce308be214f9d7f7b40d7882123a7d"
+  },
+  {
+   "id": "gv_039",
+   "fonte": "globalvoices",
+   "data": "2026-12-05",
+   "url": "https://globalvoices.org/2026/12/05/serbia-has-changed-now-democracy-must-take-root/",
+   "papel": "bpb",
+   "n_bytes": 5630,
+   "n_palavras": 854,
+   "sha256": "9fd60dd20923a88f9d7f4727d124327a5aada043bf5ce80113ee46feaedda3a1"
+  },
+  {
+   "id": "gr_000",
+   "fonte": "grist",
+   "data": "2026-01-06",
+   "url": "https://grist.org/energy/venezuela-oil-trump-maduro/",
+   "papel": "bpb",
+   "n_bytes": 5625,
+   "n_palavras": 924,
+   "sha256": "e97089ad466ef27a313252a4a620de725889138c75b092d92850df8bc02d3d8d"
+  },
+  {
+   "id": "gr_001",
+   "fonte": "grist",
+   "data": "2026-02-21",
+   "url": "https://grist.org/accountability/a-different-set-of-rules-thermal-drone-footage-shows-musks-ai-power-plant-flouting-clean-air-regulations/",
+   "papel": "bpb",
+   "n_bytes": 5782,
+   "n_palavras": 891,
+   "sha256": "8f5636555397adaa4ac6601752b18e5d9db1cf2b16ccfc433f9b297981730b1c"
+  },
+  {
+   "id": "gr_002",
+   "fonte": "grist",
+   "data": "2026-02-21",
+   "url": "https://grist.org/culture/team-usa-is-proving-that-world-class-skiing-doesnt-require-pfas-wax/",
+   "papel": "prompt",
+   "n_bytes": 5800,
+   "n_palavras": 926,
+   "sha256": "61f1679ca35f5dae7ae70ac1cdb45f7706b134585353f60e789af2a55804c892"
+  },
+  {
+   "id": "gr_003",
+   "fonte": "grist",
+   "data": "2026-02-23",
+   "url": "https://grist.org/transportation/electric-buses-are-passing-a-brutal-cold-weather-test-in-wisconsin/",
+   "papel": "bpb",
+   "n_bytes": 5835,
+   "n_palavras": 957,
+   "sha256": "7fad055ef93ed107f4f59f182955770a66db101fcf9be44739c615c18c630e6d"
+  },
+  {
+   "id": "gr_004",
+   "fonte": "grist",
+   "data": "2026-02-24",
+   "url": "https://grist.org/regulation/these-data-center-developers-asked-trump-for-an-exemption-from-pollution-rules/",
+   "papel": "bpb",
+   "n_bytes": 5664,
+   "n_palavras": 883,
+   "sha256": "8b7a7eb216d88e67d0987134f6dee556af330b50adb2c34dd3602cfe1496926b"
+  },
+  {
+   "id": "gr_005",
+   "fonte": "grist",
+   "data": "2026-02-24",
+   "url": "https://grist.org/science/greening-arctic-peat-dangerous-feedback-loop/",
+   "papel": "bpb",
+   "n_bytes": 5248,
+   "n_palavras": 834,
+   "sha256": "14b4af9dce3f46e41ce1b215fe87e42023ce346a0e83f840dfb626e6761c28f2"
+  },
+  {
+   "id": "gr_006",
+   "fonte": "grist",
+   "data": "2026-04-07",
+   "url": "https://grist.org/science/kate-marvel-nasa-departure-human-nature-book/",
+   "papel": "prompt",
+   "n_bytes": 5443,
+   "n_palavras": 923,
+   "sha256": "5024370a747d138f6b27bf43f88630ce5f343de750f1891ac83fc6e371065b6e"
+  },
+  {
+   "id": "gr_007",
+   "fonte": "grist",
+   "data": "2026-04-08",
+   "url": "https://grist.org/energy/offshore-wind-court-interior-permitting-reform-congress/",
+   "papel": "bpb",
+   "n_bytes": 5421,
+   "n_palavras": 838,
+   "sha256": "a0e46af5543a8080cf63769c97f5480e283dd5fe9ac7d9a54ae16cb212bfffc8"
+  },
+  {
+   "id": "gr_008",
+   "fonte": "grist",
+   "data": "2026-04-16",
+   "url": "https://grist.org/politics/republicans-deploy-little-known-law-to-open-minnesota-wilderness-to-mining-boundary-waters/",
+   "papel": "prompt",
+   "n_bytes": 5557,
+   "n_palavras": 859,
+   "sha256": "b7bb00ce8e679300d4b7dd2044b013103ffdd85c6461602beea4726f3eadf174"
+  },
+  {
+   "id": "gr_009",
+   "fonte": "grist",
+   "data": "2026-05-24",
+   "url": "https://grist.org/regulation/epa-just-walked-back-hawai%ca%bbis-plan-to-retire-its-dinosaur-power-plants/",
+   "papel": "prompt",
+   "n_bytes": 5905,
+   "n_palavras": 952,
+   "sha256": "2750d1e1a182c8eac1ba7a427b7ba27a43cb58ed7c6369fc33861e1a48da44e6"
+  },
+  {
+   "id": "gr_010",
+   "fonte": "grist",
+   "data": "2026-05-26",
+   "url": "https://grist.org/politics/chevron-oil-california-governor-becerra-steyer/",
+   "papel": "bpb",
+   "n_bytes": 5498,
+   "n_palavras": 874,
+   "sha256": "d8baa9b020ccb55d7b500bb4e4eb1ca0ecc6c3dbf430c6c2b3cbe30331c83e82"
+  },
+  {
+   "id": "gr_011",
+   "fonte": "grist",
+   "data": "2026-05-28",
+   "url": "https://grist.org/accountability/data-center-natural-gas-utah-cox-box-elder-stratos/",
+   "papel": "bpb",
+   "n_bytes": 5975,
+   "n_palavras": 953,
+   "sha256": "660296b162d2208d2e464a4269ee7f027bdf91d3d1f3ac8275dafb9fa9907e0c"
+  },
+  {
+   "id": "gr_012",
+   "fonte": "grist",
+   "data": "2026-05-28",
+   "url": "https://grist.org/health/wildfire-smoke-engulfed-their-cities-did-it-make-their-babies-sick/",
+   "papel": "bpb",
+   "n_bytes": 5633,
+   "n_palavras": 910,
+   "sha256": "0fbcc85d411caec6188bc9ad2a97a204a4b2637cd2bde0dd4a307beb92d6f488"
+  },
+  {
+   "id": "gr_013",
+   "fonte": "grist",
+   "data": "2026-05-29",
+   "url": "https://grist.org/indigenous/pacific-islanders-slowly-recover-from-the-strongest-storm-of-the-year/",
+   "papel": "bpb",
+   "n_bytes": 5404,
+   "n_palavras": 875,
+   "sha256": "f6ef2ab503a60f9c5d90508b07789f8638608ece156f680e7d10112e385e12cf"
+  },
+  {
+   "id": "gr_014",
+   "fonte": "grist",
+   "data": "2026-05-31",
+   "url": "https://grist.org/energy/70-foot-wastewater-geyser-reflects-new-mexicos-latest-oilfield-challenge/",
+   "papel": "bpb",
+   "n_bytes": 5986,
+   "n_palavras": 993,
+   "sha256": "3b6dcb017fa1dec1d233cb63fef37e180fab07ddc3e238dd7c638339918d3b84"
+  },
+  {
+   "id": "gr_015",
+   "fonte": "grist",
+   "data": "2026-06-01",
+   "url": "https://grist.org/solutions/a-simple-yet-expensive-way-to-climate-proof-the-grid-bury-the-power-lines/",
+   "papel": "bpb",
+   "n_bytes": 5884,
+   "n_palavras": 929,
+   "sha256": "0e1a836cc67b870620daf639a66e68ed5471d53a49a00682ea7b3adf4367424e"
+  },
+  {
+   "id": "gr_016",
+   "fonte": "grist",
+   "data": "2026-06-02",
+   "url": "https://grist.org/politics/brooke-rollins-potter-valley-project-california-dams/",
+   "papel": "prompt",
+   "n_bytes": 5689,
+   "n_palavras": 893,
+   "sha256": "25bda2f0830a61573b07fb5ed5a4fb6f7fafb1bd3d3bd68e88383058a4d0ec0b"
+  },
+  {
+   "id": "gr_017",
+   "fonte": "grist",
+   "data": "2026-06-02",
+   "url": "https://grist.org/transportation/the-hidden-cost-of-owning-an-ev-expensive-insurance/",
+   "papel": "bpb",
+   "n_bytes": 5626,
+   "n_palavras": 907,
+   "sha256": "1b71ad7e146913892b377a69f9971ba32982a49ae0f357022582b9bcaea90fa0"
+  },
+  {
+   "id": "gr_018",
+   "fonte": "grist",
+   "data": "2026-06-03",
+   "url": "https://grist.org/energy/nebraskans-are-taking-a-hard-look-at-data-centers/",
+   "papel": "prompt",
+   "n_bytes": 5295,
+   "n_palavras": 846,
+   "sha256": "58df2925a0e08b3c29ea281b16210babf37bb2e1123093a07d550166be991af0"
+  },
+  {
+   "id": "gr_019",
+   "fonte": "grist",
+   "data": "2026-07-15",
+   "url": "https://grist.org/climate-energy/nebraska-wants-data-centers-to-come-clean-about-water-usage/",
+   "papel": "prompt",
+   "n_bytes": 4324,
+   "n_palavras": 674,
+   "sha256": "1c951d3da4c29b624e5d070d879e98fbb4f3ac5bd93d40b588ee943dc3ecb33d"
+  },
+  {
+   "id": "gr_020",
+   "fonte": "grist",
+   "data": "2026-07-17",
+   "url": "https://grist.org/energy/line-5-tunnel-in-michigan-clears-major-permitting-hurdle-in-blow-to-opposition/",
+   "papel": "bpb",
+   "n_bytes": 5771,
+   "n_palavras": 900,
+   "sha256": "cc57e357dbd15188eb5bfebb958dd66471db9f7973e1af1ee12bf0f837115fad"
+  },
+  {
+   "id": "gr_021",
+   "fonte": "grist",
+   "data": "2026-07-21",
+   "url": "https://grist.org/global-indigenous-affairs-desk/as-climate-change-threatens-their-lands-indigenous-nations-demand-more-power-at-the-un/",
+   "papel": "bpb",
+   "n_bytes": 5628,
+   "n_palavras": 811,
+   "sha256": "ce63c84eff9dc7c80c7b79f6d8a6677ebefcf127c05156b2a9d97bfdd33729e8"
+  },
+  {
+   "id": "gr_022",
+   "fonte": "grist",
+   "data": "2026-07-23",
+   "url": "https://grist.org/solutions/the-deadly-experiment-that-could-save-the-american-elm/",
+   "papel": "bpb",
+   "n_bytes": 5825,
+   "n_palavras": 961,
+   "sha256": "098330775dd6c55fccaaade91a13e94b3e7da69021f64d49cecaec39f2c33d80"
+  },
+  {
+   "id": "gr_023",
+   "fonte": "grist",
+   "data": "2026-09-08",
+   "url": "https://grist.org/extreme-weather/america-is-losing-its-war-against-wildfire/",
+   "papel": "prompt",
+   "n_bytes": 5829,
+   "n_palavras": 929,
+   "sha256": "c4ed85d093b9f992a99b363718cb4c712e19fd913c48318f24488676843d7f4d"
+  },
+  {
+   "id": "gr_024",
+   "fonte": "grist",
+   "data": "2026-09-09",
+   "url": "https://grist.org/transportation/georgia-bet-big-on-ev-manufacturing-trump-pulled-the-plug/",
+   "papel": "bpb",
+   "n_bytes": 5649,
+   "n_palavras": 912,
+   "sha256": "a04cb56a252e989defdf0f20f726fb03fb8378bb0c3939e1090401d9497b5792"
+  },
+  {
+   "id": "gr_025",
+   "fonte": "grist",
+   "data": "2026-09-11",
+   "url": "https://grist.org/energy/court-reject-trump-energy-emergency-coal-plant/",
+   "papel": "bpb",
+   "n_bytes": 3959,
+   "n_palavras": 646,
+   "sha256": "715e97a0538c5e9db51237b91e56cf874805bf1c3e41ab0d8d315947fd77ea1b"
+  },
+  {
+   "id": "gr_026",
+   "fonte": "grist",
+   "data": "2026-10-13",
+   "url": "https://grist.org/energy/why-google-is-paying-to-upgrade-nuclear-power-plants/",
+   "papel": "bpb",
+   "n_bytes": 4451,
+   "n_palavras": 716,
+   "sha256": "cd9df7f52cea544d669c58b451142439116ba9b10029bbfeff0dcdd046d84489"
+  },
+  {
+   "id": "gr_027",
+   "fonte": "grist",
+   "data": "2026-10-16",
+   "url": "https://grist.org/culture/ask-a-climate-therapist-advice-nature-mental-health-touch-grass/",
+   "papel": "bpb",
+   "n_bytes": 3980,
+   "n_palavras": 698,
+   "sha256": "2ffe09c146ea10fe74c268fcf8e3927fd3ccaf1788ef32ee9ea2526228d81de5"
+  },
+  {
+   "id": "gr_028",
+   "fonte": "grist",
+   "data": "2026-10-16",
+   "url": "https://grist.org/food-and-agriculture/solar-panels-farms-trump-reap-rural-energy-for-america-program-changes/",
+   "papel": "prompt",
+   "n_bytes": 5678,
+   "n_palavras": 880,
+   "sha256": "bc7bf099b33b035f47d8a9a30035b6b5a13a2f71e51ae92b6459f337eecd7655"
+  },
+  {
+   "id": "gr_029",
+   "fonte": "grist",
+   "data": "2026-10-16",
+   "url": "https://grist.org/indigenous/long-after-the-maui-fires-toxic-metals-linger-in-residents-bodies/",
+   "papel": "bpb",
+   "n_bytes": 5580,
+   "n_palavras": 868,
+   "sha256": "599e0ae5e6bb615f77ddf7977a9deca53fd0ca117234d07d7d8ba2575b7c6829"
+  },
+  {
+   "id": "gr_030",
+   "fonte": "grist",
+   "data": "2026-11-06",
+   "url": "https://grist.org/culture/glaciers-around-the-world-are-endangered-but-no-two-are-alike/",
+   "papel": "bpb",
+   "n_bytes": 5844,
+   "n_palavras": 957,
+   "sha256": "b5e2e8d348f1a0a334acf9fbacead13f640054d7a7f1b775d60c2f455c785c91"
+  },
+  {
+   "id": "gr_031",
+   "fonte": "grist",
+   "data": "2026-11-09",
+   "url": "https://grist.org/extreme-weather/a-monstrous-el-nino-has-arrived-what-it-means-for-where-you-live/",
+   "papel": "bpb",
+   "n_bytes": 5957,
+   "n_palavras": 971,
+   "sha256": "7f9a2d12bb54a0eedf15be7dc9f39e3093cf29ace402042ffa650ccabc7b0971"
+  },
+  {
+   "id": "gr_032",
+   "fonte": "grist",
+   "data": "2026-11-10",
+   "url": "https://grist.org/culture/2-years-after-mexico-relocated-their-climate-ravaged-community-residents-struggle-to-adapt/",
+   "papel": "prompt",
+   "n_bytes": 5936,
+   "n_palavras": 1006,
+   "sha256": "922adcf04cd8bef9f213d0905531056c255b9f71383d6c5a922066dd7561057f"
+  },
+  {
+   "id": "gr_033",
+   "fonte": "grist",
+   "data": "2026-11-11",
+   "url": "https://grist.org/extreme-weather/femas-flood-buyout-program-is-working-but-theres-a-catch/",
+   "papel": "bpb",
+   "n_bytes": 5892,
+   "n_palavras": 925,
+   "sha256": "e40dd429e2b1bff3f41789dd7413f9fd30c7907e170591413c3c055daeba2ce5"
+  },
+  {
+   "id": "gr_034",
+   "fonte": "grist",
+   "data": "2026-11-28",
+   "url": "https://grist.org/wildfires/8-years-after-a-deadly-wildfire-young-families-are-returning-to-this-california-school-district/",
+   "papel": "bpb",
+   "n_bytes": 5901,
+   "n_palavras": 915,
+   "sha256": "5e404540a0819bcad08369a217a6215546328a031d4697703b18a13cc6a0e631"
+  },
+  {
+   "id": "gr_035",
+   "fonte": "grist",
+   "data": "2026-12-02",
+   "url": "https://grist.org/equity/how-disaster-response-fails-to-reach-the-deaf-community/",
+   "papel": "prompt",
+   "n_bytes": 5792,
+   "n_palavras": 859,
+   "sha256": "ce50ae70a24630bd7b7d5dbfb446200a0a382f16de884c0d0bd67e806e59ed05"
+  },
+  {
+   "id": "gr_036",
+   "fonte": "grist",
+   "data": "2026-12-03",
+   "url": "https://grist.org/business/warren-buffett-climate-legacy-coal-renewables-insurance/",
+   "papel": "bpb",
+   "n_bytes": 5648,
+   "n_palavras": 887,
+   "sha256": "81dcbcac638437d29fadb10271208b37c22ebff2992edb01c3331814b61fe28d"
+  },
+  {
+   "id": "gr_037",
+   "fonte": "grist",
+   "data": "2026-12-04",
+   "url": "https://grist.org/culture/carspreading-suvs-fuel-economy-regulations/",
+   "papel": "bpb",
+   "n_bytes": 5797,
+   "n_palavras": 914,
+   "sha256": "0c1fb2dd1ba445e0e00a6107176ad4a05727a4b8b38323ce4d878e07a21f493d"
+  },
+  {
+   "id": "gr_038",
+   "fonte": "grist",
+   "data": "2026-12-06",
+   "url": "https://grist.org/science/100-experts-wargamed-the-collapse-of-a-vital-atlantic-current-this-is-what-happened/",
+   "papel": "prompt",
+   "n_bytes": 5854,
+   "n_palavras": 902,
+   "sha256": "d247ed2f28f111099b8d668a2fc386f650b2633b5e00dc269fa41a2b9a74e55a"
+  },
+  {
+   "id": "gr_039",
+   "fonte": "grist",
+   "data": "2026-12-07",
+   "url": "https://grist.org/elections/florida-property-tax-amendment-3-climate-adaptation-disaster/",
+   "papel": "bpb",
+   "n_bytes": 5932,
+   "n_palavras": 986,
+   "sha256": "c8ad7682b24bd880b678fd7b5b4b8b9d6d1e1dc34368c631a88b5a074ce80b59"
+  },
+  {
+   "id": "kf_000",
+   "fonte": "kffhealthnews",
+   "data": "2026-03-06",
+   "url": "https://kffhealthnews.org/public-health/bill-cassidy-rfk-jr-confirmation-vaccines-hepatitis-b-hhs-senate-primary-louisiana/",
+   "papel": "bpb",
+   "n_bytes": 5761,
+   "n_palavras": 905,
+   "sha256": "3f1e0242bfa114b7739a2b670f601a9322426d5addf9551b1854f2552386ab00"
+  },
+  {
+   "id": "kf_001",
+   "fonte": "kffhealthnews",
+   "data": "2026-03-09",
+   "url": "https://kffhealthnews.org/medicaid/florida-medicaid-work-requirements-expansion-one-big-beautiful-bill-act/",
+   "papel": "bpb",
+   "n_bytes": 5977,
+   "n_palavras": 945,
+   "sha256": "14180cd5274ab4112d04f563fa5ebddc1aaa4a632319d1036c730c6f8ae021dc"
+  },
+  {
+   "id": "kf_002",
+   "fonte": "kffhealthnews",
+   "data": "2026-03-10",
+   "url": "https://kffhealthnews.org/public-health/dental-care-emergency-rooms-special-needs-medicaid-shortage-areas/",
+   "papel": "bpb",
+   "n_bytes": 5993,
+   "n_palavras": 948,
+   "sha256": "8d51215d4c11a04a5a5bce01d834fa548d1b598179d83d4280e88bfe73641c59"
+  },
+  {
+   "id": "kf_003",
+   "fonte": "kffhealthnews",
+   "data": "2026-03-11",
+   "url": "https://kffhealthnews.org/health-industry/body-shops-cosmetic-surgery-injuries-deaths-investigation/",
+   "papel": "bpb",
+   "n_bytes": 5886,
+   "n_palavras": 878,
+   "sha256": "ea4f4a2c9cb149ba45d3662e156ead9ee22794f8895eef365c6dfbc814dcbbe3"
+  },
+  {
+   "id": "kf_004",
+   "fonte": "kffhealthnews",
+   "data": "2026-05-18",
+   "url": "https://kffhealthnews.org/health-industry/hospital-boarding-social-stays-children-kids-missouri-illinois/",
+   "papel": "bpb",
+   "n_bytes": 5757,
+   "n_palavras": 945,
+   "sha256": "aa1b42a9361db96f7eaf157f36e3346a96a783858cbf2fa9476e411eb516b13d"
+  },
+  {
+   "id": "kf_005",
+   "fonte": "kffhealthnews",
+   "data": "2026-05-18",
+   "url": "https://kffhealthnews.org/public-health/rfk-kennedy-vaccines-denmark-danish-scientists-africa-aaby-benn-dtap-dtp/",
+   "papel": "bpb",
+   "n_bytes": 5950,
+   "n_palavras": 915,
+   "sha256": "c1fbc522ff4b2765aa534bae703cbd0abe7c6e72b80e23c8be0b286a7d83a75d"
+  },
+  {
+   "id": "kf_006",
+   "fonte": "kffhealthnews",
+   "data": "2026-05-19",
+   "url": "https://kffhealthnews.org/insurance/eroding-aca-enrollment-higher-insurance-rates/",
+   "papel": "prompt",
+   "n_bytes": 5809,
+   "n_palavras": 938,
+   "sha256": "23b94246c52453da3769d262f0d8cf1dd404086ebe9ba79384e3268eb352f2bf"
+  },
+  {
+   "id": "kf_007",
+   "fonte": "kffhealthnews",
+   "data": "2026-07-30",
+   "url": "https://kffhealthnews.org/courts/abortion-drug-access-misoprostol-louisiana-law-pregnancy-hemorrhage-risk/",
+   "papel": "bpb",
+   "n_bytes": 5983,
+   "n_palavras": 905,
+   "sha256": "255c505496dd734fd64f52a6256abdfc5a41f82dc6830648ab873c7d6d5306e7"
+  },
+  {
+   "id": "kf_008",
+   "fonte": "kffhealthnews",
+   "data": "2026-07-30",
+   "url": "https://kffhealthnews.org/health-industry/medicaid-insurer-contracts-iowa-governor-race/",
+   "papel": "bpb",
+   "n_bytes": 5874,
+   "n_palavras": 880,
+   "sha256": "261a9e76895e43951d650a2d8edbc625dda9cf877dc47509edc2d001aa4abe4d"
+  },
+  {
+   "id": "kf_009",
+   "fonte": "kffhealthnews",
+   "data": "2026-07-31",
+   "url": "https://kffhealthnews.org/elections/election-midterms-candidates-becerra-acton-el-sayed-california-ohio-michigan/",
+   "papel": "bpb",
+   "n_bytes": 5945,
+   "n_palavras": 911,
+   "sha256": "2d3de2bd72817794ace5fc8288bc73abb241d098c1e789e7b0dc878d81d3fefd"
+  },
+  {
+   "id": "kf_010",
+   "fonte": "kffhealthnews",
+   "data": "2026-08-03",
+   "url": "https://kffhealthnews.org/news/people-with-disabilities-fear-service-cuts-as-trumps-doj-questions-legal-protections/",
+   "papel": "bpb",
+   "n_bytes": 5798,
+   "n_palavras": 866,
+   "sha256": "38dc8d0166420a1d211b96c23937f1e4b9e533834ec581bffd24e4b7701256bd"
+  },
+  {
+   "id": "kf_011",
+   "fonte": "kffhealthnews",
+   "data": "2026-08-04",
+   "url": "https://kffhealthnews.org/medicaid/medicaid-work-requirements-medi-cal-ai-agents-reenroll-careforce-california/",
+   "papel": "bpb",
+   "n_bytes": 5965,
+   "n_palavras": 925,
+   "sha256": "d5a33a39c170dcbabc287459138d26379e3f2228814fc0ce2f8822aa5d523f8f"
+  },
+  {
+   "id": "kf_012",
+   "fonte": "kffhealthnews",
+   "data": "2026-08-04",
+   "url": "https://kffhealthnews.org/public-health/cyclospora-cyclosporiasis-outbreak-diarrhea-contact-tracing-michigan/",
+   "papel": "bpb",
+   "n_bytes": 5790,
+   "n_palavras": 906,
+   "sha256": "26f85d83e871b2182c1cf6a00d19e2865ac73e4657c605769faa10e317e3e006"
+  },
+  {
+   "id": "kf_013",
+   "fonte": "kffhealthnews",
+   "data": "2026-08-28",
+   "url": "https://kffhealthnews.org/aging/older-pedestrians-risk-deaths-new-old-age/",
+   "papel": "prompt",
+   "n_bytes": 5771,
+   "n_palavras": 916,
+   "sha256": "a70af72bafc6be21c26540892a73eae56964ef39605718fedd1bcfac8e9292a2"
+  },
+  {
+   "id": "kf_014",
+   "fonte": "kffhealthnews",
+   "data": "2026-08-28",
+   "url": "https://kffhealthnews.org/health-care-costs/ivf-tourism-fertility-in-vitro-fertilization-high-costs-pregnancy-parenthood-greece/",
+   "papel": "prompt",
+   "n_bytes": 5694,
+   "n_palavras": 899,
+   "sha256": "7cc658266958a8ce1373158eb39a49bc1282af98016ed69e6a075cd547aa3d76"
+  },
+  {
+   "id": "kf_015",
+   "fonte": "kffhealthnews",
+   "data": "2026-08-28",
+   "url": "https://kffhealthnews.org/health-industry/trump-kennedy-food-dyes-price-deals-unenforced-vanishing/",
+   "papel": "bpb",
+   "n_bytes": 5757,
+   "n_palavras": 886,
+   "sha256": "8fce083fab59f9ca4e5c6ce27f115fa5be3e47a26b3c87955f994ca085aa21f1"
+  },
+  {
+   "id": "kf_016",
+   "fonte": "kffhealthnews",
+   "data": "2026-09-09",
+   "url": "https://kffhealthnews.org/courts/troy-new-york-hospital-birthing-center-bipartisan-fight/",
+   "papel": "prompt",
+   "n_bytes": 5922,
+   "n_palavras": 930,
+   "sha256": "e8c4e812446bd5a6da908b1af8708ef6706ed7f90c6e5f450d3ff57c2383db90"
+  },
+  {
+   "id": "kf_017",
+   "fonte": "kffhealthnews",
+   "data": "2026-09-09",
+   "url": "https://kffhealthnews.org/insurance/musician-healthcare-insurance-nonprofit-assistance-austin-texas/",
+   "papel": "bpb",
+   "n_bytes": 5915,
+   "n_palavras": 945,
+   "sha256": "789af564dae98b96722ab10022bb7e6e5f795e581ec974e0e14f7836f1b45453"
+  },
+  {
+   "id": "kf_018",
+   "fonte": "kffhealthnews",
+   "data": "2026-10-06",
+   "url": "https://kffhealthnews.org/courts/christa-pike-failed-execution-media-witness-account-lethal-injection-tennessee/",
+   "papel": "bpb",
+   "n_bytes": 5876,
+   "n_palavras": 995,
+   "sha256": "8d8f5394454e0ac2a364ea696c081faab41f5ea208278300af6da63bf6bee4c9"
+  },
+  {
+   "id": "kf_019",
+   "fonte": "kffhealthnews",
+   "data": "2026-10-07",
+   "url": "https://kffhealthnews.org/public-health/louisiana-snap-food-stamps-enrollment-decline-hunger-work-requirements-obbba/",
+   "papel": "bpb",
+   "n_bytes": 5875,
+   "n_palavras": 957,
+   "sha256": "8380e3e235a6f5f5826b33d121bd56cf074c350459ffefbb44ef396f9f2327b7"
+  },
+  {
+   "id": "kf_020",
+   "fonte": "kffhealthnews",
+   "data": "2026-10-08",
+   "url": "https://kffhealthnews.org/health-industry/medical-debt-hospital-patients-los-angeles-county-charity-care-presumptive-eligibility/",
+   "papel": "prompt",
+   "n_bytes": 5995,
+   "n_palavras": 932,
+   "sha256": "53e5e589e4458e4841bb3226324ee8fa6b779b87541683a8ba2bf633e74625c1"
+  },
+  {
+   "id": "kf_021",
+   "fonte": "kffhealthnews",
+   "data": "2026-10-09",
+   "url": "https://kffhealthnews.org/health-industry/ai-tech-lobbying-medicare-medical-records-apps-trump-cms-slack-fda/",
+   "papel": "prompt",
+   "n_bytes": 5841,
+   "n_palavras": 873,
+   "sha256": "b1af2409d1dd55eb1a4411a329c6b2ba61f43d1b31966057b5c9e9c4666f5b99"
+  },
+  {
+   "id": "kf_022",
+   "fonte": "kffhealthnews",
+   "data": "2026-10-09",
+   "url": "https://kffhealthnews.org/rural-health/pipeline-natural-gas-rural-areas-risks-enbridge-north-carolina-research-triangle/",
+   "papel": "prompt",
+   "n_bytes": 5972,
+   "n_palavras": 922,
+   "sha256": "65adc78bce7116d643665279fff71a41ab58b108ed74a57824973e0e00a78504"
+  },
+  {
+   "id": "kf_023",
+   "fonte": "kffhealthnews",
+   "data": "2026-10-13",
+   "url": "https://kffhealthnews.org/public-health/peptides-experimental-drugs-patient-harms-maha-medical-freedom/",
+   "papel": "bpb",
+   "n_bytes": 5909,
+   "n_palavras": 924,
+   "sha256": "6c722e2a82fc464ac6ed0a1a4e3bac0c1a16beae70f286ee8580ae591183a84d"
+  },
+  {
+   "id": "kf_024",
+   "fonte": "kffhealthnews",
+   "data": "2026-10-29",
+   "url": "https://kffhealthnews.org/elections/data-centers-midterm-campaigns-health-pollution-noise-light-arizona-ohio/",
+   "papel": "bpb",
+   "n_bytes": 5739,
+   "n_palavras": 899,
+   "sha256": "9f290954157b4bda81461339915073fa3ea60b0c0e257a0a46e42f97862c6841"
+  },
+  {
+   "id": "kf_025",
+   "fonte": "kffhealthnews",
+   "data": "2026-10-29",
+   "url": "https://kffhealthnews.org/health-industry/urgent-care-prepay-allergic-reaction-sting-virginia-bill-of-the-month-october-2026/",
+   "papel": "bpb",
+   "n_bytes": 5752,
+   "n_palavras": 917,
+   "sha256": "fa77d29ab455835b6d3bdcbdda9e185cc64fb3b22a81243a76af01ddb49120aa"
+  },
+  {
+   "id": "kf_026",
+   "fonte": "kffhealthnews",
+   "data": "2026-10-30",
+   "url": "https://kffhealthnews.org/elections/california-healthcare-costs-affordability-debt-governor-race-becerra-hilton/",
+   "papel": "bpb",
+   "n_bytes": 5876,
+   "n_palavras": 900,
+   "sha256": "3f12667d456cde1af136cec5f33a759e1e017b790e318e834ac1aa86d5878488"
+  },
+  {
+   "id": "kf_027",
+   "fonte": "kffhealthnews",
+   "data": "2026-10-30",
+   "url": "https://kffhealthnews.org/health-industry/data-brokers-phone-location-tracking-sensitive-medical-data-targeted-ads/",
+   "papel": "prompt",
+   "n_bytes": 5515,
+   "n_palavras": 834,
+   "sha256": "64c36a6b45fb4ba7d1ad25c3e4a336e42237d2bcdb6ad7cb48455cd77c8670af"
+  },
+  {
+   "id": "kf_028",
+   "fonte": "kffhealthnews",
+   "data": "2026-11-02",
+   "url": "https://kffhealthnews.org/elections/medicaid-work-rules-california-valadao-villegas-22nd-district-unemployment-exempt/",
+   "papel": "bpb",
+   "n_bytes": 5482,
+   "n_palavras": 881,
+   "sha256": "30f2d857c0aa72a67cb6c39f70d42c8103b57a0628084ad57227972d800c0836"
+  },
+  {
+   "id": "kf_029",
+   "fonte": "kffhealthnews",
+   "data": "2026-11-02",
+   "url": "https://kffhealthnews.org/medicaid/medicaid-work-requirements-federal-rules-georgia-pathways-expiration/",
+   "papel": "bpb",
+   "n_bytes": 5959,
+   "n_palavras": 919,
+   "sha256": "5175998243b30a02fb26746602b0f7e50ebb83199f91cf24d92b4fe9a07f6d91"
+  },
+  {
+   "id": "kf_030",
+   "fonte": "kffhealthnews",
+   "data": "2026-11-03",
+   "url": "https://kffhealthnews.org/health-care-costs/healthcare-affordability-free-clinic-dental-vision-washington-dc-takoma-park-maryland/",
+   "papel": "prompt",
+   "n_bytes": 5938,
+   "n_palavras": 1001,
+   "sha256": "b8e234ece2963212b2b9ce88dca300b78565e0e2d74669013a8650c738a1b186"
+  },
+  {
+   "id": "kf_031",
+   "fonte": "kffhealthnews",
+   "data": "2026-11-18",
+   "url": "https://kffhealthnews.org/public-health/hospital-boarding-social-stays-jaloni-teens-children-kids-guns-missouri-illinois/",
+   "papel": "bpb",
+   "n_bytes": 5947,
+   "n_palavras": 1005,
+   "sha256": "d87add75466052cbe4f12cd447780b0e841153ff94402b90a6332cdee2e76f02"
+  },
+  {
+   "id": "kf_032",
+   "fonte": "kffhealthnews",
+   "data": "2026-11-20",
+   "url": "https://kffhealthnews.org/elections/midterms-democratic-wins-aca-obamacare-purge-senate-insurance-investigation/",
+   "papel": "bpb",
+   "n_bytes": 5926,
+   "n_palavras": 905,
+   "sha256": "fa5447e22c0025e82ee4973c50a7021734bcfdc73ca728ca93d5309330ee8190"
+  },
+  {
+   "id": "kf_033",
+   "fonte": "kffhealthnews",
+   "data": "2026-11-20",
+   "url": "https://kffhealthnews.org/rural-health/rural-health-transformation-fund-delays-democrats-demand-answers-mehmet-oz/",
+   "papel": "bpb",
+   "n_bytes": 5976,
+   "n_palavras": 940,
+   "sha256": "cebb4973eea53bb77de19588eb0cdd1eee3e94687b2bc86c489324e6df943f83"
+  },
+  {
+   "id": "kf_034",
+   "fonte": "kffhealthnews",
+   "data": "2026-12-01",
+   "url": "https://kffhealthnews.org/mental-health/disabled-disabilities-children-health-impacts-immigrant-parents-detention-ice/",
+   "papel": "prompt",
+   "n_bytes": 5861,
+   "n_palavras": 908,
+   "sha256": "5503247a4793622327987d0b750dc5868ce3e42366f615ff46b4a799421abbb6"
+  },
+  {
+   "id": "kf_035",
+   "fonte": "kffhealthnews",
+   "data": "2026-12-02",
+   "url": "https://kffhealthnews.org/health-industry/gavin-newsom-homelessness-crisis-promises-affordable-housing-california-governor/",
+   "papel": "prompt",
+   "n_bytes": 5989,
+   "n_palavras": 904,
+   "sha256": "8afb98e884c98b24c482e0274076d3d840eb9ee111f3018ed0ddd24b830188af"
+  },
+  {
+   "id": "kf_036",
+   "fonte": "kffhealthnews",
+   "data": "2026-12-02",
+   "url": "https://kffhealthnews.org/health-industry/ivf-clinics-age-limits-doctors-policymakers-push-back/",
+   "papel": "bpb",
+   "n_bytes": 5921,
+   "n_palavras": 911,
+   "sha256": "bca40a6a9b42166e51cccf3750ce62747330db60a23e7accba5a6b1a17ff5930"
+  },
+  {
+   "id": "kf_037",
+   "fonte": "kffhealthnews",
+   "data": "2026-12-03",
+   "url": "https://kffhealthnews.org/mental-health/suicide-prevention-alcohol-eleven-minutes/",
+   "papel": "bpb",
+   "n_bytes": 5824,
+   "n_palavras": 902,
+   "sha256": "e4d16f88d70be7d73ae20f80d1e7c213b044ed1204b35e4b05cbe19a861e11d0"
+  },
+  {
+   "id": "kf_038",
+   "fonte": "kffhealthnews",
+   "data": "2026-12-04",
+   "url": "https://kffhealthnews.org/medicaid/shaquille-oneal-medicaid-eligibility-work-requirements-contract-piggybacking-missouri/",
+   "papel": "prompt",
+   "n_bytes": 3697,
+   "n_palavras": 568,
+   "sha256": "ae113d877e43dd4047eb18d83220e6b5c33bff02cff86fb662375e398274298c"
+  },
+  {
+   "id": "kf_039",
+   "fonte": "kffhealthnews",
+   "data": "2026-12-07",
+   "url": "https://kffhealthnews.org/medicaid/medicaid-employers-pay-fair-share-low-wage-workers-becerra-california-new-jersey/",
+   "papel": "bpb",
+   "n_bytes": 5928,
+   "n_palavras": 925,
+   "sha256": "046853fd9a587a3a8c4f3b07bb26657b64db2f81f10d1254c10b7a1871f06ea4"
+  },
+  {
+   "id": "tc_000",
+   "fonte": "theconversation",
+   "data": "2026-10-28",
+   "url": "https://theconversation.com/autistic-children-come-to-aande-in-mental-health-crisis-from-as-young-as-eight-292292",
+   "papel": "prompt",
+   "n_bytes": 5694,
+   "n_palavras": 874,
+   "sha256": "d25fbcbed2252b9b824d7caaca0379af78e5c855cde6868d47886e0c45426f85"
+  },
+  {
+   "id": "tc_001",
+   "fonte": "theconversation",
+   "data": "2026-10-29",
+   "url": "https://theconversation.com/political-information-increasingly-comes-from-pop-culture-outside-of-partisan-silos-but-where-male-creators-and-sometimes-misogyny-dominate-294202",
+   "papel": "bpb",
+   "n_bytes": 5970,
+   "n_palavras": 873,
+   "sha256": "2fa0c8d82dde5737b7af096e2e16a7ba9ed1f612f7d55916aa62b7060f1c14f1"
+  },
+  {
+   "id": "tc_002",
+   "fonte": "theconversation",
+   "data": "2026-10-30",
+   "url": "https://theconversation.com/why-achieving-your-goals-can-leave-you-feeling-so-empty-294825",
+   "papel": "bpb",
+   "n_bytes": 5751,
+   "n_palavras": 942,
+   "sha256": "a05fad6bbde43579346c838fa7670c85bb3d2b8a988f0d3dda41c22d16730400"
+  },
+  {
+   "id": "tc_003",
+   "fonte": "theconversation",
+   "data": "2026-11-08",
+   "url": "https://theconversation.com/yes-the-cop-climate-talks-are-far-from-perfect-but-they-still-hold-the-power-for-change-295350",
+   "papel": "prompt",
+   "n_bytes": 5896,
+   "n_palavras": 943,
+   "sha256": "cc90ee8b3c9b53237633e976052506f6605e19f927633cefe27a24e295f3735f"
+  },
+  {
+   "id": "tc_004",
+   "fonte": "theconversation",
+   "data": "2026-11-10",
+   "url": "https://theconversation.com/children-in-custody-have-a-right-to-education-but-they-average-less-than-nine-hours-a-week-293033",
+   "papel": "bpb",
+   "n_bytes": 5539,
+   "n_palavras": 881,
+   "sha256": "93ec502b20ae40b409d660b8e435854191f3ae1f225735b4f4b8b2ad05e4778a"
+  },
+  {
+   "id": "tc_005",
+   "fonte": "theconversation",
+   "data": "2026-11-13",
+   "url": "https://theconversation.com/could-you-survive-without-microsoft-inside-the-costs-of-digital-dependence-296614",
+   "papel": "prompt",
+   "n_bytes": 5415,
+   "n_palavras": 763,
+   "sha256": "1561f618c684a3cb221c6f3191ae3616e87302344aa492108709aff406f4e645"
+  },
+  {
+   "id": "tc_006",
+   "fonte": "theconversation",
+   "data": "2026-11-16",
+   "url": "https://theconversation.com/annual-water-quality-reports-dont-tell-the-full-story-of-what-youre-drinking-294766",
+   "papel": "bpb",
+   "n_bytes": 5713,
+   "n_palavras": 887,
+   "sha256": "0a2033b5f306fdcbd593e51bf0a7a66d7565d0550136b6069708f4ba8c13ba11"
+  },
+  {
+   "id": "tc_007",
+   "fonte": "theconversation",
+   "data": "2026-11-17",
+   "url": "https://theconversation.com/cop31-climate-summit-debates-how-fossil-fuel-subsidies-have-hidden-costs-on-nature-296622",
+   "papel": "prompt",
+   "n_bytes": 5442,
+   "n_palavras": 773,
+   "sha256": "7b01eb62706602db5f328587784c095cf3fc81c43e39b041047f4b8c341e9b12"
+  },
+  {
+   "id": "tc_008",
+   "fonte": "theconversation",
+   "data": "2026-11-18",
+   "url": "https://theconversation.com/curious-kids-what-if-the-earth-stopped-spinning-290873",
+   "papel": "bpb",
+   "n_bytes": 4952,
+   "n_palavras": 853,
+   "sha256": "53d1873ada7dfd675b1ac808a7b11a4d90e4faca0855af833de8e5c542a8eeb8"
+  },
+  {
+   "id": "tc_009",
+   "fonte": "theconversation",
+   "data": "2026-11-19",
+   "url": "https://theconversation.com/african-glamour-the-bold-women-who-styled-wrote-and-read-drum-magazine-294183",
+   "papel": "bpb",
+   "n_bytes": 5803,
+   "n_palavras": 880,
+   "sha256": "0d4c2718c11a6c5f6b9fcdf4e2397094824728b934a720f46bdfed11ca045cd2"
+  },
+  {
+   "id": "tc_010",
+   "fonte": "theconversation",
+   "data": "2026-11-19",
+   "url": "https://theconversation.com/why-ai-enabled-scientific-research-is-a-double-edged-sword-295916",
+   "papel": "prompt",
+   "n_bytes": 5789,
+   "n_palavras": 949,
+   "sha256": "dc51efb8901886da5325a15b0a0cca155d481ebcdafdc96fbaf1a8e3dd26921d"
+  },
+  {
+   "id": "tc_011",
+   "fonte": "theconversation",
+   "data": "2026-11-20",
+   "url": "https://theconversation.com/how-a-pittsburgh-born-umpire-painted-baseball-history-onto-the-ball-itself-295293",
+   "papel": "bpb",
+   "n_bytes": 3444,
+   "n_palavras": 558,
+   "sha256": "2f5af17c46d7c5fb81d8b316dd4482549bfc0042e05a8fb174ae09bf90e8c8ec"
+  },
+  {
+   "id": "tc_012",
+   "fonte": "theconversation",
+   "data": "2026-11-22",
+   "url": "https://theconversation.com/air-new-zealand-is-betting-on-christchurch-but-will-the-regions-benefit-as-well-296911",
+   "papel": "bpb",
+   "n_bytes": 5838,
+   "n_palavras": 866,
+   "sha256": "be7396ed8021d98266afcd1143884c74c58e09293e8995e94c60d755da12ebc5"
+  },
+  {
+   "id": "tc_013",
+   "fonte": "theconversation",
+   "data": "2026-11-23",
+   "url": "https://theconversation.com/what-grand-theft-auto-vi-can-teach-us-about-virtual-romance-297021",
+   "papel": "bpb",
+   "n_bytes": 5733,
+   "n_palavras": 924,
+   "sha256": "98f94c0250b0379015cfd764f48396a73d0582fa1845f34955272d54c7712bda"
+  },
+  {
+   "id": "tc_014",
+   "fonte": "theconversation",
+   "data": "2026-11-24",
+   "url": "https://theconversation.com/cosmetic-surgery-is-on-the-rise-globally-with-social-media-and-celebrities-reducing-taboos-and-influencing-beauty-ideals-295431",
+   "papel": "bpb",
+   "n_bytes": 5749,
+   "n_palavras": 885,
+   "sha256": "69e103930a634d7b0ea4cce695c65586c3fa55f42079b505ec499e1f3a628fe2"
+  },
+  {
+   "id": "tc_015",
+   "fonte": "theconversation",
+   "data": "2026-11-24",
+   "url": "https://theconversation.com/from-solving-to-digesting-how-mathematicians-can-adapt-to-the-dramatic-changes-ai-has-brought-to-their-field-295539",
+   "papel": "bpb",
+   "n_bytes": 5803,
+   "n_palavras": 937,
+   "sha256": "7145da465c3d4ac1acc8c1253ab6bc609166fda8f15fbdd4c6f3ae697cc81921"
+  },
+  {
+   "id": "tc_016",
+   "fonte": "theconversation",
+   "data": "2026-11-25",
+   "url": "https://theconversation.com/inflation-jumps-to-4-9-as-fuel-prices-surge-but-the-rba-should-hold-rates-steady-297288",
+   "papel": "prompt",
+   "n_bytes": 5392,
+   "n_palavras": 834,
+   "sha256": "b5e525a4f06106c3666391d8bc2ff2302eb2b4034c478896b97a1941e37a694b"
+  },
+  {
+   "id": "tc_017",
+   "fonte": "theconversation",
+   "data": "2026-11-25",
+   "url": "https://theconversation.com/no-eating-celery-wont-make-you-lose-weight-how-we-fell-for-the-myth-of-negative-calories-292767",
+   "papel": "bpb",
+   "n_bytes": 4723,
+   "n_palavras": 794,
+   "sha256": "6815ee382fe7ebd5efa42cabfcc743bb5597c1ce498ff025f6c8a94847be61ed"
+  },
+  {
+   "id": "tc_018",
+   "fonte": "theconversation",
+   "data": "2026-11-26",
+   "url": "https://theconversation.com/a-new-fossil-from-south-africa-offers-clues-to-how-giant-plant-eating-dinosaurs-evolved-297204",
+   "papel": "bpb",
+   "n_bytes": 4842,
+   "n_palavras": 735,
+   "sha256": "c8cbe860101b26fb2603a272c3873e2cceec5ffa9213c3010afcdae23c21256a"
+  },
+  {
+   "id": "tc_019",
+   "fonte": "theconversation",
+   "data": "2026-11-26",
+   "url": "https://theconversation.com/accurate-job-descriptions-and-pay-transparency-shouldnt-be-radical-ideas-295718",
+   "papel": "bpb",
+   "n_bytes": 5748,
+   "n_palavras": 920,
+   "sha256": "ecdbbb6bd1ab0e9febac6906f7ae75ada8ac7442499322d9f570b153486ed5f8"
+  },
+  {
+   "id": "tc_020",
+   "fonte": "theconversation",
+   "data": "2026-11-26",
+   "url": "https://theconversation.com/ai-could-be-used-to-write-your-childs-report-is-this-a-problem-297517",
+   "papel": "bpb",
+   "n_bytes": 4623,
+   "n_palavras": 738,
+   "sha256": "b4d08cbb13f981547dd690200da83f33df164e6340b4a64d9062e95dee462d8b"
+  },
+  {
+   "id": "tc_021",
+   "fonte": "theconversation",
+   "data": "2026-11-26",
+   "url": "https://theconversation.com/got-a-frozen-shoulder-it-could-be-down-to-your-blood-sugar-and-genes-296856",
+   "papel": "prompt",
+   "n_bytes": 3875,
+   "n_palavras": 638,
+   "sha256": "24e8aa13005b4676f8111ccd8adefdac9b6e31a9523c339500ce1431789c6846"
+  },
+  {
+   "id": "tc_022",
+   "fonte": "theconversation",
+   "data": "2026-11-27",
+   "url": "https://theconversation.com/controversial-netflix-hit-the-body-blends-2000s-nostalgia-catholic-satire-and-queer-longing-297576",
+   "papel": "bpb",
+   "n_bytes": 5417,
+   "n_palavras": 811,
+   "sha256": "0801b464dad43ae0a5f76a67f428c09cd0bd1c07cc094f3dc9232ceb3de382f3"
+  },
+  {
+   "id": "tc_023",
+   "fonte": "theconversation",
+   "data": "2026-11-27",
+   "url": "https://theconversation.com/gene-therapy-for-blindness-moves-closer-to-patients-296433",
+   "papel": "prompt",
+   "n_bytes": 5021,
+   "n_palavras": 850,
+   "sha256": "73835cee839aba0a0c24860b62f6947abaec4549aa641ffc33ea6fe4b438dc54"
+  },
+  {
+   "id": "tc_024",
+   "fonte": "theconversation",
+   "data": "2026-11-29",
+   "url": "https://theconversation.com/renters-odds-of-having-a-mental-disorder-are-45-higher-than-homeowners-new-study-296159",
+   "papel": "bpb",
+   "n_bytes": 5728,
+   "n_palavras": 897,
+   "sha256": "5b6bef4ae0cff0b99d8b1301dc2e69f39134b064c4cc1c0d5ed3da4686fb1599"
+  },
+  {
+   "id": "tc_025",
+   "fonte": "theconversation",
+   "data": "2026-11-30",
+   "url": "https://theconversation.com/blade-runner-2099-k-drama-and-must-see-documentary-what-to-stream-in-december-297738",
+   "papel": "prompt",
+   "n_bytes": 5936,
+   "n_palavras": 925,
+   "sha256": "ad1b186888fff41000aba2671dd5ab63633ac533b219b909c4013e4bc33801d9"
+  },
+  {
+   "id": "tc_026",
+   "fonte": "theconversation",
+   "data": "2026-12-01",
+   "url": "https://theconversation.com/canada-is-spending-68-million-to-fight-forced-labour-how-will-we-know-if-it-works-297378",
+   "papel": "bpb",
+   "n_bytes": 5445,
+   "n_palavras": 836,
+   "sha256": "06190d31a79c7a1594979eac644eb42f5aa3910fe5bc94d32c48b15c972b9b15"
+  },
+  {
+   "id": "tc_027",
+   "fonte": "theconversation",
+   "data": "2026-12-01",
+   "url": "https://theconversation.com/ed-husic-tells-ministers-to-pull-their-heads-in-297524",
+   "papel": "bpb",
+   "n_bytes": 3846,
+   "n_palavras": 636,
+   "sha256": "73769ee977df482450645717f1b57ec9315ff514285c18542b698c57e406d4d9"
+  },
+  {
+   "id": "tc_028",
+   "fonte": "theconversation",
+   "data": "2026-12-01",
+   "url": "https://theconversation.com/how-export-controls-on-nvidia-chips-are-supposed-to-work-to-protect-us-national-security-297357",
+   "papel": "bpb",
+   "n_bytes": 5784,
+   "n_palavras": 870,
+   "sha256": "06ed07badeea4b1a0148b4f1b7ddedcedeb1f013249be285a8ebb7badb263647"
+  },
+  {
+   "id": "tc_029",
+   "fonte": "theconversation",
+   "data": "2026-12-01",
+   "url": "https://theconversation.com/young-australians-are-getting-the-message-on-consent-why-has-everyone-else-stalled-297819",
+   "papel": "bpb",
+   "n_bytes": 5962,
+   "n_palavras": 940,
+   "sha256": "2b734f74541693927113bb258e91d0aefc82788eb84a81cacb69b01982e48290"
+  },
+  {
+   "id": "tc_030",
+   "fonte": "theconversation",
+   "data": "2026-12-02",
+   "url": "https://theconversation.com/australias-economic-growth-has-slowed-making-another-rba-rate-hike-less-likely-297838",
+   "papel": "bpb",
+   "n_bytes": 4410,
+   "n_palavras": 727,
+   "sha256": "998032d6e287f5a45f3ac080830c36e028e213c85afdacafabe465e5a73ffa61"
+  },
+  {
+   "id": "tc_031",
+   "fonte": "theconversation",
+   "data": "2026-12-02",
+   "url": "https://theconversation.com/hundreds-of-black-holes-are-revealing-secrets-of-the-universe-294531",
+   "papel": "prompt",
+   "n_bytes": 5923,
+   "n_palavras": 876,
+   "sha256": "4b1fd92c14504812dd139c4bf5236bf16635d543b2a692541648a924095d4d4d"
+  },
+  {
+   "id": "tc_032",
+   "fonte": "theconversation",
+   "data": "2026-12-02",
+   "url": "https://theconversation.com/what-next-for-western-sahara-un-exit-leaves-refugees-in-limbo-amid-fears-over-disputed-regions-future-296677",
+   "papel": "bpb",
+   "n_bytes": 5470,
+   "n_palavras": 830,
+   "sha256": "7c749dd3aee58dde4dd8b61c92dc0e402ab01aaa4c75aa2427c6cced680944e3"
+  },
+  {
+   "id": "tc_033",
+   "fonte": "theconversation",
+   "data": "2026-12-03",
+   "url": "https://theconversation.com/five-decades-after-franco-spain-turns-again-to-the-right-298289",
+   "papel": "bpb",
+   "n_bytes": 4918,
+   "n_palavras": 806,
+   "sha256": "87381250c4cf6e98cd38ac07edbb1df1da2687b22bfa62b8d4a70b32a301b035"
+  },
+  {
+   "id": "tc_034",
+   "fonte": "theconversation",
+   "data": "2026-12-03",
+   "url": "https://theconversation.com/politics-with-michelle-grattan-angus-taylor-promises-not-to-break-election-commitments-298231",
+   "papel": "bpb",
+   "n_bytes": 3513,
+   "n_palavras": 626,
+   "sha256": "a1aaa39e672d65db65fc69950a5ba70cbce9d50a22e3eb42569d32b85b531b43"
+  },
+  {
+   "id": "tc_035",
+   "fonte": "theconversation",
+   "data": "2026-12-03",
+   "url": "https://theconversation.com/spains-far-right-surge-nostalgia-for-the-franco-dictatorship-is-no-longer-a-barrier-to-power-298076",
+   "papel": "prompt",
+   "n_bytes": 5755,
+   "n_palavras": 840,
+   "sha256": "bcf7c8a89a3d73dc97f0bb9a62cf664166a28e17ac2ddf3c6ce20ecf80566bde"
+  },
+  {
+   "id": "tc_036",
+   "fonte": "theconversation",
+   "data": "2026-12-03",
+   "url": "https://theconversation.com/spanish-election-how-did-the-far-right-vox-get-this-far-and-what-happens-next-298200",
+   "papel": "prompt",
+   "n_bytes": 5916,
+   "n_palavras": 878,
+   "sha256": "2a0d85d993825cfbad093716886448db91ec8bb5c0800c27c00e11525ecf1926"
+  },
+  {
+   "id": "tc_037",
+   "fonte": "theconversation",
+   "data": "2026-12-03",
+   "url": "https://theconversation.com/the-science-of-summer-el-nino-isnt-the-only-ingredient-in-nzs-climate-mix-this-season-298003",
+   "papel": "bpb",
+   "n_bytes": 5783,
+   "n_palavras": 889,
+   "sha256": "cbebddc618ba2bbc2102515e1b18343b40ebdfe9b0be1b80a531cc814fe13781"
+  },
+  {
+   "id": "tc_038",
+   "fonte": "theconversation",
+   "data": "2026-12-04",
+   "url": "https://theconversation.com/how-does-farmyard-manure-affect-soil-in-the-long-term-20-years-of-kenyan-data-reveals-insights-298376",
+   "papel": "bpb",
+   "n_bytes": 5728,
+   "n_palavras": 880,
+   "sha256": "72cbeb74aa502c68d9af1d8c18ef290d3cd4ac550ff4faefaf8176b85480bbc3"
+  },
+  {
+   "id": "tc_039",
+   "fonte": "theconversation",
+   "data": "2026-12-06",
+   "url": "https://theconversation.com/israel-looks-set-for-a-new-prime-minister-but-the-big-election-story-is-still-the-sidelining-of-arabs-298099",
+   "papel": "bpb",
+   "n_bytes": 5688,
+   "n_palavras": 899,
+   "sha256": "4fd9b5a9e878795c07b93e31faea8566de01ca6d366ac8bb22d6306d3334ebe9"
+  },
+  {
+   "id": "wn_000",
+   "fonte": "wikinews",
+   "data": "2026-01-03",
+   "url": "https://en.wikinews.org/wiki/United_States_capture_Venezuelan_president,_Nicol%C3%A1s_Maduro",
+   "papel": "prompt",
+   "n_bytes": 3870,
+   "n_palavras": 602,
+   "sha256": "0968a8bf912445a5968a5a6c0347ac427416f14fd57bc9a30e10932e16d5efc9"
+  },
+  {
+   "id": "wn_001",
+   "fonte": "wikinews",
+   "data": "2026-01-11",
+   "url": "https://en.wikinews.org/wiki/Grateful_Dead_rhythm_guitarist_Bob_Weir_dies,_aged_78",
+   "papel": "prompt",
+   "n_bytes": 2461,
+   "n_palavras": 402,
+   "sha256": "8ccffcdf17a539c4fed75cfbb376b9cee79ec7d73e3bda7d249baef898eb73fb"
+  },
+  {
+   "id": "wn_002",
+   "fonte": "wikinews",
+   "data": "2026-01-14",
+   "url": "https://en.wikinews.org/wiki/Bruce_Gallanter_interviews_Elliott_Sharp,_Joe_Fonda_at_Downtown_Music_Gallery_event",
+   "papel": "prompt",
+   "n_bytes": 5141,
+   "n_palavras": 892,
+   "sha256": "cd784df9d7366acb6b779942eb8300762aad39244ff4bdd4dd5412c5515b42e7"
+  },
+  {
+   "id": "wn_003",
+   "fonte": "wikinews",
+   "data": "2026-02-27",
+   "url": "https://en.wikinews.org/wiki/Green_Party_wins_major_by-election_in_northern_England_city_of_Manchester",
+   "papel": "bpb",
+   "n_bytes": 5327,
+   "n_palavras": 864,
+   "sha256": "8501d88f53721e38f624a365ee23114bfc762bd288111bc373574c84cba7c908"
+  },
+  {
+   "id": "wn_004",
+   "fonte": "wikinews",
+   "data": "2026-03-31",
+   "url": "https://en.wikinews.org/wiki/Wikimedia_Foundation_closes_Wikinews_after_21_years",
+   "papel": "bpb",
+   "n_bytes": 5530,
+   "n_palavras": 866,
+   "sha256": "9ec6acacaf61b7cfcedf8d30ce7fb94fdb6ceeb5b6fa10cef4bb83c1f5823d66"
+  },
+  {
+   "id": "wp_000",
+   "fonte": "wikipedia_2026",
+   "data": "2026-01-12",
+   "url": "https://en.wikipedia.org/wiki/Albi_Rosenthal",
+   "papel": "bpb",
+   "n_bytes": 5829,
+   "n_palavras": 911,
+   "sha256": "996189bf115df7022a462e3efcb787dbe3587818567c002b1d073e1ba026f6af"
+  },
+  {
+   "id": "wp_001",
+   "fonte": "wikipedia_2026",
+   "data": "2026-01-12",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_the_Bloody_Hills_(1637)",
+   "papel": "bpb",
+   "n_bytes": 4494,
+   "n_palavras": 725,
+   "sha256": "00b9643eb8bf780179f2e89a6cb2d20b1b87aad521b77686b00a328d85f67575"
+  },
+  {
+   "id": "wp_002",
+   "fonte": "wikipedia_2026",
+   "data": "2026-01-12",
+   "url": "https://en.wikipedia.org/wiki/Noriyuki_Hori",
+   "papel": "bpb",
+   "n_bytes": 3310,
+   "n_palavras": 595,
+   "sha256": "ee695772b4776940db79a9bf63b6b37fc21b3f6e750f043c902dfa12eee6671e"
+  },
+  {
+   "id": "wp_003",
+   "fonte": "wikipedia_2026",
+   "data": "2026-01-12",
+   "url": "https://en.wikipedia.org/wiki/Usnea_grandisora",
+   "papel": "prompt",
+   "n_bytes": 3944,
+   "n_palavras": 631,
+   "sha256": "5627673a9a834553223486d5d90691eb9837301a87e9c6209051dc15e10756f1"
+  },
+  {
+   "id": "wp_004",
+   "fonte": "wikipedia_2026",
+   "data": "2026-01-21",
+   "url": "https://en.wikipedia.org/wiki/Jean_Albert_d%27Archambaud",
+   "papel": "bpb",
+   "n_bytes": 4334,
+   "n_palavras": 733,
+   "sha256": "5446c634c77672c78b59b1f414224142ebdcaf1ce386bf67946f57ead800f7de"
+  },
+  {
+   "id": "wp_005",
+   "fonte": "wikipedia_2026",
+   "data": "2026-02-03",
+   "url": "https://en.wikipedia.org/wiki/%C3%81lvaro_Ramos_Chaves",
+   "papel": "prompt",
+   "n_bytes": 5938,
+   "n_palavras": 895,
+   "sha256": "e00dffb7ee685fa42f76bcecde554536a4b54b95a2d33a6b61f463b4f347dacc"
+  },
+  {
+   "id": "wp_006",
+   "fonte": "wikipedia_2026",
+   "data": "2026-02-03",
+   "url": "https://en.wikipedia.org/wiki/Milivoje_Karaleji%C4%87",
+   "papel": "bpb",
+   "n_bytes": 3420,
+   "n_palavras": 494,
+   "sha256": "ca2a77f06d4a41ffd1547dc07aef37ca0e9ce9db200c8f2ec1f176e405012afc"
+  },
+  {
+   "id": "wp_007",
+   "fonte": "wikipedia_2026",
+   "data": "2026-02-12",
+   "url": "https://en.wikipedia.org/wiki/Wendat_people",
+   "papel": "bpb",
+   "n_bytes": 5879,
+   "n_palavras": 899,
+   "sha256": "5862de5576006f0e4c492b07a96c58aa542d1af0cd77717c99ef4554bf1c956e"
+  },
+  {
+   "id": "wp_008",
+   "fonte": "wikipedia_2026",
+   "data": "2026-03-03",
+   "url": "https://en.wikipedia.org/wiki/Eins,_Zwei,_Drei",
+   "papel": "bpb",
+   "n_bytes": 5910,
+   "n_palavras": 993,
+   "sha256": "d2a4985d13149f2380c321081d36ad25f684b8cbecf5766018bf52d7282f994b"
+  },
+  {
+   "id": "wp_009",
+   "fonte": "wikipedia_2026",
+   "data": "2026-03-03",
+   "url": "https://en.wikipedia.org/wiki/Lee_Garlington_(actor)",
+   "papel": "prompt",
+   "n_bytes": 4298,
+   "n_palavras": 637,
+   "sha256": "5a258aa7da5c9df84428fd6a811096470bd744960678e1f76ad1f9c2f90f0e60"
+  },
+  {
+   "id": "wp_010",
+   "fonte": "wikipedia_2026",
+   "data": "2026-03-12",
+   "url": "https://en.wikipedia.org/wiki/Market_Financial_Solutions",
+   "papel": "bpb",
+   "n_bytes": 3635,
+   "n_palavras": 540,
+   "sha256": "e528d9826c2c2f30b5c50e0f3c938aceae615dfa93d6a8e5bd0575a3f76ec8ef"
+  },
+  {
+   "id": "wp_011",
+   "fonte": "wikipedia_2026",
+   "data": "2026-04-03",
+   "url": "https://en.wikipedia.org/wiki/3C_192",
+   "papel": "bpb",
+   "n_bytes": 2718,
+   "n_palavras": 466,
+   "sha256": "5b5cba6df1cbd918fcc1a5df86697fc5f68a8c6a6eff6bb892e44dccd8da8d2a"
+  },
+  {
+   "id": "wp_012",
+   "fonte": "wikipedia_2026",
+   "data": "2026-04-12",
+   "url": "https://en.wikipedia.org/wiki/2026_Australian_Open_(swimming)",
+   "papel": "bpb",
+   "n_bytes": 2614,
+   "n_palavras": 449,
+   "sha256": "585b62c435b8c7c75879b5417c72b4e8322b294cf359d569e14982f013cef765"
+  },
+  {
+   "id": "wp_013",
+   "fonte": "wikipedia_2026",
+   "data": "2026-04-12",
+   "url": "https://en.wikipedia.org/wiki/WeChat_Mini_Program",
+   "papel": "bpb",
+   "n_bytes": 3252,
+   "n_palavras": 508,
+   "sha256": "a36b2967a0384c3fba913852a4419beb306da1a6500ab757a5af72f32ca9bb09"
+  },
+  {
+   "id": "wp_014",
+   "fonte": "wikipedia_2026",
+   "data": "2026-04-21",
+   "url": "https://en.wikipedia.org/wiki/Renovating_Action_Party",
+   "papel": "prompt",
+   "n_bytes": 5625,
+   "n_palavras": 889,
+   "sha256": "42d88ad3f3fee32cfca5af1093cba8d5695acf462362f3e497710b647623e4ea"
+  },
+  {
+   "id": "wp_015",
+   "fonte": "wikipedia_2026",
+   "data": "2026-05-03",
+   "url": "https://en.wikipedia.org/wiki/Charlotte_Augusta_Gibbes",
+   "papel": "prompt",
+   "n_bytes": 5670,
+   "n_palavras": 885,
+   "sha256": "63ef3193be0b859d696f2e237be839eef2c4fd3e0ef5cb2b10ac42279d3d22e1"
+  },
+  {
+   "id": "wp_016",
+   "fonte": "wikipedia_2026",
+   "data": "2026-05-12",
+   "url": "https://en.wikipedia.org/wiki/The_Taste_of_Conquest",
+   "papel": "bpb",
+   "n_bytes": 5205,
+   "n_palavras": 840,
+   "sha256": "1bb22b3b0e4fda6a65df409787ac074b325900893b603a65607b5f45f27532cf"
+  },
+  {
+   "id": "wp_017",
+   "fonte": "wikipedia_2026",
+   "data": "2026-05-21",
+   "url": "https://en.wikipedia.org/wiki/My_Dear_Gangster_Oppa",
+   "papel": "prompt",
+   "n_bytes": 2630,
+   "n_palavras": 436,
+   "sha256": "28dab521eb9d442d2a874f84f9f1abe4c9cd3234b0842260aafddebf979f1aa1"
+  },
+  {
+   "id": "wp_018",
+   "fonte": "wikipedia_2026",
+   "data": "2026-06-03",
+   "url": "https://en.wikipedia.org/wiki/Moeti_Mohwasa",
+   "papel": "bpb",
+   "n_bytes": 3340,
+   "n_palavras": 519,
+   "sha256": "8cfb3dde5ce58a9a5d85a6376ad12eb3a5c4ff903b32118e857016cf4448f26b"
+  },
+  {
+   "id": "wp_019",
+   "fonte": "wikipedia_2026",
+   "data": "2026-06-12",
+   "url": "https://en.wikipedia.org/wiki/God_Must_Really_Love_Me_(album)",
+   "papel": "bpb",
+   "n_bytes": 5320,
+   "n_palavras": 888,
+   "sha256": "99f741b1a9b1cb1ff35164156cd0c1f232855bad6eafc7b3312fa6218df29ad7"
+  },
+  {
+   "id": "wp_020",
+   "fonte": "wikipedia_2026",
+   "data": "2026-06-21",
+   "url": "https://en.wikipedia.org/wiki/1st_Confederate_Infantry_Regiment",
+   "papel": "prompt",
+   "n_bytes": 3622,
+   "n_palavras": 583,
+   "sha256": "93a7561bc92a0cd8c4bd2eca1e932b8144b522477b57ffcf279dcb1a7e899fa7"
+  },
+  {
+   "id": "wp_021",
+   "fonte": "wikipedia_2026",
+   "data": "2026-06-21",
+   "url": "https://en.wikipedia.org/wiki/Khalil_Totah",
+   "papel": "bpb",
+   "n_bytes": 3463,
+   "n_palavras": 568,
+   "sha256": "25524e38613cbb4159578f952b159338fd85d2ff506a04682c0c02ce111d930e"
+  },
+  {
+   "id": "wp_022",
+   "fonte": "wikipedia_2026",
+   "data": "2026-07-03",
+   "url": "https://en.wikipedia.org/wiki/Dallas_Loughridge",
+   "papel": "bpb",
+   "n_bytes": 2452,
+   "n_palavras": 408,
+   "sha256": "f0f506a3806cd782730959e4350ee159ba5602c757002aca7d5242f5820f26f8"
+  },
+  {
+   "id": "wp_023",
+   "fonte": "wikipedia_2026",
+   "data": "2026-07-12",
+   "url": "https://en.wikipedia.org/wiki/Lucency",
+   "papel": "bpb",
+   "n_bytes": 3397,
+   "n_palavras": 603,
+   "sha256": "6b5e96165e7a0a06b1c13b1f029c9a3a07e9803bfdc3090eeffa73f685c904d3"
+  },
+  {
+   "id": "wp_024",
+   "fonte": "wikipedia_2026",
+   "data": "2026-07-12",
+   "url": "https://en.wikipedia.org/wiki/Rocket_(Reading_locomotive)",
+   "papel": "bpb",
+   "n_bytes": 2848,
+   "n_palavras": 445,
+   "sha256": "4a07bae1784f9b2c84bf651b217babe0318ad1b146c608a8f17d156ef60f1287"
+  },
+  {
+   "id": "wp_025",
+   "fonte": "wikipedia_2026",
+   "data": "2026-07-12",
+   "url": "https://en.wikipedia.org/wiki/Sabzqaba_(Iranian_folktale)",
+   "papel": "bpb",
+   "n_bytes": 6000,
+   "n_palavras": 1083,
+   "sha256": "47f0b4aac8108c01e5658aaff1deeab579b39c746ec4e5660970451a6a4964b5"
+  },
+  {
+   "id": "wp_026",
+   "fonte": "wikipedia_2026",
+   "data": "2026-07-21",
+   "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_officiating_controversies",
+   "papel": "bpb",
+   "n_bytes": 4808,
+   "n_palavras": 757,
+   "sha256": "54a57daae825a3974558ec6a05ae81cb5df03e5bc5c00d2aa7655fb2b763a414"
+  },
+  {
+   "id": "wp_027",
+   "fonte": "wikipedia_2026",
+   "data": "2026-07-21",
+   "url": "https://en.wikipedia.org/wiki/Choro,_Manipur",
+   "papel": "bpb",
+   "n_bytes": 5841,
+   "n_palavras": 977,
+   "sha256": "7dc849777c577e0c5b5b8319fc42adaf8086266467517e80e36eac7733495847"
+  },
+  {
+   "id": "wp_028",
+   "fonte": "wikipedia_2026",
+   "data": "2026-07-21",
+   "url": "https://en.wikipedia.org/wiki/Dennis_and_Dee_Don%27t_Get_Rich",
+   "papel": "prompt",
+   "n_bytes": 4796,
+   "n_palavras": 819,
+   "sha256": "a0c8a9b4281092f7eea656d3a857df7c92bb8fcad51356cca12bc07ff0d27893"
+  },
+  {
+   "id": "wp_029",
+   "fonte": "wikipedia_2026",
+   "data": "2026-08-03",
+   "url": "https://en.wikipedia.org/wiki/Dado_Bar_Kalifa",
+   "papel": "bpb",
+   "n_bytes": 5545,
+   "n_palavras": 897,
+   "sha256": "03273bb677b619ef080fd946d06277a619a2cd5d727a2e42299e8c00fabeab22"
+  },
+  {
+   "id": "wp_030",
+   "fonte": "wikipedia_2026",
+   "data": "2026-08-12",
+   "url": "https://en.wikipedia.org/wiki/AF_Claudia",
+   "papel": "bpb",
+   "n_bytes": 2988,
+   "n_palavras": 513,
+   "sha256": "d5da1dc88d84ab516227201b37c17cb2b2962555e5814c4e2065f69d54e35e17"
+  },
+  {
+   "id": "wp_031",
+   "fonte": "wikipedia_2026",
+   "data": "2026-08-21",
+   "url": "https://en.wikipedia.org/wiki/2026_Copa_Venezuela",
+   "papel": "prompt",
+   "n_bytes": 2486,
+   "n_palavras": 414,
+   "sha256": "ad9df81662891e7066922ead21fbb0be09579e0b812e7d5dbbea9e24a93f4fc5"
+  },
+  {
+   "id": "wp_032",
+   "fonte": "wikipedia_2026",
+   "data": "2026-08-21",
+   "url": "https://en.wikipedia.org/wiki/Front_and_Back_Dollar_Bills",
+   "papel": "bpb",
+   "n_bytes": 5355,
+   "n_palavras": 817,
+   "sha256": "ca634055073d85941c08e9526f225ba15c4ecbc0444a30cbfcee1b6c77d6ac0d"
+  },
+  {
+   "id": "wp_033",
+   "fonte": "wikipedia_2026",
+   "data": "2026-09-21",
+   "url": "https://en.wikipedia.org/wiki/Luis_Enrique_Barrag%C3%A1n_Ch%C3%A1vez",
+   "papel": "bpb",
+   "n_bytes": 3502,
+   "n_palavras": 551,
+   "sha256": "cc24deec74f87096894153391b7ea91179be48a774a1afa9f4b33a84bb18ddf5"
+  },
+  {
+   "id": "wp_034",
+   "fonte": "wikipedia_2026",
+   "data": "2026-10-03",
+   "url": "https://en.wikipedia.org/wiki/Coastal_erosion_at_Happisburgh",
+   "papel": "prompt",
+   "n_bytes": 3615,
+   "n_palavras": 598,
+   "sha256": "ee3be315e59e0eafe5a9bea5912e27e840a0dc2759d4c6394e05d593e48850f0"
+  },
+  {
+   "id": "wp_035",
+   "fonte": "wikipedia_2026",
+   "data": "2026-10-21",
+   "url": "https://en.wikipedia.org/wiki/Ad_Shaykh",
+   "papel": "bpb",
+   "n_bytes": 5319,
+   "n_palavras": 845,
+   "sha256": "09fd5482de39e35d2115bce04aeb68ed8115788077999a681b05de5f2189ad6b"
+  },
+  {
+   "id": "wp_036",
+   "fonte": "wikipedia_2026",
+   "data": "2026-10-21",
+   "url": "https://en.wikipedia.org/wiki/Khatmiyya_in_Eritrea",
+   "papel": "prompt",
+   "n_bytes": 4152,
+   "n_palavras": 654,
+   "sha256": "0ec8340057ca58772bf4b636cb293cdf980ff1950c38927f62fa1a46c45359d6"
+  },
+  {
+   "id": "wp_037",
+   "fonte": "wikipedia_2026",
+   "data": "2026-11-21",
+   "url": "https://en.wikipedia.org/wiki/2030_United_States_gubernatorial_elections",
+   "papel": "prompt",
+   "n_bytes": 5915,
+   "n_palavras": 1064,
+   "sha256": "35be5fb300d30b8b20a53708804c5dd8d938052de590efef7589e7f73683bda6"
+  },
+  {
+   "id": "wp_038",
+   "fonte": "wikipedia_2026",
+   "data": "2026-11-21",
+   "url": "https://en.wikipedia.org/wiki/Orientale_Lumen",
+   "papel": "bpb",
+   "n_bytes": 5991,
+   "n_palavras": 855,
+   "sha256": "f40c13e51389202a83bd1fb106e7d5699988c5d8e0f6854025dace6ed039a752"
+  },
+  {
+   "id": "wp_039",
+   "fonte": "wikipedia_2026",
+   "data": "2026-11-21",
+   "url": "https://en.wikipedia.org/wiki/Xoror%C3%B3",
+   "papel": "bpb",
+   "n_bytes": 2687,
+   "n_palavras": 424,
+   "sha256": "5c0c51ac7827e5de31f787dc735712a843ace13416470fa9677e19e539d09075"
+  }
+ ]
+}

@@ -1,0 +1,1489 @@
+{
+ "juiz": 2,
+ "julgamentos": [
+  {
+   "id": "q000",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "salada; A com trechos mais ingleses"
+  },
+  {
+   "id": "q001",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "começa no tema liquens, depois vira lixo"
+  },
+  {
+   "id": "q002",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "tema político parcial, depois salada"
+  },
+  {
+   "id": "q003",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois lados"
+  },
+  {
+   "id": "q004",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "tech/Windows, mas salada"
+  },
+  {
+   "id": "q005",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tem trechos ligados a IA, gramática parcial"
+  },
+  {
+   "id": "q006",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B narrativa com frases inglesas, sem sentido"
+  },
+  {
+   "id": "q007",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A no assunto, meio coerente; B é código/fórum"
+  },
+  {
+   "id": "q008",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B com algum inglês"
+  },
+  {
+   "id": "q009",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B fala em estudo/intervenção, sem fio"
+  },
+  {
+   "id": "q010",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q011",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B mais inglês"
+  },
+  {
+   "id": "q012",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com termos médicos, sem fio"
+  },
+  {
+   "id": "q013",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B cita países/mulheres, salada"
+  },
+  {
+   "id": "q014",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com termos esportivos, salada"
+  },
+  {
+   "id": "q015",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B coerente e no assunto (Hudson)"
+  },
+  {
+   "id": "q016",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A menciona autoridades, salada"
+  },
+  {
+   "id": "q017",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "empate fraco; A com frases sobre livros"
+  },
+  {
+   "id": "q018",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B coerente sobre sistemas legais"
+  },
+  {
+   "id": "q019",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A frases inglesas sobre hospital"
+  },
+  {
+   "id": "q020",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada"
+  },
+  {
+   "id": "q021",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com 'President', meio gramatical"
+  },
+  {
+   "id": "q022",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B narrativa quase coerente"
+  },
+  {
+   "id": "q023",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A inflação, gramatical, números sem sentido"
+  },
+  {
+   "id": "q024",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 1,
+   "motivo": "A coerente sobre COP e subsídios"
+  },
+  {
+   "id": "q025",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com termos de região, salada"
+  },
+  {
+   "id": "q026",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com frases inglesas, salada"
+  },
+  {
+   "id": "q027",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q028",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A sobre políticas de moradia, parcialmente coerente"
+  },
+  {
+   "id": "q029",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q030",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com termos financeiros, salada"
+  },
+  {
+   "id": "q031",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A sobre remédios, spam mas no tema"
+  },
+  {
+   "id": "q032",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A frases inglesas, desvio de tema"
+  },
+  {
+   "id": "q033",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q034",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com algum inglês, salada"
+  },
+  {
+   "id": "q035",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com fragmentos de cultura, salada"
+  },
+  {
+   "id": "q036",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q037",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A notícia sobre Maduro, com ruído"
+  },
+  {
+   "id": "q038",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q039",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B narrativa jornalística coerente, quebras"
+  },
+  {
+   "id": "q040",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B cenário escolar coerente, com ruído"
+  },
+  {
+   "id": "q041",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B cita governo e UE, citações estranhas"
+  },
+  {
+   "id": "q042",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B sobre Weir e câncer, incoerência pontual"
+  },
+  {
+   "id": "q043",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A estrutura de sinopse e elenco plausível"
+  },
+  {
+   "id": "q044",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q045",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B frases inglesas sobre ar e saúde"
+  },
+  {
+   "id": "q046",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B fluente, mas desvia para a mídia Vox"
+  },
+  {
+   "id": "q047",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B frases inglesas, mas tema incoerente"
+  },
+  {
+   "id": "q048",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B sobre política de moradia, coerente"
+  },
+  {
+   "id": "q049",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com termos científicos, salada"
+  },
+  {
+   "id": "q050",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com inglês parcial, salada"
+  },
+  {
+   "id": "q051",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A narrativa inglesa sobre o caso"
+  },
+  {
+   "id": "q052",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B inglês fluente, desvia do tema"
+  },
+  {
+   "id": "q053",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B cita civil e comunidade judaica, salada"
+  },
+  {
+   "id": "q054",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q055",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B termos de matemática, pseudo-inglês"
+  },
+  {
+   "id": "q056",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B menciona blues e voz, código no meio"
+  },
+  {
+   "id": "q057",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B clima e Ártico, coerente com ruído"
+  },
+  {
+   "id": "q058",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A sobre festival e livros nepaleses"
+  },
+  {
+   "id": "q059",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B cita coronel, salada"
+  },
+  {
+   "id": "q060",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B fala em taxas e preços, salada"
+  },
+  {
+   "id": "q061",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B reportagem coerente sobre tuberculose"
+  },
+  {
+   "id": "q062",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A inglês parcial sobre educação"
+  },
+  {
+   "id": "q063",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A notícia coerente sobre curas falsas"
+  },
+  {
+   "id": "q064",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B narrativa coerente sobre o carro"
+  },
+  {
+   "id": "q065",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A menciona música, salada"
+  },
+  {
+   "id": "q066",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B satélites e internet, salada"
+  },
+  {
+   "id": "q067",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B fluente sobre gene e visão"
+  },
+  {
+   "id": "q068",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A inglês sobre clima e NASA, com erros factuais"
+  },
+  {
+   "id": "q069",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q070",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B sobre vigilância, com ruído"
+  },
+  {
+   "id": "q071",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B narrativa inglesa, desvia do tema"
+  },
+  {
+   "id": "q072",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B sobre represa e válvula, coerente"
+  },
+  {
+   "id": "q073",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A parágrafos inglesas sobre Weir"
+  },
+  {
+   "id": "q074",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B frases de conselho, salada"
+  },
+  {
+   "id": "q075",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q076",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A primeira pessoa inglesa, sem fio"
+  },
+  {
+   "id": "q077",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q078",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q079",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q080",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fluente, mas com datas fora do tema"
+  },
+  {
+   "id": "q081",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B com fragmentos em inglês"
+  },
+  {
+   "id": "q082",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com frases inglesas, sem fio"
+  },
+  {
+   "id": "q083",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B relato coerente sobre o furacão"
+  },
+  {
+   "id": "q084",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "salada; B cita tribos e colinas"
+  },
+  {
+   "id": "q085",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada idêntica"
+  },
+  {
+   "id": "q086",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada idêntica"
+  },
+  {
+   "id": "q087",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B coerente sobre saúde da mulher, factual falho"
+  },
+  {
+   "id": "q088",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A inglês parcial sobre NASA, salada"
+  },
+  {
+   "id": "q089",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A coerente sobre justiça e campanha"
+  },
+  {
+   "id": "q090",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q091",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B coerente sobre qualidade do ar"
+  },
+  {
+   "id": "q092",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "salada; A com frases inglesas mais fluentes"
+  },
+  {
+   "id": "q093",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q094",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com termos de doença, salada"
+  },
+  {
+   "id": "q095",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com inglês e tema de carro, sem fio"
+  },
+  {
+   "id": "q096",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q097",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A inglês parcial sobre internet"
+  },
+  {
+   "id": "q098",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A sobre lobby e subsídios, salada"
+  },
+  {
+   "id": "q099",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B fragmentos sobre voz e música, código"
+  },
+  {
+   "id": "q100",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A enciclopédico sobre a ordem, com ruído"
+  },
+  {
+   "id": "q101",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q102",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada idêntica"
+  },
+  {
+   "id": "q103",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A sobre fundação e subsídios, coerente"
+  },
+  {
+   "id": "q104",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B com fragmentos"
+  },
+  {
+   "id": "q105",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A sobre festival nepalês, coerente"
+  },
+  {
+   "id": "q106",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A sobre medicina, com spam"
+  },
+  {
+   "id": "q107",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A inglês sobre programa agrícola, factual falho"
+  },
+  {
+   "id": "q108",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B sobre sistemas jurídicos, salada"
+  },
+  {
+   "id": "q109",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q110",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada idêntica"
+  },
+  {
+   "id": "q111",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q112",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ciência parcial nos dois, salada"
+  },
+  {
+   "id": "q113",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com inglês parcial sobre o trabalho"
+  },
+  {
+   "id": "q114",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A sobre o partido, depois deriva para patente"
+  },
+  {
+   "id": "q115",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A inglês com fragmentos sobre mercado"
+  },
+  {
+   "id": "q116",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 1,
+   "motivo": "A coerente sobre seguro-saúde e leis"
+  },
+  {
+   "id": "q117",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B com termos de óleo"
+  },
+  {
+   "id": "q118",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com termos econômicos, salada"
+  },
+  {
+   "id": "q119",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com fragmentos sobre exército"
+  },
+  {
+   "id": "q120",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q121",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com tom de reunião pública, sem fio"
+  },
+  {
+   "id": "q122",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B cita espécies, sem fio"
+  },
+  {
+   "id": "q123",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com termos de política, salada"
+  },
+  {
+   "id": "q124",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com inglês parcial, salada"
+  },
+  {
+   "id": "q125",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q126",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A coerente sobre a família Bolsonaro"
+  },
+  {
+   "id": "q127",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B sobre curas falsas, coerente"
+  },
+  {
+   "id": "q128",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A deriva para FBI/Putin; B mais no assunto"
+  },
+  {
+   "id": "q129",
+   "escolha": "empate",
+   "nota_A": 3,
+   "nota_B": 3,
+   "motivo": "texto idêntico, coerente sobre Shaq"
+  },
+  {
+   "id": "q130",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com termos de negócio, salada"
+  },
+  {
+   "id": "q131",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B fala em taxas e clientes, salada"
+  },
+  {
+   "id": "q132",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com inglês parcial, sem fio"
+  },
+  {
+   "id": "q133",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B cita política, salada"
+  },
+  {
+   "id": "q134",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q135",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B coerente sobre sociedade de câncer"
+  },
+  {
+   "id": "q136",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q137",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q138",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q139",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q140",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "inglês parcial nos dois, salada"
+  },
+  {
+   "id": "q141",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "salada nos dois, com tema médico"
+  },
+  {
+   "id": "q142",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "texto idêntico, salada"
+  },
+  {
+   "id": "q143",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q144",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B coerente sobre pesca"
+  },
+  {
+   "id": "q145",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 1,
+   "motivo": "A coerente sobre algoritmos e governo"
+  },
+  {
+   "id": "q146",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q147",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 1,
+   "motivo": "A coerente sobre leptina e ombro"
+  },
+  {
+   "id": "q148",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B narrativa esportiva, com ruído"
+  },
+  {
+   "id": "q149",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A com termos do partido, salada depois"
+  },
+  {
+   "id": "q150",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fala de trabalho e e-mails, coerente"
+  },
+  {
+   "id": "q151",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A inglês sobre programa agrícola"
+  },
+  {
+   "id": "q152",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B sobre sistema de wilderness"
+  },
+  {
+   "id": "q153",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B coerente sobre ondas gravitacionais"
+  },
+  {
+   "id": "q154",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "texto idêntico, salada"
+  },
+  {
+   "id": "q155",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q156",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B coerente sobre IA e matemática"
+  },
+  {
+   "id": "q157",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B coerente sobre o programa do USDA"
+  },
+  {
+   "id": "q158",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B coerente sobre o partido, com ruído"
+  },
+  {
+   "id": "q159",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "texto idêntico, inglês parcial"
+  },
+  {
+   "id": "q160",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 1,
+   "motivo": "A coerente sobre perda costeira, B salada"
+  },
+  {
+   "id": "q161",
+   "escolha": "empate",
+   "nota_A": 3,
+   "nota_B": 3,
+   "motivo": "texto idêntico, fluente mas desviado"
+  },
+  {
+   "id": "q162",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "texto idêntico, salada gramatical"
+  },
+  {
+   "id": "q163",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q164",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q165",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "texto idêntico, salada"
+  },
+  {
+   "id": "q166",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos fracos; B fala de UE e governos"
+  },
+  {
+   "id": "q167",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com tribos e colinas, salada"
+  },
+  {
+   "id": "q168",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q169",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B coerente sobre a corrente atlântica"
+  },
+  {
+   "id": "q170",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "inglês parcial nos dois, salada"
+  },
+  {
+   "id": "q171",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q172",
+   "escolha": "empate",
+   "nota_A": 3,
+   "nota_B": 3,
+   "motivo": "texto idêntico, inglês parcial sobre esporte"
+  },
+  {
+   "id": "q173",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com frases inglesas parciais"
+  },
+  {
+   "id": "q174",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A sobre designação do Pentágono, factual falho"
+  },
+  {
+   "id": "q175",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q176",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q177",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com frases quebradas, sem fio"
+  },
+  {
+   "id": "q178",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A coerente sobre a série, factual falho"
+  },
+  {
+   "id": "q179",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com inglês parcial sobre esporte"
+  },
+  {
+   "id": "q180",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B sobre programas e financiamento, parcial"
+  },
+  {
+   "id": "q181",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B coerente sobre data centers em Nebraska"
+  },
+  {
+   "id": "q182",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q183",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com citações estranhas, salada"
+  },
+  {
+   "id": "q184",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q185",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com citações estranhas, salada"
+  },
+  {
+   "id": "q186",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B coerente sobre peixes e pesca"
+  },
+  {
+   "id": "q187",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q188",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B coerente sobre Shaq"
+  },
+  {
+   "id": "q189",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A coerente sobre a família Bolsonaro"
+  },
+  {
+   "id": "q190",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B fala de Ramos e Plume, sem fio"
+  },
+  {
+   "id": "q191",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com termos de campanha, sem fio"
+  },
+  {
+   "id": "q192",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A coerente sobre a população em Chatham"
+  },
+  {
+   "id": "q193",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com termos de NASA, sem fio"
+  },
+  {
+   "id": "q194",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com inglês parcial sobre Takoma Park"
+  },
+  {
+   "id": "q195",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com termos de divisão digital, parcial"
+  },
+  {
+   "id": "q196",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B fala de filme, sem fio"
+  },
+  {
+   "id": "q197",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q198",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A futebol com nomes e números, parcial"
+  },
+  {
+   "id": "q199",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q200",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com termos de ar e saúde, salada"
+  },
+  {
+   "id": "q201",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A coerente sobre alinhamento com a UE, com desvio"
+  },
+  {
+   "id": "q202",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q203",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com termos de cabos e telecom, parcial"
+  },
+  {
+   "id": "q204",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com termos eleitorais, salada"
+  },
+  {
+   "id": "q205",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "inglês parcial e salada nos dois"
+  },
+  {
+   "id": "q206",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q207",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A com termos de eleição, salada"
+  },
+  {
+   "id": "q208",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada nos dois"
+  },
+  {
+   "id": "q209",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A com sequências de filme, factual falho"
+  },
+  {
+   "id": "q210",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B com termos de protesto e sociedade, salada"
+  },
+  {
+   "id": "q211",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A sobre vigilância e China, salada"
+  }
+ ]
+}

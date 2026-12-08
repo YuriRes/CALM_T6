@@ -1,0 +1,647 @@
+{
+ "descricao": "Prompts de geração do experimento decisivo (PLANO §2.6). 'prompt' = primeiros ~240 bytes do documento cortados em fronteira de palavra (registrado no PLANO); 'prompt_60_palavras' = alternativa com as primeiras 60 palavras. 'continuacao_humana' = os ~400 bytes seguintes ao 'prompt' (braço humano dos pares cegos). Semente = índice do prompt (int(prompt_id[1:])).",
+ "n": 64,
+ "semente_reserva": 0,
+ "prompts": [
+  {
+   "prompt_id": "p00",
+   "doc_id": "kf_020",
+   "fonte": "kffhealthnews",
+   "prompt": "LOS ANGELES — Every Tuesday, Naman Shah sees tuberculosis patients at a small public clinic in Los Angeles’ San Fernando Valley. Shah, a physician and epidemiologist at the Los Angeles County Department of Public Health, pores over",
+   "n_bytes_prompt": 235,
+   "continuacao_humana": "images of battered lungs, listens to labored breathing, and checks medications.\n\nIt’s part of an initiative dating to the early 20th century to control infections so tuberculosis doesn’t spread. “We like doing things upstream,” Shah said, “meaning before they happen, not after the damage is done.”\n\nToday, Shah and his colleagues are applying the same principle to medical debt. A key",
+   "prompt_60_palavras": "LOS ANGELES — Every Tuesday, Naman Shah sees tuberculosis patients at a small public clinic in Los Angeles’ San Fernando Valley. Shah, a physician and epidemiologist at the Los Angeles County Department of Public Health, pores over images of battered lungs, listens to labored breathing, and checks medications. It’s part of an initiative dating to the early 20th century to",
+   "continuacao_humana_apos_60_palavras": "control infections so tuberculosis doesn’t spread. “We like doing things upstream,” Shah said, “meaning before they happen, not after the damage is done.” Today, Shah and his colleagues are applying the same principle to medical debt. A key part of that effort is a new system to allow every hospital in Los Angeles County to easily screen patients for financial aid. The goal: to stop"
+  },
+  {
+   "prompt_id": "p01",
+   "doc_id": "kf_016",
+   "fonte": "kffhealthnews",
+   "prompt": "TROY, N.Y. — Like many residents of this aging industrial city on the Hudson River, Starletta Washington was stunned when she heard Troy’s last remaining hospital planned to close its birthing center.\n\n“It was devastating,” said",
+   "n_bytes_prompt": 236,
+   "continuacao_humana": "Washington, who heads the local YWCA. Washington was born at the hospital and had her children there. She couldn’t believe families would now have to get to a hospital half an hour away or face the prospect of an emergency delivery.\n\n“Nobody else was going to be born in the city of Troy unless they were born on a city bus, in the back of a cab, or, disgustingly, on the side of the street?”",
+   "prompt_60_palavras": "TROY, N.Y. — Like many residents of this aging industrial city on the Hudson River, Starletta Washington was stunned when she heard Troy’s last remaining hospital planned to close its birthing center. “It was devastating,” said Washington, who heads the local YWCA. Washington was born at the hospital and had her children there. She couldn’t believe families would now have",
+   "continuacao_humana_apos_60_palavras": "to get to a hospital half an hour away or face the prospect of an emergency delivery. “Nobody else was going to be born in the city of Troy unless they were born on a city bus, in the back of a cab, or, disgustingly, on the side of the street?” Washington said. “Blew my mind.” Troy wasn’t the first community to face this prospect. Since 2010, hospitals have closed hundreds of maternity"
+  },
+  {
+   "prompt_id": "p02",
+   "doc_id": "gr_038",
+   "fonte": "grist",
+   "prompt": "European officials, defense experts, and aid workers have war-gamed a near-term weakening or collapse of a vital Atlantic current, as mounting fossil fuel pollution forces societies to confront the prospect of breaching calamitous tipping",
+   "n_bytes_prompt": 238,
+   "continuacao_humana": "points.\n\nThe exercises, which were staged in four European capitals and Washington, D.C. in September and October, explored how institutions would respond to an extreme cold snap in 2030-2031 that disrupted transport, slashed winter harvests, and pushed excess deaths to levels unseen in years, the Strategic Climate Risk Initiative outlined in a report on Tuesday. Participants had to reckon with a",
+   "prompt_60_palavras": "European officials, defense experts, and aid workers have war-gamed a near-term weakening or collapse of a vital Atlantic current, as mounting fossil fuel pollution forces societies to confront the prospect of breaching calamitous tipping points. The exercises, which were staged in four European capitals and Washington, D.C. in September and October, explored how institutions would respond to an extreme cold",
+   "continuacao_humana_apos_60_palavras": "snap in 2030-2031 that disrupted transport, slashed winter harvests, and pushed excess deaths to levels unseen in years, the Strategic Climate Risk Initiative outlined in a report on Tuesday. Participants had to reckon with a 30 percent weakening of the Atlantic Meridional Overturning Circulation, also known as AMOC, by 2050. The vital ocean current, which brings Europe warm tropical water, has"
+  },
+  {
+   "prompt_id": "p03",
+   "doc_id": "kf_030",
+   "fonte": "kffhealthnews",
+   "prompt": "TAKOMA PARK, Md. — Friday night lights took on a whole new meaning at a high school here in this suburb of Washington, D.C.\n\nInstead of fans packing stadium bleachers to watch football, on this recent October weekend the gymnasium,",
+   "n_bytes_prompt": 233,
+   "continuacao_humana": "hallways, and parking areas were jammed with people desperately seeking healthcare at a free pop-up clinic.\n\nThe 2026 election season has been punctuated by affordability issues, with polls showing high healthcare costs are a top concern among likely voters. The staggering toll of people struggling to get care was on full display here just eight miles northeast of the U.S. Capitol — in an area",
+   "prompt_60_palavras": "TAKOMA PARK, Md. — Friday night lights took on a whole new meaning at a high school here in this suburb of Washington, D.C. Instead of fans packing stadium bleachers to watch football, on this recent October weekend the gymnasium, hallways, and parking areas were jammed with people desperately seeking healthcare at a free pop-up clinic. The 2026 election season",
+   "continuacao_humana_apos_60_palavras": "has been punctuated by affordability issues, with polls showing high healthcare costs are a top concern among likely voters. The staggering toll of people struggling to get care was on full display here just eight miles northeast of the U.S. Capitol — in an area where census data shows the median household income tops $108,000 and about 94% have health insurance. Dozens of people slept in their"
+  },
+  {
+   "prompt_id": "p04",
+   "doc_id": "kf_035",
+   "fonte": "kffhealthnews",
+   "prompt": "SACRAMENTO, Calif. — When Gavin Newsom became governor in 2019, California’s homelessness crisis was intensifying. People were struggling to find stable, affordable housing. Emergency shelters were overflowing. Encampments were",
+   "n_bytes_prompt": 231,
+   "continuacao_humana": "proliferating. Drug overdoses were rising. And those outside with chronic health conditions were growing sicker.\n\nNewsom vowed to fix the problem with an aggressive battle plan. “I don’t think homelessness can be solved. I know homelessness can be solved,” the Democrat told state lawmakers in 2020. “This is our cause. This is our calling.”\n\nNewsom took over responsibility for a public",
+   "prompt_60_palavras": "SACRAMENTO, Calif. — When Gavin Newsom became governor in 2019, California’s homelessness crisis was intensifying. People were struggling to find stable, affordable housing. Emergency shelters were overflowing. Encampments were proliferating. Drug overdoses were rising. And those outside with chronic health conditions were growing sicker. Newsom vowed to fix the problem with an aggressive battle plan. “I don’t think homelessness can",
+   "continuacao_humana_apos_60_palavras": "be solved. I know homelessness can be solved,” the Democrat told state lawmakers in 2020. “This is our cause. This is our calling.” Newsom took over responsibility for a public health disaster that historically had been largely left up to cities and counties to tackle, and he did so with the principle that housing is healthcare. Throughout his two terms, he has dedicated more state money to"
+  },
+  {
+   "prompt_id": "p05",
+   "doc_id": "wp_031",
+   "fonte": "wikipedia_2026",
+   "prompt": "The 2026 Copa Venezuela was the 53rd edition of the Venezuelan football cup, which is organized by the Venezuelan Football Federation (FVF). The competition began on 24 June, with the participation of 14 Liga FUTVE and 14 Liga FUTVE 2",
+   "n_bytes_prompt": 234,
+   "continuacao_humana": "teams, and concluded on 1 December 2026.\n\nDeportivo Táchira were the champions, winning their third Copa Venezuela title in this edition after defeating Anzoátegui 4–1 in the final. By winning the competition, Deportivo Táchira qualified for the 2027 Supercopa de Venezuela against the 2026 Liga FUTVE champions.\n\nUniversidad Central were the defending champions, having won the tournament in",
+   "prompt_60_palavras": "The 2026 Copa Venezuela was the 53rd edition of the Venezuelan football cup, which is organized by the Venezuelan Football Federation (FVF). The competition began on 24 June, with the participation of 14 Liga FUTVE and 14 Liga FUTVE 2 teams, and concluded on 1 December 2026. Deportivo Táchira were the champions, winning their third Copa Venezuela title in this",
+   "continuacao_humana_apos_60_palavras": "edition after defeating Anzoátegui 4–1 in the final. By winning the competition, Deportivo Táchira qualified for the 2027 Supercopa de Venezuela against the 2026 Liga FUTVE champions. Universidad Central were the defending champions, having won the tournament in 2025, but they were knocked out in the semi-finals by Anzoátegui. The competition was suspended immediately after its first matchday"
+  },
+  {
+   "prompt_id": "p06",
+   "doc_id": "gr_035",
+   "fonte": "grist",
+   "prompt": "When Helene hit western North Carolina, it cut the electricity for millions and trapped thousands in their homes. With so many cut off, news came piecemeal, through crackling radio broadcasts, insistent phone alerts, and blaring sirens.",
+   "n_bytes_prompt": 236,
+   "continuacao_humana": "Through it all, the sound of driving rain, cracking thunder, and snapping tree limbs provided warnings of their own to take cover.\n\nBut for Malia Johnson, those warnings meant little. Even as the storm battered her roof, she slept right through it all. By the time she awoke, the storm had left her largely isolated from information about what was happening around her.\n\n“I couldn’t hear the",
+   "prompt_60_palavras": "When Helene hit western North Carolina, it cut the electricity for millions and trapped thousands in their homes. With so many cut off, news came piecemeal, through crackling radio broadcasts, insistent phone alerts, and blaring sirens. Through it all, the sound of driving rain, cracking thunder, and snapping tree limbs provided warnings of their own to take cover. But for",
+   "continuacao_humana_apos_60_palavras": "Malia Johnson, those warnings meant little. Even as the storm battered her roof, she slept right through it all. By the time she awoke, the storm had left her largely isolated from information about what was happening around her. “I couldn’t hear the radio. I couldn’t watch the TV because we started losing power,” she said in September, around the second anniversary of the storm. As she"
+  },
+  {
+   "prompt_id": "p07",
+   "doc_id": "tc_007",
+   "fonte": "theconversation",
+   "prompt": "As world leaders gather at the UN climate summit, Cop31, in Turkey, one issue has returned to the centre of climate politics: subsidies. Brazil has renewed calls for countries to phase out fossil-fuel subsidies, while campaigners and",
+   "n_bytes_prompt": 233,
+   "continuacao_humana": "several governments argue that public money should no longer support industries driving climate change.\n\nThe debate is usually framed quite simply. Governments spend billions reducing the cost of producing or consuming coal, oil and gas. Remove those subsidies, and the transition to cleaner energy will accelerate.\n\nBut this focus on visible subsidies obscures a much larger one.\n\nMore than 70 years",
+   "prompt_60_palavras": "As world leaders gather at the UN climate summit, Cop31, in Turkey, one issue has returned to the centre of climate politics: subsidies. Brazil has renewed calls for countries to phase out fossil-fuel subsidies, while campaigners and several governments argue that public money should no longer support industries driving climate change. The debate is usually framed quite simply. Governments spend",
+   "continuacao_humana_apos_60_palavras": "billions reducing the cost of producing or consuming coal, oil and gas. Remove those subsidies, and the transition to cleaner energy will accelerate. But this focus on visible subsidies obscures a much larger one. More than 70 years ago, the political economist Karl William Kapp argued that modern economies depend on a vast invisible subsidy – the systematic transfer of social and environmental"
+  },
+  {
+   "prompt_id": "p08",
+   "doc_id": "gv_031",
+   "fonte": "globalvoices",
+   "prompt": "Haiti is a country with very few health facilities and a dearth of healthcare workers to meet people’s needs. Public hospitals lack basic medical equipment, demand far exceeds staff capacity, and administrative problems are rife.\n\nOther",
+   "n_bytes_prompt": 238,
+   "continuacao_humana": "health centres, usually run by non-profit organisations, help some of the most vulnerable people, while private hospitals are few and far between, given that most Haitians cannot afford to pay for treatment there. Even the wealthy are often forced to go abroad for treatment when faced with critical health issues.\n\nThis already dire situation became worse when gangs from the Viv Ansanm criminal",
+   "prompt_60_palavras": "Haiti is a country with very few health facilities and a dearth of healthcare workers to meet people’s needs. Public hospitals lack basic medical equipment, demand far exceeds staff capacity, and administrative problems are rife. Other health centres, usually run by non-profit organisations, help some of the most vulnerable people, while private hospitals are few and far between, given that",
+   "continuacao_humana_apos_60_palavras": "most Haitians cannot afford to pay for treatment there. Even the wealthy are often forced to go abroad for treatment when faced with critical health issues. This already dire situation became worse when gangs from the Viv Ansanm criminal coalition began targeting both public and private health facilities, looting many of them, stealing equipment, and even setting fire to some of the properties."
+  },
+  {
+   "prompt_id": "p09",
+   "doc_id": "kf_014",
+   "fonte": "kffhealthnews",
+   "prompt": "In the summer of 2024, Emilie and Justin Solomon found themselves on a top-secret mission in Greece.\n\nTheir family and friends thought the adventure-loving couple was on another jet-setting vacation, but they were keeping something else",
+   "n_bytes_prompt": 236,
+   "continuacao_humana": "under wraps: They had turned off their phone locations to hide visits to a Greek clinic where they were trying to get pregnant.\n\nThe Solomons are among the growing numbers of Americans looking abroad, particularly to Greece and Spain, to escape the high cost of fertility treatments in the U.S., where such procedures are often not covered by insurance. The treatments include in vitro fertilization,",
+   "prompt_60_palavras": "In the summer of 2024, Emilie and Justin Solomon found themselves on a top-secret mission in Greece. Their family and friends thought the adventure-loving couple was on another jet-setting vacation, but they were keeping something else under wraps: They had turned off their phone locations to hide visits to a Greek clinic where they were trying to get pregnant. The",
+   "continuacao_humana_apos_60_palavras": "Solomons are among the growing numbers of Americans looking abroad, particularly to Greece and Spain, to escape the high cost of fertility treatments in the U.S., where such procedures are often not covered by insurance. The treatments include in vitro fertilization, which involves ovulation stimulation, retrieving the eggs, fertilizing them in a lab, and transferring the embryos into the uterus."
+  },
+  {
+   "prompt_id": "p10",
+   "doc_id": "wp_034",
+   "fonte": "wikipedia_2026",
+   "prompt": "The village of Happisburgh in north east Norfolk, England, is well known for being affected by coastal erosion. Between 1988 and 2025, 35 residential properties were lost to coastal change with a further three demolished in 2026.",
+   "n_bytes_prompt": 229,
+   "continuacao_humana": "Agricultural land has also been lost. These losses are due in part to the deterioration of the sea defences. Government policy now focuses on adapting to change, rather than investing in new defences.\n\nLand has been lost to the sea in the area for thousands of years, since the last ice age, meaning Happisburgh was once inland. The medieval settlement of Whimpwell, recorded in the Domesday Book",
+   "prompt_60_palavras": "The village of Happisburgh in north east Norfolk, England, is well known for being affected by coastal erosion. Between 1988 and 2025, 35 residential properties were lost to coastal change with a further three demolished in 2026. Agricultural land has also been lost. These losses are due in part to the deterioration of the sea defences. Government policy now focuses",
+   "continuacao_humana_apos_60_palavras": "on adapting to change, rather than investing in new defences. Land has been lost to the sea in the area for thousands of years, since the last ice age, meaning Happisburgh was once inland. The medieval settlement of Whimpwell, recorded in the Domesday Book (1086) as part of the parish of Happisburgh, is believed to have existed to the east of the current coastline. Whimpwell is reported to have"
+  },
+  {
+   "prompt_id": "p11",
+   "doc_id": "gv_016",
+   "fonte": "globalvoices",
+   "prompt": "As the U.S. Department of Defense expanded its Section 1260H list of “Chinese military companies operating in the U.S.” in June 2026, three dominant internet and technology giants — Baidu, Alibaba and Tencent (BAT) — have been",
+   "n_bytes_prompt": 234,
+   "continuacao_humana": "flagged as an extension of the Chinese state and subject to the Pentagon procurement ban that excludes them from DoD’s supply chain. The listing also signals an increasing risk of further sanctions from the Department of Commerce or the Treasury.\n\nAlibaba protested the classification by suing the Pentagon. In the court filing, Alibaba denied any affiliation with the Chinese military or any role",
+   "prompt_60_palavras": "As the U.S. Department of Defense expanded its Section 1260H list of “Chinese military companies operating in the U.S.” in June 2026, three dominant internet and technology giants — Baidu, Alibaba and Tencent (BAT) — have been flagged as an extension of the Chinese state and subject to the Pentagon procurement ban that excludes them from DoD’s supply chain. The",
+   "continuacao_humana_apos_60_palavras": "listing also signals an increasing risk of further sanctions from the Department of Commerce or the Treasury. Alibaba protested the classification by suing the Pentagon. In the court filing, Alibaba denied any affiliation with the Chinese military or any role in China’s state-directed military-civil fusion strategy. It argued that the listing and ban “has no basis in fact or law” and"
+  },
+  {
+   "prompt_id": "p12",
+   "doc_id": "gv_019",
+   "fonte": "globalvoices",
+   "prompt": "Around the world, one in every three people has no reliable access to the internet. Unequal access to the internet creates digital divides that can limit civic participation, undermine access to education and healthcare, and deepen",
+   "n_bytes_prompt": 231,
+   "continuacao_humana": "inequality. It can also reduce innovation, industrial growth, and economic output. Reducing digital divides is recognized as essential for progress on the UN’s Sustainable Development Goals, as reaffirmed by the more recent Global Digital Compact, 2024.\n\nHowever, this goal could be threatened by the controversial reciprocal trade agreements (ARTs) signed by the U.S. since February 2025. To date,",
+   "prompt_60_palavras": "Around the world, one in every three people has no reliable access to the internet. Unequal access to the internet creates digital divides that can limit civic participation, undermine access to education and healthcare, and deepen inequality. It can also reduce innovation, industrial growth, and economic output. Reducing digital divides is recognized as essential for progress on the UN’s Sustainable",
+   "continuacao_humana_apos_60_palavras": "Development Goals, as reaffirmed by the more recent Global Digital Compact, 2024. However, this goal could be threatened by the controversial reciprocal trade agreements (ARTs) signed by the U.S. since February 2025. To date, the U.S. has signed ARTs with 10 countries — Malaysia, Cambodia, El Salvador, Argentina, Ecuador, Guatemala, Bangladesh, Taiwan, Jordan, and Indonesia — with framework"
+  },
+  {
+   "prompt_id": "p13",
+   "doc_id": "gv_025",
+   "fonte": "globalvoices",
+   "prompt": "Montenegro is on its way to joining the EU; at the moment, the goal is to do so by 2028. The United Nations Economic Commission for Europe (UNECE) review in 2025 states that the country has made significant progress in aligning its",
+   "n_bytes_prompt": 231,
+   "continuacao_humana": "environmental legal and regulatory framework, as well as much of its national legislation, with European Union (EU) directives.\n\nHowever, some problems remain, including waste management and a very low recycling rate — less than 2 percent, far below the EU’s 50 percent target.\n\nAustrian Member of Parliament Thomas Waitz (Greens/EFA), chair of the delegation to the EU-Montenegro Stabilisation",
+   "prompt_60_palavras": "Montenegro is on its way to joining the EU; at the moment, the goal is to do so by 2028. The United Nations Economic Commission for Europe (UNECE) review in 2025 states that the country has made significant progress in aligning its environmental legal and regulatory framework, as well as much of its national legislation, with European Union (EU) directives.",
+   "continuacao_humana_apos_60_palavras": "However, some problems remain, including waste management and a very low recycling rate — less than 2 percent, far below the EU’s 50 percent target. Austrian Member of Parliament Thomas Waitz (Greens/EFA), chair of the delegation to the EU-Montenegro Stabilisation and Association Parliamentary Committee, said in an interview with The New Union Post that there have been “massive"
+  },
+  {
+   "prompt_id": "p14",
+   "doc_id": "tc_016",
+   "fonte": "theconversation",
+   "prompt": "Annual headline inflation jumped to 4.9% in October, up from 4.3% in September, driven by a spike in petrol and diesel prices as global oil prices surged.\n\nToday’s release from the Australian Bureau of Statistics also shows underlying",
+   "n_bytes_prompt": 236,
+   "continuacao_humana": "inflation, measured by the “trimmed mean”, rose to an annual rate of 3.8%. This is the Reserve Bank of Australia’s (RBA) preferred measure of underlying inflation, as it removes the influence of unusually large price movements.\n\nBoth measures were above market forecasts, and remain well above the RBA’s target range of 2–3%. This is despite five interest rate increases this year that have",
+   "prompt_60_palavras": "Annual headline inflation jumped to 4.9% in October, up from 4.3% in September, driven by a spike in petrol and diesel prices as global oil prices surged. Today’s release from the Australian Bureau of Statistics also shows underlying inflation, measured by the “trimmed mean”, rose to an annual rate of 3.8%. This is the Reserve Bank of Australia’s (RBA) preferred",
+   "continuacao_humana_apos_60_palavras": "measure of underlying inflation, as it removes the influence of unusually large price movements. Both measures were above market forecasts, and remain well above the RBA’s target range of 2–3%. This is despite five interest rate increases this year that have lifted the cash rate from 3.60% to 4.85%. While the latest inflation figures are concerning, they need to be interpreted in the context"
+  },
+  {
+   "prompt_id": "p15",
+   "doc_id": "tc_025",
+   "fonte": "theconversation",
+   "prompt": "It’s getting hot out there! If you’d rather chill, we’ve got some bingeable options – starting with Blade Runner 2099: a sequel to the original 1982 film and Blade Runner 2049 (2017), starring Michelle Yeoh as a replicant and",
+   "n_bytes_prompt": 233,
+   "continuacao_humana": "veteran blade runner on the edge of retirement.\n\nCan’t stop thinking about You Can See Everything? We recommend Abbas Kiarostami’s Certified Copy (2010), a drama exploring the slippery boundary between truth and fiction.\n\nThere’s also fresh K-drama, classic Australian and American cinema, the powerful and confronting documentary NAZA, and an inspiring drama based on the life of “crip”",
+   "prompt_60_palavras": "It’s getting hot out there! If you’d rather chill, we’ve got some bingeable options – starting with Blade Runner 2099: a sequel to the original 1982 film and Blade Runner 2049 (2017), starring Michelle Yeoh as a replicant and veteran blade runner on the edge of retirement. Can’t stop thinking about You Can See Everything? We recommend Abbas Kiarostami’s Certified",
+   "continuacao_humana_apos_60_palavras": "Copy (2010), a drama exploring the slippery boundary between truth and fiction. There’s also fresh K-drama, classic Australian and American cinema, the powerful and confronting documentary NAZA, and an inspiring drama based on the life of “crip” activist Judy Heumann. My Netflix portal has created a category titled “Shows with strong female characters”. Among its offerings is Doctor X:"
+  },
+  {
+   "prompt_id": "p16",
+   "doc_id": "gv_032",
+   "fonte": "globalvoices",
+   "prompt": "By Clarisse Sih, Bibbi Abruzzini, and Jake Wieczorek\n\n“Every one of our grants is annual and project-tied. We have no reserves and no core funding, which means that stability, where it exists, is only ever twelve months deep.”\n\nThat is",
+   "n_bytes_prompt": 239,
+   "continuacao_humana": "how one civil society organization in Algeria described its finances to us in a recent survey. It is a sentence many donors would recognize from their own grant files, and it captures a reality familiar to many organizations: years of navigating short-term grants, restricted budgets and uncertain renewals, with little room to plan beyond the next funding cycle.\n\nFor years, civil society",
+   "prompt_60_palavras": "By Clarisse Sih, Bibbi Abruzzini, and Jake Wieczorek “Every one of our grants is annual and project-tied. We have no reserves and no core funding, which means that stability, where it exists, is only ever twelve months deep.” That is how one civil society organization in Algeria described its finances to us in a recent survey. It is a sentence",
+   "continuacao_humana_apos_60_palavras": "many donors would recognize from their own grant files, and it captures a reality familiar to many organizations: years of navigating short-term grants, restricted budgets and uncertain renewals, with little room to plan beyond the next funding cycle. For years, civil society organizations have been encouraged to diversify their income, develop new partnerships and build financial and capacity"
+  },
+  {
+   "prompt_id": "p17",
+   "doc_id": "wp_028",
+   "fonte": "wikipedia_2026",
+   "prompt": "\"Dennis and Dee Don't Get Rich\" is the second episode of the eighteenth season of the American sitcom television series It's Always Sunny in Philadelphia. It is the 180th overall episode of the series and was written by executive producer",
+   "n_bytes_prompt": 238,
+   "continuacao_humana": "Charlie Day and series co-creator Glenn Howerton, and directed by co-executive producer Todd Biermann. It originally aired on FX and FXX on August 17, 2026.\n\nThe series follows \"The Gang\", a group of five misfit friends: twins Dennis and Deandra \"(Sweet) Dee\" Reynolds, their friends Charlie Kelly and Ronald \"Mac\" McDonald, and Frank Reynolds, Dennis's and Dee's legal father. The Gang runs the",
+   "prompt_60_palavras": "\"Dennis and Dee Don't Get Rich\" is the second episode of the eighteenth season of the American sitcom television series It's Always Sunny in Philadelphia. It is the 180th overall episode of the series and was written by executive producer Charlie Day and series co-creator Glenn Howerton, and directed by co-executive producer Todd Biermann. It originally aired on FX and",
+   "continuacao_humana_apos_60_palavras": "FXX on August 17, 2026. The series follows \"The Gang\", a group of five misfit friends: twins Dennis and Deandra \"(Sweet) Dee\" Reynolds, their friends Charlie Kelly and Ronald \"Mac\" McDonald, and Frank Reynolds, Dennis's and Dee's legal father. The Gang runs the fictional Paddy's Pub, an unsuccessful Irish bar in South Philadelphia. In the episode, Charlie and Frank prepare the funerals for Bonnie"
+  },
+  {
+   "prompt_id": "p18",
+   "doc_id": "gv_002",
+   "fonte": "globalvoices",
+   "prompt": "By Temeka Maxime, Simone Merchant, Dania Greaves, Martin Weekes, and Linton Arneaud\n\nCaribbean fisheries are still recovering from the damage caused by Hurricane Beryl in 2024 and Hurricane Melissa in 2025 — yet, hurricanes are only one",
+   "n_bytes_prompt": 238,
+   "continuacao_humana": "egg in the basket of uncertainty brought on by the climate crisis. Throughout the archipelago, vast sargassum mats stall boats, smother shorelines, and disrupt fishing activities, suggesting a tangible and inevitable impact upon various fisheries.\n\nThe region’s geography increases vulnerability to climate hazards and extreme events, the effects of which are mainly amplified by increasing global",
+   "prompt_60_palavras": "By Temeka Maxime, Simone Merchant, Dania Greaves, Martin Weekes, and Linton Arneaud Caribbean fisheries are still recovering from the damage caused by Hurricane Beryl in 2024 and Hurricane Melissa in 2025 — yet, hurricanes are only one egg in the basket of uncertainty brought on by the climate crisis. Throughout the archipelago, vast sargassum mats stall boats, smother shorelines, and",
+   "continuacao_humana_apos_60_palavras": "disrupt fishing activities, suggesting a tangible and inevitable impact upon various fisheries. The region’s geography increases vulnerability to climate hazards and extreme events, the effects of which are mainly amplified by increasing global sea surface temperatures. This is the driving force that feeds tropical cyclones with exorbitant amounts of energy during development, resulting in the"
+  },
+  {
+   "prompt_id": "p19",
+   "doc_id": "wp_014",
+   "fonte": "wikipedia_2026",
+   "prompt": "The Renovating Action Party (Spanish: Partido Acción Renovadora) was a left-wing Salvadoran political party that existed from 1944 to 1967. The party had three distinct phases of its existence under the leaderships of Colonel José Asencio",
+   "n_bytes_prompt": 240,
+   "continuacao_humana": "Menéndez (1944–1950), the old line (1950–1964), and the new line (1964–1967).\n\nFrom 1944 to 1950, PAR was a personalist tool for Menéndez's political campaign ahead of the 1950 general election. PAR finished behind the Revolutionary Party of Democratic Unification (PRUD), and Menéndez denounced the results as fraudulent. From 1950 to 1964, the old line faction controlled PAR and presented",
+   "prompt_60_palavras": "The Renovating Action Party (Spanish: Partido Acción Renovadora) was a left-wing Salvadoran political party that existed from 1944 to 1967. The party had three distinct phases of its existence under the leaderships of Colonel José Asencio Menéndez (1944–1950), the old line (1950–1964), and the new line (1964–1967). From 1944 to 1950, PAR was a personalist tool for Menéndez's political campaign",
+   "continuacao_humana_apos_60_palavras": "ahead of the 1950 general election. PAR finished behind the Revolutionary Party of Democratic Unification (PRUD), and Menéndez denounced the results as fraudulent. From 1950 to 1964, the old line faction controlled PAR and presented the leftist party as the primary opposition to PRUD. It boycotted several elections throughout the 1950s on the grounds of electoral fraud by the PRUD government."
+  },
+  {
+   "prompt_id": "p20",
+   "doc_id": "gv_006",
+   "fonte": "globalvoices",
+   "prompt": "This article by Catalina Balla, communications director at Derechos Digitales, is published on Global Voices under a media partnership agreement.\n\nIn Latin America, surveillance is rarely presented as what it is. More often than not, it is",
+   "n_bytes_prompt": 239,
+   "continuacao_humana": "set into motion on the premise of other promises: safety, efficiency, and order. It thus colonizes increasingly quotidian spaces until it no longer seems strange to us. Before, when a facial recognition camera seized our attention, we even questioned it. Today, it is part and parcel of public transport, mass events, and football stadiums.\n\nThe advance of these technologies is not occurring as an",
+   "prompt_60_palavras": "This article by Catalina Balla, communications director at Derechos Digitales, is published on Global Voices under a media partnership agreement. In Latin America, surveillance is rarely presented as what it is. More often than not, it is set into motion on the premise of other promises: safety, efficiency, and order. It thus colonizes increasingly quotidian spaces until it no longer",
+   "continuacao_humana_apos_60_palavras": "seems strange to us. Before, when a facial recognition camera seized our attention, we even questioned it. Today, it is part and parcel of public transport, mass events, and football stadiums. The advance of these technologies is not occurring as an exception or temporary measure. They are established silently and often without public debate, transparency, or people truly knowing what data is"
+  },
+  {
+   "prompt_id": "p21",
+   "doc_id": "tc_023",
+   "fonte": "theconversation",
+   "prompt": "Some people who had lost almost all their sight to an inherited eye disease could find objects on a table again after a single gene injection and training with special goggles.\n\nNone could read or recognise a face, but before treatment, the",
+   "n_bytes_prompt": 240,
+   "continuacao_humana": "best any of them could see was a hand moving in front of the eye.\n\nThe results come from a small trial recently published in the New England Journal of Medicine.\n\nA related gene treatment that needs no goggles is under review by the US Food and Drug Administration (FDA), which is due to decide by mid-2027 whether to approve it for patients. It would be the first treatment of its kind to win",
+   "prompt_60_palavras": "Some people who had lost almost all their sight to an inherited eye disease could find objects on a table again after a single gene injection and training with special goggles. None could read or recognise a face, but before treatment, the best any of them could see was a hand moving in front of the eye. The results come",
+   "continuacao_humana_apos_60_palavras": "from a small trial recently published in the New England Journal of Medicine. A related gene treatment that needs no goggles is under review by the US Food and Drug Administration (FDA), which is due to decide by mid-2027 whether to approve it for patients. It would be the first treatment of its kind to win approval. Both rely on optogenetics, the technique recognised with this year’s Nobel"
+  },
+  {
+   "prompt_id": "p22",
+   "doc_id": "tc_010",
+   "fonte": "theconversation",
+   "prompt": "OpenAI has sparked a backlash in the mathematics community by apparently using AI to solve more than 700 longstanding maths problems in a short space of time. A recent open letter signed by 28 recipients of the Fields Medal (one of the",
+   "n_bytes_prompt": 235,
+   "continuacao_humana": "highest honours in maths) goes some way to explaining why.\n\nMathematicians who have gone through some of the solutions offered by AI say they are opaque in their reasoning. As the open letter explains: “Solving problems is only a tool and proxy for achieving the primary goal of conceptual understanding and insight.”\n\nAs famed mathematician and Fields Medal winner Terence Tao put it: “These",
+   "prompt_60_palavras": "OpenAI has sparked a backlash in the mathematics community by apparently using AI to solve more than 700 longstanding maths problems in a short space of time. A recent open letter signed by 28 recipients of the Fields Medal (one of the highest honours in maths) goes some way to explaining why. Mathematicians who have gone through some of the",
+   "continuacao_humana_apos_60_palavras": "solutions offered by AI say they are opaque in their reasoning. As the open letter explains: “Solving problems is only a tool and proxy for achieving the primary goal of conceptual understanding and insight.” As famed mathematician and Fields Medal winner Terence Tao put it: “These companies are dumping carcasses of raw meat onto our communal village table and saying: ‘Here you go, I"
+  },
+  {
+   "prompt_id": "p23",
+   "doc_id": "gr_006",
+   "fonte": "grist",
+   "prompt": "Last month, climate scientist and author Kate Marvel resigned from her position at NASA’s Goddard Institute for Space Studies, where she had spent more than a decade studying a warming world. In her resignation letter, she cited the Trump",
+   "n_bytes_prompt": 240,
+   "continuacao_humana": "administration’s attacks on the field.\n\n“I anticipated that our work would be questioned,” she wrote, “but only because its implications were politically inconvenient. I never expected that science itself would come under attack.”\n\nMarvel joins more than 10,000 professionals with doctoral degrees in the sciences who have left the federal workforce since President Trump took office in",
+   "prompt_60_palavras": "Last month, climate scientist and author Kate Marvel resigned from her position at NASA’s Goddard Institute for Space Studies, where she had spent more than a decade studying a warming world. In her resignation letter, she cited the Trump administration’s attacks on the field. “I anticipated that our work would be questioned,” she wrote, “but only because its implications were",
+   "continuacao_humana_apos_60_palavras": "politically inconvenient. I never expected that science itself would come under attack.” Marvel joins more than 10,000 professionals with doctoral degrees in the sciences who have left the federal workforce since President Trump took office in January 2025: a period that has seen the administration evict the Goddard Institute from its historic home on the Columbia University campus, dissolve the"
+  },
+  {
+   "prompt_id": "p24",
+   "doc_id": "gr_008",
+   "fonte": "grist",
+   "prompt": "Minnesota’s Boundary Waters comprise a vast stretch of wilderness bordering Canada, with over a million acres of untouched forest and thousands of lakes and streams. Accessible largely by canoe, it is an ecological gem and one of the most",
+   "n_bytes_prompt": 240,
+   "continuacao_humana": "popular spots in the country for outdoor recreation. On Thursday, Senate Republicans voted 50-49 to open the area up to mining — passing a resolution that repeals a 20-year moratorium using a little-known law called the Congressional Review Act, or CRA.\n\nThe act was designed in the 1990s by then-House Speaker Newt Gingrich, who sought to cut back on government bureaucracy by eliminating",
+   "prompt_60_palavras": "Minnesota’s Boundary Waters comprise a vast stretch of wilderness bordering Canada, with over a million acres of untouched forest and thousands of lakes and streams. Accessible largely by canoe, it is an ecological gem and one of the most popular spots in the country for outdoor recreation. On Thursday, Senate Republicans voted 50-49 to open the area up to mining",
+   "continuacao_humana_apos_60_palavras": "— passing a resolution that repeals a 20-year moratorium using a little-known law called the Congressional Review Act, or CRA. The act was designed in the 1990s by then-House Speaker Newt Gingrich, who sought to cut back on government bureaucracy by eliminating regulations. It was engineered to allow Congress to quickly overturn regulatory rules with a simple majority, rather than the usual"
+  },
+  {
+   "prompt_id": "p25",
+   "doc_id": "gr_016",
+   "fonte": "grist",
+   "prompt": "The Potter Valley Project, which dams Northern California’s Eel River, isn’t doing very much right now. Its reservoir is clogged with sediment, and drought often empties it out. The project once supported a hydroelectric power plant",
+   "n_bytes_prompt": 236,
+   "continuacao_humana": "that could produce about 9 megawatts of electricity, which is about 1 percent of a typical fossil-fuel-fired plant, but it has not worked in years. Plus, some of its infrastructure may be at risk of collapsing during an earthquake.\n\nLike thousands of other small dams across the U.S., it is now more trouble than it’s worth. That’s why the utility that owns the project, Pacific Gas and Electric,",
+   "prompt_60_palavras": "The Potter Valley Project, which dams Northern California’s Eel River, isn’t doing very much right now. Its reservoir is clogged with sediment, and drought often empties it out. The project once supported a hydroelectric power plant that could produce about 9 megawatts of electricity, which is about 1 percent of a typical fossil-fuel-fired plant, but it has not worked in",
+   "continuacao_humana_apos_60_palavras": "years. Plus, some of its infrastructure may be at risk of collapsing during an earthquake. Like thousands of other small dams across the U.S., it is now more trouble than it’s worth. That’s why the utility that owns the project, Pacific Gas and Electric, moved last year to demolish it and undam the river. PG&E has wanted to abandon the project for decades, but a final removal agreement"
+  },
+  {
+   "prompt_id": "p26",
+   "doc_id": "tc_035",
+   "fonte": "theconversation",
+   "prompt": "Spain’s recent general election saw far-right party Vox surge. It will likely be part of Spain’s new national government alongside the right-wing People’s Party (PP), marking the first time the far right has entered national",
+   "n_bytes_prompt": 230,
+   "continuacao_humana": "government since the country’s dictator, Francisco Franco, died in 1975.\n\nFor much of Spain’s post-dictatorship history, the country was considered an exception to the electoral rise of the European far right. The experience of the 1939-1975 dictatorship was often invoked to explain this exceptionalism. The memory of authoritarian rule was understood to have created a barrier to far-right",
+   "prompt_60_palavras": "Spain’s recent general election saw far-right party Vox surge. It will likely be part of Spain’s new national government alongside the right-wing People’s Party (PP), marking the first time the far right has entered national government since the country’s dictator, Francisco Franco, died in 1975. For much of Spain’s post-dictatorship history, the country was considered an exception to the electoral",
+   "continuacao_humana_apos_60_palavras": "rise of the European far right. The experience of the 1939-1975 dictatorship was often invoked to explain this exceptionalism. The memory of authoritarian rule was understood to have created a barrier to far-right electoral success. Yet, paradoxically, the rise of Vox has coincided with renewed public engagement with Spain’s authoritarian past. In 1975, Spain began its transition to democracy."
+  },
+  {
+   "prompt_id": "p27",
+   "doc_id": "gr_023",
+   "fonte": "grist",
+   "prompt": "Dan Dallas had defended these communities before. The little towns on the Karuk tribal land are nestled in a gorge along the Klamath River, amidst a million-acre wilderness of Northern California conifer and hardwood that makes up the Six",
+   "n_bytes_prompt": 238,
+   "continuacao_humana": "Rivers National Forest. This time, August 2023, a fusillade of lightning strikes had ignited the web of steep canyons south of the town of Orleans in two dozen places, and as the fires expanded, they merged.\n\nAs an incident commander for the U.S. Forest Service, Dallas wasn’t called up until fires got big. On the drive from Colorado, he considered the recent experiences that had begun to trouble",
+   "prompt_60_palavras": "Dan Dallas had defended these communities before. The little towns on the Karuk tribal land are nestled in a gorge along the Klamath River, amidst a million-acre wilderness of Northern California conifer and hardwood that makes up the Six Rivers National Forest. This time, August 2023, a fusillade of lightning strikes had ignited the web of steep canyons south of",
+   "continuacao_humana_apos_60_palavras": "the town of Orleans in two dozen places, and as the fires expanded, they merged. As an incident commander for the U.S. Forest Service, Dallas wasn’t called up until fires got big. On the drive from Colorado, he considered the recent experiences that had begun to trouble him. “I’d been to multiple places, two, even three, sometimes four times,” he remembered in a recent interview. On each"
+  },
+  {
+   "prompt_id": "p28",
+   "doc_id": "wp_037",
+   "fonte": "wikipedia_2026",
+   "prompt": "Gubernatorial elections will be held in the United States on November 5, 2030. These elections will take place in 36 states and three territories.\n\nThe previous gubernatorial elections for this group of states took place in 2026, except in",
+   "n_bytes_prompt": 239,
+   "continuacao_humana": "New Hampshire and Vermont, where governors serve two-year terms and will elect their governors in 2028.\n\nGovernor Tommy Tuberville was elected in 2026 with 52.0% of the vote. He is eligible to run for re-election but has not yet stated if he will do so.\n\nGovernor Jonathan Kreiss-Tomkins was elected in 2026 with 50.8% of the vote. He is eligible to run for re-election but has not yet stated if he",
+   "prompt_60_palavras": "Gubernatorial elections will be held in the United States on November 5, 2030. These elections will take place in 36 states and three territories. The previous gubernatorial elections for this group of states took place in 2026, except in New Hampshire and Vermont, where governors serve two-year terms and will elect their governors in 2028. Governor Tommy Tuberville was elected",
+   "continuacao_humana_apos_60_palavras": "in 2026 with 52.0% of the vote. He is eligible to run for re-election but has not yet stated if he will do so. Governor Jonathan Kreiss-Tomkins was elected in 2026 with 50.8% of the vote. He is eligible to run for re-election but has not yet stated if he will do so. Governor Katie Hobbs was re-elected in 2026 with 55.7% of the vote. She is ineligible to run for re-election to a third term, as the"
+  },
+  {
+   "prompt_id": "p29",
+   "doc_id": "gv_030",
+   "fonte": "globalvoices",
+   "prompt": "Israeli settlers in the occupied West Bank are subject to Israeli civil law. Palestinians who suffer their violence and occupation are subject to Israeli military law. The two face two different legal systems.\n\nPalestinian, Israeli and",
+   "n_bytes_prompt": 235,
+   "continuacao_humana": "international rights groups, and UN findings, have long argued this is not a malfunction of Israeli justice but its design, and that the international system meant to check, and failed to do so, is being taken apart.\n\nFor years, Israeli military data has shown conviction rates for Palestinians in Israeli military courts to be anything between 99.74 and 96 percent.\n\nA May 2025 report by Adalah, the",
+   "prompt_60_palavras": "Israeli settlers in the occupied West Bank are subject to Israeli civil law. Palestinians who suffer their violence and occupation are subject to Israeli military law. The two face two different legal systems. Palestinian, Israeli and international rights groups, and UN findings, have long argued this is not a malfunction of Israeli justice but its design, and that the international",
+   "continuacao_humana_apos_60_palavras": "system meant to check, and failed to do so, is being taken apart. For years, Israeli military data has shown conviction rates for Palestinians in Israeli military courts to be anything between 99.74 and 96 percent. A May 2025 report by Adalah, the legal center for Palestinian citizens of Israel, documents how Israel moved settlement governance in Area C under civilian authority while Palestinians"
+  },
+  {
+   "prompt_id": "p30",
+   "doc_id": "wp_036",
+   "fonte": "wikipedia_2026",
+   "prompt": "The Khatmiyya (Arabic: الختمية; Tigre: ኸትሚያ) is the largest and most influential Sufi order in Eritrea. It spread into the region in the early 19th century and became closely tied to the Egyptian and later the Italian",
+   "n_bytes_prompt": 232,
+   "continuacao_humana": "colonial administrations, before losing much of its influence in the second half of the 20th century.\n\nThe founder of the order, Muhammad 'Uthman al-Mirghani, made three missionary tours that reached the Eritrean region between about 1817 and the 1830s. In western Eritrea he initiated followers among the Halanqa, Sabderat, Algeden, Beni-Amer, Barya and Marya, and in the Sahel and Semhar he",
+   "prompt_60_palavras": "The Khatmiyya (Arabic: الختمية; Tigre: ኸትሚያ) is the largest and most influential Sufi order in Eritrea. It spread into the region in the early 19th century and became closely tied to the Egyptian and later the Italian colonial administrations, before losing much of its influence in the second half of the 20th century. The founder of the order, Muhammad 'Uthman",
+   "continuacao_humana_apos_60_palavras": "al-Mirghani, made three missionary tours that reached the Eritrean region between about 1817 and the 1830s. In western Eritrea he initiated followers among the Halanqa, Sabderat, Algeden, Beni-Amer, Barya and Marya, and in the Sahel and Semhar he appointed local representatives (khalifas and khalifat al-khulafa'). The order expanded by attaching existing local religious figures and holy lineages"
+  },
+  {
+   "prompt_id": "p31",
+   "doc_id": "wp_009",
+   "fonte": "wikipedia_2026",
+   "prompt": "Lee Hagan Garlington (September 27, 1937 – December 6, 2023) was an American film actor and stockbroker. He achieved posthumous media recognition for his mid-1960s secret relationship with Hollywood star Rock Hudson, who reportedly",
+   "n_bytes_prompt": 233,
+   "continuacao_humana": "considered Garlington the primary romantic partner of his life.\n\nGarlington was born on September 27, 1937, in Atlanta, Georgia. He was raised in a traditional Southern household by his parents, Thomas Richard Garlington and Julianne Hagan, alongside an older brother, Richard. In his early adulthood during the 1960s, Garlington moved to Los Angeles to seek work within the expanding Southern",
+   "prompt_60_palavras": "Lee Hagan Garlington (September 27, 1937 – December 6, 2023) was an American film actor and stockbroker. He achieved posthumous media recognition for his mid-1960s secret relationship with Hollywood star Rock Hudson, who reportedly considered Garlington the primary romantic partner of his life. Garlington was born on September 27, 1937, in Atlanta, Georgia. He was raised in a traditional Southern",
+   "continuacao_humana_apos_60_palavras": "household by his parents, Thomas Richard Garlington and Julianne Hagan, alongside an older brother, Richard. In his early adulthood during the 1960s, Garlington moved to Los Angeles to seek work within the expanding Southern California film industry, securing minor background parts and uncredited roles as a studio extra. In 1962, while working on the Universal Studios Lot during the production of"
+  },
+  {
+   "prompt_id": "p32",
+   "doc_id": "kf_038",
+   "fonte": "kffhealthnews",
+   "prompt": "In January 2025, Shaquille O’Neal sat behind a desk that was not his usual one on TV, where millions watch him deliver hot takes on basketball.\n\nOn this day, O’Neal, wearing a gray suit and a grin, posed for pictures at the Missouri",
+   "n_bytes_prompt": 236,
+   "continuacao_humana": "governor’s stately desk. His feet, fitted in size 22 white sneakers, were splayed beneath. Republican Gov. Mike Kehoe later quipped that O’Neal had boxed him out.\n\nThe four-time NBA champion traveled to Missouri’s Capitol on behalf of SteadyIQ, a company in which he’s invested.\n\nO’Neal has touted many brands, including the pizza chain Papa John’s. SteadyIQ is less well known. It bills",
+   "prompt_60_palavras": "In January 2025, Shaquille O’Neal sat behind a desk that was not his usual one on TV, where millions watch him deliver hot takes on basketball. On this day, O’Neal, wearing a gray suit and a grin, posed for pictures at the Missouri governor’s stately desk. His feet, fitted in size 22 white sneakers, were splayed beneath. Republican Gov. Mike",
+   "continuacao_humana_apos_60_palavras": "Kehoe later quipped that O’Neal had boxed him out. The four-time NBA champion traveled to Missouri’s Capitol on behalf of SteadyIQ, a company in which he’s invested. O’Neal has touted many brands, including the pizza chain Papa John’s. SteadyIQ is less well known. It bills itself as “trusted by government agencies for accurate benefit eligibility data.” President Donald Trump’s"
+  },
+  {
+   "prompt_id": "p33",
+   "doc_id": "wn_002",
+   "fonte": "wikinews",
+   "prompt": "On January 12, Downtown Music Gallery in New York City hosted a public reading and discussion featuring Elliott Sharp and Joe Fonda, followed by their first-ever live performance together as a duo. The event also included extended,",
+   "n_bytes_prompt": 231,
+   "continuacao_humana": "in-person interviews conducted by Bruce Gallanter focused on the artists’ recently published books.\n\nSharp read first from his new book, Feedback: Translations from the IrRational, and was then interviewed by Gallanter. Fonda then discussed passages from his new book, My Life in the World of Music. After these talks, Sharp and Fonda, who have known each other since 1978, performed together using",
+   "prompt_60_palavras": "On January 12, Downtown Music Gallery in New York City hosted a public reading and discussion featuring Elliott Sharp and Joe Fonda, followed by their first-ever live performance together as a duo. The event also included extended, in-person interviews conducted by Bruce Gallanter focused on the artists’ recently published books. Sharp read first from his new book, Feedback: Translations from",
+   "continuacao_humana_apos_60_palavras": "the IrRational, and was then interviewed by Gallanter. Fonda then discussed passages from his new book, My Life in the World of Music. After these talks, Sharp and Fonda, who have known each other since 1978, performed together using a variety of extended techniques. Sharp played his electroacoustic guitar through an amplifier, while Fonda played acoustic contrabass with no amplification. Note:"
+  },
+  {
+   "prompt_id": "p34",
+   "doc_id": "gr_028",
+   "fonte": "grist",
+   "prompt": "Earlier this month, after a series of stops and starts, the U.S. Department of Agriculture announced changes to a long-running program that is supposed to help farmers and rural small businesses stand up renewable energy projects.\n\nThe new",
+   "n_bytes_prompt": 239,
+   "continuacao_humana": "rules, set to go into effect today, October 16, effectively make any solar power development ineligible for funding through the Rural Energy for America Program, or REAP. It’s the latest of multiple rollbacks by the second Trump administration that advocates say are essentially making the program unusable.\n\nInstalling solar systems on farmland can cost tens of thousands of dollars upfront, which",
+   "prompt_60_palavras": "Earlier this month, after a series of stops and starts, the U.S. Department of Agriculture announced changes to a long-running program that is supposed to help farmers and rural small businesses stand up renewable energy projects. The new rules, set to go into effect today, October 16, effectively make any solar power development ineligible for funding through the Rural Energy",
+   "continuacao_humana_apos_60_palavras": "for America Program, or REAP. It’s the latest of multiple rollbacks by the second Trump administration that advocates say are essentially making the program unusable. Installing solar systems on farmland can cost tens of thousands of dollars upfront, which many agricultural producers may not have or may be reluctant to spend, given their low profit margins. REAP has long provided financial"
+  },
+  {
+   "prompt_id": "p35",
+   "doc_id": "gv_018",
+   "fonte": "globalvoices",
+   "prompt": "The internet has always been illusive. Stretching bodies of water, screens, and time zones, it exists in a plurality increasingly shaped by big tech. And the cables mediate this; the cables are its nervous system.\n\nWith over 600 active and",
+   "n_bytes_prompt": 239,
+   "continuacao_humana": "planned underwater internet cables spanning over 1.5 million kilometers around the globe, the majority of subsea infrastructure is predominantly owned and operated by US tech monopolies, namely Google, Amazon, Meta and Microsoft.\n\nThis infrastructure is largely laid on trans-Atlantic slave ship and oil extraction routes, algorithmically bound by a legacy of colonial violence and exploitative labor",
+   "prompt_60_palavras": "The internet has always been illusive. Stretching bodies of water, screens, and time zones, it exists in a plurality increasingly shaped by big tech. And the cables mediate this; the cables are its nervous system. With over 600 active and planned underwater internet cables spanning over 1.5 million kilometers around the globe, the majority of subsea infrastructure is predominantly owned",
+   "continuacao_humana_apos_60_palavras": "and operated by US tech monopolies, namely Google, Amazon, Meta and Microsoft. This infrastructure is largely laid on trans-Atlantic slave ship and oil extraction routes, algorithmically bound by a legacy of colonial violence and exploitative labor practices. Three years after the internet was made accessible to the public, the US government passed the Telecommunications Act of 1996, which"
+  },
+  {
+   "prompt_id": "p36",
+   "doc_id": "tc_021",
+   "fonte": "theconversation",
+   "prompt": "Frozen shoulder can develop seemingly out of nowhere. One day your shoulder feels uncomfortable. A few months later, even putting on a coat or reaching into a cupboard can be difficult. Research on blood sugar offers a clue to why some",
+   "n_bytes_prompt": 235,
+   "continuacao_humana": "people are more likely to develop it, particularly those living with diabetes.\n\nPain is often the first symptom, particularly at night. Over time, the shoulder grows stiffer. The flexible tissue that wraps around the joint, called the shoulder capsule, thickens and tightens, making it harder to move the arm.\n\nThat stiffness is a clue when a doctor or physiotherapist examines the shoulder. Even",
+   "prompt_60_palavras": "Frozen shoulder can develop seemingly out of nowhere. One day your shoulder feels uncomfortable. A few months later, even putting on a coat or reaching into a cupboard can be difficult. Research on blood sugar offers a clue to why some people are more likely to develop it, particularly those living with diabetes. Pain is often the first symptom, particularly",
+   "continuacao_humana_apos_60_palavras": "at night. Over time, the shoulder grows stiffer. The flexible tissue that wraps around the joint, called the shoulder capsule, thickens and tightens, making it harder to move the arm. That stiffness is a clue when a doctor or physiotherapist examines the shoulder. Even when someone else tries to move your arm for you, the movement is restricted. This is often most noticeable when they turn the arm"
+  },
+  {
+   "prompt_id": "p37",
+   "doc_id": "wp_003",
+   "fonte": "wikipedia_2026",
+   "prompt": "Usnea grandisora is a species of beard lichen in the family Parmeliaceae. It is known from the Galápagos Islands and has also been reported from Venezuela. It has an erect, shrubby growth form reaching about 8 cm (3 in) long, with an",
+   "n_bytes_prompt": 234,
+   "continuacao_humana": "orange pigment layer beneath the surface and large powdery patches used for reproduction. The species grows on bark and wood in open habitats, from farmland edges to humid-zone woodlands.\n\nUsnea grandisora was described as a new species in 2011 by Camille Truong and Philippe Clerc from material collected in the Galápagos Islands (type from Santa Cruz Island, above Mina Granillo, about 607 m",
+   "prompt_60_palavras": "Usnea grandisora is a species of beard lichen in the family Parmeliaceae. It is known from the Galápagos Islands and has also been reported from Venezuela. It has an erect, shrubby growth form reaching about 8 cm (3 in) long, with an orange pigment layer beneath the surface and large powdery patches used for reproduction. The species grows on bark",
+   "continuacao_humana_apos_60_palavras": "and wood in open habitats, from farmland edges to humid-zone woodlands. Usnea grandisora was described as a new species in 2011 by Camille Truong and Philippe Clerc from material collected in the Galápagos Islands (type from Santa Cruz Island, above Mina Granillo, about 607 m (1,991 ft) elevation, growing on branches of Scalesia). The species was defined by its orange pigmentation in the medulla"
+  },
+  {
+   "prompt_id": "p38",
+   "doc_id": "gv_028",
+   "fonte": "globalvoices",
+   "prompt": "This post by Jude Udo Ilo is part of Global Voices’ November 2026 Spotlight series, “Justice as infrastructure.” In this Spotlight, Global Voices is partnering with The Hague Institute for Innovation of Law (HiiL) to highlight the",
+   "n_bytes_prompt": 236,
+   "continuacao_humana": "ways justice functions as critical infrastructure for any society. You can support this coverage by donating here.\n\nImagine visiting a hospital with a serious illness, only to discover that every patient receives the same medication, regardless of their symptoms. We would rightly call this a failure of healthcare. Yet this is remarkably close to how justice is delivered in much of the world.\n\nWe",
+   "prompt_60_palavras": "This post by Jude Udo Ilo is part of Global Voices’ November 2026 Spotlight series, “Justice as infrastructure.” In this Spotlight, Global Voices is partnering with The Hague Institute for Innovation of Law (HiiL) to highlight the ways justice functions as critical infrastructure for any society. You can support this coverage by donating here. Imagine visiting a hospital with a",
+   "continuacao_humana_apos_60_palavras": "serious illness, only to discover that every patient receives the same medication, regardless of their symptoms. We would rightly call this a failure of healthcare. Yet this is remarkably close to how justice is delivered in much of the world. We have built justice systems around institutions rather than people, procedures rather than problems, and legal traditions rather than lived realities. We"
+  },
+  {
+   "prompt_id": "p39",
+   "doc_id": "tc_003",
+   "fonte": "theconversation",
+   "prompt": "This week, around 80 world leaders – including Australian Prime Minister Anthony Albanese – will descend on the coastal Turkish city of Antalya for the annual United Nations climate summit, COP31. For the first time, the summit duties",
+   "n_bytes_prompt": 238,
+   "continuacao_humana": "will be shared; Turkey will play host, while Australia leads negotiations.\n\nAt home, these national leaders have no shortage of issues to contend with: the challenges of AI, major wars and declining trust in democracy. Yet looming over all of them is the existential threat posed by a heating planet.\n\nClimate change is a truly global challenge. Greenhouse gases have no respect for national",
+   "prompt_60_palavras": "This week, around 80 world leaders – including Australian Prime Minister Anthony Albanese – will descend on the coastal Turkish city of Antalya for the annual United Nations climate summit, COP31. For the first time, the summit duties will be shared; Turkey will play host, while Australia leads negotiations. At home, these national leaders have no shortage of issues to",
+   "continuacao_humana_apos_60_palavras": "contend with: the challenges of AI, major wars and declining trust in democracy. Yet looming over all of them is the existential threat posed by a heating planet. Climate change is a truly global challenge. Greenhouse gases have no respect for national boundaries, and the devastating impacts are being felt everywhere. We don’t have a world government, but we do have processes of international"
+  },
+  {
+   "prompt_id": "p40",
+   "doc_id": "kf_034",
+   "fonte": "kffhealthnews",
+   "prompt": "Three days after his mother’s arrest during a routine immigration appointment, an 11-year-old with Type 1 diabetes landed in a New York hospital with dangerously high blood sugar. As doctors worked to stabilize him, one worried the boy",
+   "n_bytes_prompt": 237,
+   "continuacao_humana": "wouldn’t get the care he needed once he left the facility.\n\n“His family members at bedside are not at all familiar with how to manage his diabetes,” the pediatrician wrote in the child’s medical records.\n\nHis mom, N.M., had kept his condition under control since his diagnosis several years earlier. As a single parent, she took her son to doctor appointments and coordinated all his care.",
+   "prompt_60_palavras": "Three days after his mother’s arrest during a routine immigration appointment, an 11-year-old with Type 1 diabetes landed in a New York hospital with dangerously high blood sugar. As doctors worked to stabilize him, one worried the boy wouldn’t get the care he needed once he left the facility. “His family members at bedside are not at all familiar with",
+   "continuacao_humana_apos_60_palavras": "how to manage his diabetes,” the pediatrician wrote in the child’s medical records. His mom, N.M., had kept his condition under control since his diagnosis several years earlier. As a single parent, she took her son to doctor appointments and coordinated all his care. She knew how to check his blood sugar, monitor what he ate, and inject him with insulin when needed. That fell apart after her"
+  },
+  {
+   "prompt_id": "p41",
+   "doc_id": "wp_020",
+   "fonte": "wikipedia_2026",
+   "prompt": "The 1st Confederate Infantry Regiment was an infantry unit of the Confederate States Army in the American Civil War. Formed from a group of Georgia and Mississippi volunteers assembled during the Battle of Pensacola in 1861, the regiment",
+   "n_bytes_prompt": 237,
+   "continuacao_humana": "was given a \"Confederate\" designation as it contained soldiers from multiple states. The 1st Confederate fought in numerous battles of the western theater before surrendering in North Carolina in 1865.\n\nAt the outbreak of the secession crisis, numerous Southern states sent volunteer companies to Pensacola, Florida and laid siege to the federal forts located there. The 36th Georgia Infantry",
+   "prompt_60_palavras": "The 1st Confederate Infantry Regiment was an infantry unit of the Confederate States Army in the American Civil War. Formed from a group of Georgia and Mississippi volunteers assembled during the Battle of Pensacola in 1861, the regiment was given a \"Confederate\" designation as it contained soldiers from multiple states. The 1st Confederate fought in numerous battles of the western",
+   "continuacao_humana_apos_60_palavras": "theater before surrendering in North Carolina in 1865. At the outbreak of the secession crisis, numerous Southern states sent volunteer companies to Pensacola, Florida and laid siege to the federal forts located there. The 36th Georgia Infantry Regiment was organized from a group of Georgia and Mississippi companies in April 1861, and was led by John Bordenave Villepigue, a graduate of West Point."
+  },
+  {
+   "prompt_id": "p42",
+   "doc_id": "tc_005",
+   "fonte": "theconversation",
+   "prompt": "When I arrived at work to discover that Outlook had vanished from my computer, I wondered how I was supposed to get through my working day. No emails. No calendar. No meeting invitations.\n\nThen another thought crossed my mind: when did we",
+   "n_bytes_prompt": 238,
+   "continuacao_humana": "become so dependent on a single technology company that losing access to one application could disrupt our entire working routine? And what is the financial and environmental cost of that dependence?\n\nWe regularly discuss sustainability in terms of reducing plastic, cutting carbon emissions and consuming less energy. But the digital systems we rely on every day also have huge environmental",
+   "prompt_60_palavras": "When I arrived at work to discover that Outlook had vanished from my computer, I wondered how I was supposed to get through my working day. No emails. No calendar. No meeting invitations. Then another thought crossed my mind: when did we become so dependent on a single technology company that losing access to one application could disrupt our entire",
+   "continuacao_humana_apos_60_palavras": "working routine? And what is the financial and environmental cost of that dependence? We regularly discuss sustainability in terms of reducing plastic, cutting carbon emissions and consuming less energy. But the digital systems we rely on every day also have huge environmental consequences. As world leaders gather at the UN climate summit, Cop31, in Turkey, perhaps it is time to ask an"
+  },
+  {
+   "prompt_id": "p43",
+   "doc_id": "gv_024",
+   "fonte": "globalvoices",
+   "prompt": "Forty-eight hours after losing the runoff in Brazil to incumbent Luiz Inácio Lula da Silva, Flávio Bolsonaro, former president Jair Bolsonaro’s eldest son, a senator representing Rio de Janeiro, fled to the United States. From there,",
+   "n_bytes_prompt": 237,
+   "continuacao_humana": "where his brother Eduardo, a former congressman, has lived since February 2025, he continues to challenge the results of the election he lost by 4.4 million votes, as attested by the Electoral Court (TSE), the Organization of American States (OAS), and other right-led governments in the region.\n\nUpon landing in Miami, Flávio published a letter proclaiming himself “the true president of",
+   "prompt_60_palavras": "Forty-eight hours after losing the runoff in Brazil to incumbent Luiz Inácio Lula da Silva, Flávio Bolsonaro, former president Jair Bolsonaro’s eldest son, a senator representing Rio de Janeiro, fled to the United States. From there, where his brother Eduardo, a former congressman, has lived since February 2025, he continues to challenge the results of the election he lost by",
+   "continuacao_humana_apos_60_palavras": "4.4 million votes, as attested by the Electoral Court (TSE), the Organization of American States (OAS), and other right-led governments in the region. Upon landing in Miami, Flávio published a letter proclaiming himself “the true president of Brazil” and “president-elect of Brazil.” After 22 minutes — and a demand from the US Department of State — he retracted to “the leader of"
+  },
+  {
+   "prompt_id": "p44",
+   "doc_id": "tc_031",
+   "fonte": "theconversation",
+   "prompt": "Gravitational waves are ripples in spacetime, created by massive accelerating objects. They are particularly powerful when extremely dense objects, like black holes, orbit one another and collide. These waves were long deemed undetectable.",
+   "n_bytes_prompt": 239,
+   "continuacao_humana": "They were even dismissed as mathematical coordinate artefacts and thought to be too weak to measure.\n\nThat changed in 2015, when scientists detected the first gravitational-wave signal. The breakthrough was made possible by advances in technology, particularly highly sensitive laser instruments designed to measure incredibly small changes in distance.\n\nThese instruments can detect the tiny",
+   "prompt_60_palavras": "Gravitational waves are ripples in spacetime, created by massive accelerating objects. They are particularly powerful when extremely dense objects, like black holes, orbit one another and collide. These waves were long deemed undetectable. They were even dismissed as mathematical coordinate artefacts and thought to be too weak to measure. That changed in 2015, when scientists detected the first gravitational-wave signal.",
+   "continuacao_humana_apos_60_palavras": "The breakthrough was made possible by advances in technology, particularly highly sensitive laser instruments designed to measure incredibly small changes in distance. These instruments can detect the tiny stretching and squeezing of space-time caused by passing gravitational waves. It was the culmination of nearly 100 years of research and development. For three months it was the only detection."
+  },
+  {
+   "prompt_id": "p45",
+   "doc_id": "gr_018",
+   "fonte": "grist",
+   "prompt": "This story is made possible through a partnership between Grist and The Flatwater Free Press, Nebraska’s first independent, nonprofit newsroom focused on investigations and feature stories.\n\nStanding before the Otoe County Board and a",
+   "n_bytes_prompt": 236,
+   "continuacao_humana": "room of neighbors, Wynee Benedict ticked through a long list of concerns.\n\nDo we have enough water for them? Who pays for their power? What if they create a heat island?\n\nThe source of Benedict’s worries: data centers. Since learning earlier this year that their county, south of Omaha and a little east of Lincoln, could become home to a new data center, Otoe residents have been abuzz with",
+   "prompt_60_palavras": "This story is made possible through a partnership between Grist and The Flatwater Free Press, Nebraska’s first independent, nonprofit newsroom focused on investigations and feature stories. Standing before the Otoe County Board and a room of neighbors, Wynee Benedict ticked through a long list of concerns. Do we have enough water for them? Who pays for their power? What if",
+   "continuacao_humana_apos_60_palavras": "they create a heat island? The source of Benedict’s worries: data centers. Since learning earlier this year that their county, south of Omaha and a little east of Lincoln, could become home to a new data center, Otoe residents have been abuzz with questions and concerns like Benedict’s, leading some residents to call for a temporary ban on the industry. That’s effectively what the board did"
+  },
+  {
+   "prompt_id": "p46",
+   "doc_id": "gv_026",
+   "fonte": "globalvoices",
+   "prompt": "The Kitab Jatra Festival has quickly become one of the most vibrant platforms for celebrating Nepali literature, books and culture. The Festival is organised and hosted by the Kitab Yatra Foundation, a Nepal-based organisation promoting",
+   "n_bytes_prompt": 236,
+   "continuacao_humana": "literature, reading, art and cultural exchange. Since its launch in 2018, the festival has grown from a local gathering into a dynamic international event, connecting readers and writers not only across Nepal but also in India, the UK, and the USA, with plans to expand to Dubai, Australia, Portugal, Belgium and Germany. Working in collaboration with various organisations and institutions, it has",
+   "prompt_60_palavras": "The Kitab Jatra Festival has quickly become one of the most vibrant platforms for celebrating Nepali literature, books and culture. The Festival is organised and hosted by the Kitab Yatra Foundation, a Nepal-based organisation promoting literature, reading, art and cultural exchange. Since its launch in 2018, the festival has grown from a local gathering into a dynamic international event, connecting",
+   "continuacao_humana_apos_60_palavras": "readers and writers not only across Nepal but also in India, the UK, and the USA, with plans to expand to Dubai, Australia, Portugal, Belgium and Germany. Working in collaboration with various organisations and institutions, it has created a global stage where Nepali voices are shared, celebrated and amplified. At the heart of this movement is Rishi Ram Adhikari, Founder and Chairman of the Kitab"
+  },
+  {
+   "prompt_id": "p47",
+   "doc_id": "wp_017",
+   "fonte": "wikipedia_2026",
+   "prompt": "My Dear Gangster Oppa (Thai: พี่นักเลงที่รัก) is a 2023 Thai television series in the romantic drama, romantic comedy and boys' love (BL) genres, directed by Dome Jade Bunyoprakarn and starring Nichakoon",
+   "n_bytes_prompt": 233,
+   "continuacao_humana": "Khajornborirak (Meen) and Krittanun Aunchananun (Ping). The series is based on a Korean webtoon of the same name.\n\nThe series aired from 26 October to 14 December 2023, with weekly episodes on Thursdays on the iQIYI platform.\n\nGuy (Ping) is a humanities student who has always had trouble fitting in. During high school, he befriended Wal (Winner), who became his only close friend. Over time, Guy",
+   "prompt_60_palavras": "My Dear Gangster Oppa (Thai: พี่นักเลงที่รัก) is a 2023 Thai television series in the romantic drama, romantic comedy and boys' love (BL) genres, directed by Dome Jade Bunyoprakarn and starring Nichakoon Khajornborirak (Meen) and Krittanun Aunchananun (Ping). The series is based on a Korean webtoon of the same name. The series aired from 26 October to 14 December 2023, with",
+   "continuacao_humana_apos_60_palavras": "weekly episodes on Thursdays on the iQIYI platform. Guy (Ping) is a humanities student who has always had trouble fitting in. During high school, he befriended Wal (Winner), who became his only close friend. Over time, Guy fell in love with Wal but never had the courage to confess. On Wal's birthday, Guy finally decides to declare his feelings, only to find out that Wal already has a girlfriend."
+  },
+  {
+   "prompt_id": "p48",
+   "doc_id": "gr_002",
+   "fonte": "grist",
+   "prompt": "Coming into the Milan-Cortina Olympics, an American hadn’t won a medal in men’s cross-country skiing in half a century. A few days into the Games, though, Vermonter Ben Ogden squeaked through the classic sprint semifinals. Suddenly",
+   "n_bytes_prompt": 235,
+   "continuacao_humana": "there was hope. In the final, Ogden pushed across the Tesero Stadium finish line in second — breaking the drought.\n\nAsked afterward if he thought it might take another 50 years for the next podium, he said no. Five days later, he and Gus Schumacher made good on that when they took silver in the team sprint.\n\nWith two days of competition remaining, U.S. skiers and snowboarders have already earned",
+   "prompt_60_palavras": "Coming into the Milan-Cortina Olympics, an American hadn’t won a medal in men’s cross-country skiing in half a century. A few days into the Games, though, Vermonter Ben Ogden squeaked through the classic sprint semifinals. Suddenly there was hope. In the final, Ogden pushed across the Tesero Stadium finish line in second — breaking the drought. Asked afterward if he",
+   "continuacao_humana_apos_60_palavras": "thought it might take another 50 years for the next podium, he said no. Five days later, he and Gus Schumacher made good on that when they took silver in the team sprint. With two days of competition remaining, U.S. skiers and snowboarders have already earned more than a dozen medals at these Games — including Mikaela Shiffrin’s gold in the alpine slalom, Chloe Kim’s silver in halfpipe"
+  },
+  {
+   "prompt_id": "p49",
+   "doc_id": "tc_000",
+   "fonte": "theconversation",
+   "prompt": "Research consistently shows that autistic people face higher risks of mental health difficulties and are more likely to think about or attempt suicide than the general population.\n\nFor example, a 2014 study found that up to 66% of those",
+   "n_bytes_prompt": 236,
+   "continuacao_humana": "surveyed had had suicidal thoughts (compared to 20% of non-autistic adults) and up to 35% have planned or attempted suicide. There may be many reasons for this, but it is thought that pressures such as chronic stress, isolation and bullying, compounded by trauma, anxiety and inadequate support, can lead to exhaustion and hopelessness.\n\nWe need to find ways to intervene earlier with autistic young",
+   "prompt_60_palavras": "Research consistently shows that autistic people face higher risks of mental health difficulties and are more likely to think about or attempt suicide than the general population. For example, a 2014 study found that up to 66% of those surveyed had had suicidal thoughts (compared to 20% of non-autistic adults) and up to 35% have planned or attempted suicide. There",
+   "continuacao_humana_apos_60_palavras": "may be many reasons for this, but it is thought that pressures such as chronic stress, isolation and bullying, compounded by trauma, anxiety and inadequate support, can lead to exhaustion and hopelessness. We need to find ways to intervene earlier with autistic young people, to build wellbeing, prevent crisis and create safer environments around them. To help us do this, we need to look at the"
+  },
+  {
+   "prompt_id": "p50",
+   "doc_id": "gr_032",
+   "fonte": "grist",
+   "prompt": "It’s 3 a.m. and the beach in El Bosque, in southeast Mexico, is humming with small talk and laughter as Viviana Velázquez eases out of her hammock and dashes to the shoreline to greet a boat returning with the night’s catch.",
+   "n_bytes_prompt": 229,
+   "continuacao_humana": "Velázquez, 38, and her 13-year-old daughter, Marlene, help the tired fishermen unload the ice boxes and heave a plastic crate full of bonito to the cooperative to be weighed.\n\nThe captain pays Velázquez for her help in fish. She saves a couple to fry for breakfast and cashes in the rest for 50 pesos, the equivalent of about $3, and heads back to her hammock, where some friends are eating",
+   "prompt_60_palavras": "It’s 3 a.m. and the beach in El Bosque, in southeast Mexico, is humming with small talk and laughter as Viviana Velázquez eases out of her hammock and dashes to the shoreline to greet a boat returning with the night’s catch. Velázquez, 38, and her 13-year-old daughter, Marlene, help the tired fishermen unload the ice boxes and heave a plastic",
+   "continuacao_humana_apos_60_palavras": "crate full of bonito to the cooperative to be weighed. The captain pays Velázquez for her help in fish. She saves a couple to fry for breakfast and cashes in the rest for 50 pesos, the equivalent of about $3, and heads back to her hammock, where some friends are eating pastries while catching up on the past week’s dramas. This work is known locally as garrulear. For decades it was an important"
+  },
+  {
+   "prompt_id": "p51",
+   "doc_id": "kf_021",
+   "fonte": "kffhealthnews",
+   "prompt": "A cadre of elite techies, financiers, and high-level Trump administration officials have spent a year quietly charting an extraordinary and rapid campaign to persuade Americans to use apps and other artificial intelligence-powered tools to",
+   "n_bytes_prompt": 239,
+   "continuacao_humana": "manage their healthcare and medical records.\n\nAs that campaign has unfolded, administration officials have granted tech companies an unusual opportunity to nudge the nation’s health department toward a loosely regulated future for AI health apps in which the government reimburses them for services as it does medical professionals.\n\nIn February, federal health officials invited those businesses",
+   "prompt_60_palavras": "A cadre of elite techies, financiers, and high-level Trump administration officials have spent a year quietly charting an extraordinary and rapid campaign to persuade Americans to use apps and other artificial intelligence-powered tools to manage their healthcare and medical records. As that campaign has unfolded, administration officials have granted tech companies an unusual opportunity to nudge the nation’s health department",
+   "continuacao_humana_apos_60_palavras": "toward a loosely regulated future for AI health apps in which the government reimburses them for services as it does medical professionals. In February, federal health officials invited those businesses — including tech giants Microsoft, Anthropic, OpenAI, Apple, and Google — to a listening session on conversational AI products for patients, such as chatbots. Representatives from at least 35"
+  },
+  {
+   "prompt_id": "p52",
+   "doc_id": "gr_019",
+   "fonte": "grist",
+   "prompt": "Often seen as a black box of information, data centers in Nebraska will be forced to reveal more about their operations, like their annual water use and power demand, to the state, following the recent passing of a new law by the Nebraska",
+   "n_bytes_prompt": 238,
+   "continuacao_humana": "Legislature. Jesse Bradley, director of the Department of Water, Energy, and Environment, said the state agency will then see what information gaps remain, but that the legislation is a “great start” and will help with future planning.\n\nIn addition to electricity production, water has emerged as a point of contention as companies look to build more data centers in Nebraska. Local residents,",
+   "prompt_60_palavras": "Often seen as a black box of information, data centers in Nebraska will be forced to reveal more about their operations, like their annual water use and power demand, to the state, following the recent passing of a new law by the Nebraska Legislature. Jesse Bradley, director of the Department of Water, Energy, and Environment, said the state agency will",
+   "continuacao_humana_apos_60_palavras": "then see what information gaps remain, but that the legislation is a “great start” and will help with future planning. In addition to electricity production, water has emerged as a point of contention as companies look to build more data centers in Nebraska. Local residents, researchers, and regulators worry that new data centers could bring about water shortages in a state where water"
+  },
+  {
+   "prompt_id": "p53",
+   "doc_id": "wp_005",
+   "fonte": "wikipedia_2026",
+   "prompt": "Álvaro Roberto Ramos Chaves (born 6 December 1983) is a Costa Rican computer scientist, economist, academic and politician who served as President of the Costa Rican Social Security Fund in 2022. A member of the National Liberation Party,",
+   "n_bytes_prompt": 239,
+   "continuacao_humana": "he was the party's presidential candidate in the 2026 general election.\n\nRamos began his public career in the Ministry of Finance, serving as Director General from 2011 to 2012 and as Vice Minister of Revenue from 2012 to 2014. He subsequently worked at the Central Bank of Costa Rica and headed the Superintendence of Pensions before working in academia and at the International Labour Organization.",
+   "prompt_60_palavras": "Álvaro Roberto Ramos Chaves (born 6 December 1983) is a Costa Rican computer scientist, economist, academic and politician who served as President of the Costa Rican Social Security Fund in 2022. A member of the National Liberation Party, he was the party's presidential candidate in the 2026 general election. Ramos began his public career in the Ministry of Finance, serving",
+   "continuacao_humana_apos_60_palavras": "as Director General from 2011 to 2012 and as Vice Minister of Revenue from 2012 to 2014. He subsequently worked at the Central Bank of Costa Rica and headed the Superintendence of Pensions before working in academia and at the International Labour Organization. He has also worked as an independent consultant on economic policy, social protection, and institutional reform. Álvaro Roberto Ramos"
+  },
+  {
+   "prompt_id": "p54",
+   "doc_id": "wn_001",
+   "fonte": "wikinews",
+   "prompt": "On Saturday, the family of American musician and songwriter Bob Weir announced that he had died surrounded by loved ones. The former guitarist and vocalist of the rock band Grateful Dead was 78. His family announced his death via Instagram,",
+   "n_bytes_prompt": 240,
+   "continuacao_humana": "noting that he had recently fought a cancer diagnosis but died due to \"underlying lung issues\". The announcement did not specify the date of Weir's death.\n\nWeir played rhythm guitar and sang with American psychedelic rock band the Grateful Dead for decades, and also wrote some of their songs, including the hit \"Sugar Magnolia\", a staple of Grateful Dead concerts. He also had a long solo career,",
+   "prompt_60_palavras": "On Saturday, the family of American musician and songwriter Bob Weir announced that he had died surrounded by loved ones. The former guitarist and vocalist of the rock band Grateful Dead was 78. His family announced his death via Instagram, noting that he had recently fought a cancer diagnosis but died due to \"underlying lung issues\". The announcement did not",
+   "continuacao_humana_apos_60_palavras": "specify the date of Weir's death. Weir played rhythm guitar and sang with American psychedelic rock band the Grateful Dead for decades, and also wrote some of their songs, including the hit \"Sugar Magnolia\", a staple of Grateful Dead concerts. He also had a long solo career, making various groups with fellow Grateful Dead alumni, and playing live until months before his death. Weir was born Robert"
+  },
+  {
+   "prompt_id": "p55",
+   "doc_id": "kf_006",
+   "fonte": "kffhealthnews",
+   "prompt": "Enrollment in the Affordable Care Act continues to erode as some customers struggle to make premium payments, with the declining numbers churning market uncertainty for insurers. In response, insurers are likely to raise rates again next",
+   "n_bytes_prompt": 237,
+   "continuacao_humana": "year, following this year’s larger-than-typical hikes.\n\nSign-ups were already down in January by about 1.2 million from last year’s record enrollment. For this year, enrollees then faced premiums that increased, on average, by 26%. On top of that, subsidies that help people purchase coverage shrank or vanished.\n\nNow experts are watching how many of the approximately 23 million people who",
+   "prompt_60_palavras": "Enrollment in the Affordable Care Act continues to erode as some customers struggle to make premium payments, with the declining numbers churning market uncertainty for insurers. In response, insurers are likely to raise rates again next year, following this year’s larger-than-typical hikes. Sign-ups were already down in January by about 1.2 million from last year’s record enrollment. For this year,",
+   "continuacao_humana_apos_60_palavras": "enrollees then faced premiums that increased, on average, by 26%. On top of that, subsidies that help people purchase coverage shrank or vanished. Now experts are watching how many of the approximately 23 million people who enrolled will fail to pay their share of premiums. While available data on premium payments is mainly from January, a few states that run their own ACA markets have released"
+  },
+  {
+   "prompt_id": "p56",
+   "doc_id": "kf_022",
+   "fonte": "kffhealthnews",
+   "prompt": "CHATHAM COUNTY, N.C. — Despite being in one of the nation’s fastest-growing states, this rural county of roughly 85,000 people is still brimming with red foxes, coyotes, white-tailed deer, and wild turkeys.\n\nBut in recent months,",
+   "n_bytes_prompt": 233,
+   "continuacao_humana": "Enbridge Gas North Carolina’s proposed plans for a natural gas pipeline have exposed how population growth, here and across the nation, is driving a divide between wealthy newcomers and longtime residents.\n\nChatham has grown into one of North Carolina’s most affluent counties, fueled by an influx of new residents in its northeastern corner. Yet the pipeline would run from Moncure to Siler",
+   "prompt_60_palavras": "CHATHAM COUNTY, N.C. — Despite being in one of the nation’s fastest-growing states, this rural county of roughly 85,000 people is still brimming with red foxes, coyotes, white-tailed deer, and wild turkeys. But in recent months, Enbridge Gas North Carolina’s proposed plans for a natural gas pipeline have exposed how population growth, here and across the nation, is driving a",
+   "continuacao_humana_apos_60_palavras": "divide between wealthy newcomers and longtime residents. Chatham has grown into one of North Carolina’s most affluent counties, fueled by an influx of new residents in its northeastern corner. Yet the pipeline would run from Moncure to Siler City, two communities where the per capita income is roughly $25,000 a year, or about half the income typical for the region. And it’s raising familiar"
+  },
+  {
+   "prompt_id": "p57",
+   "doc_id": "kf_027",
+   "fonte": "kffhealthnews",
+   "prompt": "Chris McQueen finished treatment for leukemia a year and a half ago, but the ads for fake cures never stopped.\n\nJuice cleanses to cure cancer, “natural” cancer treatments, clinics in Mexico promising full recovery with little",
+   "n_bytes_prompt": 229,
+   "continuacao_humana": "chemotherapy — all appeared on McQueen’s mobile phone during routine oncologist visits and monthly bloodwork.\n\nMcQueen and others have taken to social media to vent about companies known as data brokers tracking their whereabouts via their smartphones’ location data, connecting it with other data gathered about them, and then drawing inferences about their health struggles to sell to",
+   "prompt_60_palavras": "Chris McQueen finished treatment for leukemia a year and a half ago, but the ads for fake cures never stopped. Juice cleanses to cure cancer, “natural” cancer treatments, clinics in Mexico promising full recovery with little chemotherapy — all appeared on McQueen’s mobile phone during routine oncologist visits and monthly bloodwork. McQueen and others have taken to social media to",
+   "continuacao_humana_apos_60_palavras": "vent about companies known as data brokers tracking their whereabouts via their smartphones’ location data, connecting it with other data gathered about them, and then drawing inferences about their health struggles to sell to companies hawking unproven treatments. “It makes me feel sick to my stomach,” said McQueen, who lives in San Diego and fears some patients are putting themselves at"
+  },
+  {
+   "prompt_id": "p58",
+   "doc_id": "gr_009",
+   "fonte": "grist",
+   "prompt": "Hawaiʻi has some of the freshest air in the nation, but in some parts of the state hazy skies can impact tourism and public health.\n\nNow, the U.S. Environmental Protection Agency has pumped the brakes on a multi-decade effort to improve",
+   "n_bytes_prompt": 237,
+   "continuacao_humana": "visibility and reduce fine particulates and other man-made pollutants.\n\nOn May 15, the agency announced it had partially denied Hawaiʻi’s 2024 Regional Haze State Implementation Plan, a detailed proposal that lays out the state’s intention to comply with the federal Clean Air Act. The plan was designed specifically to reduce haze in two iconic places: Hawaiʻi Volcanoes National Park on the",
+   "prompt_60_palavras": "Hawaiʻi has some of the freshest air in the nation, but in some parts of the state hazy skies can impact tourism and public health. Now, the U.S. Environmental Protection Agency has pumped the brakes on a multi-decade effort to improve visibility and reduce fine particulates and other man-made pollutants. On May 15, the agency announced it had partially denied",
+   "continuacao_humana_apos_60_palavras": "Hawaiʻi’s 2024 Regional Haze State Implementation Plan, a detailed proposal that lays out the state’s intention to comply with the federal Clean Air Act. The plan was designed specifically to reduce haze in two iconic places: Hawaiʻi Volcanoes National Park on the Big Island and Haleakalā National Park on Maui. Because the two parks are designated as Class I under the Clean Air Act, their"
+  },
+  {
+   "prompt_id": "p59",
+   "doc_id": "gv_011",
+   "fonte": "globalvoices",
+   "prompt": "The traditional medicine market in Ghana, West Africa, is thriving, offering countless cures passed down by generations of Indigenous Ga and Twi tribes. As prices for Western pharmaceuticals and Western medical care rise, Ghanaians are",
+   "n_bytes_prompt": 235,
+   "continuacao_humana": "relying on the medical remedies they have always turned to: plants.\n\nDr. Kofi Donkor, deputy director of the Center for Plant Medicine Research, and an expert on the medical benefits of many traditional Ghanaian plants, noted:\n\nThe traditional medicine practitioners themselves, for them, it is a profession. It is something that has been passed down from generation to generation to them. So they",
+   "prompt_60_palavras": "The traditional medicine market in Ghana, West Africa, is thriving, offering countless cures passed down by generations of Indigenous Ga and Twi tribes. As prices for Western pharmaceuticals and Western medical care rise, Ghanaians are relying on the medical remedies they have always turned to: plants. Dr. Kofi Donkor, deputy director of the Center for Plant Medicine Research, and an",
+   "continuacao_humana_apos_60_palavras": "expert on the medical benefits of many traditional Ghanaian plants, noted: The traditional medicine practitioners themselves, for them, it is a profession. It is something that has been passed down from generation to generation to them. So they know how to use plants properly. Indeed, let me admit that for us in research, our primary source of knowledge, and in botanical research is from the"
+  },
+  {
+   "prompt_id": "p60",
+   "doc_id": "kf_013",
+   "fonte": "kffhealthnews",
+   "prompt": "On an August morning two years ago, Meredith Melville was crossing Piedmont Avenue in Oakland, California, to meet a friend at a cafe. While in the crosswalk, she noticed a car some distance away.\n\nPerhaps she misjudged its speed, she said,",
+   "n_bytes_prompt": 240,
+   "continuacao_humana": "because she’d walked only partway across the street when the car, a Toyota sedan, came bearing down on her.\n\n“She should have seen me,” Melville said of the driver. “All of a sudden she was there, and I didn’t have any way to get out of her way. I flew I don’t know how many feet.”\n\nPassersby came to help; the police and an ambulance arrived. Soon Melville, a retired teacher, was at a",
+   "prompt_60_palavras": "On an August morning two years ago, Meredith Melville was crossing Piedmont Avenue in Oakland, California, to meet a friend at a cafe. While in the crosswalk, she noticed a car some distance away. Perhaps she misjudged its speed, she said, because she’d walked only partway across the street when the car, a Toyota sedan, came bearing down on her.",
+   "continuacao_humana_apos_60_palavras": "“She should have seen me,” Melville said of the driver. “All of a sudden she was there, and I didn’t have any way to get out of her way. I flew I don’t know how many feet.” Passersby came to help; the police and an ambulance arrived. Soon Melville, a retired teacher, was at a hospital being treated for multiple fractures. Surgeons replaced her right hip and repaired her broken right"
+  },
+  {
+   "prompt_id": "p61",
+   "doc_id": "wp_015",
+   "fonte": "wikipedia_2026",
+   "prompt": "Charlotte Augusta Gibbes (February 27, 1825 – December 12, 1887) was an American philanthropist and co-founder of the New York Cancer Hospital, the first hospital in the United States dedicated exclusively to the treatment of cancer. She",
+   "n_bytes_prompt": 239,
+   "continuacao_humana": "personally funded $225,000 (equivalent to approximately $7.5 million in 2024) for the hospital's first wing. The institution opened on December 7, 1887. Charlotte died of uterine cancer five days later. She never entered the building she built. The hospital later became Memorial Sloan Kettering Cancer Center, the world's oldest and largest private cancer center.\n\nCharlotte was the wife of John",
+   "prompt_60_palavras": "Charlotte Augusta Gibbes (February 27, 1825 – December 12, 1887) was an American philanthropist and co-founder of the New York Cancer Hospital, the first hospital in the United States dedicated exclusively to the treatment of cancer. She personally funded $225,000 (equivalent to approximately $7.5 million in 2024) for the hospital's first wing. The institution opened on December 7, 1887. Charlotte",
+   "continuacao_humana_apos_60_palavras": "died of uterine cancer five days later. She never entered the building she built. The hospital later became Memorial Sloan Kettering Cancer Center, the world's oldest and largest private cancer center. Charlotte was the wife of John Jacob Astor III and the mother of William Waldorf Astor, 1st Viscount Astor. Born in Charleston, South Carolina, she descended from Robert Gibbes (1644–1715),"
+  },
+  {
+   "prompt_id": "p62",
+   "doc_id": "tc_036",
+   "fonte": "theconversation",
+   "prompt": "Spain’s election played out broadly as expected. The conservative People’s Party (PP) won and, together with the far-right Vox, has the majority needed to govern – most probably in coalition.\n\nBut the real story is the success of Vox.",
+   "n_bytes_prompt": 240,
+   "continuacao_humana": "As the only one of the main parties to have increased its parliamentary representation, up 19 seats from 33 after the 2023 election, it will have considerable bargaining power in the forthcoming negotiations.\n\nFew would have predicted this outcome ten years ago. In the 2015 general election, and the subsequent repeat of the vote in 2016, it was Podemos on the far left that posed the most serious",
+   "prompt_60_palavras": "Spain’s election played out broadly as expected. The conservative People’s Party (PP) won and, together with the far-right Vox, has the majority needed to govern – most probably in coalition. But the real story is the success of Vox. As the only one of the main parties to have increased its parliamentary representation, up 19 seats from 33 after the",
+   "continuacao_humana_apos_60_palavras": "2023 election, it will have considerable bargaining power in the forthcoming negotiations. Few would have predicted this outcome ten years ago. In the 2015 general election, and the subsequent repeat of the vote in 2016, it was Podemos on the far left that posed the most serious challenge to the dominance of the PP and the Spanish Socialist Workers’ Party (PSOE). Yet, a decade later, Podemos has"
+  },
+  {
+   "prompt_id": "p63",
+   "doc_id": "wn_000",
+   "fonte": "wikinews",
+   "prompt": "The president of Venezuela, Nicolás Maduro, has been captured by the United States on Saturday at around 3 am UTC-4, according to a post by US president Donald Trump on social media. Trump has told reporters Maduro had been “in a house",
+   "n_bytes_prompt": 238,
+   "continuacao_humana": "that was more like a fortress”, in the country’s capital, Caracas. Trump justified this action by claiming that Maduro is the leader of the Cartel de los Soles, and pushing illegal immigration of dangerous individuals in the United States. Yván Gil Pinto, Venezuela’s foreign minister, said the country has requested a United Nations Security Council meeting to be held after the attack.\n\nThe",
+   "prompt_60_palavras": "The president of Venezuela, Nicolás Maduro, has been captured by the United States on Saturday at around 3 am UTC-4, according to a post by US president Donald Trump on social media. Trump has told reporters Maduro had been “in a house that was more like a fortress”, in the country’s capital, Caracas. Trump justified this action by claiming that",
+   "continuacao_humana_apos_60_palavras": "Maduro is the leader of the Cartel de los Soles, and pushing illegal immigration of dangerous individuals in the United States. Yván Gil Pinto, Venezuela’s foreign minister, said the country has requested a United Nations Security Council meeting to be held after the attack. The BBC reports airstrikes in Caracas targeting La Carlota, an airbase and Fort Tiuna, a military base where the United"
+  }
+ ]
+}
