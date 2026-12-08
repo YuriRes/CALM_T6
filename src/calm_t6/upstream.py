@@ -15,7 +15,8 @@ import torch
 
 from .paths import CHECKPOINTS, UPSTREAM
 
-PASTAS = {"autoencoder": "CALM-Autoencoder", "m": "CALM-M", "l": "CALM-L", "xl": "CALM-XL"}
+PASTAS = {"autoencoder": "CALM-Autoencoder", "m": "CALM-M", "l": "CALM-L", "xl": "CALM-XL",
+          "juiz": "Qwen2.5-0.5B", "pythia": "pythia-410m"}
 
 
 def caminho_checkpoint(nome: str) -> Path:

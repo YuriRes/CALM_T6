@@ -9,6 +9,7 @@ mesmos arquivos. O CALM-M foi reenviado pelo autor em 02/12/2025 porque o arquiv
 estava corrompido (issue #14); a revisão abaixo já é a corrigida.
 
 Tamanhos: autoencoder 0,3 GB | M 1,8 GB | L 3,2 GB | XL 3,9 GB.
+Para o E5: python scripts/baixar_checkpoints.py juiz pythia (Qwen2.5-0.5B 1,0 GB | Pythia-410M 0,9 GB).
 """
 
 import argparse
@@ -46,10 +47,25 @@ MODELOS = {
         ["config.json", "generation_config.json", "pytorch_model.bin", "tokenizer.json",
          "tokenizer_config.json", "special_tokens_map.json"],
     ),
+    # E5: juiz externo (perplexidade do texto gerado) e um LM discreto de referência,
+    # treinado no mesmo corpus do CALM (The Pile). Ambos Apache-2.0.
+    "juiz": (
+        "Qwen/Qwen2.5-0.5B",
+        "060db6499f32faf8b98477b0a26969ef7d8b9987",
+        ["config.json", "generation_config.json", "model.safetensors", "tokenizer.json",
+         "tokenizer_config.json", "vocab.json", "merges.txt"],
+    ),
+    "pythia": (
+        "EleutherAI/pythia-410m",
+        "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+        ["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json",
+         "special_tokens_map.json"],
+    ),
 }
 
 # Pasta local de cada modelo (usada também por src/calm_t6/upstream.py).
-PASTAS = {"autoencoder": "CALM-Autoencoder", "m": "CALM-M", "l": "CALM-L", "xl": "CALM-XL"}
+PASTAS = {"autoencoder": "CALM-Autoencoder", "m": "CALM-M", "l": "CALM-L", "xl": "CALM-XL",
+          "juiz": "Qwen2.5-0.5B", "pythia": "pythia-410m"}
 
 
 def main() -> int:

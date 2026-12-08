@@ -251,3 +251,60 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
   pelo `ampliacao_64.py`, sem mudança no código.
 - Com N = 20.000, M 21,0, L 16,7 e XL 13,3 de ppl GPT-2 (humano 29,3): a escada M > L > XL aparece em todas as regras com
   temperatura, e o "the the" cai com a escala (1,97 → 0,76 → 0,39 por 100 palavras).
+
+## 08/12/2026: regras de amostragem (E5) e o K do autoencoder (E13 e E13b) (Yuri)
+
+**Integração com o trabalho do Gustavo**
+- O E5 e o estudo do K foram feitos num clone que não tinha os 26 commits do Gustavo (E2, E8–E10). O estudo do K
+  nasceu com os nomes provisórios **E8 e E8b**, que colidiam com a faixa E8–E12 reservada à investigação de coerência.
+  **Decisão:** renumerar para **E13** (o K do autoencoder) e **E13b** (o K e a temperatura). As propostas novas
+  ficaram com E14–E16.
+- Ao ler o E9, duas ideias do nosso plano saíram da lista por já estarem cobertas: o filtro pela confiança do
+  decoder (≈ B-reprojecao-ciclo) e o acerto por posição com texto deslocado (≈ B-intrabloco, A-fase-grade). O E9 também
+  testou o medoide e o centróide com juízes cegos (não melhoram a coerência), o que entra na leitura do E5.
+- **Registro:** as rodadas de 08/12 foram feitas **antes** de commitar o código e com os nomes provisórios (pastas
+  `experiments/e08_k_autoencoder/`, `results/e08_k_autoencoder/`, `checkpoints/e08/`). O código deste commit é o
+  mesmo, só com os nomes trocados. Para seguir a regra do grupo, o E5, o E13b e a avaliação do E13 rodam de novo
+  com o repositório limpo; os resultados entram num commit separado.
+
+**E5**
+- As regras novas ficaram em `src/calm_t6/amostragem.py`, com um laço de geração próprio. Antes de medir, conferimos
+  que ele reproduz o `generate()` oficial token a token, com a mesma semente (T = 1 e lote T = 1/2; 6 de 6 idênticos).
+- **Avaliação:** o BrierLM só vale para T = 1, então a qualidade foi medida por um juiz externo (Qwen2.5-0.5B) e sempre
+  ao lado de repetição e diversidade. Sem isso, a "média das amostras", que só repete "the the the", pareceria a
+  melhor regra (PPL 7, abaixo do texto humano).
+- **Beco:** o documento 28 do WikiText-103 (teste) tem só 34 tokens. A primeira rodada caiu nele, e documentos curtos
+  passaram a ser pulados.
+- **Diagnóstico:** na primeira versão, o efeito do ruído igual para todo contexto podia ser só o ruído do alvo do VAE
+  (z = μ + σ·ε). Acrescentamos a variância do posterior nos blocos verdadeiros para comparar: 16,6 contra 46,5, então
+  o efeito é real.
+- Baixados o Qwen2.5-0.5B (juiz) e o Pythia-410M (referência discreta), com revisões fixadas em
+  `scripts/baixar_checkpoints.py` (`juiz`, `pythia`).
+
+**E13 (pedido do grupo: testar outros K)**
+- O paper varia K só no sistema completo. Não existe backbone público com K ≠ 4, e treinar um é inviável no
+  notebook. **Decisão:** estudar o K onde ele age diretamente, no autoencoder (a mesma receita para todo K, partindo
+  do oficial). O efeito na temperatura fica com o E13b, que usa um LM discreto como distribuição "perfeita" dos blocos.
+- Dados de treino: WikiText-103 (treino, raw, por documento), revisão fixada em `calm_t6.data.WIKITEXT_TREINO`,
+  tokenizado em cache (`data/cache/`, fora do git).
+- **Conferido no paper** (HTML do arXiv, v1):
+  - K ∈ {1, 2, 4, 8} com latente l = 32K (§7.1);
+  - K = 2 custa quase metade com pouca perda, e K = 8 perde mais (§7.2);
+  - a reconstrução por K não é mostrada;
+  - "escalar o ruído da cabeça" aparece só como trabalho futuro (§8).
+
+  O E13 mantém l = 128 para todo K, de propósito: isola "mais tokens no mesmo vetor".
+- **Conferido no repositório oficial:** nenhuma issue treina outro K. A #20 (de um terceiro) estuda quantização com
+  d_z = 128 e K ∈ {4, 8, 16}. Nenhuma issue mede latência real nem fala do [PAD] no fim do prompt.
+- **Beco (E13b):** a primeira rodada (pesos fp32 com autocast, lotes de 100) passou dos 6 GB da GPU. O Windows não dá
+  erro nesse caso: passa o excesso para a memória compartilhada (3,2 GB de RAM via PCIe), e tudo fica ~12× mais lento.
+  Foram 4 h 17 min sem terminar, até interrompermos.
+  - **Como notar:** contador `\GPU Process Memory(*)\Shared Usage` no PowerShell.
+  - **Correção:** pesos bf16, lotes de 50 e `torch.cuda.set_per_process_memory_fraction(0.8)` nos scripts do E13,
+    que passam a dar OOM em vez de vazar. A rodada nova levou 44 min.
+- **Treino do E13:** 1000 passos de 16 384 tokens por K, a ~17 mil tokens/s depois do aquecimento (o lm_head de 128k
+  palavras domina). São ~17 min por K, em sequência: K = 4 (controle), 2, 8, 16, 1 e 3. No passo 1000, K = 8 e K = 16
+  ainda melhoravam. Por isso entra uma rodada extra de K = 8 com 3000 passos (`--rotulo _longo`), com o repositório
+  limpo.
+- A opção `--rotulo` e o padrão `--passos 1000` foram acrescentados ao `treinar_ae.py` durante a varredura. Isso não
+  mudou nenhuma rodada, porque todas passaram `--passos 1000` e nenhuma usou rótulo.

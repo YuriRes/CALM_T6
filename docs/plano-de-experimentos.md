@@ -1,6 +1,6 @@
 # Plano de experimentos
 
-Para o grupo. Atualizado em 05/12/2026. Pergunta do trabalho: **como melhorar o CALM?**
+Para o grupo. Atualizado em 08/12/2026. Pergunta do trabalho: **como melhorar o CALM?**
 Estratégia: responder com medidas às críticas que levaram à rejeição no ICLR 2026, partindo dos
 checkpoints públicos.
 
@@ -52,12 +52,17 @@ Os IDs concluídos têm ficha em [experimentos.md](experimentos.md).
 | E2 | Barras de erro e comparação pareada M × L (× XL); curva BrierLM × block_size | Wiky; issue #20 | §14.1.1, §1.2.6 | < 1 h GPU | ✅ (falta a curva de block_size) |
 | E3 | A cabeça como aprendizado supervisionado de p(z\|h): MSE, MDN, energy β = 1 e 2, profundidade | FBcT (ablações); FBcT, Wiky | §4, §6.5, §16.4.4 | horas GPU | a fazer |
 | E4 | Melhoria de treino: energy + λ·CE pelo decoder congelado | fiNd ("e treinando com CE?") | §5.4.4, §19.2.2 | horas a 1 dia GPU | a fazer |
-| E5 | Melhoria de amostragem sem retreino (temperatura por prefixo, medoide, ruído reduzido) | issues #14, #18; E1d | §12.3.2, §14.1 | horas GPU | a fazer |
+| E5 | Melhoria de amostragem sem retreino (temperatura por prefixo, medoide, ruído reduzido) | issues #14, #18; E1d | §12.3.2, §14.1 | 25 min GPU | rodado em 08/12 antes do commit; rodada limpa na fila |
 | E6 | Tarefa por amostragem: LAMBADA com IC, contra Pythia-410M e GPT-2 medium | os 4 revisores; issue #1 | §14.1.1, §5.2.5 | horas GPU | a fazer |
 | E7 | Recall em contexto (pares chave-valor) × alinhamento com os blocos de 4 tokens | yTzS | §12.1 | ~1 h GPU | a fazer |
 | E8 | N extremo (até 20.000 amostras por passo): o texto coerente está dentro do modelo? Abre a investigação de coerência (E8–E10) | issues #14, #18; E1c, E1d | §12.3.2, §14.1.3 | 91 min (M, 3050) + 61 min (L e XL, Spark) | ✅ |
 | E9 | Por que o CALM não gera texto coerente? Laço de 5 rodadas, 68 hipóteses registradas antes, controle pareado e validação adversarial | issues #14, #18; E1c, E8 | §12.3.2, §14.1, §19.2 | ≈ 5,6 h de GPU (Spark + 3050) | ✅ |
 | E10 | Experimento decisivo: (A) a cabeça não expressa o que o backbone sabe, ou (B) o h é pobre? Leituras sobre o backbone congelado (sondas lineares e um decoder pré-treinado), CALM-M contra a Pythia-410m e o Llama-1B | E9 | §5.4.4, §12.3 | ≈ 19,4 h de GPU (Spark, v2 a v7) | em andamento (referência longa do Llama); v2 a v7, v7L, braço Llama e julgamentos concluídos |
+| E13 | O K do autoencoder: K = 1, 2, 3, 4, 8 e 16 tokens por vetor, com o latente fixo em 128 (reconstrução, robustez, convergência) | pedido do grupo (08/12); paper §7.1–7.2 | §19.1, §19.2 | ~17 min GPU por K | em andamento |
+| E13b | O K e a temperatura: com um LM discreto no papel de um CALM perfeito, a temperatura em lote funcionaria para cada K? | issues #14, #18; E1d | §14.1.3, §12.3.2 | 44 min GPU | rodado em 08/12 antes do commit; rodada limpa na fila |
+| E14 | Temperatura pelo primeiro empate: sortear da cabeça até um bloco aparecer n vezes, em vez de um N fixo | E1d, E8, E13b | §14.1.3, §14.1.1 | minutos (CPU e GPU) | proposta |
+| E15 | Alinhamento do prompt: o `generate()` oficial completa o prompt com [PAD] no fim; comparar com cortar o fim ou completar no começo | ideia nova | §12.3.2 | minutos GPU | proposta |
+| E16 | Latência real: CALM-M × Pythia-410M no mesmo laço (lote 1, cache K/V, bf16) | afirmação de eficiência do paper | §12.3 | minutos GPU | proposta |
 
 ## O que já sabemos
 
@@ -153,6 +158,13 @@ Nasce do E1d. Alternativas à aproximação em lote:
 - **Avaliação:** o BrierLM só vale para T = 1, então usar um juiz externo: perplexidade das
   continuações num LM de referência + diversidade (distinct-n, repetição) + tempo por token.
   100 prompts do WikiText, 64 tokens, várias sementes.
+- **Rodado em 08/12 (Yuri)**, antes do commit do código: as regras ficam em `src/calm_t6/amostragem.py`;
+  a geração, o juiz (Qwen2.5-0.5B) e um diagnóstico ruído × contexto ficam em `experiments/e05_amostragem/`.
+  A ficha entra com os resultados da rodada limpa.
+- **O que o E9 já respondeu em parte** ([investigacao-coerencia.md](investigacao-coerencia.md)): decodificar o centróide
+  ou o medoide de N = 2.000 amostras não melhora a coerência julgada às cegas (preferência 0,033 e 0,20 contra o oficial),
+  e encolher a nuvem da cabeça não promoveu (F-dispersao-vs-margem). O E5 mede outra coisa (perplexidade de um juiz LM,
+  repetição e custo, em 100 prompts) e acrescenta a temperatura por prefixo e o ruído × α.
 
 ### E6: tarefa por amostragem, LAMBADA (horas)
 - **Tarefa:** prever a última palavra (LAMBADA OpenAI, 5153 exemplos). A acurácia é medida em
@@ -170,10 +182,81 @@ blocos de 4 tokens variando. Hipótese do revisor yTzS: arquiteturas "eficientes
 perplexidade, mas falham em copiar tokens exatos. No CALM pode piorar quando o valor fica partido
 entre dois blocos.
 
+### E13: o K do autoencoder (em andamento)
+Pedido do grupo em 08/12/2026: e se cada vetor guardasse K = 1, 2, 3, 8 ou 16 tokens em vez de 4?
+
+**O que o K muda no sistema**
+
+| Parte | O que acontece quando K cresce |
+|---|---|
+| Custo | O backbone dá L/K passos para L tokens: treino e geração ficam ~K vezes mais baratos no backbone. O contexto máximo (2048 vetores) passa a cobrir 2048·K tokens. |
+| Autoencoder | Com o latente fixo em 128 dimensões, sobram 128/K dimensões por token: a reconstrução fica mais difícil e, principalmente, o latente tende a tolerar menos erro. É essa robustez que torna o CALM treinável (paper, §2.2). O paper cresce o latente junto com K (l = 32K, §7.1). |
+| Cabeça geradora | Ela modela p(bloco \| contexto) sobre V^K blocos possíveis: a distribuição fica mais espalhada e com mais modos. O paper relata queda com K = 8: *"likely a model capacity limitation"* (§7.2). |
+| Temperatura | A aproximação em lote precisa de amostras repetidas. A chance de duas amostras coincidirem (Σ p²) cai depressa com K, então a temperatura atua cada vez menos (E1d, E13b). |
+| Granularidade | O prompt precisa ter comprimento múltiplo de K (ver o E15). Dentro de um bloco, o backbone prevê o K-ésimo token sem ver os K − 1 anteriores: só a cabeça modela essa dependência (E9, E10). Cópia exata de trechos fica mais difícil (E7). |
+| K = 1 | Não há compressão: o CALM vira um LM token a token com cabeça contínua. O paper relata que ele fica pior que o Transformer discreto. |
+
+**O que já se sabe** (conferido em 08/12/2026):
+- Paper, HTML do arXiv (v1):
+  - §7.1: autoencoders com K ∈ {1, 2, 4, 8} e latente l = 32K;
+  - §7.2 e a figura do K: de K = 1 para K = 2 o custo cai quase pela metade *"with only a marginal drop in
+    performance"*; com K = 4 o CALM passa a fronteira do Transformer; com K = 8 a queda é maior;
+  - os números por K só existem no gráfico, e a reconstrução por K não aparece.
+- Repositório oficial: na issue #3 o autor só explica o gráfico do K. Não há checkpoint com outro K.
+  Na issue #20, um terceiro relata autoencoders no estilo do CALM com d_z = 128 e K ∈ {4, 8, 16}, estudando
+  quantização do latente: "o autoencoder vira a restrição com 8 dimensões por token" (K = 16).
+- Neste repositório: o E9 e o E10 olham as posições dentro do bloco de 4 tokens, mas nenhum varia o K.
+
+**Por que é inédito:** ninguém mostrou, para cada K, a reconstrução, a robustez do latente, a velocidade de
+aprendizado nem o efeito do K na temperatura em lote. **Nossa escolha:** latente fixo em 128 para todo K, para
+isolar o efeito de "mais tokens no mesmo vetor". É uma pergunta diferente da do paper.
+
+**Desenho**
+- `experiments/e13_k_autoencoder/treinar_ae.py --k K`: a mesma receita para todo K, com partida quente do
+  autoencoder oficial. Só as duas camadas que dependem de K (`squeeze_layer` e `expand_layer`) recomeçam do zero,
+  inclusive no **controle** K = 4. O vocabulário fica congelado. Dados: WikiText-103 (treino). Orçamento igual em
+  tokens: 1000 passos de 16 384 tokens.
+- `avaliar_ae.py`: reconstrução e curva de robustez como no E1b, σ, dimensões ativas e fração de blocos únicos no
+  teste, para todo K e para o oficial.
+- **Limite:** o backbone público só existe para K = 4, então não treinamos um CALM completo por K. A ligação com o
+  sistema vem do E13b e da tabela acima.
+- **Hipótese** (escrita antes de rodar): sem ruído, a reconstrução fica alta até K = 8. A robustez cai com K, e o
+  número de dimensões ativas sobe.
+
+### E13b: o K e a temperatura (44 min)
+Com um LM discreto (Pythia-410M) no papel de um CALM perfeito, mede para K = 1 a 16 em que fração das posições a
+temperatura em lote é possível com N = 200, e a probabilidade de colisão Σ p². Separa o que é limite do K (vale para
+qualquer modelo) do que é defeito do CALM-M, comparando com o E1d. Script:
+`experiments/e13_k_autoencoder/temperatura_por_k.py`.
+- **Hipótese** (escrita antes de rodar): a chance de duas amostras coincidirem cai depressa com K. Parte das
+  falhas do E1d vem do próprio K = 4, e não só do CALM-M.
+
+### Outras mudanças pequenas (propostas de 08/12/2026)
+Todas cabem no notebook, levam minutos e nenhuma aparece no paper, nas issues do repositório oficial nem no E9:
+
+| ID | Mudança | O que mede | Bishop |
+|---|---|---|---|
+| E14 | **Temperatura pelo primeiro empate:** sortear da cabeça em pedaços (por exemplo, 64) até algum bloco aparecer n vezes, e devolver esse bloco | custo e viés contra o lote de N fixo (200 no oficial, até 20.000 no E8) | §14.1.3, §14.1.1 |
+| E15 | **Alinhamento do prompt:** o `generate()` oficial completa o prompt com [PAD] no **fim** (`modeling_calm.py`, linhas 300–305), colado ao texto que o modelo vai continuar. Comparar com cortar o fim (o que o E8 fez) e com completar no começo | qualidade do 1º bloco e da continuação, com o juiz do E5, em prompts de comprimento ≢ 0 (mod 4); pode virar uma correção para o repositório oficial | §12.3.2 |
+| E16 | **Latência real:** CALM-M × Pythia-410M no mesmo notebook, com o mesmo tipo de laço (lote 1, cache K/V, bf16) | se os 4× menos passos viram velocidade de relógio; o paper só fala em FLOPs, e nenhuma issue mede | §12.3 |
+
+**Por que o E14 deve funcionar.** Para T = 1/2, o primeiro bloco a se repetir é o "primeiro empate" do problema do
+aniversário. Quando as probabilidades são pequenas, P(o primeiro empate ser x) ≈ p(x)² / Σ p², que é exatamente
+T = 1/2. O custo esperado fica em ≈ √(π / (2 Σ p²)) sorteios, em vez de um N fixo. Pelo E13b, com K = 4 e um modelo
+bom, a mediana de Σ p² é 0,0008: são ~44 sorteios, contra os 20.000 do E8. O risco é o viés quando algum bloco tem
+probabilidade alta (o primeiro empate favorece os blocos menos prováveis). Medir primeiro num brinquedo em CPU, como
+o E0.3 (distância de variação total até p²/Σp² e custo), depois no CALM-M.
+
+**Ideias descartadas por já estarem cobertas no E9:**
+- filtrar as amostras pela confiança do decoder (≈ B-reprojecao-ciclo e F-dispersao-vs-margem, que não promoveram);
+- acerto por posição dentro do bloco e texto deslocado em 1 a 3 tokens (≈ B-intrabloco, r3_B-grade-ids-verdadeiros
+  e A-fase-grade, este último nulo; e as sondas k = 1..4 do E10).
+
 ## Recomendação para o prazo
 
-- **Mínimo (1–2 semanas):** E2 (avaliação pareada) + E5 (melhoria sem treino) + E6 (tarefa).
-  Responde às críticas centrais com medidas e traz uma melhoria testada.
+- **Mínimo (1–2 semanas):** E2 (avaliação pareada, feito) + E5 (melhoria sem treino) + E6 (tarefa) + E13/E13b (o K).
+  Responde às críticas centrais com medidas e traz uma melhoria testada. As propostas E14–E16 são rápidas e
+  fáceis de apresentar.
 - **Completo (3–4 semanas):** + E3 e E4, que compartilham a mesma infraestrutura. O E3 é o mais
   alinhado à disciplina e dá o "porquê" teórico. O E4 é a melhoria de treino sugerida no resumo.
 - **Extra:** E7.
