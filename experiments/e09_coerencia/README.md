@@ -111,3 +111,12 @@ mantiveram o nome. Nenhum arquivo de resultado precisou ser renomeado.
   `rN_*.txt`, `bk_*.txt`) entraram, porque registram o comando exato de cada item.
 - **`decisivo/`:** experimento em andamento (leitura discreta treinada sobre o backbone congelado), sem resultado.
 - Os arquivos `e2_*` e `e8_*` da Spark já estão no repositório (E2 e E8).
+
+## Atualização de 08/12/2026: backlog
+
+- Entraram os resultados de `bk_sensibilidade-ES-escala` (M, L e XL), `bk_cobertura-escala-3000` (o JSON da Spark, de 8,3 MB,
+  acima do corte de 5 MB porque é a entrada da análise) e a parte 3 da referência LM da cobertura (`_lm3`), que já existia em
+  07/12 e tinha ficado de fora por engano.
+- As análises N0 foram rodadas pelo próprio repositório, com os scripts desta pasta sem mudança:
+  `results/e09_coerencia/bk_sensibilidade-ES-escala_analise.json` e `bk_cobertura-escala-3000_analise.json`.
+- As gerações `bk_e8-{m,l,xl}-64` estão em `results/e08_n_extremo/ampliacao_64/` (ampliação do E8).

@@ -199,3 +199,16 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
     `<EMAIL_CONTATO>`. Fora isso, nada foi editado.
   - Commits sem coautoria, pela regra do grupo.
 - **Em andamento:** a v7 (Adendo 9: leitura com decoder pré-treinado, com piso sem h e teto com contexto).
+
+## 08/12/2026: E9, análise do backlog (Gustavo)
+
+- `bk_sensibilidade-ES-escala` (922 posições, M, L e XL) e `bk_cobertura-escala-3000` (3.000 posições novas) terminaram na
+  Spark depois do snapshot do E9. As análises N0 rodaram pelo próprio repositório (scripts do E9 sem mudança, repositório
+  limpo), e os números saíram idênticos aos de um ensaio feito antes fora do repositório.
+- **Sensibilidade:** confirma nos três modelos o achado exploratório da R4. Por ponto de acerto por token perdido, distorcer
+  as marginais custa ao energy score de 8 a 22× mais que destruir a combinação dos tokens, e isso não muda com a escala.
+- **Cobertura:** confirma "mesma massa, metade da cobertura" (Pythia/XL 2,35) e mostra M < L < XL. A previsão de déficit
+  maior no 1º token falhou: o déficit cresce do token 1 ao 4.
+- **Correção:** a parte 3 da referência LM da cobertura (`_lm3`) e as gerações `bk_e8-xl-64` já existiam em 07/12 e ficaram
+  de fora do E9 por engano. A `_lm3` entra agora; as gerações do E8 com 64 prompts vão para a ampliação do E8.
+- Seguem sem análise: `bk_T1-juiz-320` e `bk_vazamento-cabeca-decoder-escala`.

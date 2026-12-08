@@ -71,7 +71,8 @@ também o XL com voto N = 20.000. A rota de β pequeno não passou no brinquedo.
 promovem, 1 não aplicável. Nenhuma intervenção chegou a N2 em nenhuma rodada.
 
 Depois da R5, foram enfileirados 7 itens de **backlog** (ampliação de amostra dos achados principais) e um experimento
-**decisivo** (leitura discreta treinada sobre o backbone congelado). Os dois seguem sem resultado analisado.
+**decisivo** (leitura discreta treinada sobre o backbone congelado). O decisivo virou o E10 (seção "Continuação: E10").
+Do backlog, a sensibilidade do energy score e a cobertura em escala foram analisadas em 08/12 e entram abaixo.
 
 ## O que ficou estabelecido
 
@@ -90,6 +91,17 @@ Depois da R5, foram enfileirados 7 itens de **backlog** (ampliação de amostra 
 - **Mesma massa, metade da cobertura.** Com n = 128 amostras, a Pythia acerta o bloco verdadeiro ao menos uma vez 2,23×
   [1,75; 2,94] mais que o XL, com massa média igual dentro do IC (0,93 [0,70; 1,36]). A razão depende de n: 1,36 [1,06; 1,87]
   com n = 8 ([r4_E-cobertura-escala-holdout](../experiments/e09_coerencia/rodada4/r4_E-cobertura-escala-holdout/)).
+  **Confirmado no backlog**, em 3.000 posições novas de 121 documentos ([bk_cobertura-escala-3000](../experiments/e09_coerencia/backlog/bk_cobertura-escala-3000/)): na métrica
+  principal do item, Pythia/XL = 2,35 [2,11; 2,64], com massa Pythia/XL = 0,88 [0,75; 1,04]. A cobertura cresce com a
+  escala: L/M 1,18 [1,10; 1,28] e XL/L 1,43 [1,32; 1,56]. A previsão de que o déficit seria maior no 1º token do bloco
+  falhou: Pythia/XL vai de 1,17 [1,14; 1,19] em k = 1 a 1,51 [1,45; 1,56] em k = 4.
+- **O energy score é muito menos sensível à combinação dos tokens do que às marginais** (backlog, critério registrado,
+  922 posições de 62 documentos, M, L e XL; [bk_sensibilidade-ES-escala](../experiments/e09_coerencia/backlog/bk_sensibilidade-ES-escala/)). Por ponto de acerto por token
+  perdido, distorcer as marginais custa ao energy score 8,4 [6,5; 11,5] (×1,1) e 19,3 [15,0; 26,6] (×1,2) vezes mais
+  que destruir a conjunta (permutação, com as marginais intactas) no M; 9,4 e 21,9 no L; 10,6 e 22,0 no XL. O critério
+  confirma nos três modelos (teto do IC da razão inversa ≤ 1/5 nos dois braços), e a razão XL/M fica dentro de
+  [0,5; 2] (0,80 [0,61; 1,05] e 0,87 [0,65; 1,18] na inversa): a cegueira relativa não muda com a escala. Na R4 isso
+  era exploratório (62 posições, só no M).
 - **O erro não se acumula.** No controle com blocos permutados, a lacuna CALM − Pythia é plana ao longo da geração:
   fim/início 0,99 [0,74; 1,36] ([r4_G-deriva-geracao](../experiments/e09_coerencia/rodada4/r4_G-deriva-geracao/)).
 - **A votação com N = 200 quase nunca age.** Com o padrão oficial, as 200 amostras são blocos todos diferentes em 66,6% das
@@ -148,9 +160,6 @@ Depois da R5, foram enfileirados 7 itens de **backlog** (ampliação de amostra 
   intermediária e perde para o CALM onde ele tem massa (0,74 [0,63; 0,85]; efeito de Simpson)
   ([r5_E-sonda-softmax-v2](../experiments/e09_coerencia/rodada5/r5_E-sonda-softmax-v2/)).
 - **"Forma errada" ou dispersão legítima para outros blocos plausíveis?** O teste de Var(μ|h) não rodou (lacuna 4 da R5).
-- **O energy score ser 10–21× menos sensível à conjunta que às marginais é exploratório:** 62 posições de controle, só no M
-  ([r4_C-sensibilidade-ES-a-conjunta](../experiments/e09_coerencia/rodada4/r4_C-sensibilidade-ES-a-conjunta/)). A
-  ampliação (`bk_sensibilidade-ES-escala`) ainda não tem resultado.
 - **A escala ajuda pouco e o quanto depende do estimador.** No aberto, XL − M = +2,46 [1,99; 2,96] nats/bloco, ~12% da
   lacuna; no topo, o XL repete o bloco verdadeiro em 30% das posições ([r5_E-escala-por-estrato](../experiments/e09_coerencia/rodada5/r5_E-escala-por-estrato/)).
   O juiz dá XL > M_G em 0,82 (2 juízes), só como direção. "A dependência cresce M < L < XL" não está estabelecido
@@ -161,7 +170,7 @@ Depois da R5, foram enfileirados 7 itens de **backlog** (ampliação de amostra 
   (contra o critério) deu +0,11 [−0,06; 0,28] nats/bloco, inconclusivo por falta de movimento
   ([r5_F-beta-real-pile](../experiments/e09_coerencia/rodada5/r5_F-beta-real-pile/), `ESTADO_LACO.md`).
 - **O filtro por confiança/reprojeção do decoder** promoveu a N1 atrás de um portão de PMI que não rodou.
-- **Backlog e experimento decisivo** sem resultado analisado.
+- **Backlog:** `bk_T1-juiz-320` e `bk_vazamento-cabeca-decoder-escala` seguem sem análise.
 
 ## O que dizer e o que não dizer
 
@@ -176,7 +185,8 @@ Depois da R5, foram enfileirados 7 itens de **backlog** (ampliação de amostra 
 - "Não é bug (paridade entre máquinas de 99,994%)."
 - "Cabeça 4× maior não melhora."
 - "Treinar mais a cabeça era adaptação de domínio."
-- Como exploratório: "o energy score é 10–21× menos sensível à conjunta que às marginais".
+- "O energy score é de 8 a 22× menos sensível à combinação dos 4 tokens do que às marginais, em M, L e XL"
+  (confirmado no backlog com critério registrado; na R4 era exploratório).
 
 **Não diga:**
 - "é limite do modelo" (o teste busca × modelo da R1 não discriminava; o h segue sem resposta);
@@ -283,8 +293,8 @@ ou instrumento: nenhuma intervenção passou para N2.
 | R5 | [r5_D-busca-vs-pythia](../experiments/e09_coerencia/rodada5/r5_D-busca-vs-pythia/) | O "não está na busca" vale para o voto N = 20.000? | (a) promove; (b) falsificada | Pythia T = 1 > XL voto: 27-2-1 e 28-2-0, 0,93 [0,78; 0,98]; 5 prompts |
 | backlog | [bk_T1-juiz-320](../experiments/e09_coerencia/backlog/bk_T1-juiz-320/) | O G-T1 com 320 prompts e a escada XL/L/M a T = 1 | rodou, sem análise | geração da Spark em `results/e09_coerencia/bk_T1-juiz-320.json`; não julgado |
 | backlog | [bk_vazamento-cabeca-decoder-escala](../experiments/e09_coerencia/backlog/bk_vazamento-cabeca-decoder-escala/) | Vazamento e cabeça × decoder em ~600 posições novas, M/L/XL | rodou, sem análise | JSON bruto de 163 MB fora do git (manifesto); referência LM da 3050 no git |
-| backlog | [bk_cobertura-escala-3000](../experiments/e09_coerencia/backlog/bk_cobertura-escala-3000/) | "Mesma massa, metade da cobertura" em 3.000 posições, M/L/XL | parcial, sem análise | só 2 das 3 partes da referência LM (3050); a parte do CALM não chegou |
-| backlog | [bk_sensibilidade-ES-escala](../experiments/e09_coerencia/backlog/bk_sensibilidade-ES-escala/) | O ES 10–21× menos sensível à conjunta, em ~900 posições, M/L/XL | sem resultado | enfileirado depois da R5; nenhum JSON até o commit |
-| backlog | [bk_e8-xl-64](../experiments/e09_coerencia/backlog/bk_e8-xl-64/) | Voto N = 20.000 do XL contra a Pythia em 64 prompts | sem resultado | enfileirado depois da R5; nenhum JSON até o commit |
-| backlog | [bk_e8-l-64](../experiments/e09_coerencia/backlog/bk_e8-l-64/) | A mesma geração no CALM-L (escada de escala) | sem resultado | enfileirado depois da R5; nenhum JSON até o commit |
-| backlog | [bk_e8-m-64](../experiments/e09_coerencia/backlog/bk_e8-m-64/) | A mesma geração no CALM-M (escada de escala) | sem resultado | enfileirado depois da R5; nenhum JSON até o commit |
+| backlog | [bk_cobertura-escala-3000](../experiments/e09_coerencia/backlog/bk_cobertura-escala-3000/) | "Mesma massa, metade da cobertura" em 3.000 posições, M/L/XL | promove (confirma) | Pythia/XL 2,35 [2,11; 2,64], massa 0,88 [0,75; 1,04]; cobertura M < L < XL; a previsão de déficit maior em k = 1 falha (1,17 → 1,51 de k = 1 a 4); análise em `results/e09_coerencia/bk_cobertura-escala-3000_analise.json` |
+| backlog | [bk_sensibilidade-ES-escala](../experiments/e09_coerencia/backlog/bk_sensibilidade-ES-escala/) | O ES 10–21× menos sensível à conjunta, em ~900 posições, M/L/XL | confirma | razão de custo 8,4–22,0 nos três modelos, IC acima de 5; XL/M dentro de [0,5; 2]; análise em `results/e09_coerencia/bk_sensibilidade-ES-escala_analise.json` |
+| backlog | [bk_e8-xl-64](../experiments/e09_coerencia/backlog/bk_e8-xl-64/) | Voto N = 20.000 do XL contra a Pythia em 64 prompts | rodou; pares do juiz não montados | gerações com ppl GPT-2 na ampliação do E8 (`results/e08_n_extremo/ampliacao_64/`) |
+| backlog | [bk_e8-l-64](../experiments/e09_coerencia/backlog/bk_e8-l-64/) | A mesma geração no CALM-L (escada de escala) | rodou; pares do juiz não montados | gerações com ppl GPT-2 na ampliação do E8 (`results/e08_n_extremo/ampliacao_64/`) |
+| backlog | [bk_e8-m-64](../experiments/e09_coerencia/backlog/bk_e8-m-64/) | A mesma geração no CALM-M (escada de escala) | rodando (08/12) | entra na ampliação do E8 quando terminar |

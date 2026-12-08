@@ -651,7 +651,13 @@ Cada célula traz M / L / XL.
   Pythia prevê pouco da média de z (R² 0,162) e a sonda linear em h é intermediária.
 - Por isso a investigação **não** autoriza dizer "é limite do modelo", "é culpa da cabeça" (como fato estabelecido) ou "falta
   treino". O que se pode dizer, e os números de cada frase, está na seção "O que dizer e o que não dizer" da síntese.
-- Exploratório: o energy score reage 10–21× menos à destruição da conjunta do que à distorção das marginais (62 posições, só no M).
+- **Confirmado no backlog (08/12):** o energy score reage muito menos à destruição da conjunta do que à distorção das marginais.
+  Por ponto de acerto por token perdido, a razão de custo é 8,4 [6,5; 11,5] e 19,3 [15,0; 26,6] no M (marginais ×1,1 e ×1,2),
+  9,4 e 21,9 no L, 10,6 e 22,0 no XL (922 posições; critério registrado atendido nos três; a razão XL/M fica em [0,5; 2]).
+  Na R4 era exploratório (62 posições, só no M).
+- **Também no backlog:** "mesma massa, metade da cobertura" se confirma em 3.000 posições novas (Pythia/XL 2,35 [2,11; 2,64];
+  massa 0,88 [0,75; 1,04]), e a cobertura cresce M < L < XL (L/M 1,18 [1,10; 1,28]; XL/L 1,43 [1,32; 1,56]). A previsão de
+  déficit maior no 1º token falhou: Pythia/XL vai de 1,17 (k = 1) a 1,51 (k = 4).
 
 **Cuidados**
 - **Os scripts rodaram fora do repositório.** O commit registrado nos JSONs (`23eaa40`, com `repositorio_modificado: false`) é o
@@ -664,9 +670,11 @@ Cada célula traz M / L / XL.
   verdadeiro em 30% das posições do topo. Os números de vazamento e cobertura valem com essa ressalva.
 - **Juízes:** os itens da R3 (inclusive o 59/60 original) tiveram 1 juiz; da R4 em diante, 2 juízes, mas do mesmo modelo. A
   concordância cai para 0,718 fora dos pares triviais, e o "juiz 3" da R5 não é verificável. O r5_D-busca usa só 5 prompts.
-- **Números exploratórios estão marcados como tal** (controles não registrados antes, como o PMI da decodificação conjunta e a
-  sensibilidade do energy score à conjunta). A escala da dependência (M < L < XL) não está estabelecida.
-- O backlog (7 itens) e o experimento "decisivo" seguem sem resultado analisado. JSONs > 5 MB, `.pt` e `.npy`/`.npz` ficaram
+- **Números exploratórios estão marcados como tal** (controles não registrados antes, como o PMI da decodificação conjunta; a
+  sensibilidade do energy score à conjunta, exploratória na R4, foi confirmada no backlog). A escala da dependência (M < L < XL) não está estabelecida.
+- Do backlog, a sensibilidade do energy score e a cobertura foram analisadas em 08/12 (`*_analise.json`; os scripts não gravam o bloco
+  `meta`, e o commit e o comando estão na mensagem do commit das análises). `bk_T1-juiz-320` e `bk_vazamento-cabeca-decoder-escala`
+  seguem sem análise; os `bk_e8-*-64` entram como ampliação do E8. O experimento "decisivo" virou o E10. JSONs > 5 MB, `.pt` e `.npy`/`.npz` ficaram
   fora do git (manifesto com sha256).
 
 ---
