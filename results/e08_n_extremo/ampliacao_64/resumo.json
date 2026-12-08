@@ -1,9 +1,9 @@
 {
   "meta": {
     "experimento": "e08_n_extremo_ampliacao_64",
-    "data_hora": "2026-12-08T10:28:01-03:00",
+    "data_hora": "2026-12-08T17:18:45-03:00",
     "comando": "python experiments/e08_n_extremo/ampliacao_64.py",
-    "commit_repositorio": "d00d9d9748b9f9e093c239b679a0a8ddd02fc88e",
+    "commit_repositorio": "f4db06f78dcb78e39f75deaf248cb2e37d9dea9d",
     "repositorio_modificado": false,
     "arquivos_modificados": [],
     "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
@@ -30,6 +30,36 @@
     "sha256_lista": "ca0b98ac4b72694973e24eb44c0f19ac7b6a3020d7621cb1f9f7c518f12fa03f",
     "n_prompts_alvo": 64,
     "partes": {
+      "m": [
+        {
+          "arquivo": "bk_e8-m-64_a.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "regras": [
+            "1:1",
+            "2:2000",
+            "2:20000",
+            "4:20000"
+          ],
+          "inicio": 0,
+          "prompts": 32,
+          "segundos": 2878.5359241962433
+        },
+        {
+          "arquivo": "bk_e8-m-64_b.json",
+          "commit": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+          "repositorio_modificado": false,
+          "regras": [
+            "1:1",
+            "2:2000",
+            "2:20000",
+            "4:20000"
+          ],
+          "inicio": 32,
+          "prompts": 32,
+          "segundos": 2825.0393238067627
+        }
+      ],
       "l": [
         {
           "arquivo": "bk_e8-l-64_a.json",
@@ -89,6 +119,51 @@
     }
   },
   "resumo": {
+    "m": {
+      "referencia_humana_ppl_gpt2_geometrica": 29.340631768692322,
+      "regras": {
+        "T=1": {
+          "prompts": 64,
+          "completo": true,
+          "geracoes": 256,
+          "ppl_gpt2_geometrica": 1909.3350030866081,
+          "fallback_total": null,
+          "distinct_2": 0.9627626787930246,
+          "repeticao_4gramas": 0.0006403688524590165,
+          "the_the_por_100_palavras": 0.3959796433250581
+        },
+        "T=1/2 N=2000": {
+          "prompts": 64,
+          "completo": true,
+          "geracoes": 256,
+          "ppl_gpt2_geometrica": 63.82704718314906,
+          "fallback_total": 0.215087890625,
+          "distinct_2": 0.6273561507936507,
+          "repeticao_4gramas": 0.1294185450819672,
+          "the_the_por_100_palavras": 0.8618574107347627
+        },
+        "T=1/2 N=20000": {
+          "prompts": 64,
+          "completo": true,
+          "geracoes": 256,
+          "ppl_gpt2_geometrica": 20.980704059349172,
+          "fallback_total": 0.001220703125,
+          "distinct_2": 0.5334201388888888,
+          "repeticao_4gramas": 0.1659195696721313,
+          "the_the_por_100_palavras": 1.965072632587327
+        },
+        "T=1/4 N=20000": {
+          "prompts": 64,
+          "completo": true,
+          "geracoes": 256,
+          "ppl_gpt2_geometrica": 12.931452696316404,
+          "fallback_total": 0.001220703125,
+          "distinct_2": 0.4268032038512616,
+          "repeticao_4gramas": 0.24187692110655723,
+          "the_the_por_100_palavras": 2.3056638062008945
+        }
+      }
+    },
     "l": {
       "referencia_humana_ppl_gpt2_geometrica": 29.340631768692322,
       "regras": {
