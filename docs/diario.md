@@ -244,3 +244,10 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
     token, a leitura sobre o vetor do Llama fica 0,78 bit atrás do Llama completo.
   - Commits sem coautoria.
 - **Em andamento:** a referência longa do Llama e o complemento 6 (a mesma leitura sobre o CALM-L e o CALM-XL).
+
+## 08/12/2026: E8, CALM-M com 64 prompts (Gustavo)
+
+- O `bk_e8-m-64` terminou na Spark (as duas partes, com a ppl GPT-2) e entrou na ampliação do E8; o resumo foi regerado
+  pelo `ampliacao_64.py`, sem mudança no código.
+- Com N = 20.000, M 21,0, L 16,7 e XL 13,3 de ppl GPT-2 (humano 29,3): a escada M > L > XL aparece em todas as regras com
+  temperatura, e o "the the" cai com a escala (1,97 → 0,76 → 0,39 por 100 palavras).

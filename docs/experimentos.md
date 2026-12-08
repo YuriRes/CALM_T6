@@ -609,24 +609,24 @@ em pedaços, ppl GPT-2), com três diferenças:
 - **Partes:** cada modelo rodou em duas partes (L: 32 + 32 prompts; XL: uma parte por grupo de regras), juntadas pelo
   `ampliacao_64.py`, que refaz a ppl geométrica a partir de cada geração e confere com o resumo de cada parte.
 
-**Resultado** (CALM-L e CALM-XL, 64 prompts × 4 continuações; o CALM-M ainda está rodando e entra depois). Entre
-parênteses, o valor do E8 com 5 prompts, para comparar a tendência.
+**Resultado** (CALM-M, L e XL, 64 prompts × 4 continuações). Entre parênteses, o valor do E8 com 5 prompts, para comparar a
+tendência.
 
-| Regra | ppl GPT-2 L | ppl GPT-2 XL | temperatura não atuou L / XL | distinct-2 L / XL | repetição 4-gramas L / XL |
-|---|---|---|---|---|---|
-| T = 1 | 2.153 (2.328) | 1.990 (2.180) | — | 0,958 / 0,974 | 0,1 / 0,1% |
-| T = 1/2, N = 2.000 | 43,8 (30,2) | 23,9 (17,1) | 15,9 / 11,2% | 0,621 / 0,590 | 12,8 / 13,2% |
-| T = 1/2, N = 20.000 | 16,7 (16,0) | 13,3 (13,1) | 0,2 / 0,1% | 0,541 / 0,523 | 16,5 / 17,6% |
-| T = 1/4, N = 20.000 | 11,5 (7,2) | 9,3 (6,0) | 0,2 / 0,2% | 0,405 / 0,417 | 26,0 / 22,4% |
-| *texto humano* | *29,3 (21,8)* | *29,3 (21,8)* | | | |
+| Regra | ppl GPT-2 M | ppl GPT-2 L | ppl GPT-2 XL | temperatura não atuou M / L / XL | distinct-2 M / L / XL | repetição 4-gramas M / L / XL |
+|---|---|---|---|---|---|---|
+| T = 1 | 1.909 (2.197) | 2.153 (2.328) | 1.990 (2.180) | — | 0,963 / 0,958 / 0,974 | 0,1 / 0,1 / 0,1% |
+| T = 1/2, N = 2.000 | 63,8 (127) | 43,8 (30,2) | 23,9 (17,1) | 21,5 / 15,9 / 11,2% | 0,627 / 0,621 / 0,590 | 12,9 / 12,8 / 13,2% |
+| T = 1/2, N = 20.000 | 21,0 (25,6) | 16,7 (16,0) | 13,3 (13,1) | 0,1 / 0,2 / 0,1% | 0,533 / 0,541 / 0,523 | 16,6 / 16,5 / 17,6% |
+| T = 1/4, N = 20.000 | 12,9 (16,2) | 11,5 (7,2) | 9,3 (6,0) | 0,1 / 0,2 / 0,2% | 0,427 / 0,405 / 0,417 | 24,2 / 26,0 / 22,4% |
+| *texto humano* | *29,3 (21,8)* | *29,3 (21,8)* | *29,3 (21,8)* | | | |
 
-- "The the" por 100 palavras com N = 20.000: L 0,76 e XL 0,39.
+- "The the" por 100 palavras com N = 20.000: M 1,97, L 0,76, XL 0,39 (cai com a escala, como no E8).
 
 **Leitura**
 - **O padrão do E8 se mantém com 64 prompts.** Com N = 20.000 a temperatura atua em praticamente todos os passos, e a ppl
-  GPT-2 cai abaixo da do texto humano (L 16,7, XL 13,3 contra 29,3). Com T = 1/4 ela cai ainda mais, por repetição
-  (22–26% de 4-gramas repetidos; distinct-2 ~0,41). Com N = 2.000 o XL já fica abaixo do humano, o L não.
-- **O XL fica à frente do L em todas as regras**, como no E8.
+  GPT-2 cai abaixo da do texto humano (M 21,0, L 16,7, XL 13,3 contra 29,3). Com T = 1/4 ela cai ainda mais, por
+  repetição (22–26% de 4-gramas repetidos; distinct-2 ~0,41). Com N = 2.000 só o XL fica abaixo do humano.
+- **A escada M > L > XL aparece em todas as regras com temperatura** (ppl e fallback), como no E8.
 - Com N = 20.000 os valores praticamente repetem os do E8 com 5 prompts. Com N = 2.000 e T = 1/4 eles diferem mais, mas os
   prompts e a referência humana são outros.
 - A qualidade do conteúdo (coerência, fatos) não é medida aqui. É o que os pares do juiz do backlog vão medir.
