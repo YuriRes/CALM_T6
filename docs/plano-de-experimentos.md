@@ -55,8 +55,9 @@ Os IDs concluídos têm ficha em [experimentos.md](experimentos.md).
 | E5 | Melhoria de amostragem sem retreino (temperatura por prefixo, medoide, ruído reduzido) | issues #14, #18; E1d | §12.3.2, §14.1 | horas GPU | a fazer |
 | E6 | Tarefa por amostragem: LAMBADA com IC, contra Pythia-410M e GPT-2 medium | os 4 revisores; issue #1 | §14.1.1, §5.2.5 | horas GPU | a fazer |
 | E7 | Recall em contexto (pares chave-valor) × alinhamento com os blocos de 4 tokens | yTzS | §12.1 | ~1 h GPU | a fazer |
-| E8 | N extremo (até 20.000 amostras por passo): o texto coerente está dentro do modelo? Abre a investigação de coerência (E8–E9) | issues #14, #18; E1c, E1d | §12.3.2, §14.1.3 | 91 min (M, 3050) + 61 min (L e XL, Spark) | ✅ |
+| E8 | N extremo (até 20.000 amostras por passo): o texto coerente está dentro do modelo? Abre a investigação de coerência (E8–E10) | issues #14, #18; E1c, E1d | §12.3.2, §14.1.3 | 91 min (M, 3050) + 61 min (L e XL, Spark) | ✅ |
 | E9 | Por que o CALM não gera texto coerente? Laço de 5 rodadas, 68 hipóteses registradas antes, controle pareado e validação adversarial | issues #14, #18; E1c, E8 | §12.3.2, §14.1, §19.2 | ≈ 5,6 h de GPU (Spark + 3050) | ✅ |
+| E10 | Experimento decisivo: (A) a cabeça não expressa o que o backbone sabe, ou (B) o h é pobre? Sondas sobre o backbone congelado, CALM-M × Pythia-410m (controle positivo) | E9 | §5.4.4, §12.3 | ≈ 15 h de GPU (Spark, v2 a v6) | em andamento (v7); v2 a v6 e 9a concluídos |
 
 ## O que já sabemos
 

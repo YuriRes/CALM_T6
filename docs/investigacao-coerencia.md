@@ -186,6 +186,26 @@ Depois da R5, foram enfileirados 7 itens de **backlog** (ampliação de amostra 
 - "a dependência cresce M < L < XL"; "a conjunta recupera 10% do déficit"; "localização 13% / forma 46% / tamanho 40%";
 - qualquer número de vazamento sem a ressalva de possível contaminação.
 
+## Continuação: E10
+
+O que sobrou do E9 está "em h ou na forma como a cabeça transforma h em z". O experimento decisivo
+([ficha](experimentos.md#e10-experimento-decisivo), [código e plano](../experiments/e10_decisivo/)) pergunta qual das
+duas: **(A)** a cabeça não expressa o que o backbone sabe, ou **(B)** o próprio h é pobre. Ele treina uma leitura de h
+direto para tokens sobre o backbone congelado do CALM-M e a mesma leitura sobre a Pythia-410m, que é o controle positivo,
+e mede em texto inédito de 2026, publicado depois do treino dos dois modelos.
+
+Leitura até a v6:
+- A v2 e a v3 (leitura autorregressiva) tiveram o controle positivo reprovado e ficaram só exploratórias.
+- Da v4 à v6 (sondas lineares por posição k = 1..4), o veredito registrado é **intermediário** em todas, sem fragilidade.
+- **O gap em k = 1 é robusto:** ≥ +2,3 bits/token (v4 +2,99 [2,92; 3,06]; v6 +2,34 [2,27; 2,40]), e a âncora treinável não o
+  explica. Para o próximo token, o h do CALM é bem menos legível que o da Pythia.
+- **Em k ≥ 2, o gap encolhe a cada melhoria da sonda e tende a empate:** de +0,50 a +0,59 na v4 para +0,08 a +0,18 na v6.
+  Por byte, k = 2..4 praticamente empata (|Δ| ≤ 0,09 bit/byte).
+- No julgamento cego exploratório 9a, uma leitura discreta fraca sobre o mesmo h escreveu texto que os 2 juízes preferiram
+  ao da cabeça oficial (0,86 e 0,97), mas as notas absolutas ficaram no piso.
+- Ressalvas: a guarda de convergência falha em todas as versões e a sonda linear dá só um limite inferior do que h contém.
+  A v7 (leitura com decoder pré-treinado) está em andamento.
+
 ## Todos os itens
 
 Vereditos **pós-validação** (com as correções do `ESTADO_LACO.md`). "Promove" nas rodadas 2 a 5 quer dizer diagnóstico

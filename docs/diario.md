@@ -169,3 +169,33 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
 - **Em andamento:** `decisivo/` (leitura discreta treinada sobre o backbone congelado do CALM-M contra a mesma leitura sobre a
   Pythia-410m) e o backlog de ampliação de amostra (7 itens; só `bk_T1-juiz-320` e `bk_vazamento-cabeca-decoder-escala`
   têm resultado, ainda sem análise, e `bk_cobertura-escala-3000` tem só parte da referência LM).
+
+## 08/12/2026: E10, experimento decisivo (Gustavo)
+
+- Entre 07/12 às 11h e 08/12 de manhã rodou o experimento decisivo, a continuação do E9. A pergunta: **(A)** a cabeça não
+  expressa o que o backbone sabe, ou **(B)** o h do CALM é pobre? Uma leitura de h direto para tokens foi treinada sobre o
+  backbone congelado do CALM-M e, com a mesma receita, sobre a Pythia-410m (controle positivo), e avaliada em texto inédito
+  de 2026. Cada versão entrou no `PLANO.md` como adendo gravado antes de rodar. Tudo rodou numa DGX Spark, fora do
+  repositório, com a biblioteca `calm_t6` no commit 23eaa40 (≈ 15 h de GPU da v2 à v6).
+- **Resultado até a v6:**
+  - a v2 e a v3 (leitura autorregressiva) tiveram o controle positivo reprovado (C = 2,00 e 1,84) e ficaram exploratórias;
+  - v4, v4b, v5 e v6 (sondas lineares por posição) dão **intermediário**;
+  - em k = 1 o gap é robusto (≥ +2,3 bits/token) e a âncora treinável não o explica;
+  - em k = 2..4 o gap encolhe a cada melhoria da sonda (até +0,08 a +0,18 na v6) e, por byte, empata;
+  - o julgamento cego exploratório 9a preferiu a leitura fraca do CALM à cabeça oficial (0,86 e 0,97 nos 2 juízes), com as notas
+    absolutas no piso.
+- **O que entrou no repositório** (branch `gustavo/e10-decisivo`, em 3 commits: código, resultados, leitura):
+  `experiments/e10_decisivo/` (código como executado, PLANO inteiro com os Adendos 1 a 9 e 9a, LEIAME, notas, julgamento
+  9a, scripts e metadados do conjunto inédito), `results/e10_decisivo/` (os `dec_*.json`) e o relatório.
+- **Decisões:**
+  - **v7 fora:** está em andamento; os `*_v7.py` e a `fila_dec_v7.txt` entram depois, num PR próprio. O PLANO e o LEIAME
+    entram inteiros, com o Adendo 9, porque são registro prévio.
+  - **`dados_ineditos/textos.jsonl` fora:** são 205 textos de terceiros (notícias de The Conversation, Global Voices, Grist,
+    KFF Health News, mais Wikipedia e Wikinews), com licenças de terceiros. Foi para o manifesto com sha256. Entraram o
+    `manifesto.json` (fontes, URLs, datas e sha256 por documento), o `prompts.json` e os scripts que recriam o conjunto.
+  - Também ficaram fora `_saida_teste/`, os downloads brutos, `__pycache__`, a leitura `.pt` da v2, o checkpoint de retomada
+    e `dec_dados/*.npy` (no manifesto).
+  - **Sanitização:** caminhos como `<RAIZ_SPARK>` e `<RAIZ_LINUX>`; o e-mail de contato do User-Agent do `baixar.py` virou
+    `<EMAIL_CONTATO>`. Fora isso, nada foi editado.
+  - Commits sem coautoria, pela regra do grupo.
+- **Em andamento:** a v7 (Adendo 9: leitura com decoder pré-treinado, com piso sem h e teto com contexto).
