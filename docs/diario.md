@@ -212,3 +212,11 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
 - **Correção:** a parte 3 da referência LM da cobertura (`_lm3`) e as gerações `bk_e8-xl-64` já existiam em 07/12 e ficaram
   de fora do E9 por engano. A `_lm3` entra agora; as gerações do E8 com 64 prompts vão para a ampliação do E8.
 - Seguem sem análise: `bk_T1-juiz-320` e `bk_vazamento-cabeca-decoder-escala`.
+
+## 08/12/2026: E8, ampliação para 64 prompts (Gustavo)
+
+- As gerações do E8 com 64 prompts (backlog do E9: `bk_e8-{l,xl}-64`) entraram em `results/e08_n_extremo/ampliacao_64/`,
+  com o agregador novo `experiments/e08_n_extremo/ampliacao_64.py`.
+- O padrão do E8 se mantém: com N = 20.000 a temperatura atua em ~100% dos passos e a ppl GPT-2 fica abaixo da do texto
+  humano (L 16,7, XL 13,3 contra 29,3); com T = 1/4 cai mais, por repetição. O XL fica à frente do L em todas as regras.
+- O CALM-M (`bk_e8-m-64`) ainda está rodando na Spark e entra quando terminar.
