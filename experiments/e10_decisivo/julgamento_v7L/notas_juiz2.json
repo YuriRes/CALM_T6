@@ -1,0 +1,1489 @@
+{
+ "juiz": 2,
+ "julgamentos": [
+  {
+   "id": "q000",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "salada identica nos dois lados"
+  },
+  {
+   "id": "q001",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A segue saude/hospital, mas sem sentido"
+  },
+  {
+   "id": "q002",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B tem mais frases gramaticais"
+  },
+  {
+   "id": "q003",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical mas sem fio botanico"
+  },
+  {
+   "id": "q004",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada sem relacao clara"
+  },
+  {
+   "id": "q005",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B abre com ideia do prompt, depois vira spam"
+  },
+  {
+   "id": "q006",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B gramatical e no tema de saude mental"
+  },
+  {
+   "id": "q007",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A noticiario sem fio; B salada"
+  },
+  {
+   "id": "q008",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A mais gramatical; ambos sem fio"
+  },
+  {
+   "id": "q009",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue animais/cidades; B troca de assunto"
+  },
+  {
+   "id": "q010",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue IA e matematica; B deriva"
+  },
+  {
+   "id": "q011",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A off-topic mas gramatical; B salada"
+  },
+  {
+   "id": "q012",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue clima/COP; B troca para comercio"
+  },
+  {
+   "id": "q013",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue ombro/sangue; A salada"
+  },
+  {
+   "id": "q014",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B fora do tema mas gramatical"
+  },
+  {
+   "id": "q015",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A segue data centers/Nebraska; B salada"
+  },
+  {
+   "id": "q016",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B gramatical mas deriva para startups"
+  },
+  {
+   "id": "q017",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue Shaq/basquete; B fora do tema"
+  },
+  {
+   "id": "q018",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A abre com o tema IA; resto sem sentido"
+  },
+  {
+   "id": "q019",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B fala de parques, sem fio"
+  },
+  {
+   "id": "q020",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B mais gramatical"
+  },
+  {
+   "id": "q021",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A cita eleicao de 1944; ambos confusos"
+  },
+  {
+   "id": "q022",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A tema saude, sem fio; B salada"
+  },
+  {
+   "id": "q023",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas fora do tema; B salada"
+  },
+  {
+   "id": "q024",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue subsidios e fosseis; B deriva"
+  },
+  {
+   "id": "q025",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical mas sem fio"
+  },
+  {
+   "id": "q026",
+   "escolha": "A",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos spam/salada; leve tom musical em A"
+  },
+  {
+   "id": "q027",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tem fisica/telescopios; A salada"
+  },
+  {
+   "id": "q028",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas fora do tema; B salada"
+  },
+  {
+   "id": "q029",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A segue doenca ocular; B fora do tema"
+  },
+  {
+   "id": "q030",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos sem sentido; B usa termos de politica"
+  },
+  {
+   "id": "q031",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue epidemiologia; A repete texto irrelevante"
+  },
+  {
+   "id": "q032",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B com fala citada"
+  },
+  {
+   "id": "q033",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue governo e algoritmos; A tema vago"
+  },
+  {
+   "id": "q034",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue inflacao; A salada"
+  },
+  {
+   "id": "q035",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue ondas gravitacionais; B salada"
+  },
+  {
+   "id": "q036",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas fora do tema; B markdown lixo"
+  },
+  {
+   "id": "q037",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue alinhamento com UE; A fora do tema"
+  },
+  {
+   "id": "q038",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical mas sem fio"
+  },
+  {
+   "id": "q039",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "identicos e salada"
+  },
+  {
+   "id": "q040",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A segue luzes do colegio; B fora do tema"
+  },
+  {
+   "id": "q041",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B mais gramatical"
+  },
+  {
+   "id": "q042",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical mas fora do tema de COP"
+  },
+  {
+   "id": "q043",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A dialogo gramatical, sem fio; B salada"
+  },
+  {
+   "id": "q044",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A cita departamentos e estado; B salada"
+  },
+  {
+   "id": "q045",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos sobre musica sem fio; A um pouco mais ligado"
+  },
+  {
+   "id": "q046",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas fora do tema; B salada"
+  },
+  {
+   "id": "q047",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue filme e roteiro; A salada"
+  },
+  {
+   "id": "q048",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos junk; B com estrutura de futebol"
+  },
+  {
+   "id": "q049",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "textos identicos e lixo (post de forum)"
+  },
+  {
+   "id": "q050",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas sem fio; B salada"
+  },
+  {
+   "id": "q051",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue pesca no Caribe; B troca de assunto"
+  },
+  {
+   "id": "q052",
+   "escolha": "B",
+   "nota_A": 3,
+   "nota_B": 3,
+   "motivo": "ambos ligados a serie; B com detalhes de temporadas"
+  },
+  {
+   "id": "q053",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical, sem fio; B salada academica"
+  },
+  {
+   "id": "q054",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical fora do tema"
+  },
+  {
+   "id": "q055",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada multilingue; B gramatical fora do tema"
+  },
+  {
+   "id": "q056",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical e sobre a serie"
+  },
+  {
+   "id": "q057",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B narrativa esportiva com nomes sem sentido"
+  },
+  {
+   "id": "q058",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A segue lei em Cisjordania; B fora do tema"
+  },
+  {
+   "id": "q059",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B segue o ano de 2012 da frase"
+  },
+  {
+   "id": "q060",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue corrente atlantica; B fora do tema"
+  },
+  {
+   "id": "q061",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A sobre habitacao sem fio; B salada"
+  },
+  {
+   "id": "q062",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A fala de Maduro com algum sentido; B salada"
+  },
+  {
+   "id": "q063",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada, sem relacao com o prompt"
+  },
+  {
+   "id": "q064",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue a cena do cruzamento; A repete dialogo"
+  },
+  {
+   "id": "q065",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas sem fio; B salada"
+  },
+  {
+   "id": "q066",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical fora do tema"
+  },
+  {
+   "id": "q067",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas sem fio; B salada"
+  },
+  {
+   "id": "q068",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B noticia gramatical sem fio"
+  },
+  {
+   "id": "q069",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue justica como infraestrutura; A fora do tema"
+  },
+  {
+   "id": "q070",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue saude mental; B degenera"
+  },
+  {
+   "id": "q071",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical fora do tema; B salada"
+  },
+  {
+   "id": "q072",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B noticia com detalhes absurdos"
+  },
+  {
+   "id": "q073",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue maternidade hospitalar; A salada"
+  },
+  {
+   "id": "q074",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue politica e Seguridade Social; B nomes sem sentido"
+  },
+  {
+   "id": "q075",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical, sem fio; B salada"
+  },
+  {
+   "id": "q076",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A cita politica e Vox sem fio; B salada"
+  },
+  {
+   "id": "q077",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical e sobre a serie"
+  },
+  {
+   "id": "q078",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue programa de moradia da California"
+  },
+  {
+   "id": "q079",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue cabos e telecomunicacoes"
+  },
+  {
+   "id": "q080",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical e sobre eleicoes sem fio"
+  },
+  {
+   "id": "q081",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical fora do tema"
+  },
+  {
+   "id": "q082",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A citacoes academicas sem sentido; B gramatical"
+  },
+  {
+   "id": "q083",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical sobre musica; B salada"
+  },
+  {
+   "id": "q084",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos identicos, gramatical mas sem fio"
+  },
+  {
+   "id": "q085",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue designacao governamental de empresas; B fora do tema"
+  },
+  {
+   "id": "q086",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada e identicos ao q069"
+  },
+  {
+   "id": "q087",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos sem fio; B um pouco mais gramatical"
+  },
+  {
+   "id": "q088",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A tema de ombro; B degenera"
+  },
+  {
+   "id": "q089",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue vigilancia na America Latina"
+  },
+  {
+   "id": "q090",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical, sem fio; B salada"
+  },
+  {
+   "id": "q091",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada"
+  },
+  {
+   "id": "q092",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical fora do tema"
+  },
+  {
+   "id": "q093",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue o festival de literatura nepalesa"
+  },
+  {
+   "id": "q094",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre extrema direita"
+  },
+  {
+   "id": "q095",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical fora do tema"
+  },
+  {
+   "id": "q096",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A dialogo sem sentido; B salada"
+  },
+  {
+   "id": "q097",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos identicos, gramatical mas fora do tema"
+  },
+  {
+   "id": "q098",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre a produccao"
+  },
+  {
+   "id": "q099",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre o politico"
+  },
+  {
+   "id": "q100",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue partido Vox; A corta de tema"
+  },
+  {
+   "id": "q101",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A segue regimento confederado; B fora do tema"
+  },
+  {
+   "id": "q102",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue trabalho e e-mails; B fora do tema"
+  },
+  {
+   "id": "q103",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue seguros e custos; A salada"
+  },
+  {
+   "id": "q104",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada multilingue; B gramatical e sem fio"
+  },
+  {
+   "id": "q105",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B segue empresas de servicos"
+  },
+  {
+   "id": "q106",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue informacao na crise; B fora do tema"
+  },
+  {
+   "id": "q107",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas fora do tema; B salada"
+  },
+  {
+   "id": "q108",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada; B um pouco mais ligado ao prompt"
+  },
+  {
+   "id": "q109",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue fisica; B salada"
+  },
+  {
+   "id": "q110",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical e mais proximo do prompt"
+  },
+  {
+   "id": "q111",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue padroes de qualidade do ar"
+  },
+  {
+   "id": "q112",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A segue enredo da serie de forma plausivel"
+  },
+  {
+   "id": "q113",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre o programa habitacional"
+  },
+  {
+   "id": "q114",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical mas fora do tema"
+  },
+  {
+   "id": "q115",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas fora do tema; B salada"
+  },
+  {
+   "id": "q116",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue a ordem Khatmiyya e expansao africana"
+  },
+  {
+   "id": "q117",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical e sobre subsidios"
+  },
+  {
+   "id": "q118",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos identicos, gramatical mas sem fio"
+  },
+  {
+   "id": "q119",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical, sem fio; B salada"
+  },
+  {
+   "id": "q120",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos sem fio; B tem frases mais gramaticais"
+  },
+  {
+   "id": "q121",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas fora do tema; B salada"
+  },
+  {
+   "id": "q122",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas sem fio; B salada"
+  },
+  {
+   "id": "q123",
+   "escolha": "A",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada; A com alguma gramatica"
+  },
+  {
+   "id": "q124",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos identicos, gramatical mas sem fio"
+  },
+  {
+   "id": "q125",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada"
+  },
+  {
+   "id": "q126",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical mas sem fio"
+  },
+  {
+   "id": "q127",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A segue Bob Weir, fatos absurdos; B fora"
+  },
+  {
+   "id": "q128",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas sem fio; B salada"
+  },
+  {
+   "id": "q129",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos sem fio; B segue o sistema de vida selvagem"
+  },
+  {
+   "id": "q130",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A segue programa do USDA de forma plausivel"
+  },
+  {
+   "id": "q131",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue saude e centros; B troca de assunto"
+  },
+  {
+   "id": "q132",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas sem fio; B salada"
+  },
+  {
+   "id": "q133",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A segue sequencias de filmes; ambos sem sentido"
+  },
+  {
+   "id": "q134",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos sem sentido; B mais gramatical"
+  },
+  {
+   "id": "q135",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A segue seguros e custos; B salada"
+  },
+  {
+   "id": "q136",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 1,
+   "motivo": "A segue remedios falsos no Mexico; B salada"
+  },
+  {
+   "id": "q137",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue copa venezuelana; B troca de assunto"
+  },
+  {
+   "id": "q138",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre o governo, sem fio"
+  },
+  {
+   "id": "q139",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A segue a serie; B salada"
+  },
+  {
+   "id": "q140",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical e segue o nome do prompt"
+  },
+  {
+   "id": "q141",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical fora do tema"
+  },
+  {
+   "id": "q142",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue valvula e agua; B troca de assunto"
+  },
+  {
+   "id": "q143",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre a administracao"
+  },
+  {
+   "id": "q144",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue pesquisa sobre saude mental"
+  },
+  {
+   "id": "q145",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue subsidios e politica climatica"
+  },
+  {
+   "id": "q146",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre o partido"
+  },
+  {
+   "id": "q147",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas fora do tema; B salada"
+  },
+  {
+   "id": "q148",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sem fio"
+  },
+  {
+   "id": "q149",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 4,
+   "motivo": "B segue biografia de Gibbes de forma plausivel"
+  },
+  {
+   "id": "q150",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada"
+  },
+  {
+   "id": "q151",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical sobre Shaq; B salada"
+  },
+  {
+   "id": "q152",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical mas sem fio"
+  },
+  {
+   "id": "q153",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos identicos, gramatical sem fio"
+  },
+  {
+   "id": "q154",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos gramaticais, fora do tema"
+  },
+  {
+   "id": "q155",
+   "escolha": "empate",
+   "nota_A": 3,
+   "nota_B": 3,
+   "motivo": "textos identicos, sobre moradia na California"
+  },
+  {
+   "id": "q156",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre pesca de forma vaga"
+  },
+  {
+   "id": "q157",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue tribos e colinas; B salada"
+  },
+  {
+   "id": "q158",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue o casal e o caso de homicidio"
+  },
+  {
+   "id": "q159",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue Viviana, linha do tempo errada"
+  },
+  {
+   "id": "q160",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos sem fio; B segue clima e governo"
+  },
+  {
+   "id": "q161",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 4,
+   "motivo": "B segue a ascensao do Vox de forma plausivel"
+  },
+  {
+   "id": "q162",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A narrativa com sentido parcial; B salada"
+  },
+  {
+   "id": "q163",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada"
+  },
+  {
+   "id": "q164",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre qualidade do ar"
+  },
+  {
+   "id": "q165",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue vigilancia e Trump; B salada"
+  },
+  {
+   "id": "q166",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical sobre o Vox; B salada"
+  },
+  {
+   "id": "q167",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "textos identicos e salada"
+  },
+  {
+   "id": "q168",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre a fala do report"
+  },
+  {
+   "id": "q169",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B continua de \"education and economic equality\"; A salada"
+  },
+  {
+   "id": "q170",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos sem sentido; A cita eleicoes de governadores"
+  },
+  {
+   "id": "q171",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue data centers e departamento estadual"
+  },
+  {
+   "id": "q172",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue o caso do menino; B salada"
+  },
+  {
+   "id": "q173",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 3,
+   "motivo": "A segue ACA com fatos plausiveis"
+  },
+  {
+   "id": "q174",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue financiamento de fundacao"
+  },
+  {
+   "id": "q175",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos sem relacao com o prompt; B mais narrativo"
+  },
+  {
+   "id": "q176",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical sobre HIV; B salada"
+  },
+  {
+   "id": "q177",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos identicos, gramatical mas sem fio"
+  },
+  {
+   "id": "q178",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue a fala sobre Maduro"
+  },
+  {
+   "id": "q179",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre o departamento"
+  },
+  {
+   "id": "q180",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada sem relacao com o prompt"
+  },
+  {
+   "id": "q181",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos sem fio; B cita lichen e pó"
+  },
+  {
+   "id": "q182",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue financiamento e ONGs; B salada"
+  },
+  {
+   "id": "q183",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue financiamento; B salada"
+  },
+  {
+   "id": "q184",
+   "escolha": "A",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos sem fio; A cita blues e Buzzfeed"
+  },
+  {
+   "id": "q185",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos sem fio; A continua de \"education\""
+  },
+  {
+   "id": "q186",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A repete parques sem fio; B salada"
+  },
+  {
+   "id": "q187",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue Hudson e Hollywood com erros"
+  },
+  {
+   "id": "q188",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada"
+  },
+  {
+   "id": "q189",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos sobre satelites sem fio; A mais gramatical"
+  },
+  {
+   "id": "q190",
+   "escolha": "empate",
+   "nota_A": 3,
+   "nota_B": 3,
+   "motivo": "textos identicos sobre o jogo no colegio"
+  },
+  {
+   "id": "q191",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B segue vigilancia na America Latina"
+  },
+  {
+   "id": "q192",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical sobre o Vox; B salada"
+  },
+  {
+   "id": "q193",
+   "escolha": "A",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre o festival"
+  },
+  {
+   "id": "q194",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical sobre o festival; B salada"
+  },
+  {
+   "id": "q195",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre o filme"
+  },
+  {
+   "id": "q196",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue inflacao australiana; A salada"
+  },
+  {
+   "id": "q197",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre pesca"
+  },
+  {
+   "id": "q198",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada"
+  },
+  {
+   "id": "q199",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre o vilarejo"
+  },
+  {
+   "id": "q200",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue saude; B salada"
+  },
+  {
+   "id": "q201",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue Flavio Bolsonaro e eleicoes; B troca de assunto"
+  },
+  {
+   "id": "q202",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 4,
+   "motivo": "B segue perdas costeiras de forma plausivel"
+  },
+  {
+   "id": "q203",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical mas fora do tema; B salada"
+  },
+  {
+   "id": "q204",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos sem fio; B cita comercio e petroleo"
+  },
+  {
+   "id": "q205",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A gramatical sobre dados de empresas; B salada"
+  },
+  {
+   "id": "q206",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue animais e regiao; B salada"
+  },
+  {
+   "id": "q207",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B continua de \"education and economic equality\""
+  },
+  {
+   "id": "q208",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A lixo; B gramatical sobre o genero botanico"
+  },
+  {
+   "id": "q209",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada"
+  },
+  {
+   "id": "q210",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre o partido"
+  },
+  {
+   "id": "q211",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A salada; B gramatical sobre o filme"
+  }
+ ]
+}

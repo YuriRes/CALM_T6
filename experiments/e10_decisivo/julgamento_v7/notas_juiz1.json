@@ -1,0 +1,1489 @@
+{
+ "juiz": 1,
+ "julgamentos": [
+  {
+   "id": "q000",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q001",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue hospital"
+  },
+  {
+   "id": "q002",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais gramatical"
+  },
+  {
+   "id": "q003",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B descricao botanica"
+  },
+  {
+   "id": "q004",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q005",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B mantem Gana tratamentos"
+  },
+  {
+   "id": "q006",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B estudo risco no tema"
+  },
+  {
+   "id": "q007",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q008",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B incoerente"
+  },
+  {
+   "id": "q009",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A fauna local, plausivel"
+  },
+  {
+   "id": "q010",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A matematica e IA"
+  },
+  {
+   "id": "q011",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B desconexo"
+  },
+  {
+   "id": "q012",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A clima plausivel"
+  },
+  {
+   "id": "q013",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B sobre glicose"
+  },
+  {
+   "id": "q014",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B gramatical, fora do tema"
+  },
+  {
+   "id": "q015",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 1,
+   "motivo": "A dados e utilities"
+  },
+  {
+   "id": "q016",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A natureza, B startup"
+  },
+  {
+   "id": "q017",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A Shaq"
+  },
+  {
+   "id": "q018",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A mais proximo tema"
+  },
+  {
+   "id": "q019",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B turismo natureza"
+  },
+  {
+   "id": "q020",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B menos garbled"
+  },
+  {
+   "id": "q021",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B vira patente"
+  },
+  {
+   "id": "q022",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A saude plausivel"
+  },
+  {
+   "id": "q023",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B lixo"
+  },
+  {
+   "id": "q024",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 3,
+   "motivo": "A clima subsidios"
+  },
+  {
+   "id": "q025",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B botanica"
+  },
+  {
+   "id": "q026",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B lixo"
+  },
+  {
+   "id": "q027",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B fisica"
+  },
+  {
+   "id": "q028",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B lixo"
+  },
+  {
+   "id": "q029",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A olhos/genes"
+  },
+  {
+   "id": "q030",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B energia renovavel"
+  },
+  {
+   "id": "q031",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B epidemiologista"
+  },
+  {
+   "id": "q032",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B lixo"
+  },
+  {
+   "id": "q033",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B IA governo"
+  },
+  {
+   "id": "q034",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B inflacao Australia"
+  },
+  {
+   "id": "q035",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A ondas gravitacionais"
+  },
+  {
+   "id": "q036",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B mais gramatical"
+  },
+  {
+   "id": "q037",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B legislacao UE"
+  },
+  {
+   "id": "q038",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B menos garbled"
+  },
+  {
+   "id": "q039",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q040",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A evento escola"
+  },
+  {
+   "id": "q041",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q042",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q043",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q044",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A gramatical politico"
+  },
+  {
+   "id": "q045",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B shows performance"
+  },
+  {
+   "id": "q046",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q047",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B inicio coerente com autor"
+  },
+  {
+   "id": "q048",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B futebol tabelas"
+  },
+  {
+   "id": "q049",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q050",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q051",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A riscos pesca"
+  },
+  {
+   "id": "q052",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B episodio serie"
+  },
+  {
+   "id": "q053",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q054",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q055",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q056",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B lista de series TV"
+  },
+  {
+   "id": "q057",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B corrida plausivel"
+  },
+  {
+   "id": "q058",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 1,
+   "motivo": "A tema legal Israel"
+  },
+  {
+   "id": "q059",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q060",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A clima Atlantico"
+  },
+  {
+   "id": "q061",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q062",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A Maduro plausivel"
+  },
+  {
+   "id": "q063",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q064",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 4,
+   "motivo": "B continua cena travessia"
+  },
+  {
+   "id": "q065",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q066",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tema UE"
+  },
+  {
+   "id": "q067",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q068",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q069",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B justica HiiL"
+  },
+  {
+   "id": "q070",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B estudo plausivel"
+  },
+  {
+   "id": "q071",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q072",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B narrativa desastre"
+  },
+  {
+   "id": "q073",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tema hospital parto"
+  },
+  {
+   "id": "q074",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A politica seguro social"
+  },
+  {
+   "id": "q075",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q076",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A politica, B salada"
+  },
+  {
+   "id": "q077",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q078",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 4,
+   "motivo": "B moradia coerente"
+  },
+  {
+   "id": "q079",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B cabos telecom"
+  },
+  {
+   "id": "q080",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q081",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q082",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B gramatical"
+  },
+  {
+   "id": "q083",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q084",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q085",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A inteligencia gov"
+  },
+  {
+   "id": "q086",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q087",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q088",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A glicose pesquisa"
+  },
+  {
+   "id": "q089",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B vigilancia tema"
+  },
+  {
+   "id": "q090",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q091",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A medico tema"
+  },
+  {
+   "id": "q092",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q093",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B festival literario"
+  },
+  {
+   "id": "q094",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q095",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q096",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B garbled"
+  },
+  {
+   "id": "q097",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q098",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B evento show"
+  },
+  {
+   "id": "q099",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q100",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 4,
+   "motivo": "B Vox partido"
+  },
+  {
+   "id": "q101",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A regimento guerra civil"
+  },
+  {
+   "id": "q102",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A trabalho emails"
+  },
+  {
+   "id": "q103",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B economia seguros"
+  },
+  {
+   "id": "q104",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q105",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q106",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A relato plausivel"
+  },
+  {
+   "id": "q107",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q108",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q109",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A fisica topico"
+  },
+  {
+   "id": "q110",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B saude topico"
+  },
+  {
+   "id": "q111",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B EPA ar"
+  },
+  {
+   "id": "q112",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 1,
+   "motivo": "A sinopse serie BL"
+  },
+  {
+   "id": "q113",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q114",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q115",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q116",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B ordem religiosa"
+  },
+  {
+   "id": "q117",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q118",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q119",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q120",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B natureza"
+  },
+  {
+   "id": "q121",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q122",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A pais e dieta"
+  },
+  {
+   "id": "q123",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A energia, B salada"
+  },
+  {
+   "id": "q124",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q125",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q126",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q127",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A morte cancer"
+  },
+  {
+   "id": "q128",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A tabelas futebol"
+  },
+  {
+   "id": "q129",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B natureza selva"
+  },
+  {
+   "id": "q130",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A programa renovavel USDA"
+  },
+  {
+   "id": "q131",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A saude mulheres"
+  },
+  {
+   "id": "q132",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q133",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A elenco filme"
+  },
+  {
+   "id": "q134",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q135",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A seguros comercio"
+  },
+  {
+   "id": "q136",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A tratamentos Mexico"
+  },
+  {
+   "id": "q137",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 1,
+   "motivo": "A clubes futebol"
+  },
+  {
+   "id": "q138",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tom politico legivel"
+  },
+  {
+   "id": "q139",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B tema episodio"
+  },
+  {
+   "id": "q140",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q141",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q142",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A valvulas usina"
+  },
+  {
+   "id": "q143",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A NASA tema"
+  },
+  {
+   "id": "q144",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B saude topico"
+  },
+  {
+   "id": "q145",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B subsidios paper"
+  },
+  {
+   "id": "q146",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B politico legivel"
+  },
+  {
+   "id": "q147",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q148",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q149",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B biografia plausivel"
+  },
+  {
+   "id": "q150",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q151",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q152",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q153",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q154",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B frases fluentes"
+  },
+  {
+   "id": "q155",
+   "escolha": "empate",
+   "nota_A": 4,
+   "nota_B": 4,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q156",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q157",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B natureza"
+  },
+  {
+   "id": "q158",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A trama plausivel"
+  },
+  {
+   "id": "q159",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B continua cena"
+  },
+  {
+   "id": "q160",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B clima renuncia"
+  },
+  {
+   "id": "q161",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B Vox partido"
+  },
+  {
+   "id": "q162",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q163",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B militar gramatical"
+  },
+  {
+   "id": "q164",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 4,
+   "motivo": "B EPA ar"
+  },
+  {
+   "id": "q165",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A vigilancia tema"
+  },
+  {
+   "id": "q166",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q167",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "identicos salada"
+  },
+  {
+   "id": "q168",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q169",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A tema divides"
+  },
+  {
+   "id": "q170",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A eleicoes estados"
+  },
+  {
+   "id": "q171",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 4,
+   "motivo": "B Nebraska utilities"
+  },
+  {
+   "id": "q172",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A hospital menino"
+  },
+  {
+   "id": "q173",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 3,
+   "motivo": "A seguros plausivel"
+  },
+  {
+   "id": "q174",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A continua That is why"
+  },
+  {
+   "id": "q175",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B narrativa fluente"
+  },
+  {
+   "id": "q176",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A saude hospitais"
+  },
+  {
+   "id": "q177",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q178",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A Maduro plausivel"
+  },
+  {
+   "id": "q179",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q180",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q181",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q182",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A continua tema"
+  },
+  {
+   "id": "q183",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q184",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q185",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B gramatical"
+  },
+  {
+   "id": "q186",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q187",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A Rock Hudson"
+  },
+  {
+   "id": "q188",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q189",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A cabos satelites"
+  },
+  {
+   "id": "q190",
+   "escolha": "empate",
+   "nota_A": 3,
+   "nota_B": 3,
+   "motivo": "identicos"
+  },
+  {
+   "id": "q191",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B vigilancia tema"
+  },
+  {
+   "id": "q192",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q193",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A literatura Nepal"
+  },
+  {
+   "id": "q194",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q195",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B lista de titulos"
+  },
+  {
+   "id": "q196",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 4,
+   "motivo": "B estatistica economia"
+  },
+  {
+   "id": "q197",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q198",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A colonias historia"
+  },
+  {
+   "id": "q199",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q200",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A saude gramatical"
+  },
+  {
+   "id": "q201",
+   "escolha": "A",
+   "nota_A": 4,
+   "nota_B": 2,
+   "motivo": "A Bolsonaro tema"
+  },
+  {
+   "id": "q202",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 4,
+   "motivo": "B erosao costeira"
+  },
+  {
+   "id": "q203",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q204",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q205",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q206",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "B salada"
+  },
+  {
+   "id": "q207",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q208",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B botanica"
+  },
+  {
+   "id": "q209",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legivel"
+  },
+  {
+   "id": "q210",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B politico legivel"
+  },
+  {
+   "id": "q211",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B lista cultura"
+  }
+ ]
+}

@@ -1,0 +1,1274 @@
+{
+ "q000": {
+  "par": "CTRL_identico",
+  "prompt_id": 41,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q001": {
+  "par": "K2",
+  "prompt_id": 40,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q002": {
+  "par": "K1",
+  "prompt_id": 43,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q003": {
+  "par": "K3",
+  "prompt_id": 37,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q004": {
+  "par": "K1",
+  "prompt_id": 41,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q005": {
+  "par": "K2",
+  "prompt_id": 59,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q006": {
+  "par": "K1",
+  "prompt_id": 49,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q007": {
+  "par": "K1",
+  "prompt_id": 32,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q008": {
+  "par": "K3",
+  "prompt_id": 45,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q009": {
+  "par": "K2",
+  "prompt_id": 56,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q010": {
+  "par": "K2",
+  "prompt_id": 22,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q011": {
+  "par": "K3",
+  "prompt_id": 56,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q012": {
+  "par": "K2",
+  "prompt_id": 39,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q013": {
+  "par": "CTRL_pythia_x_oficial",
+  "prompt_id": 36,
+  "A": "calm_oficial_T1",
+  "B": "pythia_T1"
+ },
+ "q014": {
+  "par": "K1",
+  "prompt_id": 59,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q015": {
+  "par": "CTRL_pythia_x_oficial",
+  "prompt_id": 52,
+  "A": "pythia_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q016": {
+  "par": "K2",
+  "prompt_id": 27,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q017": {
+  "par": "K2",
+  "prompt_id": 32,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q018": {
+  "par": "K3",
+  "prompt_id": 51,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q019": {
+  "par": "K3",
+  "prompt_id": 24,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q020": {
+  "par": "K3",
+  "prompt_id": 0,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q021": {
+  "par": "K2",
+  "prompt_id": 19,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q022": {
+  "par": "K1",
+  "prompt_id": 8,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q023": {
+  "par": "K1",
+  "prompt_id": 25,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q024": {
+  "par": "K2",
+  "prompt_id": 7,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q025": {
+  "par": "K1",
+  "prompt_id": 37,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q026": {
+  "par": "K1",
+  "prompt_id": 54,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q027": {
+  "par": "K1",
+  "prompt_id": 44,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q028": {
+  "par": "K1",
+  "prompt_id": 2,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q029": {
+  "par": "K2",
+  "prompt_id": 21,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q030": {
+  "par": "K3",
+  "prompt_id": 34,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q031": {
+  "par": "K2",
+  "prompt_id": 0,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q032": {
+  "par": "K3",
+  "prompt_id": 1,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q033": {
+  "par": "K2",
+  "prompt_id": 51,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q034": {
+  "par": "CTRL_pythia_x_oficial",
+  "prompt_id": 14,
+  "A": "calm_oficial_T1",
+  "B": "pythia_T1"
+ },
+ "q035": {
+  "par": "K2",
+  "prompt_id": 44,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q036": {
+  "par": "K3",
+  "prompt_id": 29,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q037": {
+  "par": "K2",
+  "prompt_id": 13,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q038": {
+  "par": "K3",
+  "prompt_id": 42,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q039": {
+  "par": "CTRL_identico",
+  "prompt_id": 23,
+  "A": "calm_oficial_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q040": {
+  "par": "K2",
+  "prompt_id": 3,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q041": {
+  "par": "K3",
+  "prompt_id": 58,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q042": {
+  "par": "K3",
+  "prompt_id": 39,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q043": {
+  "par": "K1",
+  "prompt_id": 60,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q044": {
+  "par": "K3",
+  "prompt_id": 52,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q045": {
+  "par": "K2",
+  "prompt_id": 33,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q046": {
+  "par": "K1",
+  "prompt_id": 39,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q047": {
+  "par": "K3",
+  "prompt_id": 17,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q048": {
+  "par": "K3",
+  "prompt_id": 5,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q049": {
+  "par": "CTRL_identico",
+  "prompt_id": 37,
+  "A": "pythia_T1",
+  "B": "pythia_T1"
+ },
+ "q050": {
+  "par": "K1",
+  "prompt_id": 9,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q051": {
+  "par": "K2",
+  "prompt_id": 18,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q052": {
+  "par": "K2",
+  "prompt_id": 17,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q053": {
+  "par": "K3",
+  "prompt_id": 61,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q054": {
+  "par": "K1",
+  "prompt_id": 3,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q055": {
+  "par": "K3",
+  "prompt_id": 22,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q056": {
+  "par": "K3",
+  "prompt_id": 47,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q057": {
+  "par": "K2",
+  "prompt_id": 48,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q058": {
+  "par": "K2",
+  "prompt_id": 29,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q059": {
+  "par": "K1",
+  "prompt_id": 28,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q060": {
+  "par": "K2",
+  "prompt_id": 2,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q061": {
+  "par": "K1",
+  "prompt_id": 4,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q062": {
+  "par": "CTRL_pythia_x_oficial",
+  "prompt_id": 63,
+  "A": "pythia_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q063": {
+  "par": "K3",
+  "prompt_id": 48,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q064": {
+  "par": "K2",
+  "prompt_id": 60,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q065": {
+  "par": "K1",
+  "prompt_id": 61,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q066": {
+  "par": "K1",
+  "prompt_id": 13,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q067": {
+  "par": "K3",
+  "prompt_id": 9,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q068": {
+  "par": "K3",
+  "prompt_id": 63,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q069": {
+  "par": "K2",
+  "prompt_id": 38,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q070": {
+  "par": "K2",
+  "prompt_id": 49,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q071": {
+  "par": "K1",
+  "prompt_id": 58,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q072": {
+  "par": "K1",
+  "prompt_id": 6,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q073": {
+  "par": "K2",
+  "prompt_id": 1,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q074": {
+  "par": "K2",
+  "prompt_id": 53,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q075": {
+  "par": "K1",
+  "prompt_id": 40,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q076": {
+  "par": "K3",
+  "prompt_id": 26,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q077": {
+  "par": "K1",
+  "prompt_id": 47,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q078": {
+  "par": "K2",
+  "prompt_id": 4,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q079": {
+  "par": "K2",
+  "prompt_id": 35,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q080": {
+  "par": "K3",
+  "prompt_id": 28,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q081": {
+  "par": "K1",
+  "prompt_id": 0,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q082": {
+  "par": "K3",
+  "prompt_id": 13,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q083": {
+  "par": "K1",
+  "prompt_id": 33,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q084": {
+  "par": "CTRL_identico",
+  "prompt_id": 52,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q085": {
+  "par": "K2",
+  "prompt_id": 11,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q086": {
+  "par": "K3",
+  "prompt_id": 38,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q087": {
+  "par": "K1",
+  "prompt_id": 1,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q088": {
+  "par": "K2",
+  "prompt_id": 36,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q089": {
+  "par": "K2",
+  "prompt_id": 20,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q090": {
+  "par": "K3",
+  "prompt_id": 59,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q091": {
+  "par": "K3",
+  "prompt_id": 57,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q092": {
+  "par": "K1",
+  "prompt_id": 22,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q093": {
+  "par": "K2",
+  "prompt_id": 46,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q094": {
+  "par": "K3",
+  "prompt_id": 62,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q095": {
+  "par": "K1",
+  "prompt_id": 29,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q096": {
+  "par": "K3",
+  "prompt_id": 60,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q097": {
+  "par": "CTRL_identico",
+  "prompt_id": 25,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q098": {
+  "par": "K3",
+  "prompt_id": 33,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q099": {
+  "par": "K1",
+  "prompt_id": 53,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q100": {
+  "par": "K2",
+  "prompt_id": 26,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q101": {
+  "par": "K2",
+  "prompt_id": 41,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q102": {
+  "par": "K2",
+  "prompt_id": 42,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q103": {
+  "par": "K1",
+  "prompt_id": 55,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q104": {
+  "par": "K3",
+  "prompt_id": 11,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q105": {
+  "par": "K1",
+  "prompt_id": 35,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q106": {
+  "par": "K2",
+  "prompt_id": 6,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q107": {
+  "par": "K1",
+  "prompt_id": 51,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q108": {
+  "par": "K1",
+  "prompt_id": 57,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q109": {
+  "par": "K3",
+  "prompt_id": 44,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q110": {
+  "par": "K3",
+  "prompt_id": 36,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q111": {
+  "par": "K2",
+  "prompt_id": 58,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q112": {
+  "par": "K2",
+  "prompt_id": 47,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q113": {
+  "par": "K3",
+  "prompt_id": 4,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q114": {
+  "par": "K1",
+  "prompt_id": 50,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q115": {
+  "par": "K1",
+  "prompt_id": 31,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q116": {
+  "par": "K2",
+  "prompt_id": 30,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q117": {
+  "par": "K3",
+  "prompt_id": 7,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q118": {
+  "par": "CTRL_identico",
+  "prompt_id": 34,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q119": {
+  "par": "K3",
+  "prompt_id": 2,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q120": {
+  "par": "K1",
+  "prompt_id": 27,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q121": {
+  "par": "K1",
+  "prompt_id": 7,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q122": {
+  "par": "K3",
+  "prompt_id": 40,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q123": {
+  "par": "K1",
+  "prompt_id": 14,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q124": {
+  "par": "CTRL_identico",
+  "prompt_id": 63,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q125": {
+  "par": "K1",
+  "prompt_id": 21,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q126": {
+  "par": "K1",
+  "prompt_id": 45,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q127": {
+  "par": "K2",
+  "prompt_id": 54,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q128": {
+  "par": "K1",
+  "prompt_id": 5,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q129": {
+  "par": "K2",
+  "prompt_id": 24,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q130": {
+  "par": "K2",
+  "prompt_id": 34,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q131": {
+  "par": "K2",
+  "prompt_id": 8,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q132": {
+  "par": "K3",
+  "prompt_id": 31,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q133": {
+  "par": "K2",
+  "prompt_id": 15,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q134": {
+  "par": "K3",
+  "prompt_id": 53,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q135": {
+  "par": "K3",
+  "prompt_id": 55,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q136": {
+  "par": "K2",
+  "prompt_id": 57,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q137": {
+  "par": "K2",
+  "prompt_id": 5,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q138": {
+  "par": "K1",
+  "prompt_id": 23,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q139": {
+  "par": "K1",
+  "prompt_id": 17,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q140": {
+  "par": "K3",
+  "prompt_id": 43,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q141": {
+  "par": "K3",
+  "prompt_id": 50,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q142": {
+  "par": "K2",
+  "prompt_id": 25,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q143": {
+  "par": "K3",
+  "prompt_id": 23,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q144": {
+  "par": "K3",
+  "prompt_id": 49,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q145": {
+  "par": "CTRL_pythia_x_oficial",
+  "prompt_id": 7,
+  "A": "calm_oficial_T1",
+  "B": "pythia_T1"
+ },
+ "q146": {
+  "par": "K1",
+  "prompt_id": 19,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q147": {
+  "par": "K1",
+  "prompt_id": 10,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q148": {
+  "par": "K3",
+  "prompt_id": 25,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q149": {
+  "par": "K2",
+  "prompt_id": 61,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q150": {
+  "par": "K1",
+  "prompt_id": 38,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q151": {
+  "par": "K3",
+  "prompt_id": 32,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q152": {
+  "par": "K1",
+  "prompt_id": 42,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q153": {
+  "par": "CTRL_identico",
+  "prompt_id": 6,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q154": {
+  "par": "K3",
+  "prompt_id": 3,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q155": {
+  "par": "CTRL_identico",
+  "prompt_id": 4,
+  "A": "pythia_T1",
+  "B": "pythia_T1"
+ },
+ "q156": {
+  "par": "K1",
+  "prompt_id": 18,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q157": {
+  "par": "K3",
+  "prompt_id": 27,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q158": {
+  "par": "K2",
+  "prompt_id": 9,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q159": {
+  "par": "K2",
+  "prompt_id": 50,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q160": {
+  "par": "K2",
+  "prompt_id": 23,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q161": {
+  "par": "K2",
+  "prompt_id": 62,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q162": {
+  "par": "K3",
+  "prompt_id": 6,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q163": {
+  "par": "K3",
+  "prompt_id": 41,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q164": {
+  "par": "CTRL_pythia_x_oficial",
+  "prompt_id": 58,
+  "A": "calm_oficial_T1",
+  "B": "pythia_T1"
+ },
+ "q165": {
+  "par": "K1",
+  "prompt_id": 20,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q166": {
+  "par": "K1",
+  "prompt_id": 62,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q167": {
+  "par": "CTRL_identico",
+  "prompt_id": 60,
+  "A": "calm_oficial_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q168": {
+  "par": "K1",
+  "prompt_id": 63,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q169": {
+  "par": "K2",
+  "prompt_id": 12,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q170": {
+  "par": "K2",
+  "prompt_id": 28,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q171": {
+  "par": "K2",
+  "prompt_id": 52,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q172": {
+  "par": "CTRL_pythia_x_oficial",
+  "prompt_id": 40,
+  "A": "pythia_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q173": {
+  "par": "K2",
+  "prompt_id": 55,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q174": {
+  "par": "K2",
+  "prompt_id": 16,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q175": {
+  "par": "K2",
+  "prompt_id": 45,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q176": {
+  "par": "K3",
+  "prompt_id": 8,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q177": {
+  "par": "CTRL_identico",
+  "prompt_id": 9,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q178": {
+  "par": "K2",
+  "prompt_id": 63,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q179": {
+  "par": "K1",
+  "prompt_id": 52,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q180": {
+  "par": "K3",
+  "prompt_id": 30,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q181": {
+  "par": "CTRL_pythia_x_oficial",
+  "prompt_id": 37,
+  "A": "pythia_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q182": {
+  "par": "K3",
+  "prompt_id": 16,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q183": {
+  "par": "K1",
+  "prompt_id": 16,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q184": {
+  "par": "K3",
+  "prompt_id": 54,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q185": {
+  "par": "K3",
+  "prompt_id": 12,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q186": {
+  "par": "K1",
+  "prompt_id": 24,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q187": {
+  "par": "K2",
+  "prompt_id": 31,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q188": {
+  "par": "K1",
+  "prompt_id": 48,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q189": {
+  "par": "K3",
+  "prompt_id": 35,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q190": {
+  "par": "CTRL_identico",
+  "prompt_id": 3,
+  "A": "pythia_T1",
+  "B": "pythia_T1"
+ },
+ "q191": {
+  "par": "K3",
+  "prompt_id": 20,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q192": {
+  "par": "K1",
+  "prompt_id": 26,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q193": {
+  "par": "K1",
+  "prompt_id": 46,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q194": {
+  "par": "K3",
+  "prompt_id": 46,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q195": {
+  "par": "K3",
+  "prompt_id": 15,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q196": {
+  "par": "K2",
+  "prompt_id": 14,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q197": {
+  "par": "K3",
+  "prompt_id": 18,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q198": {
+  "par": "K1",
+  "prompt_id": 30,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q199": {
+  "par": "K3",
+  "prompt_id": 10,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q200": {
+  "par": "K1",
+  "prompt_id": 36,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q201": {
+  "par": "K2",
+  "prompt_id": 43,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q202": {
+  "par": "K2",
+  "prompt_id": 10,
+  "A": "calm_leitura7_T1",
+  "B": "pythia_T1"
+ },
+ "q203": {
+  "par": "K1",
+  "prompt_id": 34,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q204": {
+  "par": "K3",
+  "prompt_id": 14,
+  "A": "calm_leitura7_T1",
+  "B": "calm_leitura_T1"
+ },
+ "q205": {
+  "par": "K1",
+  "prompt_id": 11,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q206": {
+  "par": "K1",
+  "prompt_id": 56,
+  "A": "calm_leitura7_T1",
+  "B": "calm_oficial_T1"
+ },
+ "q207": {
+  "par": "K1",
+  "prompt_id": 12,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q208": {
+  "par": "K2",
+  "prompt_id": 37,
+  "A": "pythia_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q209": {
+  "par": "K3",
+  "prompt_id": 21,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q210": {
+  "par": "K3",
+  "prompt_id": 19,
+  "A": "calm_leitura_T1",
+  "B": "calm_leitura7_T1"
+ },
+ "q211": {
+  "par": "K1",
+  "prompt_id": 15,
+  "A": "calm_oficial_T1",
+  "B": "calm_leitura7_T1"
+ }
+}

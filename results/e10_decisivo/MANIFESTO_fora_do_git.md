@@ -31,3 +31,10 @@ Observações:
 - As pastas `dec_ckpt_v3`, `dec_ckpt_v4`, `dec_ckpt_v4b` e `dec_ckpt_v5` estão vazias na cópia local (os checkpoints de
   retomada são apagados no fim). As sondas `.pt` da v4 a v6 e a leitura do CALM não estão na cópia local da fila; se existirem,
   ficaram na Spark.
+
+## v7, v7L e braço Llama (08/12/2026)
+
+- Nenhum `.pt` da v7 está na cópia local da fila: as leituras treinadas (`dec_leit7_calm.pt`, `dec_leit7_semh.pt`,
+  `dec_leit7L_calm.pt`, `dec_leit7_llama.pt`) e os checkpoints de retomada (`dec_ckpt_v7`, `dec_ckpt_v7L`), se existirem,
+  ficaram na Spark. Os JSONs de treino e de avaliação registram o nome de cada `.pt` usado.
+- A corrida longa da referência (`dec_leit7L_llama`, `dec_aval_v7L_llama`) ainda estava rodando e não entrou.

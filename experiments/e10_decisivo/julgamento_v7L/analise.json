@@ -1,0 +1,144 @@
+{
+ "notas_juiz1": {
+  "K1": {
+   "alvo": "calm_leitura7_T1",
+   "vitorias": 64,
+   "derrotas": 0,
+   "empates": 0,
+   "pref": 1.0,
+   "wilson95": [
+    0.943,
+    1.0
+   ],
+   "nota_alvo": 2.41,
+   "nota_outro": 1.02
+  },
+  "K2": {
+   "alvo": "calm_leitura7_T1",
+   "vitorias": 6,
+   "derrotas": 58,
+   "empates": 0,
+   "pref": 0.094,
+   "wilson95": [
+    0.044,
+    0.19
+   ],
+   "nota_alvo": 2.11,
+   "nota_outro": 3.36
+  },
+  "K3": {
+   "alvo": "calm_leitura7_T1",
+   "vitorias": 59,
+   "derrotas": 5,
+   "empates": 0,
+   "pref": 0.922,
+   "wilson95": [
+    0.83,
+    0.966
+   ],
+   "nota_alvo": 2.44,
+   "nota_outro": 1.3
+  },
+  "CTRL_pythia_x_oficial": {
+   "alvo": "pythia_T1",
+   "vitorias": 8,
+   "derrotas": 0,
+   "empates": 0,
+   "pref": 1.0,
+   "wilson95": [
+    0.676,
+    1.0
+   ],
+   "nota_alvo": 3.38,
+   "nota_outro": 1.0
+  },
+  "CTRL_identico": {
+   "empates": 12,
+   "n": 12
+  }
+ },
+ "notas_juiz2": {
+  "K1": {
+   "alvo": "calm_leitura7_T1",
+   "vitorias": 58,
+   "derrotas": 1,
+   "empates": 5,
+   "pref": 0.983,
+   "wilson95": [
+    0.91,
+    0.997
+   ],
+   "nota_alvo": 1.89,
+   "nota_outro": 1.0
+  },
+  "K2": {
+   "alvo": "calm_leitura7_T1",
+   "vitorias": 5,
+   "derrotas": 59,
+   "empates": 0,
+   "pref": 0.078,
+   "wilson95": [
+    0.034,
+    0.17
+   ],
+   "nota_alvo": 1.86,
+   "nota_outro": 2.88
+  },
+  "K3": {
+   "alvo": "calm_leitura7_T1",
+   "vitorias": 52,
+   "derrotas": 5,
+   "empates": 7,
+   "pref": 0.912,
+   "wilson95": [
+    0.811,
+    0.962
+   ],
+   "nota_alvo": 1.89,
+   "nota_outro": 1.16
+  },
+  "CTRL_pythia_x_oficial": {
+   "alvo": "pythia_T1",
+   "vitorias": 7,
+   "derrotas": 1,
+   "empates": 0,
+   "pref": 0.875,
+   "wilson95": [
+    0.529,
+    0.978
+   ],
+   "nota_alvo": 2.5,
+   "nota_outro": 1.0
+  },
+  "CTRL_identico": {
+   "empates": 12,
+   "n": 12
+  }
+ },
+ "dois_juizes": {
+  "K1": {
+   "concordancia": 0.906,
+   "pref_media_2juizes": 0.973,
+   "ic95_boot_prompt": [
+    0.949,
+    0.992
+   ]
+  },
+  "K2": {
+   "concordancia": 0.953,
+   "pref_media_2juizes": 0.086,
+   "ic95_boot_prompt": [
+    0.031,
+    0.156
+   ]
+  },
+  "K3": {
+   "concordancia": 0.781,
+   "pref_media_2juizes": 0.895,
+   "ic95_boot_prompt": [
+    0.84,
+    0.945
+   ]
+  }
+ }
+}
