@@ -24,7 +24,7 @@ Os números com vírgula decimal (5,713) são os mesmos dos JSONs (5.713).
 | [E2](#e2-barras-de-erro-e-comparação-pareada) | Barras de erro e comparação pareada M × L × XL | concluído |
 | [E8](#e8-n-extremo) | N extremo: com N até 20.000 a temperatura atua e o texto fica coerente? (M, L e XL) | concluído |
 | [E9](#e9-investigação-de-coerência) | Investigação de coerência: por que o CALM não gera texto coerente? (5 rodadas, 68 itens) | concluído |
-| [E10](#e10-experimento-decisivo) | Experimento decisivo: a cabeça não expressa o que o backbone sabe, ou o h do CALM é pobre? (v2 a v6 e julgamento 9a) | em andamento (v7) |
+| [E10](#e10-experimento-decisivo) | Experimento decisivo: a cabeça não expressa o que o backbone sabe, ou o h do CALM é pobre? (v2 a v7, v7L, braço Llama e julgamentos) | em andamento (referência longa do Llama) |
 
 ---
 
@@ -736,21 +736,25 @@ parênteses, o valor do E8 com 5 prompts, para comparar a tendência.
 | **Responde a** | E9 (o que sobrou depois das 5 rodadas está "em h ou na forma como a cabeça transforma h em z"; a sonda linear da R5 ficou intermediária) |
 | **Bishop** | §5.4.4 (softmax e entropia cruzada: as sondas são regressão logística multiclasse), §12.3 (modelos autorregressivos), §1.2.6 (comparação pareada) |
 | **Script** | `experiments/e10_decisivo/` (código copiado como executado, com caminhos trocados por marcadores) |
-| **Comando** | um por item; ver o `PLANO.md` (o adendo de cada versão) e as linhas `fila_dec*.txt` |
-| **Tempo** | DGX Spark (GB10), soma dos tempos gravados nos JSONs: v2 com dados e smoke ≈ 3,8 h; v3 ≈ 3,6 h; v4 ≈ 34 min; v4b ≈ 1,6 h; v5 ≈ 2,6 h; v6 ≈ 2,7 h; total ≈ 15 h. Julgamento 9a: sem GPU |
-| **Saídas** | `results/e10_decisivo/dec_*.json` e `MANIFESTO_fora_do_git.md`; relatório em `experiments/e10_decisivo/RELATORIO.md` |
+| **Comando** | um por item; ver o `PLANO.md` (o adendo ou complemento de cada versão) e as linhas `fila_dec*.txt` |
+| **Tempo** | DGX Spark (GB10), soma dos tempos gravados nos JSONs: v2 com dados e smoke ≈ 3,8 h; v3 ≈ 3,6 h; v4 ≈ 34 min; v4b ≈ 1,6 h; v5 ≈ 2,6 h; v6 ≈ 2,7 h; v7 com o piso ≈ 1,6 h; v7L ≈ 1,8 h; braço Llama ≈ 1,0 h; total ≈ 19,4 h. Julgamentos: sem GPU |
+| **Saídas** | `results/e10_decisivo/dec_*.json` e `MANIFESTO_fora_do_git.md`; julgamentos em `experiments/e10_decisivo/julgamento_{v3,v7,v7L}/`; relatório em `experiments/e10_decisivo/RELATORIO.md` |
 
-**Hipótese.** Registrada no `PLANO.md` antes de qualquer código, e para cada versão num adendo gravado antes de rodar.
+**Hipótese.** Registrada no `PLANO.md` antes de qualquer código, e para cada versão num adendo ou complemento gravado antes de
+rodar. Em relação à versão do PLANO que entrou com a v2–v6, entraram os complementos 3 (08/12 11:12, corrida longa v7L),
+4 (11:55, julgamento da v7) e 5 (16:25, corrida longa da referência), todos marcados "ANTES" de rodar ou de julgar. Uma linha
+antiga foi editada no laço: o horário do complemento 2 passou de "10:40" para "~10:12" (o `ESTADO_LACO.md` registra essa revisão
+às 10:15).
 
 **Desenho**
 - **Leitura sobre o backbone congelado.** Os estados h são os mesmos que a cabeça oficial recebe: no CALM-M, h_j prevê o
   bloco j + 1 (4 tokens); na Pythia-410m (fp32), o último estado oculto na posição 4j + 3. A leitura vai de h direto
   para tokens, com entropia cruzada, sem passar pelo autoencoder.
 - **Controle positivo:** a Pythia-410m, com a mesma leitura e a mesma receita. Na v2 e na v3 o critério era
-  C = BPB(Pythia + leitura)/BPB(Pythia completa) ≤ 1,25; da v4 em diante, a sonda k = 1 da Pythia não pode passar da
+  C = BPB(Pythia + leitura)/BPB(Pythia completa) ≤ 1,25; da v4 à v6, a sonda k = 1 da Pythia não pode passar da
   Pythia completa no 1º token + 0,05 bit. Controle reprovado → sem veredito.
-- **Treino:** fluxo do Pile (`dec_dados`), mesma ordem e mesma receita nos dois braços.
-- **Avaliação:** conjunto inédito de 2026 (141 documentos, 742.151 bytes, publicados depois do treino dos dois modelos e sem
+- **Treino:** fluxo do Pile (`dec_dados`), mesma ordem e mesma receita nos braços.
+- **Avaliação:** conjunto inédito de 2026 (141 documentos, 742.151 bytes, publicados depois do treino dos modelos e sem
   nenhum 13-grama em comum com o WikiText-103) e o WikiText-103 teste. IC 95% por bootstrap pareado por documento (5.000).
 - **Versões:**
   - v2: leitura autorregressiva (transformer 6 × 512) treinada do zero;
@@ -761,16 +765,27 @@ parênteses, o valor do E8 com 5 prompts, para comparar a tendência.
   - v5: as sondas da v4 com 3.500 passos (Adendo 7);
   - v6: E treinável nos dois braços, a mesma classe de funções (Adendo 8);
   - 9a: julgamento cego exploratório dos textos da v3 (Adendo 9a);
-  - v7: leitura com decoder pré-treinado (Adendo 9), em andamento, sem resultado.
-- **Critério (Adendo 5, mantido na v5 e na v6):** Δ_k = bits_k(CALM) − bits_k(Pythia), em bits por token, no inédito.
+  - **v7** (Adendo 9 e complementos 1 e 2): a leitura é um LM pré-treinado no mesmo tokenizer do CALM, o Llama-3.2-1B congelado,
+    com LoRA (r = 16, em q e v) e h projetado em 4 vetores de prefixo; cada bloco é uma sequência independente, então a leitura
+    só vê o contexto por h. **Piso:** a mesma leitura com um vetor constante no lugar de h. **Teto:** o Llama-1B completo, vendo
+    o contexto. Medida: **F_calm = (BPB_piso − BPB_calm)/(BPB_piso − BPB_teto)**. Regra: A se F ≥ 0,80; B se F ≤ 0,50;
+    intermediário entre os dois. Validade: com h de outro documento, F ≤ 0,10. Parada por platô, com teto de 2.000 passos;
+  - **v7L** (complemento 3): a mesma leitura até o platô, com teto de 6.000 passos. Se a classe divergir da v7, prevalece a v7L;
+  - **braço Llama** (Adendo 9): a mesma leitura sobre o vetor único de um LM comum (último estado do Llama-1B, que vê o contexto).
+    Regra: F_calm ≥ F_llama − 0,05 → o h do CALM entrega tanto quanto esse vetor; F_calm ≤ F_llama − 0,20 → reforça B; entre os
+    dois → não qualifica. Qualifica a classe, não a muda;
+  - **julgamentos v7 e v7L** (complemento 4): pares K1 (leitura × cabeça oficial), K2 (leitura × Pythia) e K3 (leitura × leitura
+    da v3), 64 prompts cada, T = 1, 2 juízes cegos, com controles. Leitura registrada: K1 ≥ 0,70 nos dois juízes confirma que a
+    cabeça oficial desperdiça o h.
+- **Critério das sondas (Adendo 5, mantido na v5 e na v6):** Δ_k = bits_k(CALM) − bits_k(Pythia), em bits por token, no inédito.
   **A** se Δ_k ≤ +0,3 em k = 1..4; **B** se Δ_k ≥ +1,0 em pelo menos 2 posições; **intermediário** nos outros casos; "fronteira"
   se algum IC cruza o limiar que decide; "frágil" se o veredito muda no WikiText ou sem `wikipedia_2026`. Guarda de
   convergência: queda > 0,10 bit nos últimos 30% do treino. Regra da v6: se Δ_1 cair ≥ 1,0 bit da v5 para a v6, a âncora
   explicava o gap; se cair < 0,3, não explica.
-- **9a:** pares J1 (leitura do CALM × cabeça oficial), J2 (leitura do CALM × leitura da Pythia) e J3 (leitura da Pythia ×
-  Pythia), 64 prompts cada, 2 juízes cegos, com controles. Leitura registrada: J1 ≥ 0,70 nos dois juízes.
 
-**Resultado** (inédito 2026; Δ_k em bits/token, CALM − Pythia, IC 95%)
+**Resultado** (inédito 2026)
+
+*Sondas e leituras do zero (v2 a v6).* Δ_k em bits/token, CALM − Pythia, IC 95%.
 
 | Versão | Leitor | Controle positivo | Veredito | Δ_1 | Δ_2 | Δ_3 | Δ_4 |
 |---|---|---|---|---|---|---|---|
@@ -780,7 +795,6 @@ parênteses, o valor do E8 com 5 prompts, para comparar a tendência.
 | v4b | melhor camada (a última nos dois) | passa | intermediário (igual à v4) | +2,99 | +0,58 | +0,50 | +0,59 |
 | v5 | v4 com 3.500 passos | passa | intermediário (fronteira) | +2,62 [2,56; 2,68] | +0,41 [0,32; 0,50] | +0,31 [0,23; 0,39] | +0,39 [0,31; 0,47] |
 | v6 | E treinável | passa | intermediário | +2,34 [2,27; 2,40] | +0,18 [0,09; 0,27] | +0,08 [−0,01; 0,15] | +0,14 [0,06; 0,21] |
-| v7 | decoder pré-treinado | — | em andamento, sem resultado | | | | |
 
 - **Por byte** (Δ em bits/byte, k = 2..4): v4 +0,03 [0,01; 0,05] / −0,01 [−0,03; 0,01] / +0,00 [−0,02; 0,02]; v6 −0,04
   [−0,06; −0,03] / −0,09 [−0,10; −0,07] / −0,08 [−0,10; −0,07]. Em k = 1, v6 +0,43 [0,42; 0,45]. O CALM usa 5,01 bytes por token;
@@ -788,43 +802,85 @@ parênteses, o valor do E8 com 5 prompts, para comparar a tendência.
 - **Sensibilidade:** WikiText e inédito sem `wikipedia_2026` dão intermediário em todas as versões, e o veredito auxiliar
   por bytes não diverge. No WikiText, a v5 e a v6 dão o CALM melhor em k = 2..4 (v6: −0,71 / −0,74 / −0,52 bits/token).
 - **Regra da v6:** Δ_1 caiu 0,28 [0,27; 0,30] da v5 para a v6, menos que 0,3: a âncora fixa não explica o gap do 1º token.
-  A âncora treinável ajudou mais o CALM (0,28 / 0,41 / 0,43 / 0,44 bit) que a Pythia (0 / 0,18 / 0,20 / 0,19).
-- **Guarda de convergência:** falha em todas as versões. Queda nos últimos 30%: v4 CALM 0,12–0,20 e Pythia (k ≥ 2) 0,25–0,35;
+- **Guarda de convergência:** falha da v4 à v6. Queda nos últimos 30%: v4 CALM 0,12–0,20 e Pythia (k ≥ 2) 0,25–0,35;
   v5 CALM 0,09–0,16 e Pythia 0,05–0,13; v6 CALM 0,09–0,12 e Pythia 0,05–0,12 (só k = 1 converge na v5 e na v6).
-- **v4b:** a melhor camada na validação foi a última nos dois modelos. Ganho sobre a linha de base de 4 embeddings, k = 1..4:
-  CALM 4,59 / 3,18 / 2,24 / 1,81; Pythia 5,88 / 2,02 / 0,92 / 0,58 bits/token.
-- **Tendência v4 → v5** (cenários sobre o expoente, não IC): Δ_1 fica ≥ +1,6 em todos; Δ_2..4 fica entre −0,2 e +0,36 no limite,
-  e o limiar de A cai dentro da faixa.
-- **9a (exploratório):** J1, leitura do CALM × cabeça oficial: 0,86 [0,75; 0,92] (55-9) e 0,97 [0,85; 0,995] (33-1, 30 empates),
-  Wilson; média dos 2 juízes 0,805 [0,746; 0,859]. O critério registrado (≥ 0,70 nos dois) foi atendido. J2: 0,66 e 0,64. J3,
-  leitura da Pythia × Pythia: 0,02 e 0,00 (a leitura fraca destrói a Pythia). Notas absolutas no piso: leitura ~1,5 contra
-  cabeça oficial 1,0–1,1, em 1–5. Controles limpos (12/12 empates nos idênticos; Pythia 8/8 sobre a cabeça oficial).
-  Concordância entre os juízes em J1: 0,47.
+- **v4b:** a melhor camada na validação foi a última nos dois modelos. **Tendência v4 → v5** (cenários, não IC): Δ_1 fica
+  ≥ +1,6 em todos; Δ_2..4 entre −0,2 e +0,36 no limite.
+
+*Leitura com decoder pré-treinado (v7, v7L e braço Llama).*
+
+| Versão | Medida | Parada | Veredito | BPB no inédito |
+|---|---|---|---|---|
+| v7 | F_calm = 0,605 [0,599; 0,610] | teto de 2.000 passos, ainda melhorando 0,15 bit | intermediário, com F = limite inferior | 1,123 [1,101; 1,144] |
+| v7L | F_calm = **0,627 [0,621; 0,633]** | platô (4.250 passos com o resfriamento) | **intermediário** (prevalece) | 1,099 [1,078; 1,120] |
+| braço Llama | F_llama = 0,745 [0,739; 0,751] | teto de 2.000 passos, ainda melhorando 0,19 bit | F_calm(v7) − F_llama = −0,140 [−0,145; −0,136]: não qualifica | 0,976 [0,956; 0,996] |
+| referência longa do Llama | — | — | em andamento | — |
+
+- **Piso e teto:** piso sem h 1,753 (parou por platô, 1.500 passos); teto Llama-1B completo 0,710. **Réguas no mesmo eixo F:**
+  Pythia-70m 0,656; Pythia-160m 0,775; Pythia-410m 0,887; Pythia-1b 0,930.
+- **Validade:** com h de outro documento, F = −0,48 [−0,49; −0,47] (≤ 0,10); ordem teto < CALM < piso. Não é fronteira nem frágil:
+  WikiText 0,542 (v7) e 0,568 (v7L); inédito sem `wikipedia_2026` 0,607 e 0,629.
+- **Por posição k (v7L):** bits [5,82; 5,53; 5,38; 5,29]; F [0,72; 0,62; 0,55; 0,50]. Braço Llama: bits [4,32; 5,01; 5,12; 5,10];
+  o Llama completo gasta 3,54 bits no 1º token.
+- **BrierLM** (protocolo do E1): leitura v7 1,07 [0,71; 1,40], contra 5,61 [4,80; 6,47] da cabeça oficial recalculada.
+
+*Julgamentos cegos* (por juiz: preferência pelo primeiro lado do par, entre não-empates; na média dos 2 juízes, com IC por prompt, cada empate conta meio ponto, por isso ela pode ficar abaixo dos dois juízes).
+
+| Julgamento | Par | Juiz 1 | Juiz 2 | Média |
+|---|---|---|---|---|
+| 9a (v3) | J1: leitura v3 × cabeça oficial | 0,86 (55-9) | 0,97 (33-1, 30 empates) | 0,805 [0,746; 0,859] |
+| v7 | K1: leitura v7 × cabeça oficial | 0,97 (62-2) | 1,00 (50-0, 14 empates) | 0,93 [0,89; 0,97] |
+| v7 | K2: leitura v7 × Pythia-410m | 0,06 (4-60) | 0,02 (1-62) | 0,04 [0,01; 0,08] |
+| v7 | K3: leitura v7 × leitura v3 | 0,94 (60-4) | 0,92 (47-4) | 0,89 [0,84; 0,93] |
+| v7L | K1: leitura v7L × cabeça oficial | 1,00 (64-0) | 0,98 (58-1) | 0,97 [0,95; 0,99] |
+| v7L | K2: leitura v7L × Pythia-410m | 0,09 (6-58) | 0,08 (5-59) | 0,09 [0,03; 0,16] |
+| v7L | K3: leitura v7L × leitura v3 | 0,92 (59-5) | 0,91 (52-5) | 0,90 [0,84; 0,95] |
+
+- **Notas de 1 a 5** (juiz 1 / juiz 2): cabeça oficial 1,0–1,05; leitura v7 2,11 / 1,83; leitura v7L 2,41 / 1,89; Pythia-410m
+  3,27 / 3,08 (v7) e 3,36 / 2,88 (v7L).
+- **Controles:** pares idênticos com 12/12 empates em todos os julgamentos; Pythia × cabeça oficial 8/8 para a Pythia, exceto o
+  juiz 2 da v7L (7/8). Concordância entre juízes no K1: 0,78 (v7) e 0,91 (v7L); na v3, 0,47.
 
 **Leitura**
-- **O gap em k = 1 é robusto:** ≥ +2,3 bits/token em todas as versões válidas (de +2,99 na v4 a +2,34 na v6), e a âncora
-  treinável não o explica. Para o próximo token imediato, o h do CALM é bem menos legível linearmente que o da Pythia.
-- **Em k ≥ 2, o gap encolhe a cada melhoria da sonda e tende a empate:** de +0,50 a +0,59 na v4 para +0,08 a +0,18 na v6,
-  abaixo do limiar de A, com o IC de k = 3 incluindo 0.
-- **Por byte, k = 2..4 praticamente empata:** |Δ| ≤ 0,09 bit/byte, levemente a favor do CALM na v5 e na v6. A diferença em
-  bits por token em k ≥ 2 vem quase toda do tokenizer.
-- Pelo critério registrado, todas as versões válidas dão **intermediário**: nem A nem B. O h do CALM tem o resto do bloco
-  tão legível quanto o h da Pythia, mas é pior no próximo token. O 9a sugere que uma leitura discreta, mesmo fraca, escreve a
-  partir do mesmo h um texto que os juízes preferem ao da cabeça oficial; com as notas no piso, isso é só direção.
+- **Veredito pelo critério registrado: intermediário.** Vale para as sondas (v4 a v6) e para a leitura pré-treinada (v7 e v7L,
+  0,50 < F < 0,80). Pelo complemento 3, prevalece a v7L, que convergiu por platô: F_calm = 0,627 [0,621; 0,633].
+- **Não é busca, temperatura, decoder, bug nem erro acumulado** (E9).
+- **A cabeça oficial desperdiça informação que está no h.** O mesmo h, com outra leitura, gera texto preferido em 86–97% dos pares
+  (v3), 97–100% (v7) e 98–100% (v7L), com 2 juízes cegos e controles corretos (um erro em 8 no juiz 2 da v7L).
+- **O h entrega bem menos que um LM comum do mesmo tamanho.** Na v7L, convergida, F_calm fica logo abaixo da Pythia-70m (0,656); a
+  Pythia-410m tem 0,887. O texto da melhor leitura ainda perde para a Pythia em ~91% dos pares (v7L, K2).
+- **Parte da lacuna vem do formato "um vetor para 4 tokens" e da própria leitura.** Nem o vetor do Llama chega ao teto: pela mesma
+  leitura ele dá F = 0,745 [0,739; 0,751], com 2.000 passos e ainda melhorando. F_calm(v7) − F_llama = −0,140, o que não qualifica
+  pela regra (nem "tanto quanto um LM comum", nem "reforça B"). No 1º token, a leitura sobre o vetor do Llama fica 0,78 bit atrás do
+  Llama completo (4,32 contra 3,54 bits): uma parte da falta é da leitura, não só do formato.
+- **Escala do juiz** (ordinal, ordem de grandeza): cabeça oficial ~1,0; melhor leitura ~2,0–2,2; Pythia ~3,1–3,2. Trocar a cabeça
+  fecha cerca de metade da distância.
+- **Nas sondas lineares (v4 a v6):** o gap em k = 1 é robusto (≥ +2,3 bits/token) e a âncora treinável não o explica; em k ≥ 2 o
+  gap encolhe a cada melhoria da sonda, e por byte k = 2..4 praticamente empata (|Δ| ≤ 0,09 bit/byte).
 
 **Cuidados**
-- **A guarda de convergência falha em todas as versões:** os Δ_k são de sondas ainda subtreinadas nos dois braços, com ressalvas
-  em direções opostas em k ≥ 2.
-- **A sonda linear dá só um limite inferior** do que h contém. Um "empate" em k ≥ 2 vale para a informação linearmente legível.
-- **A v2 e a v3 tiveram o controle positivo reprovado** e são só exploratórias; os R delas não decidem nada.
-- **O 9a é exploratório:** a leitura da v3 é fraca (C = 1,84), as notas absolutas ficam no piso, a concordância em J1 é baixa
-  (0,47) e o modelo de cada juiz não ficou registrado nos arquivos.
-- **O PLANO foi editado ao longo do processo**, com adendos marcados "ANTES de rodar" para cada versão. O que prova o registro
-  prévio é o texto dos adendos, com data e hora; as cópias anteriores ficaram em `_saida_teste/` (fora do git).
+- **F é limite inferior** do que h contém: no 1º token, a leitura não extrai tudo o que o vetor do Llama comprovadamente tem (4,32
+  contra 3,54 bits do Llama completo). As sondas lineares (v4 a v6) também só dão um limite inferior, e a guarda de convergência
+  delas falha em todas as versões.
+- **A cabeça oficial acerta o bloco exato muito mais que a leitura:** cerca de 1% contra 0,02% dos blocos inteiros, ~50× (diagnóstico
+  na CPU registrado no `ESTADO_LACO.md`, 08/12 13:09), e BrierLM 5,61 contra 1,07 da leitura v7. Há informação "de moda" no h
+  que F não mede, e o BrierLM ordena os dois ao contrário do juiz e da log-verossimilhança.
+- **A referência longa do Llama ainda não convergiu.** A comparação CALM × Llama usa um Llama parado por teto contra uma v7 também
+  parada por teto (a v7L convergiu, e com ela a diferença descritiva fica em ≈ −0,12). O resultado da corrida longa pode mudar essa
+  comparação.
+- **Só o CALM-M foi testado.** A mesma leitura sobre o CALM-L e o CALM-XL (complemento 6) ainda não rodou.
+- **Os juízes são modelos**, com 64 prompts e uma só configuração de geração (T = 1), sem conferência humana. O modelo de cada juiz
+  não ficou registrado nos arquivos de notas. O 9a usou a leitura fraca da v3 (C = 1,84), com notas no piso e concordância de 0,47.
+- **O mecanismo** (o objetivo de treino da cabeça, o energy score) é a hipótese mais provável, mas não foi demonstrado por intervenção.
+- **A v2 e a v3 tiveram o controle positivo reprovado** e são só exploratórias. O limite combinado previsto no complemento 3 (k = 1
+  da sonda v6 com k = 2..4 da v7) não aparece nos JSONs nem no relatório.
+- **O PLANO foi editado ao longo do processo**, com adendos e complementos marcados "ANTES de rodar"; uma linha antiga (o horário do
+  complemento 2) foi corrigida depois. O que prova o registro prévio é o texto dos adendos, com data e hora; as cópias anteriores
+  ficaram em `_saida_teste/` (fora do git).
 - **Os commits vêm depois da execução**, e **os scripts rodaram fora do repositório**: o commit 23eaa40 dos JSONs é o da
-  biblioteca `calm_t6`.
-- Só o CALM-M foi testado. O WikiText está no Pile (contaminação nos dois backbones); a decisão usa o inédito 2026. O texto do
-  inédito (`textos.jsonl`) é de terceiros e ficou fora do git (manifesto com sha256).
+  biblioteca `calm_t6`. Os scripts da v7 no repositório são as versões anteriores ao complemento 6, que foram as executadas.
+- O WikiText está no Pile (contaminação nos dois backbones); a decisão usa o inédito 2026, cujo texto (`textos.jsonl`) é de
+  terceiros e ficou fora do git (manifesto com sha256).
 
 ---
 

@@ -220,3 +220,27 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
 - O padrão do E8 se mantém: com N = 20.000 a temperatura atua em ~100% dos passos e a ppl GPT-2 fica abaixo da do texto
   humano (L 16,7, XL 13,3 contra 29,3); com T = 1/4 cai mais, por repetição. O XL fica à frente do L em todas as regras.
 - O CALM-M (`bk_e8-m-64`) ainda está rodando na Spark e entra quando terminar.
+
+## 08/12/2026: E10, v7 com decoder pré-treinado (Gustavo)
+
+- A v7 do experimento decisivo trocou a leitura do zero por um LM pré-treinado no mesmo tokenizer do CALM (Llama-3.2-1B
+  congelado, LoRA e h como prefixo) e passou a medir F, a fração do caminho entre a leitura sem h (piso) e o Llama completo com
+  contexto (teto) que o h do CALM-M entrega. Rodaram a v7 (2.000 passos), a v7L (corrida longa até o platô, complemento 3), o
+  braço Llama (o vetor do próprio Llama pela mesma leitura) e os julgamentos cegos das gerações da v7 e da v7L (complemento 4).
+  Tudo na DGX Spark, fora do repositório, com a biblioteca no commit 23eaa40 (≈ 4,5 h de GPU).
+- **Resultado:** intermediário pelo critério registrado. F_calm = 0,627 [0,621; 0,633] na v7L (platô), logo abaixo da Pythia-70m
+  (0,656); a Pythia-410m tem 0,887. O mesmo h com a leitura gera texto preferido ao da cabeça oficial em 97–100% (v7) e 98–100%
+  (v7L) dos pares, mas ainda perde para a Pythia em ~91%. O vetor do Llama, pela mesma leitura, dá F = 0,745 (ainda melhorando):
+  a diferença −0,140 não qualifica.
+- **Decisões:**
+  - Os scripts da v7 e o PLANO entraram nas versões anteriores ao complemento 6, guardadas pelo orquestrador em
+    `_saida_teste/v7/antes_complemento6/`. Foram essas que rodaram; as cópias atuais já trazem o complemento 6 (CALM-L e CALM-XL),
+    que ainda não rodou e entra num PR próprio, com a `fila_dec_v7L_escala.txt`.
+  - O PLANO ganhou os complementos 3, 4 e 5, marcados "ANTES" de rodar ou de julgar. Uma linha antiga foi editada no laço (o
+    horário do complemento 2, de 10:40 para ~10:12); a ficha registra. O `LEIAME.md` não mudou desde o PR anterior.
+  - Ficou fora a corrida longa da referência (`dec_leit7L_llama`, `dec_aval_v7L_llama`), ainda rodando; entra num complemento. A
+    fila dela entrou, como registro do comando. Nenhum `.pt` da v7 está na cópia local (o manifesto registra).
+  - Ao conferir o quadro do orquestrador, a frase "parte da lacuna é do formato" ficou "do formato e da própria leitura": no 1º
+    token, a leitura sobre o vetor do Llama fica 0,78 bit atrás do Llama completo.
+  - Commits sem coautoria.
+- **Em andamento:** a referência longa do Llama e o complemento 6 (a mesma leitura sobre o CALM-L e o CALM-XL).

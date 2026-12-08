@@ -200,21 +200,32 @@ Do backlog, a sensibilidade do energy score e a cobertura em escala foram analis
 
 O que sobrou do E9 está "em h ou na forma como a cabeça transforma h em z". O experimento decisivo
 ([ficha](experimentos.md#e10-experimento-decisivo), [código e plano](../experiments/e10_decisivo/)) pergunta qual das
-duas: **(A)** a cabeça não expressa o que o backbone sabe, ou **(B)** o próprio h é pobre. Ele treina uma leitura de h
-direto para tokens sobre o backbone congelado do CALM-M e a mesma leitura sobre a Pythia-410m, que é o controle positivo,
-e mede em texto inédito de 2026, publicado depois do treino dos dois modelos.
+duas: **(A)** a cabeça não expressa o que o backbone sabe, ou **(B)** o próprio h é pobre. Ele treina leituras de h direto
+para tokens sobre o backbone congelado do CALM-M e mede em texto inédito de 2026, publicado depois do treino dos modelos.
+A versão principal (v7) usa como leitura um LM pré-treinado no mesmo tokenizer (o Llama-3.2-1B congelado, com LoRA) e mede
+F, a fração do caminho entre a leitura sem h (piso) e o Llama completo com contexto (teto) que o h do CALM entrega.
 
-Leitura até a v6:
-- A v2 e a v3 (leitura autorregressiva) tiveram o controle positivo reprovado e ficaram só exploratórias.
-- Da v4 à v6 (sondas lineares por posição k = 1..4), o veredito registrado é **intermediário** em todas, sem fragilidade.
-- **O gap em k = 1 é robusto:** ≥ +2,3 bits/token (v4 +2,99 [2,92; 3,06]; v6 +2,34 [2,27; 2,40]), e a âncora treinável não o
-  explica. Para o próximo token, o h do CALM é bem menos legível que o da Pythia.
-- **Em k ≥ 2, o gap encolhe a cada melhoria da sonda e tende a empate:** de +0,50 a +0,59 na v4 para +0,08 a +0,18 na v6.
-  Por byte, k = 2..4 praticamente empata (|Δ| ≤ 0,09 bit/byte).
-- No julgamento cego exploratório 9a, uma leitura discreta fraca sobre o mesmo h escreveu texto que os 2 juízes preferiram
-  ao da cabeça oficial (0,86 e 0,97), mas as notas absolutas ficaram no piso.
-- Ressalvas: a guarda de convergência falha em todas as versões e a sonda linear dá só um limite inferior do que h contém.
-  A v7 (leitura com decoder pré-treinado) está em andamento.
+**Veredito pelo critério registrado: intermediário** (F_calm = 0,627 [0,621; 0,633] na corrida longa v7L, convergida; A exigiria
+F ≥ 0,80 e B, F ≤ 0,50). O quadro tem três camadas:
+
+1. **Não é busca, temperatura, decoder, bug nem erro acumulado** (E9, acima).
+2. **A cabeça oficial desperdiça informação que está no h.** O mesmo h, com outra leitura, gera texto preferido ao da cabeça em
+   86–97% dos pares (v3), 97–100% (v7) e 98–100% (v7L), nos 2 juízes cegos, com controles corretos.
+3. **O h entrega bem menos que um LM comum do mesmo tamanho.** F_calm = 0,627 fica logo abaixo da Pythia-70m (0,656); a
+   Pythia-410m tem 0,887. O texto da melhor leitura ainda perde para a Pythia-410m em ~91% dos pares.
+
+Parte da lacuna vem do formato "um vetor para 4 tokens" e da própria leitura: pela mesma leitura, o vetor do próprio Llama dá
+F = 0,745 [0,739; 0,751] (2.000 passos, ainda melhorando), e no 1º token a leitura fica 0,78 bit atrás do Llama completo.
+F_calm(v7) − F_llama = −0,140 não qualifica pela regra registrada. Na escala do juiz (ordinal), a cabeça oficial fica em ~1,0, a
+melhor leitura em ~2,0–2,2 e a Pythia em ~3,1–3,2: trocar a cabeça fecha cerca de metade da distância.
+
+As sondas lineares (v4 a v6) contam a mesma história por outro ângulo: o h do CALM perde para o da Pythia no próximo token
+(Δ_1 ≥ +2,3 bits/token) e empata no resto do bloco por byte.
+
+Ressalvas: F é limite inferior; a cabeça oficial acerta o bloco exato ~50× mais que a leitura (BrierLM 5,61 contra 1,07), uma
+informação "de moda" que F não mede; a referência longa do Llama ainda não convergiu; só o CALM-M foi testado; os juízes são
+modelos, com 64 prompts, sem conferência humana; o objetivo de treino da cabeça é o mecanismo mais provável, mas não foi testado
+por intervenção.
 
 ## Todos os itens
 

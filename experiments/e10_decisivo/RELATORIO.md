@@ -54,3 +54,31 @@ Escrito em 07/12/2026 ~23:35 pelo orquestrador horário. Fonte principal: `_spar
 - **Guarda de convergência:** ainda falha (CALM 0,09–0,12; Pythia 0,05–0,12).
 - Fonte: `_spark/calm-fila/dec_aval_v6.json` (`comparacao_v5`).
 - **Síntese v4→v6:** o gap em k=1 é robusto, ≥ +2,3 bits/token. Em k ≥ 2, a diferença encolhe a cada melhoria da sonda e tende a empate.
+
+## v7 (Adendo 9: decoder Llama-3.2-1B congelado + LoRA + prefixo de h)
+- **Veredito registrado (campo `decisao`): INTERMEDIÁRIO.** Ressalva: F é um limite inferior, porque a leitura do CALM parou pelo teto de passos (2000) e ainda melhorava 0,15 bit nas últimas validações. A corrida longa v7L (seção abaixo) removeu essa ressalva.
+- F_calm = 0,605 [0,599; 0,610]. Limiares: A se F ≥ 0,8; B se F ≤ 0,5. Não é fronteira nem frágil (WikiText 0,542 [0,536; 0,547]; inéditos sem wikipedia_2026 0,607 [0,601; 0,613]).
+- Sanidades: com h de outro documento, F = −0,48 [−0,49; −0,47] (≤ 0,1, ok); ordem teto > CALM > piso ok; conjunto válido. O piso sem h parou por platô (1500 passos).
+- BPB no inédito: teto Llama-1B 0,710; Pythia-1b 0,783; Pythia-410m 0,828; 160m 0,944; 70m 1,069; **CALM+leitura v7 1,123**; leitura v3 1,459; piso 1,753.
+- Réguas Pythia (F equivalente): 1b 0,93; 410m 0,887; 160m 0,775; 70m 0,656. O CALM (0,605) fica abaixo da Pythia-70m.
+- Por posição k: bits [5,94; 5,65; 5,50; 5,39]; F [0,71; 0,60; 0,53; 0,47].
+- BrierLM da leitura v7: 1,07 [0,71; 1,40], contra 5,61 da cabeça oficial e 4,49 da v3. Isso não é defeito (diagnóstico registrado no ESTADO, 08/12 13:09): a leitura a T=1 é difusa. O BrierLM inverte a ordem dada pela log-verossimilhança e pelo juiz cego.
+- Geração v7: `dec_geracao_v7.json` chegou. O julgamento cego (complemento 4) é do orquestrador.
+- Fonte: `_spark/calm-fila/dec_aval_v7.json` (`decisao`, `teto`, `reguas_extras`, `brierlm`).
+
+## v7L (complemento 3: corrida longa)
+- A leitura parou por platô no passo 4000, então o F deixa de ser limite inferior. **Veredito: INTERMEDIÁRIO.** F_calm = 0,627 [0,621; 0,633]; BPB 1,099; WikiText 0,568. Bits por k: [5,82; 5,53; 5,38; 5,29]. Continua 0,03 BPB acima da Pythia-70m (F 0,656).
+- Julgamento cego da geração v7L: K1 leitura × oficial 1,00 e 0,98; K2 leitura × pythia 0,09 e 0,08. Fontes: `_spark/calm-fila/dec_aval_v7L.json` e `decisivo/julgamento_v7L/analise.json`.
+
+## v7, braço llama (qualificação, Adendo 9)
+- Leitura igual à v7, mas o prefixo é o vetor único de um LM comum (Llama-1B). F_llama = 0,745 [0,739; 0,751]; BPB 0,976 [0,956; 0,996]; bits por k [4,32; 5,01; 5,12; 5,10].
+- F_calm − F_llama = −0,140 [−0,145; −0,136], com F_calm da v7. Fica entre −0,20 e −0,05, então **não qualifica** pela regra (o campo `qualificacao` diz `nao_qualifica`). A classe continua intermediário. Com o F da v7L (0,627), a diferença fica em ≈ −0,12 (só descritivo): também não qualifica.
+- Leitura: em k=2..4 o h do CALM fica perto do vetor do Llama (diferença de 0,3 a 0,6 bit). A diferença se concentra em k=1 (5,94 × 4,32 bits).
+- Fonte: `_spark/calm-fila/dec_aval_v7_llama.json` (`decisao.comparacao_llama`).
+
+## Julgamento cego exploratório da v3 (Adendo 9a)
+- Controles perfeitos nos 2 juízes.
+- J1, leitura × oficial: 0,86 [0,75; 0,92] e 0,97 [0,85; 0,995]; média 0,805 [0,746; 0,859]. O critério registrado (≥ 0,70 nos dois juízes) foi atendido. Notas absolutas no piso: 1,5 × 1,0–1,1.
+- J2, calm_leitura × pythia_leitura: 0,66 / 0,64.
+- J3, pythia_leitura × pythia_T1: 0,02 / 0,00. A leitura fraca destrói a Pythia.
+- Fonte: `decisivo/julgamento_v3/analise.json`.

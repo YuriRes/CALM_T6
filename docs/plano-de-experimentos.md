@@ -57,7 +57,7 @@ Os IDs concluídos têm ficha em [experimentos.md](experimentos.md).
 | E7 | Recall em contexto (pares chave-valor) × alinhamento com os blocos de 4 tokens | yTzS | §12.1 | ~1 h GPU | a fazer |
 | E8 | N extremo (até 20.000 amostras por passo): o texto coerente está dentro do modelo? Abre a investigação de coerência (E8–E10) | issues #14, #18; E1c, E1d | §12.3.2, §14.1.3 | 91 min (M, 3050) + 61 min (L e XL, Spark) | ✅ |
 | E9 | Por que o CALM não gera texto coerente? Laço de 5 rodadas, 68 hipóteses registradas antes, controle pareado e validação adversarial | issues #14, #18; E1c, E8 | §12.3.2, §14.1, §19.2 | ≈ 5,6 h de GPU (Spark + 3050) | ✅ |
-| E10 | Experimento decisivo: (A) a cabeça não expressa o que o backbone sabe, ou (B) o h é pobre? Sondas sobre o backbone congelado, CALM-M × Pythia-410m (controle positivo) | E9 | §5.4.4, §12.3 | ≈ 15 h de GPU (Spark, v2 a v6) | em andamento (v7); v2 a v6 e 9a concluídos |
+| E10 | Experimento decisivo: (A) a cabeça não expressa o que o backbone sabe, ou (B) o h é pobre? Leituras sobre o backbone congelado (sondas lineares e um decoder pré-treinado), CALM-M contra a Pythia-410m e o Llama-1B | E9 | §5.4.4, §12.3 | ≈ 19,4 h de GPU (Spark, v2 a v7) | em andamento (referência longa do Llama); v2 a v7, v7L, braço Llama e julgamentos concluídos |
 
 ## O que já sabemos
 
