@@ -1,0 +1,40 @@
+{
+ "meta": {
+  "experimento": "dec_treino_calm_semh: NÃO RODOU (portão do smoke fechado)",
+  "data_hora": "2026-12-07T13:44:57-03:00",
+  "comando": "python treinar.py --sem-h --base calm --dados <RAIZ_SPARK>/saidas/calm-fila/dec_dados --smoke <RAIZ_SPARK>/saidas/calm-fila/dec_smoke.json --saida <RAIZ_SPARK>/saidas/calm-fila/dec_semh_calm.json --saida-pt <RAIZ_SPARK>/saidas/calm-fila/dec_semh_calm.pt --ckpt-dir <RAIZ_SPARK>/saidas/calm-fila/dec_ckpt",
+  "commit_repositorio": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+  "repositorio_modificado": false,
+  "arquivos_modificados": [],
+  "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+  "versoes": {
+   "python": "3.12.3",
+   "torch": "2.14.0+cu130",
+   "transformers": "4.43.0",
+   "tokenizers": "0.19.1",
+   "datasets": "3.1.0",
+   "accelerate": "0.30.1",
+   "huggingface-hub": "0.35.3",
+   "safetensors": "0.5.3",
+   "numpy": "2.1.3",
+   "scipy": "1.18.1",
+   "matplotlib": null
+  },
+  "hardware": {
+   "sistema": "Linux-6.17.0-1021-nvidia-aarch64-with-glibc2.39",
+   "cpu": "aarch64",
+   "threads_torch": 20,
+   "gpu": "NVIDIA GB10",
+   "gpu_memoria_gb": 130.66,
+   "cuda": "13.0"
+  }
+ },
+ "portao": {
+  "paridades_ok": false,
+  "N_ok": true,
+  "regra": "N = min(2500, floor(6600 / max(t_calm, t_pythia))); N >= 760",
+  "rapido_ignora_N": false
+ },
+ "completo": false,
+ "nao_rodou": true
+}

@@ -1,0 +1,158 @@
+{
+ "meta": {
+  "experimento": "dec_dados: Pile-uncopyrighted tokenizado nos dois tokenizers (experimento decisivo)",
+  "data_hora": "2026-12-07T13:29:27-03:00",
+  "comando": "python dados.py --ineditos <RAIZ_SPARK>/_laco/decisivo/dados_ineditos/textos.jsonl --saida-dir <RAIZ_SPARK>/saidas/calm-fila/dec_dados --saida <RAIZ_SPARK>/saidas/calm-fila/dec_dados.json",
+  "commit_repositorio": "23eaa4039df1008d0eb29efbae3b8f5bb9d819c4",
+  "repositorio_modificado": false,
+  "arquivos_modificados": [],
+  "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+  "versoes": {
+   "python": "3.12.3",
+   "torch": "2.14.0+cu130",
+   "transformers": "4.43.0",
+   "tokenizers": "0.19.1",
+   "datasets": "3.1.0",
+   "accelerate": "0.30.1",
+   "huggingface-hub": "0.35.3",
+   "safetensors": "0.5.3",
+   "numpy": "2.1.3",
+   "scipy": "1.18.1",
+   "matplotlib": null
+  },
+  "hardware": {
+   "sistema": "Linux-6.17.0-1021-nvidia-aarch64-with-glibc2.39",
+   "cpu": "aarch64",
+   "threads_torch": 20,
+   "gpu": "NVIDIA GB10",
+   "gpu_memoria_gb": 130.66,
+   "cuda": "13.0"
+  }
+ },
+ "config": {
+  "ineditos": "<RAIZ_SPARK>/_laco/decisivo/dados_ineditos/textos.jsonl",
+  "saida_dir": "<RAIZ_SPARK>/saidas/calm-fila/dec_dados",
+  "saida": "<RAIZ_SPARK>/saidas/calm-fila/dec_dados.json",
+  "seqs_treino": 80000,
+  "docs_val": 300,
+  "val_max_seqs": 512,
+  "seq": 2048,
+  "max_chars": 100000,
+  "val_chars": 12000,
+  "min_chars": 1500,
+  "max_shards": 10,
+  "lote": 2000,
+  "processos": 16,
+  "cache_dir": null,
+  "rapido": false
+ },
+ "seq": 2048,
+ "arquivos_pile": [
+  "monology/pile-uncopyrighted@refs/convert/parquet:default/partial-train/0000.parquet",
+  "monology/pile-uncopyrighted@refs/convert/parquet:default/partial-train/0001.parquet"
+ ],
+ "contagem": {
+  "lidos": 145777,
+  "wikipedia": 13828,
+  "curtos": 55281,
+  "hash_aval": 0,
+  "ngrama_ined": 0,
+  "ngrama_wiki": 1,
+  "elegiveis": 76667,
+  "truncados": 414
+ },
+ "subconjuntos_treino": {
+  "Pile-CC": 25943,
+  "StackExchange": 12937,
+  "PubMed Abstracts": 8997,
+  "DM Mathematics": 1522,
+  "PubMed Central": 4279,
+  "Github": 8194,
+  "USPTO Backgrounds": 7116,
+  "FreeLaw": 3403,
+  "NIH ExPorter": 1128,
+  "ArXiv": 1854,
+  "Enron Emails": 215,
+  "HackerNews": 582,
+  "Ubuntu IRC": 13,
+  "PhilPapers": 63,
+  "Gutenberg (PG-19)": 58,
+  "EuroParl": 63
+ },
+ "hash_lista_docs_treino": "f335a4014b1072a7a59b83d5b1063415ea18464bd86596958f87af00f5baf43c",
+ "hash_lista_docs_val": "3efbb6f7197653cc00ef0cf0d88d64b8566cddf08c351d5fc7d52c9024a3d540",
+ "docs_treino_aceitos": 76367,
+ "docs_val": 300,
+ "bracos": {
+  "calm": {
+   "seqs_treino": 80000,
+   "docs_iniciados_nas_seqs": 75456,
+   "tokens_texto_lidos": 163766128,
+   "bytes_alvo_treino": 658398997,
+   "tokens_alvo_treino": 163520000,
+   "bytes_por_token_alvo": 4.026412652886497,
+   "inicio": 128000,
+   "vocab_tokenizer": 128257
+  },
+  "pythia": {
+   "seqs_treino": 80000,
+   "docs_iniciados_nas_seqs": 73268,
+   "tokens_texto_lidos": 163771272,
+   "bytes_alvo_treino": 613801959,
+   "tokens_alvo_treino": 163520000,
+   "bytes_por_token_alvo": 3.7536812561154598,
+   "inicio": 0,
+   "vocab_tokenizer": 50277
+  }
+ },
+ "validacao": {
+  "calm": {
+   "seqs": 161,
+   "docs_iniciados": 300,
+   "bytes_alvo": 1381044,
+   "tokens_alvo": 329084
+  },
+  "pythia": {
+   "seqs": 169,
+   "docs_iniciados": 300,
+   "bytes_alvo": 1344135,
+   "tokens_alvo": 345436
+  }
+ },
+ "contaminacao": {
+  "ngramas_ined": 172757,
+  "ngramas_wikitext": 205400,
+  "ngramas_ined_presentes_no_treino": 0,
+  "fracao_ined_no_treino": 0.0,
+  "guarda_fracao_ok": true,
+  "regra": "remove doc com hash igual ou ≥2 13-gramas distintos em comum com inédito ou WikiText teste",
+  "ineditos": {
+   "arquivo": "textos.jsonl",
+   "sha256_arquivo": "debf59275c755569de7cd3714aada1058396916d9fd84e0d266f2217b6e618b7",
+   "n_docs": 205,
+   "manifesto": {
+    "arquivo": "manifesto.json",
+    "sha256_manifesto": "bd029e91f673c6ebdb5448e7dcdad185d0dc2f07ed57ead9f80829459f1b6725",
+    "sha256_arquivo_citado_no_manifesto": true,
+    "por_documento": {
+     "conferidos": 205,
+     "divergentes": [],
+     "ok": true
+    }
+   },
+   "datas_ok": true,
+   "data_min_encontrada": "2026-01-03",
+   "fontes": {
+    "globalvoices": 40,
+    "grist": 40,
+    "kffhealthnews": 40,
+    "theconversation": 40,
+    "wikinews": 5,
+    "wikipedia_2026": 40
+   },
+   "n_geracao": 64,
+   "n_bpb": 141
+  }
+ },
+ "segundos": 228.88877940177917
+}
