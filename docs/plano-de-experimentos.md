@@ -52,14 +52,14 @@ Os IDs concluídos têm ficha em [experimentos.md](experimentos.md).
 | E2 | Barras de erro e comparação pareada M × L (× XL); curva BrierLM × block_size | Wiky; issue #20 | §14.1.1, §1.2.6 | < 1 h GPU | ✅ (falta a curva de block_size) |
 | E3 | A cabeça como aprendizado supervisionado de p(z\|h): MSE, MDN, energy β = 1 e 2, profundidade | FBcT (ablações); FBcT, Wiky | §4, §6.5, §16.4.4 | horas GPU | a fazer |
 | E4 | Melhoria de treino: energy + λ·CE pelo decoder congelado | fiNd ("e treinando com CE?") | §5.4.4, §19.2.2 | horas a 1 dia GPU | a fazer |
-| E5 | Melhoria de amostragem sem retreino (temperatura por prefixo, medoide, ruído reduzido) | issues #14, #18; E1d | §12.3.2, §14.1 | 25 min GPU | rodado em 08/12 antes do commit; rodada limpa na fila |
+| E5 | Melhoria de amostragem sem retreino (temperatura por prefixo, medoide, ruído reduzido) | issues #14, #18; E1d | §12.3.2, §14.1 | 22–43 min GPU | ✅ |
 | E6 | Tarefa por amostragem: LAMBADA com IC, contra Pythia-410M e GPT-2 medium | os 4 revisores; issue #1 | §14.1.1, §5.2.5 | horas GPU | a fazer |
 | E7 | Recall em contexto (pares chave-valor) × alinhamento com os blocos de 4 tokens | yTzS | §12.1 | ~1 h GPU | a fazer |
 | E8 | N extremo (até 20.000 amostras por passo): o texto coerente está dentro do modelo? Abre a investigação de coerência (E8–E10) | issues #14, #18; E1c, E1d | §12.3.2, §14.1.3 | 91 min (M, 3050) + 61 min (L e XL, Spark) | ✅ |
 | E9 | Por que o CALM não gera texto coerente? Laço de 5 rodadas, 68 hipóteses registradas antes, controle pareado e validação adversarial | issues #14, #18; E1c, E8 | §12.3.2, §14.1, §19.2 | ≈ 5,6 h de GPU (Spark + 3050) | ✅ |
 | E10 | Experimento decisivo: (A) a cabeça não expressa o que o backbone sabe, ou (B) o h é pobre? Leituras sobre o backbone congelado (sondas lineares e um decoder pré-treinado), CALM-M contra a Pythia-410m e o Llama-1B | E9 | §5.4.4, §12.3 | ≈ 19,4 h de GPU (Spark, v2 a v7) | em andamento (referência longa do Llama); v2 a v7, v7L, braço Llama e julgamentos concluídos |
-| E13 | O K do autoencoder: K = 1, 2, 3, 4, 8 e 16 tokens por vetor, com o latente fixo em 128 (reconstrução, robustez, convergência) | pedido do grupo (08/12); paper §7.1–7.2 | §19.1, §19.2 | ~17 min GPU por K | em andamento |
-| E13b | O K e a temperatura: com um LM discreto no papel de um CALM perfeito, a temperatura em lote funcionaria para cada K? | issues #14, #18; E1d | §14.1.3, §12.3.2 | 44 min GPU | rodado em 08/12 antes do commit; rodada limpa na fila |
+| E13 | O K do autoencoder: K = 1, 2, 3, 4, 8 e 16 tokens por vetor, com o latente fixo em 128 (reconstrução, robustez, convergência) | pedido do grupo (08/12); paper §7.1–7.2 | §19.1, §19.2 | ~17 min GPU por K | ✅ |
+| E13b | O K e a temperatura: com um LM discreto no papel de um CALM perfeito, a temperatura em lote funcionaria para cada K? | issues #14, #18; E1d | §14.1.3, §12.3.2 | 44–61 min GPU | ✅ |
 | E14 | Temperatura pelo primeiro empate: sortear da cabeça até um bloco aparecer n vezes, em vez de um N fixo | E1d, E8, E13b | §14.1.3, §14.1.1 | minutos (CPU e GPU) | proposta |
 | E15 | Alinhamento do prompt: o `generate()` oficial completa o prompt com [PAD] no fim; comparar com cortar o fim ou completar no começo | ideia nova | §12.3.2 | minutos GPU | proposta |
 | E16 | Latência real: CALM-M × Pythia-410M no mesmo laço (lote 1, cache K/V, bf16) | afirmação de eficiência do paper | §12.3 | minutos GPU | proposta |
@@ -88,6 +88,15 @@ Os detalhes de cada experimento concluído (desenho, parâmetros, tabelas) estã
   CALM-XL T = 1 por 59-0-1 (2 juízes cegos) e vence até o XL com voto N = 20.000. As amostras do CALM são combinações
   implausíveis de palavras válidas desde o 1º bloco. Não é bug nem acúmulo de erro, e nenhum amostrador ou ajuste de
   cabeça testado corrige ([investigacao-coerencia.md](investigacao-coerencia.md)).
+- **A regra de amostragem muda muito a perplexidade, mas não salva o texto** (E5): a perplexidade de um juiz externo
+  cai de 2180 (T = 1) para 75 com o medoide das 200 amostras, pelo mesmo custo, e a temperatura aplicada por prefixo
+  de tokens supera o lote oficial com o mesmo N. Mas o texto segue ilegível, e no E9 juízes cegos preferem o lote
+  oficial ao medoide. 41% da variação da saída da cabeça é um efeito do ruído igual para todo contexto.
+- **O K pesa no autoencoder e na temperatura** (E13, E13b): com o latente fixo em 128, a reconstrução fica ≥ 99,96%
+  até K = 4, cai para 99,1% com K = 8 (99,8% com 3× o treino) e para 86% com K = 16. A robustez ao ruído cai com K,
+  porque o VAE estreita o posterior para caber mais tokens. Com um modelo discreto no lugar do CALM, a temperatura em
+  lote (N = 200) funcionaria em 94% das posições com K = 4 e em 18% com K = 8. O CALM-M real fica em 33% com K = 4: a
+  falha do E1d é do modelo, não do K.
 
 ## Próximos experimentos
 
@@ -147,7 +156,7 @@ A ideia "barata e promissora" do resumo do grupo, que responde à pergunta do re
   passos) foi só adaptação de domínio. Além do BrierLM, o critério de sucesso deve incluir a plausibilidade das amostras
   sob um LM de referência: +20% de acurácia de bloco não a mudou.
 
-### E5: melhoria de amostragem sem retreino (horas)
+### E5: melhoria de amostragem sem retreino (concluído)
 Nasce do E1d. Alternativas à aproximação em lote:
 1. N maior (1000, 2000): mesmo algoritmo, mais caro;
 2. **temperatura por prefixo:** aplicar o critério "n amostras concordam" token a token dentro do
@@ -158,9 +167,9 @@ Nasce do E1d. Alternativas à aproximação em lote:
 - **Avaliação:** o BrierLM só vale para T = 1, então usar um juiz externo: perplexidade das
   continuações num LM de referência + diversidade (distinct-n, repetição) + tempo por token.
   100 prompts do WikiText, 64 tokens, várias sementes.
-- **Rodado em 08/12 (Yuri)**, antes do commit do código: as regras ficam em `src/calm_t6/amostragem.py`;
-  a geração, o juiz (Qwen2.5-0.5B) e um diagnóstico ruído × contexto ficam em `experiments/e05_amostragem/`.
-  A ficha entra com os resultados da rodada limpa.
+- **Concluído em 08/12 (Yuri):** [ficha](experimentos.md#e5-regras-de-amostragem). As regras ficam em
+  `src/calm_t6/amostragem.py`; a geração, o juiz (Qwen2.5-0.5B) e um diagnóstico ruído × contexto ficam em
+  `experiments/e05_amostragem/`.
 - **O que o E9 já respondeu em parte** ([investigacao-coerencia.md](investigacao-coerencia.md)): decodificar o centróide
   ou o medoide de N = 2.000 amostras não melhora a coerência julgada às cegas (preferência 0,033 e 0,20 contra o oficial),
   e encolher a nuvem da cabeça não promoveu (F-dispersao-vs-margem). O E5 mede outra coisa (perplexidade de um juiz LM,
@@ -182,7 +191,7 @@ blocos de 4 tokens variando. Hipótese do revisor yTzS: arquiteturas "eficientes
 perplexidade, mas falham em copiar tokens exatos. No CALM pode piorar quando o valor fica partido
 entre dois blocos.
 
-### E13: o K do autoencoder (em andamento)
+### E13: o K do autoencoder (concluído; [ficha](experimentos.md#e13-o-k-do-autoencoder))
 Pedido do grupo em 08/12/2026: e se cada vetor guardasse K = 1, 2, 3, 8 ou 16 tokens em vez de 4?
 
 **O que o K muda no sistema**
@@ -223,7 +232,7 @@ isolar o efeito de "mais tokens no mesmo vetor". É uma pergunta diferente da do
 - **Hipótese** (escrita antes de rodar): sem ruído, a reconstrução fica alta até K = 8. A robustez cai com K, e o
   número de dimensões ativas sobe.
 
-### E13b: o K e a temperatura (44 min)
+### E13b: o K e a temperatura (concluído; [ficha](experimentos.md#e13b-o-k-e-a-temperatura))
 Com um LM discreto (Pythia-410M) no papel de um CALM perfeito, mede para K = 1 a 16 em que fração das posições a
 temperatura em lote é possível com N = 200, e a probabilidade de colisão Σ p². Separa o que é limite do K (vale para
 qualquer modelo) do que é defeito do CALM-M, comparando com o E1d. Script:
@@ -254,7 +263,7 @@ o E0.3 (distância de variação total até p²/Σp² e custo), depois no CALM-M
 
 ## Recomendação para o prazo
 
-- **Mínimo (1–2 semanas):** E2 (avaliação pareada, feito) + E5 (melhoria sem treino) + E6 (tarefa) + E13/E13b (o K).
+- **Mínimo (1–2 semanas):** E2 (avaliação pareada), E5 (melhoria sem treino) e E13/E13b (o K), já feitos, + E6 (tarefa).
   Responde às críticas centrais com medidas e traz uma melhoria testada. As propostas E14–E16 são rápidas e
   fáceis de apresentar.
 - **Completo (3–4 semanas):** + E3 e E4, que compartilham a mesma infraestrutura. O E3 é o mais

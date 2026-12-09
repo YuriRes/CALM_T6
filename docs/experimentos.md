@@ -22,9 +22,12 @@ Os números com vírgula decimal (5,713) são os mesmos dos JSONs (5.713).
 | [E1c](#e1c-geração-de-texto) | Geração de texto com T = 1, 1/2 e 1/3 | concluído |
 | [E1d](#e1d-a-temperatura-funciona) | A temperatura funciona no checkpoint real? | concluído |
 | [E2](#e2-barras-de-erro-e-comparação-pareada) | Barras de erro e comparação pareada M × L × XL | concluído |
+| [E5](#e5-regras-de-amostragem) | Regras de amostragem novas, com juiz externo; diagnóstico ruído × contexto | concluído |
 | [E8](#e8-n-extremo) | N extremo: com N até 20.000 a temperatura atua e o texto fica coerente? (M, L e XL) | concluído |
 | [E9](#e9-investigação-de-coerência) | Investigação de coerência: por que o CALM não gera texto coerente? (5 rodadas, 68 itens) | concluído |
 | [E10](#e10-experimento-decisivo) | Experimento decisivo: a cabeça não expressa o que o backbone sabe, ou o h do CALM é pobre? (v2 a v7, v7L, braço Llama e julgamentos) | em andamento (referência longa do Llama) |
+| [E13](#e13-o-k-do-autoencoder) | O K do autoencoder: K = 1, 2, 3, 4, 8 e 16 tokens por vetor, com latente de 128 | concluído |
+| [E13b](#e13b-o-k-e-a-temperatura) | O K e a temperatura em lote, com um LM discreto no papel de modelo perfeito | concluído |
 
 ---
 
@@ -465,6 +468,140 @@ paper deveria ter reportado as comparações.
 
 ---
 
+## E5: regras de amostragem
+
+| | |
+|---|---|
+| **Pergunta** | Alguma regra de escolha do próximo bloco gera texto melhor que as oficiais (T = 1 e o lote T = 1/2)? Quanto falta para um LM discreto do mesmo tamanho? |
+| **Responde a** | issues #14 e #18; E1c e E1d; complementa o E8 e o E9 |
+| **Bishop** | §12.3.2 (guloso, top-p, temperatura eq. 12.35, Fig. 12.17); §14.1.1 (Monte Carlo); §14.1.3 (rejeição); §4.2 (colapso na média); §17.1 (gerador com entrada de ruído) |
+| **Scripts** | `src/calm_t6/amostragem.py` (as regras); `experiments/e05_amostragem/gerar.py`, `julgar.py`, `diagnostico_ruido.py` |
+| **Comando** | `python experiments/e05_amostragem/gerar.py`, depois `julgar.py` e `diagnostico_ruido.py` (padrões: `--modelo m --n-documentos 50 --novos-tokens 64 --semente 0`; diagnóstico `--contextos 64 --ruidos 64`) |
+| **Tempo** | geração 43 min (CALM 26 min + Pythia ~16 min); juiz 166 s; diagnóstico 37 s (RTX 4050, com outro programa usando a GPU). Com a máquina livre, numa rodada idêntica antes do commit: 22 min, 75 s e 15 s |
+| **Saídas** | `results/e05_amostragem/`: `geracoes.json`, `exemplos.md` (para ler), `metricas.json`, `metricas.md`, `qualidade_repeticao.png`, `diagnostico_ruido.json` |
+
+**Hipótese** (escrita depois de um teste com 4 prompts, antes da rodada completa)
+- A regra por prefixo aplica a temperatura muito mais vezes que o lote oficial e deve reduzir a
+  perplexidade do juiz em relação a T = 1.
+- O prefixo guloso deve repetir mais, como a busca gulosa num LM comum (§12.3.2).
+- A média das amostras (controle) e o ruído × 0 devem degenerar ("the the the"), por colapso na
+  média (§4.2).
+- Nenhuma regra deve chegar perto do Pythia-410M.
+
+**Desenho**
+- **Prompts:** 64 tokens do WikiText-103 (teste), em duas janelas por documento: o início (com
+  `<|begin_of_text|>`) e o meio (metade do documento, posição múltipla de 4). São os primeiros 50
+  documentos com pelo menos 256 tokens, o que exclui só o documento 28 (34 tokens): 100 prompts. A
+  referência humana são os 64 tokens seguintes.
+- **Geração:** 64 tokens novos (16 passos de K = 4), parando no bloco com EOS. `set_seed(índice do
+  prompt)` antes de cada geração, a mesma semente para todos os métodos. Pesos fp32, autocast bf16.
+- **Conferência:** o laço de `amostragem.py` reproduz o `generate()` oficial token a token (T = 1 e
+  lote T = 1/2, 3 prompts, 6 de 6 idênticos). O script para se não reproduzir.
+- **Regras do CALM** (o bloco final é sempre decodificado por argmax):
+
+  | Nome | Regra |
+  |---|---|
+  | T = 1 (oficial) | uma amostra da cabeça |
+  | lote oficial, T = 1/2, N = 200 / 1000 | o `temperature_sampling` oficial: entre os blocos repetidos ≥ 2 vezes, peso C(c, 2); se não houver, cai para T = 1 |
+  | **prefixo, T = 1/2** (nova) | as N = 200 amostras estimam p(x_i \| x_<i) token a token; aplica o mesmo peso C(c, 2) no 1º token, depois no 2º entre as amostras que concordam com o 1º, etc. É a temperatura por token de um LM comum (eq. 12.35) |
+  | **prefixo guloso / top-p 0,9** (novas) | o mesmo esquema, escolhendo o token mais frequente, ou sorteando no núcleo de 90% das contagens |
+  | **ruído × α** (nova) | multiplica o ruído uniforme da cabeça por α = 0,5 ou 0 (α = 0 deixa a cabeça determinística, como o "truque de truncamento" das GANs) |
+  | **medoide** (nova) | a amostra com a menor soma de distâncias às outras 199 |
+  | média (controle) | decodifica a média das 200 amostras: o que a perda quadrática daria (§4.2) |
+
+- **Referência discreta:** Pythia-410M (EleutherAI, mesmo corpus do CALM, The Pile), revisão
+  `9879c9b5`. Recebe o prompt como texto e gera 64 tokens do seu tokenizador, com softmax T = 1 e
+  T = 1/2, sem top-k nem top-p.
+- **Juiz:** Qwen2.5-0.5B (revisão `060db649`, Apache-2.0), fp32. Lê o prompt e a continuação (os dois
+  como texto, tokenizados separadamente) e pontua só a continuação.
+- **Métricas:**
+  - PPL do juiz = exp(média, sobre os prompts, da NLL média por token), com IC 95% por bootstrap
+    sobre os prompts (5000 reamostras, semente 0);
+  - Δ NLL = diferença pareada contra T = 1 no mesmo prompt;
+  - rep-4: fração de 4-gramas repetidos dentro da continuação;
+  - distinct-2: bigramas distintos sobre todas as continuações do método;
+  - inícios repetidos: os 3 primeiros tokens coincidem com os de outro prompt;
+  - ms por token. Todas as contagens são em tokens do juiz.
+
+**Resultado** (100 prompts; PPL do texto humano real: 14 [13; 16], rep-4 1,2%)
+
+| Regra | PPL do juiz [IC 95%] | Δ NLL vs. T = 1 [IC 95%] | rep-4 | distinct-2 | temperatura aplicada | ms/token |
+|---|---|---|---|---|---|---|
+| T = 1 (oficial) | 2180 [1881; 2514] | – | 0,1% | 0,84 | – | 20 |
+| lote oficial, T = 1/2, N = 200 | 821 [550; 1180] | −0,98 [−1,39; −0,60] | 3,2% | 0,78 | 19% dos passos | 24 |
+| lote oficial, T = 1/2, N = 1000 | 93 [62; 135] | −3,16 [−3,55; −2,78] | 10,5% | 0,58 | 58% dos passos | 46 |
+| **prefixo, T = 1/2, N = 200** | 364 [286; 454] | −1,79 [−2,06; −1,53] | 3,7% | 0,64 | 52% dos tokens | 25 |
+| prefixo guloso, N = 200 | 261 [201; 335] | −2,12 [−2,38; −1,87] | 4,3% | 0,59 | – | 25 |
+| prefixo top-p 0,9, N = 200 | 1971 [1721; 2250] | −0,10 [−0,28; 0,08] | 0,1% | 0,83 | – | 24 |
+| ruído × 0,5 | 975 [872; 1091] | −0,80 [−0,95; −0,65] | 0,1% | 0,75 | – | 21 |
+| ruído × 0 | 64 [54; 74] | −3,53 [−3,75; −3,32] | 11,9% | **0,17** | – | 20 |
+| **medoide de N = 200** | 75 [57; 99] | −3,37 [−3,65; −3,09] | 14,1% | 0,47 | – | 21 |
+| média de N = 200 (controle) | 7 [5; 12] | −5,69 [−6,11; −5,22] | **71,8%** | 0,06 | – | 20 |
+| Pythia-410M, T = 1 | 60 [51; 71] | −3,59 [−3,81; −3,35] | 0,7% | 0,84 | – | 77* |
+| Pythia-410M, T = 1/2 | 6 [5; 7] | −5,86 [−6,05; −5,63] | 9,4% | 0,61 | – | 76* |
+
+\* O Pythia usa o `generate()` do Hugging Face, com outro laço. O tempo não é uma comparação justa
+(ver E16 no plano). Os tempos são os do JSON, medidos com outro programa usando a GPU. Com a máquina livre,
+numa rodada idêntica, eles foram cerca de metade (T = 1: 10 ms; lote N = 1000: 24 ms), com as mesmas proporções.
+
+Comparações pareadas diretas (Δ NLL, IC 95%):
+- prefixo T = 1/2 − lote oficial, ambos com N = 200: **−0,81 [−1,19; −0,41]**;
+- medoide − lote com N = 1000: −0,21 [−0,61; 0,19], um empate com metade do custo;
+- medoide − Pythia T = 1: +0,22 [−0,11; 0,53];
+- prefixo guloso − prefixo T = 1/2: −0,33 [−0,65; −0,01].
+
+**Diagnóstico ruído × contexto** (64 contextos verdadeiros × 64 ruídos fixos)
+
+| Medida | Contexto | Ruído (igual para todo contexto) | Interação |
+|---|---|---|---|
+| fração da variância do latente | 19,5% | **41,4%** | 39,1% |
+| variância por vetor (total 112,3) | 21,9 | 46,5 | 43,9 |
+
+- A variância do posterior do VAE nos alvos verdadeiros, E[Σ σ²], é 16,6. O efeito comum do ruído
+  (46,5) é 2,8 vezes maior: não é só o ruído inofensivo do alvo z = μ + σ·ε.
+- **Concordância do 1º token:** com o mesmo contexto e ruídos diferentes, 24,4%. Com o mesmo ruído
+  e contextos diferentes, 4,4%. Com contexto e ruído diferentes (linha de base), 0,9%. O mesmo ruído
+  aproxima as saídas de contextos diferentes em 5 vezes.
+- **Bloco inteiro:** 3,3%, 0,18% e 0,0%, respectivamente.
+
+**Leitura**
+- **A regra importa muito:** do pior para o melhor, a PPL do juiz cai 30 vezes (2180 → 64–75) sem
+  mudar um peso do modelo.
+- **A temperatura por prefixo funciona como previsto:** com o mesmo N = 200, ela atua em 52% dos
+  tokens, contra 19% dos passos no lote oficial, e baixa a NLL em 0,81 [0,41; 1,19] nats por token.
+- **Mais barato e tão bom:** o medoide e o ruído × 0 dão a melhor PPL entre as regras do CALM pelo
+  custo de T = 1 (~20 ms/token nesta rodada). O medoide empata com o lote N = 1000, que custa o dobro.
+- **Por que reduzir o ruído ajuda:** o diagnóstico mostra que 41% da variação da saída da cabeça
+  vem de um efeito do ruído que é o mesmo para qualquer contexto. Isso explica o E1c: com a mesma
+  semente, prompts diferentes começam com "consolidated to…". Remover ou "centralizar" o ruído tira
+  essa parte, que não carrega informação do contexto.
+- **Perplexidade baixa não é texto bom (Fig. 12.17):** o controle (média) tem PPL 7, abaixo do
+  texto humano, porque repete "the the the" (rep-4 72%). O ruído × 0 tem distinct-2 de 0,17. O
+  medoide repete 14% dos 4-gramas, contra 1,2% no texto humano.
+- **O texto continua ilegível em todas as regras** (`exemplos.md`). O Pythia-410M com amostragem
+  pura (T = 1) tem PPL parecida com a do medoide, mas sem repetição (rep-4 0,7%) e com texto
+  coerente. O limite está na distribuição aprendida pelo CALM-M, não só na regra de escolha.
+- **Bate com o E9, por outro caminho.** Lá, juízes cegos compararam regras aos pares (CALM-M, N = 2.000):
+  - o medoide perde para o lote oficial (preferência 0,20 [0,11; 0,29]);
+  - o centróide, que é a nossa "média", perde quase sempre (0,033).
+
+  O juiz LM daqui e os juízes cegos de lá concordam no essencial: baixar a perplexidade com
+  repetição não torna o texto coerente. O que o E5 acrescenta é a temperatura por prefixo, o ruído
+  × α, a medida de custo e o diagnóstico ruído × contexto.
+
+**Cuidados**
+- O juiz (Qwen2.5-0.5B) tem seus próprios vieses: prefere texto frequente e repetitivo. Por isso a
+  PPL nunca aparece sozinha.
+- Uma semente por prompt. A incerteza do IC é a dos prompts; não medimos a variação entre sementes.
+- O BrierLM não serve aqui: ele só é definido para T = 1.
+- O Gustavo explorou a temperatura por token e o ruído reduzido fora do repositório, antes do E8
+  (diário de 06/12), com a mesma conclusão na geração livre.
+- O paper (§8, trabalhos futuros) sugere, sem testar, *"manipulating the scale of the input noise to
+  the generative head"*. A ideia do ruído × α é deles; a medida é nossa. Conferido na versão HTML do
+  arXiv (v1) em 08/12/2026.
+
+---
+
 ## E8: N extremo
 
 | | |
@@ -881,6 +1018,244 @@ antiga foi editada no laço: o horário do complemento 2 passou de "10:40" para 
   biblioteca `calm_t6`. Os scripts da v7 no repositório são as versões anteriores ao complemento 6, que foram as executadas.
 - O WikiText está no Pile (contaminação nos dois backbones); a decisão usa o inédito 2026, cujo texto (`textos.jsonl`) é de
   terceiros e ficou fora do git (manifesto com sha256).
+
+---
+
+## E13: o K do autoencoder
+
+| | |
+|---|---|
+| **Pergunta** | O que muda no autoencoder do CALM quando cada vetor guarda K = 1, 2, 3, 8 ou 16 tokens em vez de 4, com o mesmo latente de 128 dimensões e o mesmo orçamento de treino? |
+| **Responde a** | pedido do grupo de 08/12/2026; paper §7.1–7.2 (figura do K) |
+| **Bishop** | §19.1 (autoencoders), §19.1.4 (denoising), §19.2 (VAE e o termo KL); §7.3 (AdamW) |
+| **Scripts** | `experiments/e13_k_autoencoder/treinar_ae.py` (um K por vez) e `avaliar_ae.py` (todos) |
+| **Comando** | `python experiments/e13_k_autoencoder/treinar_ae.py --k K --passos 1000` para K = 4, 2, 8, 16, 1, 3; `treinar_ae.py --k 8 --passos 3000 --rotulo _longo`; depois `python experiments/e13_k_autoencoder/avaliar_ae.py`. Exige GPU |
+| **Tempo** | treino: 15–20 min por K com 1000 passos (~17 mil tokens/s); K = 8 com 3000 passos: 100,7 min (~8 mil tokens/s, com outro programa usando a GPU). Avaliação de todos: 12 min (7 autoencoders) e 31 min (8, com a GPU dividida) |
+| **Saídas** | `results/e13_k_autoencoder/`: `treino_k{K}.json` (curva de validação e config de cada treino), `avaliacao.json`, `avaliacao.md`, `reconstrucao_por_k.png`, `resumo_por_k.png`. Pesos em `checkpoints/e13/ae_k{K}/` (fora do git) |
+
+**Hipótese** (do plano, antes de rodar). Sem ruído, a reconstrução fica alta até K = 8. A robustez
+cai com K, e o número de dimensões ativas sobe.
+
+**Desenho**
+- **O que depende de K:** só duas camadas do autoencoder, `encoder.squeeze_layer` (K·512 → 512) e
+  `decoder.expand_layer` (512 → K·512). Todo o resto age em um token ou em um vetor por vez.
+- **Partida quente:** todas as outras camadas vêm do autoencoder oficial (K = 4). As duas camadas de
+  K recomeçam do zero, com a inicialização do código oficial, **inclusive no controle K = 4**. Assim
+  todo K parte do mesmo ponto.
+- **Congelado:** a matriz de vocabulário (embedding = lm_head, 128 257 × 512, 66M parâmetros).
+  Treináveis: 8,6M (K = 1), 9,1M (2), 9,6M (3), 10,2M (4), 12,3M (8), 16,5M (16).
+- **Perda (a oficial):** K·CE + 0,001·KL, com corte do KL em 0,5 por dimensão. 15% dos tokens de
+  entrada são zerados e há dropout de 15% no latente (§19.1.4, §19.2).
+- **Otimização:**
+  - AdamW, lr 3e-4 com aquecimento linear de 100 passos e depois constante; β = (0,9; 0,95);
+    weight decay 0,1 só nos pesos com 2 ou mais dimensões; corte do gradiente em 1,0;
+  - pesos fp32 e autocast bf16;
+  - `torch.manual_seed(0)` e `numpy.default_rng(0)`.
+- **Orçamento igual em tokens:** 1000 passos de 16 384 tokens (8 microlotes de 2048), ou 16,4M
+  tokens. Cada microlote tem ⌊2048/K⌋ blocos; com K = 3, são 682 blocos (2046 tokens). K = 8 vê
+  metade dos blocos de K = 4. O oficial viu ~15B tokens da Pile (§7.1), ~900× mais.
+- **Dados de treino:** WikiText-103 (treino, raw, por documento), `EleutherAI/wikitext_document_level`
+  na revisão fixada em `calm_t6.data.WIKITEXT_TREINO`. Tokenizador do CALM, um
+  `<|begin_of_text|>` por documento, tudo concatenado (120M tokens). Blocos de K tokens em posições
+  sorteadas com reposição: os 16,4M tokens são ~14% do conjunto.
+- **Validação durante o treino:** a cada 250 passos, 65 536 tokens do WikiText-103 (validação), em
+  posições sorteadas com `default_rng(1234)`, decodificando μ.
+- **Avaliação final (`avaliar_ae.py`):** os mesmos 35 blocos de 8192 tokens do E1 (WikiText-103,
+  teste) concatenados e cortados em blocos de K tokens, com a sobra final descartada. Pesos fp32 sem
+  autocast, decodificação por argmax, `set_seed(0)`. Medidas:
+  - acerto por token e do bloco inteiro decodificando μ e z = μ + σ·ε (o alvo que o CALM aprende a
+    prever);
+  - robustez: o acerto com z = μ + s·ε, para s de 0 a 1,5, como no E1b;
+  - σ médio, KL por dimensão (sem corte) e dimensões ativas (variância de μ entre os blocos > 0,01);
+  - a fração de blocos de K tokens que aparecem uma única vez no teste.
+- **Rodada extra:** K = 8 com 3000 passos (3× o orçamento), porque a curva de validação de K = 8
+  ainda subia no passo 1000.
+
+**Resultado: treino** (validação a cada 250 passos: 65 536 tokens do WikiText-103 validação, decodificando μ)
+
+| K | acerto/token no passo 250 | 500 | 750 | 1000 | bloco inteiro no passo 1000 | tempo |
+|---|---|---|---|---|---|---|
+| 1 | 99,983% | 99,991% | 99,991% | 99,989% | 99,99% | 15,0 min |
+| 2 | 99,919% | 99,968% | 99,983% | 99,989% | 99,98% | 16,6 min |
+| 3 | 99,852% | 99,910% | 99,925% | 99,928% | 99,83% | 16,0 min |
+| 4 (controle) | 99,686% | 99,875% | 99,892% | 99,902% | 99,71% | 16,2 min |
+| 8 | 92,711% | 97,560% | 98,538% | 99,034% | 93,51% | 16,9 min |
+| 16 | 66,098% | 79,211% | 84,087% | 86,676% | 13,87% | 19,6 min |
+| 8, 3000 passos | 92,711% | 97,560% | 98,538% | 99,034% | 93,51% | 100,7 min¹ |
+
+Na rodada de 3000 passos, os 1000 primeiros repetem a rodada curta bit a bit (mesma semente, lr constante). Depois:
+99,271% (passo 1250), 99,437% (1500), 99,577% (2000), 99,661% (2500) e **99,730%** no passo 3000, com **98,45%** dos
+blocos inteiros. ¹ A ~8 mil tokens/s, metade da velocidade das outras, porque outro programa usava a GPU ao mesmo tempo.
+
+**Resultado: avaliação** (WikiText-103 teste, 286 720 tokens cortados em blocos de K; acerto por token, salvo
+indicação; z = μ + s·ε)
+
+| autoencoder | sem ruído (μ) | bloco inteiro (z do posterior) | s = 0,5 | s = 1,0 | σ médio | KL por dimensão | blocos que aparecem 1 vez no teste |
+|---|---|---|---|---|---|---|---|
+| oficial (K = 4, ~900× mais tokens) | 99,987% | 99,95% | 99,96% | 61,8% | 0,347 | 1,03 | 90% |
+| K = 1 | 99,988% | 99,99% | 99,99% | 88,8% | 0,534 | 0,44 | 2% |
+| K = 2 | 99,984% | 99,97% | 99,98% | 79,4% | 0,456 | 0,65 | 39% |
+| K = 3 | 99,970% | 99,92% | 99,93% | 82,9% | 0,361 | 0,98 | 75% |
+| K = 4 (controle) | 99,963% | 99,87% | 99,80% | 78,0% | 0,295 | 1,26 | 90% |
+| K = 8 | 99,095% | 93,39% | 95,41% | 54,1% | 0,087 | 2,65 | 100% |
+| K = 16 | 86,240% | 13,80% | 73,19% | 30,6% | 0,041 | 3,52 | 100% |
+| K = 8, 3000 passos | 99,771% | 98,29% | 97,68% | 49,7% | 0,099 | 2,48 | 100% |
+
+Dimensões ativas (variância de μ > 0,01): 128 de 128 em todos os autoencoders.
+
+**Leitura**
+- **Até K = 4, 128 dimensões guardam os tokens quase sem erro.** K = 1 a 4 ficam entre 99,96% e 99,99% por
+  token, perto do oficial (99,987%) com ~900× menos treino.
+- **K = 8 começa a perder, e K = 16 não cabe.** K = 8 acerta 99,1% dos tokens, mas só 93% dos blocos inteiros.
+  K = 16 acerta 86% e 14%, respectivamente. Bate com o relato da issue #20 de que o autoencoder vira a restrição com
+  8 dimensões por token.
+- **A robustez cai com K, e é ela que o CALM usa.** A cabeça nunca acerta o vetor exato (§2.2 do paper; E9). Com
+  s = 0,5, K ≤ 4 perde no máximo 0,2 ponto, K = 8 perde 3,7 e K = 16 perde 13. Com s = 1,0, K = 1 ainda acerta 89%,
+  K = 4 acerta 78%, K = 8 acerta 54% e K = 16 acerta 31%. Há uma inversão entre K = 2 e K = 3 em s = 1,0.
+- **O mecanismo está no VAE (Bishop §19.2).** A perda troca KL por reconstrução. Com mais tokens no mesmo vetor, o
+  encoder estreita o posterior e paga mais KL:
+  - σ médio: 0,53 (K = 1) → 0,30 (K = 4) → 0,09 (K = 8) → 0,04 (K = 16);
+  - KL por dimensão: 0,44 → 1,26 → 2,65 → 3,52 nats.
+
+  O latente fica mais "afiado" e tolera menos erro, justamente a propriedade que o denoising (§19.1.4) e o ruído do
+  VAE tinham dado ao CALM. Não é efeito de escala: a raiz da média de μ² cresce com K (≈ 0,59 com K = 1 e ≈ 1,28 com
+  K = 16, estimada a partir do KL e de σ), e mesmo assim a robustez cai.
+- **K maior aprende mais devagar.** Com K ≤ 4, o acerto passa de 99,6% já no passo 250. K = 8 estava em 92,7% e ainda
+  subia no passo 1000; K = 16 foi de 66% para 87%.
+- **Com 3× o treino, K = 8 chega perto de K = 4, mas não alcança.** Na avaliação, o erro por token cai de 0,9% para
+  0,23% e o de bloco inteiro de 6,6% para 1,7%; com s = 0,5, o acerto sobe de 95,4% para 97,7%. O K = 4 com 1000
+  passos erra 0,04% dos tokens e 0,13% dos blocos e acerta 99,8% com s = 0,5, tendo visto menos blocos (4,1M contra
+  6,1M). Parte da diferença é orçamento, parte é capacidade.
+  - Com s = 1,0 a rodada longa fica um pouco pior (49,7% contra 54,1%). O σ médio subiu (0,087 → 0,099) e o KL caiu
+    (2,65 → 2,48): mais treino afrouxou um pouco o posterior. Uma leitura possível (§19.1.4) é que o decoder se
+    especializa no ruído que vê no treino (σ ≈ 0,1 mais o dropout do latente), bem menor que s = 1,0. Com uma
+    semente, essa diferença pode ser só variação.
+- **O que isso diz sobre o sistema** (junto com o E13b). K maior reduz o custo do backbone (L/K passos), mas tem três
+  custos:
+  1. o latente aguenta menos erro da cabeça;
+  2. a distribuição de blocos fica mais espalhada (todos os blocos de 8 tokens do teste são únicos);
+  3. a temperatura em lote deixa de funcionar.
+
+  Isso dá uma explicação mecânica para a queda com K = 8 que o paper atribui à "capacidade do modelo" (§7.2). Com
+  K = 2, o autoencoder é pelo menos tão bom quanto o de K = 4 em todas as medidas, ao custo de 2× mais passos no
+  backbone. O paper relata uma perda "marginal" de K = 2 para K = 1 no sistema completo.
+- **Hipótese:**
+  - "reconstrução alta até K = 8": confirmada em parte (99,1% por token, mas 93% dos blocos; com 3× o treino,
+    99,8% e 98%);
+  - "a robustez cai com K": confirmada;
+  - "as dimensões ativas sobem": não deu para medir, porque com o limiar de 0,01 todas as 128 estão ativas em todo K.
+    O KL por dimensão, que sobe com K, mostra o mesmo efeito por outro ângulo.
+
+**Cuidados**
+- Orçamento pequeno (16,4M tokens, ~0,1% do oficial) e uma semente por K. O controle K = 4 fica 0,024 ponto abaixo
+  do oficial sem ruído e é mais robusto com s = 1,0 (78% contra 62%). Em parte, é a escala do latente (raiz da
+  média de μ² ≈ 1,00 contra 0,90); os dados também diferem (WikiText contra Pile).
+- O ruído s é absoluto, como no E1b e no paper. A escala de μ muda com K. A estimativa da raiz da média de μ² supõe
+  σ constante em cada dimensão: é aproximada.
+- O latente fixo em 128 é uma escolha. O paper usa 32K, e no desenho dele K = 8 e K = 16 teriam mais espaço.
+- Não há backbone por K, então não há BrierLM por K. A ligação com o sistema vem do E13b e da tabela do plano.
+- **Registro:** os treinos rodaram antes do commit do código, com o nome provisório E8. Os `treino_k*.json` têm
+  `repositorio_modificado: true` e o comando com a pasta antiga (`experiments/e08_k_autoencoder/`); o código
+  commitado só difere nos nomes. A avaliação rodou de novo com o repositório limpo (commit cb0db49) e deu os mesmos
+  números, bit a bit. O K = 8 com 3000 passos rodou limpo.
+
+---
+
+## E13b: o K e a temperatura
+
+| | |
+|---|---|
+| **Pergunta** | Mesmo com um modelo bom, a temperatura em lote do CALM funcionaria para cada K? No E1d ela falhou em 2 de cada 3 posições com K = 4: quanto disso é do K e quanto é do CALM-M? |
+| **Responde a** | pedido do grupo de 08/12/2026 (o K do autoencoder); E1d; issues #14 e #18 |
+| **Bishop** | §14.1.3 (rejeição); §14.1.1 (estimador de Monte Carlo); §12.3.2 (temperatura) |
+| **Script** | `experiments/e13_k_autoencoder/temperatura_por_k.py` |
+| **Comando** | `python experiments/e13_k_autoencoder/temperatura_por_k.py` (sem argumentos; constantes no topo do script); exige GPU |
+| **Tempo** | 44 a 61 min na RTX 4050 (duas rodadas iguais) |
+| **Saídas** | `results/e13_k_autoencoder/temperatura_por_k.json` e `temperatura_por_k.png` |
+
+**Hipótese** (do plano, antes de rodar). A chance de duas amostras coincidirem cai depressa com K.
+Parte das falhas do E1d vem do próprio K = 4, e não só do CALM-M.
+
+**Desenho**
+- **Modelo "perfeito":** o Pythia-410M, um LM discreto treinado no mesmo corpus do CALM (Pile).
+  Amostras dele são amostras exatas da sua própria distribuição de blocos p(x₁, …, x_K | contexto),
+  sem autoencoder nem cabeça contínua. Ele faz o papel de um CALM que modelasse os blocos sem erro.
+- **Posições:** 256 posições do WikiText-103 (teste), sorteadas sem reposição com
+  `numpy.default_rng(0)` entre os documentos tokenizados pelo Pythia e concatenados com
+  `<|endoftext|>`. Contexto: os 128 tokens anteriores.
+- **Amostras:** para cada posição, 1000 continuações de 16 tokens, com softmax em T = 1, sem top-k e
+  sem top-p, e semente `torch.Generator(0)`. A amostra de K tokens é o prefixo de tamanho K da
+  continuação, para K = 1, 2, 3, 4, 6, 8, 12 e 16. As primeiras 200 imitam o padrão oficial (N = 200).
+- **Medidas por K:**
+  - fração das posições com algum bloco repetido ≥ 2 vezes entre 200 amostras (T = 1/2 possível) e
+    ≥ 3 vezes (T = 1/3);
+  - o mesmo para ≥ 2 vezes com N = 1000;
+  - blocos distintos;
+  - se o bloco verdadeiro aparece entre as 200;
+  - a probabilidade de colisão Σₓ p(x)², estimada sem viés com N = 1000 por Σ c(c − 1) / (N(N − 1)).
+    É a taxa de aceitação de um par na rejeição exata para T = 1/2 (E0.3). É também o termo que o
+    BrierLM estima com 2 amostras (E0.2).
+- **Comparação:** o CALM-M real com K = 4 vem do E1d (N = 200).
+- **Cálculo:** pesos e contas em bf16, softmax em fp32. Lotes de 50 amostras reaproveitando o cache
+  K/V do contexto.
+- **Tokenizadores:** são diferentes (GPT-NeoX no Pythia, Llama 3 no CALM), mas os tokens têm o mesmo
+  tamanho no WikiText-103 (teste): 4,49 e 4,46 caracteres por token. Um bloco de K tokens cobre o
+  mesmo trecho de texto nos dois.
+
+**Resultado** (256 posições; N = 200, salvo indicação)
+
+| K | T = 1/2 possível | T = 1/3 possível | T = 1/2 com N = 1000 | blocos distintos | bloco verdadeiro entre as 200 | colisão Σp² (média) | colisão (mediana) |
+|---|---|---|---|---|---|---|---|
+| 1 | 100% | 100% | 100% | 54,0 | 76,6% | 0,287 | 0,161 |
+| 2 | 100% | 99,6% | 100% | 115,5 | 48,0% | 0,090 | 0,022 |
+| 3 | 99,6% | 93,4% | 100% | 157,4 | 28,5% | 0,032 | 0,0046 |
+| **4** | **93,8%** | **71,5%** | 100% | 180,1 | 14,5% | 0,015 | 0,0008 |
+| 6 | 50,0% | 24,6% | 89,5% | 195,1 | 3,9% | 0,0047 | 0 |
+| 8 | 18,4% | 6,2% | 53,9% | 198,3 | 1,2% | 0,0033 | 0 |
+| 12 | 3,5% | 2,0% | 12,9% | 199,2 | 0% | 0,0029 | 0 |
+| 16 | 1,2% | 0,4% | 5,1% | 199,4 | 0% | 0,0021 | 0 |
+| **CALM-M, K = 4 (E1d)** | **33,4%** | **22,3%** | 65,6% | 192,0 | 4,3% | – | – |
+
+Acerto médio do 1º token: Pythia 30,0%; CALM-M 21,7% (E1d).
+
+**Leitura**
+- **O K limita a temperatura mesmo com um modelo bom.** Até K = 4 a aproximação em lote quase
+  sempre funciona (94% das posições com N = 200). Com K = 8 ela funciona em 18%, e com K ≥ 12 quase
+  nunca, mesmo com N = 1000. É um custo de aumentar K que o paper não mostra. O paper só relata a
+  queda de desempenho com K = 8 (§7.2).
+- **Com K = 4, a falha do E1d é do CALM-M.** O Pythia permite T = 1/2 em 94% das posições; o CALM-M,
+  em 33%. Em todas as medidas, o CALM-M com K = 4 se parece com o Pythia com K ≈ 6:
+  - T = 1/3: 22% contra 25%;
+  - bloco verdadeiro entre as amostras: 4,3% contra 3,9%;
+  - blocos distintos: 192 contra 195.
+
+  A distribuição de blocos que a cabeça aprendeu é tão espalhada quanto a de blocos 50% maiores.
+  Bate com o diagnóstico do E5: o ruído da cabeça pesa mais que o contexto.
+- **A colisão é muito desigual entre posições.** Com K = 4, a média é 0,015, mas a mediana é 0,0008.
+  Poucas posições fáceis (fim de frase, "Category:", datas) concentram as colisões. Na mediana, a
+  rejeição exata para T = 1/2 precisaria de ~1250 pares por bloco aceito, o que confirma o E0.3 no
+  texto real.
+- **Por que a regra por prefixo do E5 funciona:** ela compara um token por vez. Com K = 1 a colisão é
+  0,29, e o 1º token se repete em 100% das posições.
+
+**Cuidados**
+- O Pythia não é a distribuição verdadeira; é um LM do tamanho do CALM-M. Um modelo melhor seria
+  mais concentrado, com mais colisões, e a curva subiria. Os números valem "para um modelo da
+  qualidade do Pythia-410M".
+- O contexto difere: aqui são 128 tokens. No E1d, o contexto ia do início do bloco de 8192 tokens
+  do E1 até a posição. O Pythia, com menos contexto, está em desvantagem e mesmo assim é mais
+  concentrado que o CALM-M.
+- As posições também diferem (E1d: 512; aqui: 256 outras). Os intervalos não foram calculados; com
+  256 posições, o erro-padrão de uma fração de 50% é ~3 pontos.
+- Amostragem em bf16: os logits têm ~3 algarismos significativos. Para as frações acima, o efeito é
+  desprezível.
+
+**Histórico.** A primeira rodada (pesos fp32 com autocast, lotes de 100) passou dos 6 GB da GPU. O
+Windows passou 3,2 GB para a memória compartilhada (RAM pelo PCIe) sem dar erro, e o laço ficou ~12×
+mais lento: 4 h 17 min sem terminar, até ser interrompido. A versão final usa pesos bf16, lotes de 50
+e `torch.cuda.set_per_process_memory_fraction(0.8)`, para dar OOM em vez de vazar. Essa versão rodou duas
+vezes: uma antes do commit, com o nome provisório E8b, e outra com o repositório limpo (commit cb0db49), que é a do
+JSON. Os resultados são idênticos bit a bit.
 
 ---
 

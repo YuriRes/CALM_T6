@@ -37,9 +37,12 @@ Um modelo de linguagem comum prevê um token por vez, com softmax e entropia cru
 | E1c | O texto gerado é bom? | Não: é ilegível com T = 1, 1/2 e 1/3. Em 4 dos 5 prompts, T = 1/2 e 1/3 geram exatamente o mesmo texto. | §12.3.2 |
 | E1d | A temperatura funciona? | Com o padrão de N = 200 amostras, **ela não atua em 67% das posições**. | §14.1.3 |
 | E2 | Comparar modelos com IC: a diferença entre CALMs é real? | Pareado pelos mesmos blocos, o IC da diferença L − M é **[+0,77; +0,96]**, 13× mais estreito que comparando ICs isolados ([−0,41; +2,07]). As diferenças do paper (L − M, XL − M, XL − L) se reproduzem dentro de 0,03. | §14.1.1, §1.2.6 |
+| E5 | Outra regra de amostragem melhora o texto? | A perplexidade de um juiz externo cai de 2180 (T = 1) para 75 com o medoide de 200 amostras, pelo mesmo custo, e a temperatura aplicada por prefixo de tokens supera o lote oficial com o mesmo N. Mas o texto segue ilegível: o Pythia-410M faz melhor com amostragem pura, e no E9 juízes cegos preferem o lote oficial ao medoide. 41% da variação da saída da cabeça é um efeito do ruído igual para todo contexto. | §12.3.2, §14.1 |
 | E8 | Com N até 20.000 amostras por passo, o texto fica coerente? | A temperatura passa a atuar (0% de fallback) e o texto fica **gramatical, mas sem conteúdo**: genérico e repetitivo. ppl GPT-2 1.197 → 25,6 (humano 21,8), a 1,8 tokens/s (~460× mais lento que T = 1). CALM-L e XL: com escala a temperatura atua com N menor (ppl com N = 2.000: 127 → 30 → 17), mas o texto continua sem conteúdo. | §12.3.2, §14.1.3 |
 | E9 | Por que o CALM não gera texto coerente? (5 rodadas, 68 hipóteses registradas antes, validação adversarial) | O déficit está na distribuição do modelo, não na busca: a Pythia-410m com T = 1 vence o CALM-XL T = 1 por **59-0-1** (2 juízes cegos) e vence até o XL com voto N = 20.000 (0,93). As amostras são palavras válidas em combinações implausíveis (~20 nats/bloco abaixo da Pythia), desde o 1º bloco. Não é bug, busca nem acúmulo; nenhum amostrador ou ajuste de cabeça testado corrige. Síntese em [docs/investigacao-coerencia.md](docs/investigacao-coerencia.md). | §12.3.2, §14.1, §19.2 |
 | E10 | A cabeça não expressa o que o backbone sabe (A), ou o h do CALM é pobre (B)? (leituras treinadas sobre o backbone congelado, texto inédito de 2026) | Intermediário. Com uma leitura pré-treinada (Llama-1B + LoRA), o h do CALM-M entrega F = **0,627 [0,621; 0,633]** do caminho entre não ver contexto e ver o contexto todo, logo abaixo da Pythia-70m (0,656; Pythia-410m 0,887). Mesmo assim, o texto gerado por essa leitura vence o da cabeça oficial em 97–100% dos pares (2 juízes cegos): a cabeça desperdiça parte do que o h tem, e o h também é mais pobre que o de um LM comum. Referência longa do Llama em andamento. | §5.4.4, §12.3 |
+| E13 | E se cada vetor guardasse K = 1, 2, 3, 8 ou 16 tokens em vez de 4? (autoencoder com latente de 128, mesmo orçamento de treino) | Até K = 4, ≥ 99,96% de acerto por token. K = 8 cai para 99,1% (93% dos blocos inteiros) e K = 16 para 86%. A robustez ao ruído, que é o que o CALM usa, cai com K: para caber mais tokens, o VAE estreita o posterior (σ de 0,53 com K = 1 para 0,04 com K = 16). Com 3× o treino, K = 8 sobe para 99,8%, ainda abaixo de K = 4 com ruído. | §19.1, §19.2 |
+| E13b | Com um modelo perfeito, a temperatura em lote funcionaria para cada K? | Com o Pythia-410M no papel do CALM e N = 200, ela atua em 94% das posições com K = 4, 18% com K = 8 e ~1% com K = 16. O CALM-M real fica em 33% com K = 4: espalha os blocos como um modelo discreto com K ≈ 6. | §14.1.3, §12.3.2 |
 | E0.1 | MSE, MDN ou energy score no problema inverso do livro? | Energy score no teste: MSE 0,153; MDN 0,097; gerador β = 1 0,099; β = 2 0,57 (colapsa). | §4.2, §6.5 |
 | E0.2 | Brier e entropia cruzada ordenam modelos do mesmo jeito? | Na maioria dos casos (ρ = 0,66). A ordem se desfaz (ρ = 0,19) com modelos que zeram tokens possíveis. | §5.2, §14.1.1 |
 | E0.3 | Quanto custa a temperatura exata por rejeição? | Num bloco sintético de 4 tokens, T = 1/2 já exige ~2,6 × 10⁵ sorteios por amostra aceita. | §12.3.2, §14.1.3 |
@@ -47,7 +50,9 @@ Um modelo de linguagem comum prevê um token por vez, com softmax e entropia cru
 A especificação completa de cada experimento (dados, parâmetros, sementes, tabelas e cuidados) está
 em [docs/experimentos.md](docs/experimentos.md).
 
-**Próximo passo:** uma melhoria (E3–E5) e uma tarefa medida por amostragem (E6). Tudo está em [docs/plano-de-experimentos.md](docs/plano-de-experimentos.md).
+**Próximos passos:** uma melhoria de treino (E3–E4), uma tarefa medida por amostragem (E6) e as propostas rápidas
+E14–E16 (temperatura pelo primeiro empate, alinhamento do prompt, latência real). Tudo está em
+[docs/plano-de-experimentos.md](docs/plano-de-experimentos.md).
 
 ## Correções ao resumo do grupo
 
@@ -102,6 +107,12 @@ Rodar da raiz do repositório. Os tempos foram medidos num notebook com RTX 4050
 | E1c | `experiments\e01_piloto\gerar_texto.py` | 2 min | `e01_piloto/geracoes_m.md`, `.json` |
 | E1d | `experiments\e01_piloto\diagnostico_temperatura.py` | 3 min | `e01_piloto/diagnostico_temperatura_m.json` |
 | E2 | `experiments\e02_barras_de_erro\comparar.py` (lê os JSONs do avaliador em `e02_barras_de_erro/brierlm/`) | segundos (CPU) | `e02_barras_de_erro/comparacao.json`, `.png` |
+| E5 | `experiments\e05_amostragem\gerar.py` (precisa de `scripts\baixar_checkpoints.py juiz pythia`) | 22 min | `e05_amostragem/geracoes.json`, `exemplos.md` |
+| E5 | `experiments\e05_amostragem\julgar.py` | 75 s | `e05_amostragem/metricas.md`, `.json`, `qualidade_repeticao.png` |
+| E5 | `experiments\e05_amostragem\diagnostico_ruido.py` | 15 s | `e05_amostragem/diagnostico_ruido.json` |
+| E13 | `experiments\e13_k_autoencoder\treinar_ae.py --k K` (K = 1, 2, 3, 4, 8, 16; mais `--k 8 --passos 3000 --rotulo _longo`) | 15–20 min por K (101 min com 3000 passos e a GPU dividida) | `e13_k_autoencoder/treino_k{K}.json`; pesos em `checkpoints/e13/` |
+| E13 | `experiments\e13_k_autoencoder\avaliar_ae.py` | 12 min | `e13_k_autoencoder/avaliacao.md`, `.json`, `reconstrucao_por_k.png`, `resumo_por_k.png` |
+| E13b | `experiments\e13_k_autoencoder\temperatura_por_k.py` (precisa de `scripts\baixar_checkpoints.py pythia`) | 44 min | `e13_k_autoencoder/temperatura_por_k.json`, `.png` |
 | E0.1 | `experiments\e00_brinquedos\colapso_media.py` | 18 min (CPU) | `e00_brinquedos/colapso_media.png`, `.md`, `.json` |
 | E0.2 | `experiments\e00_brinquedos\brier_monte_carlo.py` | 10 s (CPU) | `e00_brinquedos/brier_monte_carlo.png`, `.json` |
 | E0.3 | `experiments\e00_brinquedos\temperatura_rejeicao.py` | 10 s (CPU) | `e00_brinquedos/temperatura_rejeicao.png`, `.json` |
@@ -131,15 +142,23 @@ CALM-T6/
 ├── src/calm_t6/             código compartilhado pelos experimentos
 │   ├── registro.py          metadados (commit, versões, hardware) gravados em todo resultado
 │   ├── upstream.py          carrega os modelos oficiais (atenção sdpa, ae_path, pesos amarrados)
-│   ├── data.py              WikiText-103 em blocos, igual ao script oficial
+│   ├── data.py              WikiText-103 em blocos, igual ao script oficial; treino e validação para o E13
 │   ├── brier.py             BrierLM por amostragem, bootstrap e cabeça trocável (para o E3)
+│   ├── temperatura.py       a temperatura oficial com as N amostras em pedaços e diagnóstico por passo (E8)
+│   ├── amostragem.py        regras de escolha do próximo bloco e laço de geração (E5)
 │   ├── scoring_rules.py     energy score para qualquer β
 │   └── plot_style.py        cores e estilo das figuras
 ├── experiments/
 │   ├── e00_brinquedos/      E0.1–E0.3: problemas pequenos, em CPU, ligados ao livro
-│   └── e01_piloto/          E1–E1d: o CALM-M de verdade
+│   ├── e01_piloto/          E1–E1d: o CALM-M de verdade
+│   ├── e02_barras_de_erro/  E2: comparação pareada M × L × XL
+│   ├── e05_amostragem/      E5: regras de amostragem, juiz externo, diagnóstico do ruído
+│   ├── e08_n_extremo/       E8: temperatura com N até 20.000
+│   ├── e09_coerencia/       E9: investigação de coerência (código como executado)
+│   ├── e10_decisivo/        E10: leituras treinadas sobre o backbone congelado
+│   └── e13_k_autoencoder/   E13: autoencoders com K tokens por vetor; E13b: K × temperatura
 ├── results/                 saídas dos experimentos (JSON, MD e PNG; entram no git)
-├── scripts/                 download dos checkpoints
+├── scripts/                 download dos checkpoints (CALM, juiz Qwen2.5-0.5B, Pythia-410M)
 ├── external/calm/           código oficial (submódulo git, commit 0249935 fixado)
 ├── checkpoints/             pesos baixados (fora do git)
 ├── requirements.txt         versões fixadas das bibliotecas principais
@@ -150,7 +169,7 @@ CALM-T6/
 
 - [docs/guia-de-estudo.md](docs/guia-de-estudo.md): o que estudar para apresentar, em 8 etapas
   (≈ 21 h), com as seções do Bishop, as equações e as perguntas prováveis da banca.
-- [docs/plano-de-experimentos.md](docs/plano-de-experimentos.md): E0–E7, com a crítica que cada um
+- [docs/plano-de-experimentos.md](docs/plano-de-experimentos.md): E0–E16, com a crítica que cada um
   responde, o custo, o status e o desenho dos próximos.
 - [docs/experimentos.md](docs/experimentos.md): a ficha completa de cada experimento concluído.
 - [docs/investigacao-coerencia.md](docs/investigacao-coerencia.md): a investigação de coerência (E9), com o

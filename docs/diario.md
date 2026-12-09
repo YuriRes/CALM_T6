@@ -308,3 +308,14 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
   limpo.
 - A opção `--rotulo` e o padrão `--passos 1000` foram acrescentados ao `treinar_ae.py` durante a varredura. Isso não
   mudou nenhuma rodada, porque todas passaram `--passos 1000` e nenhuma usou rótulo.
+
+**Rodada limpa e K = 8 com 3000 passos** (noite de 08/12)
+- Com o código no commit cb0db49 e o repositório limpo, rodaram de novo a avaliação do E13, o E13b e o E5 (gerar,
+  julgar, diagnóstico). Os números saíram **idênticos** aos da rodada provisória, bit a bit; só os tempos mudaram.
+- Nessa rodada, outro programa usava a GPU ao mesmo tempo, e tudo levou ~2× mais (E5: 43 min para gerar, contra 22;
+  E13b: 61 min, contra 44). As fichas trazem os tempos dos JSON e avisam disso.
+- **K = 8 com 3000 passos** (limpo, 100,7 min a ~8 mil tokens/s): os 1000 primeiros passos repetem a rodada curta bit a
+  bit. No teste, 99,771% por token e 98,3% dos blocos inteiros (eram 99,095% e 93,4%); com s = 0,5, 97,7% (K = 4:
+  99,8%); com s = 1,0, 49,7%, um pouco abaixo dos 54,1% da rodada curta. Parte da queda de K = 8 era orçamento, mas,
+  mesmo vendo 1,5× os blocos do K = 4, ele fica atrás.
+- Resultados no commit f7b55e3 (gerados no cb0db49).
