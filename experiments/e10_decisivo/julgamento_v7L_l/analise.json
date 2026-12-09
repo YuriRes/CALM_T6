@@ -1,0 +1,110 @@
+{
+ "notas_juiz1": {
+  "X1": {
+   "alvo": "l_leitura7_T1",
+   "vitorias": 32,
+   "derrotas": 27,
+   "empates": 5,
+   "pref": 0.542,
+   "wilson95": [
+    0.417,
+    0.663
+   ],
+   "nota_alvo": 1.64,
+   "nota_outro": 1.42
+  },
+  "X2": {
+   "alvo": "l_leitura7_T1",
+   "vitorias": 3,
+   "derrotas": 61,
+   "empates": 0,
+   "pref": 0.047,
+   "wilson95": [
+    0.016,
+    0.129
+   ],
+   "nota_alvo": 1.52,
+   "nota_outro": 2.69
+  },
+  "CTRL_pythia_x_oficial": {
+   "alvo": "pythia_T1",
+   "vitorias": 8,
+   "derrotas": 0,
+   "empates": 0,
+   "pref": 1.0,
+   "wilson95": [
+    0.676,
+    1.0
+   ],
+   "nota_alvo": 2.62,
+   "nota_outro": 1.25
+  },
+  "CTRL_identico": {
+   "empates": 12,
+   "n": 12
+  }
+ },
+ "notas_juiz2": {
+  "X1": {
+   "alvo": "l_leitura7_T1",
+   "vitorias": 29,
+   "derrotas": 29,
+   "empates": 6,
+   "pref": 0.5,
+   "wilson95": [
+    0.375,
+    0.625
+   ],
+   "nota_alvo": 1.75,
+   "nota_outro": 1.62
+  },
+  "X2": {
+   "alvo": "l_leitura7_T1",
+   "vitorias": 4,
+   "derrotas": 60,
+   "empates": 0,
+   "pref": 0.062,
+   "wilson95": [
+    0.025,
+    0.15
+   ],
+   "nota_alvo": 1.75,
+   "nota_outro": 2.59
+  },
+  "CTRL_pythia_x_oficial": {
+   "alvo": "pythia_T1",
+   "vitorias": 8,
+   "derrotas": 0,
+   "empates": 0,
+   "pref": 1.0,
+   "wilson95": [
+    0.676,
+    1.0
+   ],
+   "nota_alvo": 2.62,
+   "nota_outro": 1.0
+  },
+  "CTRL_identico": {
+   "empates": 12,
+   "n": 12
+  }
+ },
+ "dois_juizes": {
+  "X1": {
+   "concordancia": 0.734,
+   "pref_media_2juizes": 0.52,
+   "ic95_boot_prompt": [
+    0.414,
+    0.629
+   ]
+  },
+  "X2": {
+   "concordancia": 0.953,
+   "pref_media_2juizes": 0.055,
+   "ic95_boot_prompt": [
+    0.008,
+    0.109
+   ]
+  }
+ }
+}

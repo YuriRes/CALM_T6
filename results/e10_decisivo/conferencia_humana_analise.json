@@ -1,0 +1,82 @@
+{
+ "fonte": {
+  "mapa": "experiments/e10_decisivo/conferencia_humana/mapa_pares.json",
+  "respostas": "results/e10_decisivo/conferencia_humana_respostas.json"
+ },
+ "coletado": "2026-12-08",
+ "parcial": true,
+ "n_respostas": 15,
+ "n_julgamentos": 60,
+ "respostas_por_bloco": {
+  "1": 2,
+  "3": 3,
+  "4": 4,
+  "5": 4,
+  "6": 2
+ },
+ "blocos_sem_resposta": [
+  2
+ ],
+ "por_comparacao": {
+  "K1": {
+   "alvo": "calm_leitura7_T1",
+   "vitorias_alvo": 16,
+   "derrotas_alvo": 1,
+   "empates": 4,
+   "pref_sem_empates": 0.941,
+   "wilson95": [
+    0.73,
+    0.99
+   ]
+  },
+  "K2": {
+   "alvo": "calm_leitura7_T1",
+   "vitorias_alvo": 6,
+   "derrotas_alvo": 12,
+   "empates": 3,
+   "pref_sem_empates": 0.333,
+   "wilson95": [
+    0.163,
+    0.563
+   ]
+  },
+  "K3": {
+   "alvo": "calm_leitura7_T1",
+   "vitorias_alvo": 8,
+   "derrotas_alvo": 1,
+   "empates": 0,
+   "pref_sem_empates": 0.889,
+   "wilson95": [
+    0.565,
+    0.98
+   ]
+  },
+  "CTRL_pythia_x_oficial": {
+   "alvo": "pythia_T1",
+   "vitorias_alvo": 3,
+   "derrotas_alvo": 0,
+   "empates": 1,
+   "pref_sem_empates": 1.0,
+   "wilson95": [
+    0.439,
+    1.0
+   ]
+  },
+  "CTRL_identico": {
+   "empate": 5,
+   "nao_empate": 0
+  }
+ },
+ "concordancia_com_juizes": {
+  "juiz1": {
+   "iguais": 44,
+   "n": 60,
+   "fracao": 0.733
+  },
+  "juiz2": {
+   "iguais": 41,
+   "n": 60,
+   "fracao": 0.683
+  }
+ }
+}

@@ -1,0 +1,259 @@
+{
+ "descricao": "Mapa da conferência humana: cada pergunta (bNpM = bloco N, posição M) aponta para um par do julgamento cego da v7L (id_par em julgamento_v7L/textos.jsonl e chave/gabarito.json), com o braço que estava em A e em B e a escolha dos 2 juízes. Respostas: A, B ou E (empate).",
+ "criado": "2026-12-08",
+ "conjunto": "julgamento_v7L (24 pares da conferência humana, 6 blocos de 4)",
+ "sorteio": {
+  "criterio": "o respondente escolhia um bloco de 4 pares pelo bimestre do seu mês de nascimento",
+  "blocos": {
+   "Janeiro ou fevereiro": 1,
+   "Março ou abril": 2,
+   "Maio ou junho": 3,
+   "Julho ou agosto": 4,
+   "Setembro ou outubro": 5,
+   "Novembro ou dezembro": 6
+  }
+ },
+ "idioma": "português (tradução literal cega por subagente; originais em inglês em conferencia_julgamento_cego_ingles.html)",
+ "perguntas": {
+  "b1p1": {
+   "bloco": 1,
+   "posicao": 1,
+   "id_par": "q187",
+   "par": "K2",
+   "A": "pythia_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  },
+  "b1p2": {
+   "bloco": 1,
+   "posicao": 2,
+   "id_par": "q039",
+   "par": "CTRL_identico",
+   "A": "calm_oficial_T1",
+   "B": "calm_oficial_T1",
+   "juiz1": "empate",
+   "juiz2": "empate"
+  },
+  "b1p3": {
+   "bloco": 1,
+   "posicao": 3,
+   "id_par": "q072",
+   "par": "K1",
+   "A": "calm_oficial_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "B",
+   "juiz2": "B"
+  },
+  "b1p4": {
+   "bloco": 1,
+   "posicao": 4,
+   "id_par": "q157",
+   "par": "K3",
+   "A": "calm_leitura_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "B",
+   "juiz2": "A"
+  },
+  "b2p1": {
+   "bloco": 2,
+   "posicao": 1,
+   "id_par": "q062",
+   "par": "CTRL_pythia_x_oficial",
+   "A": "pythia_T1",
+   "B": "calm_oficial_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  },
+  "b2p2": {
+   "bloco": 2,
+   "posicao": 2,
+   "id_par": "q075",
+   "par": "K1",
+   "A": "calm_leitura7_T1",
+   "B": "calm_oficial_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  },
+  "b2p3": {
+   "bloco": 2,
+   "posicao": 3,
+   "id_par": "q127",
+   "par": "K2",
+   "A": "pythia_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  },
+  "b2p4": {
+   "bloco": 2,
+   "posicao": 4,
+   "id_par": "q191",
+   "par": "K3",
+   "A": "calm_leitura_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "B",
+   "juiz2": "B"
+  },
+  "b3p1": {
+   "bloco": 3,
+   "posicao": 1,
+   "id_par": "q186",
+   "par": "K1",
+   "A": "calm_leitura7_T1",
+   "B": "calm_oficial_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  },
+  "b3p2": {
+   "bloco": 3,
+   "posicao": 2,
+   "id_par": "q113",
+   "par": "K3",
+   "A": "calm_leitura_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "B",
+   "juiz2": "B"
+  },
+  "b3p3": {
+   "bloco": 3,
+   "posicao": 3,
+   "id_par": "q000",
+   "par": "CTRL_identico",
+   "A": "calm_leitura7_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "empate",
+   "juiz2": "empate"
+  },
+  "b3p4": {
+   "bloco": 3,
+   "posicao": 4,
+   "id_par": "q178",
+   "par": "K2",
+   "A": "pythia_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  },
+  "b4p1": {
+   "bloco": 4,
+   "posicao": 1,
+   "id_par": "q181",
+   "par": "CTRL_pythia_x_oficial",
+   "A": "pythia_T1",
+   "B": "calm_oficial_T1",
+   "juiz1": "A",
+   "juiz2": "B"
+  },
+  "b4p2": {
+   "bloco": 4,
+   "posicao": 2,
+   "id_par": "q085",
+   "par": "K2",
+   "A": "pythia_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  },
+  "b4p3": {
+   "bloco": 4,
+   "posicao": 3,
+   "id_par": "q207",
+   "par": "K1",
+   "A": "calm_oficial_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "B",
+   "juiz2": "B"
+  },
+  "b4p4": {
+   "bloco": 4,
+   "posicao": 4,
+   "id_par": "q176",
+   "par": "K3",
+   "A": "calm_leitura7_T1",
+   "B": "calm_leitura_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  },
+  "b5p1": {
+   "bloco": 5,
+   "posicao": 1,
+   "id_par": "q146",
+   "par": "K1",
+   "A": "calm_oficial_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "B",
+   "juiz2": "B"
+  },
+  "b5p2": {
+   "bloco": 5,
+   "posicao": 2,
+   "id_par": "q081",
+   "par": "K1",
+   "A": "calm_oficial_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "B",
+   "juiz2": "B"
+  },
+  "b5p3": {
+   "bloco": 5,
+   "posicao": 3,
+   "id_par": "q116",
+   "par": "K2",
+   "A": "calm_leitura7_T1",
+   "B": "pythia_T1",
+   "juiz1": "B",
+   "juiz2": "B"
+  },
+  "b5p4": {
+   "bloco": 5,
+   "posicao": 4,
+   "id_par": "q101",
+   "par": "K2",
+   "A": "pythia_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  },
+  "b6p1": {
+   "bloco": 6,
+   "posicao": 1,
+   "id_par": "q040",
+   "par": "K2",
+   "A": "pythia_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  },
+  "b6p2": {
+   "bloco": 6,
+   "posicao": 2,
+   "id_par": "q045",
+   "par": "K2",
+   "A": "calm_leitura7_T1",
+   "B": "pythia_T1",
+   "juiz1": "B",
+   "juiz2": "A"
+  },
+  "b6p3": {
+   "bloco": 6,
+   "posicao": 3,
+   "id_par": "q006",
+   "par": "K1",
+   "A": "calm_oficial_T1",
+   "B": "calm_leitura7_T1",
+   "juiz1": "B",
+   "juiz2": "B"
+  },
+  "b6p4": {
+   "bloco": 6,
+   "posicao": 4,
+   "id_par": "q115",
+   "par": "K1",
+   "A": "calm_leitura7_T1",
+   "B": "calm_oficial_T1",
+   "juiz1": "A",
+   "juiz2": "A"
+  }
+ }
+}

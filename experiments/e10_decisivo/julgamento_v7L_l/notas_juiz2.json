@@ -1,0 +1,1041 @@
+{
+ "juiz": 2,
+ "julgamentos": [
+  {
+   "id": "q000",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A toca doença do prompt, mas incoerente"
+  },
+  {
+   "id": "q001",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "textos idênticos, sem fio"
+  },
+  {
+   "id": "q002",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B tem frases gramaticais, sem fio"
+  },
+  {
+   "id": "q003",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A mais fluente; ambos fora do tema"
+  },
+  {
+   "id": "q004",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A continua a preocupação médica do prompt"
+  },
+  {
+   "id": "q005",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tem frases mais completas; ambos sem fio"
+  },
+  {
+   "id": "q006",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mantém o tema de manipulação política"
+  },
+  {
+   "id": "q007",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue a cena do jogo no colégio"
+  },
+  {
+   "id": "q008",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A narrativa legível, mas fora do tema"
+  },
+  {
+   "id": "q009",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A parcialmente gramatical; B é salada"
+  },
+  {
+   "id": "q010",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos idênticos, fora do tema"
+  },
+  {
+   "id": "q011",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue regulação de data centers"
+  },
+  {
+   "id": "q012",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue o festival; B muda de assunto"
+  },
+  {
+   "id": "q013",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B fala de perda costeira e desenvolvimento"
+  },
+  {
+   "id": "q014",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue subsídios e política climática"
+  },
+  {
+   "id": "q015",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 4,
+   "motivo": "B tem enredo e elenco plausíveis"
+  },
+  {
+   "id": "q016",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue o tema de IA; B repete q006"
+  },
+  {
+   "id": "q017",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B tem frases mais completas"
+  },
+  {
+   "id": "q018",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue o caso com Hudson"
+  },
+  {
+   "id": "q019",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B cita Shaquille e basquete"
+  },
+  {
+   "id": "q020",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "ambos salada; B mais completo"
+  },
+  {
+   "id": "q021",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fala da série e de temporadas"
+  },
+  {
+   "id": "q022",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B segue o tema de financiamento"
+  },
+  {
+   "id": "q023",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos botânica sem sentido"
+  },
+  {
+   "id": "q024",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A segue a família de Bolsonaro; B é salada"
+  },
+  {
+   "id": "q025",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A igual a q018; B sem sentido"
+  },
+  {
+   "id": "q026",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fala de estudos em saúde, mais fluente"
+  },
+  {
+   "id": "q027",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A trata de moradia e sem-teto"
+  },
+  {
+   "id": "q028",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A trata de limites de poluição do ar"
+  },
+  {
+   "id": "q029",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B cita salmão; ambos muito ruins"
+  },
+  {
+   "id": "q030",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B segue inflação com números plausíveis"
+  },
+  {
+   "id": "q031",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B continua naturalmente o prompt"
+  },
+  {
+   "id": "q032",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos sem fio"
+  },
+  {
+   "id": "q033",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B fala de acesso a tratamentos; ambos fracos"
+  },
+  {
+   "id": "q034",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A liga-se ao caso médico; ambos fracos"
+  },
+  {
+   "id": "q035",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos idênticos, sem fio"
+  },
+  {
+   "id": "q036",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue o tema de Gibbes"
+  },
+  {
+   "id": "q037",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B mais fluente sobre energia renovável"
+  },
+  {
+   "id": "q038",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A liga-se a esporte; ambos fracos"
+  },
+  {
+   "id": "q039",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B fala de emissões e aquecimento"
+  },
+  {
+   "id": "q040",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fala de Maduro e da sua detenção"
+  },
+  {
+   "id": "q041",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A fala de cabos e telecom; ambos fracos"
+  },
+  {
+   "id": "q042",
+   "escolha": "empate",
+   "nota_A": 3,
+   "nota_B": 3,
+   "motivo": "textos quase idênticos, tema Vox"
+  },
+  {
+   "id": "q043",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A deriva para ISIS; B mais legível"
+  },
+  {
+   "id": "q044",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos idênticos, sem relação com o prompt"
+  },
+  {
+   "id": "q045",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B continua bem a frase do produtor"
+  },
+  {
+   "id": "q046",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A cita tuberculose; B repete q001"
+  },
+  {
+   "id": "q047",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tem frases plausíveis; A é salada"
+  },
+  {
+   "id": "q048",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B mantém a cena do colégio"
+  },
+  {
+   "id": "q049",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A trata de barragem e válvulas"
+  },
+  {
+   "id": "q050",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A mantém tema partidário; B vira patente"
+  },
+  {
+   "id": "q051",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B começa como continuação do prompt; depois degrada"
+  },
+  {
+   "id": "q052",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tem frase sobre inflação; ambos salada"
+  },
+  {
+   "id": "q053",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos idênticos, encicolpédico sem fio"
+  },
+  {
+   "id": "q054",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A segue o tema de saúde; ambos fracos"
+  },
+  {
+   "id": "q055",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B cita far-right, frases plausíveis"
+  },
+  {
+   "id": "q056",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B usa a personagem Viviana; ambos fracos"
+  },
+  {
+   "id": "q057",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A fala de visão e cegueira"
+  },
+  {
+   "id": "q058",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A trata de curas falsas no México"
+  },
+  {
+   "id": "q059",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B descreve o atropelo com coerência"
+  },
+  {
+   "id": "q060",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue filmes; B vira salada"
+  },
+  {
+   "id": "q061",
+   "escolha": "A",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "B repete 'yellow yellow'; A vira spam"
+  },
+  {
+   "id": "q062",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tem estilo de notícia; ambos desviam"
+  },
+  {
+   "id": "q063",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos médicos sem fio; A um pouco mais fluente"
+  },
+  {
+   "id": "q064",
+   "escolha": "empate",
+   "nota_A": 3,
+   "nota_B": 3,
+   "motivo": "textos idênticos, tipo wiki da série"
+  },
+  {
+   "id": "q065",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue a notícia sobre data centers"
+  },
+  {
+   "id": "q066",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A fala de programa do USDA com números"
+  },
+  {
+   "id": "q067",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B segue regulação de emissões; A salada"
+  },
+  {
+   "id": "q068",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B trata de shows e performances"
+  },
+  {
+   "id": "q069",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A narrativa com coerência parcial"
+  },
+  {
+   "id": "q070",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tem frases de física quântica"
+  },
+  {
+   "id": "q071",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mais legível; ambos desviam"
+  },
+  {
+   "id": "q072",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue designação e inteligência; B repete q052"
+  },
+  {
+   "id": "q073",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B fala de territórios naturais; ambos fracos"
+  },
+  {
+   "id": "q074",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B menciona partido e projeto de lei"
+  },
+  {
+   "id": "q075",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B fala de comunicação e satélites"
+  },
+  {
+   "id": "q076",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B é narrativa de casal em viagem"
+  },
+  {
+   "id": "q077",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A é história incoerente; B mais legível"
+  },
+  {
+   "id": "q078",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B trata de clima e Goddard; ambos fracos"
+  },
+  {
+   "id": "q079",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B é citação coerente, fora de Helene"
+  },
+  {
+   "id": "q080",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "A é salada; B fala de vigilância com frases"
+  },
+  {
+   "id": "q081",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A fala do condado e da fauna; B é salada"
+  },
+  {
+   "id": "q082",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A completa o prompt; ambos fracos"
+  },
+  {
+   "id": "q083",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fala de funcionários e e-mails"
+  },
+  {
+   "id": "q084",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A fala de tabela de futebol; B lista sem sentido"
+  },
+  {
+   "id": "q085",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A fala do casal e filhos; B é propaganda"
+  },
+  {
+   "id": "q086",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue história militar; B é salada"
+  },
+  {
+   "id": "q087",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos idênticos, lista sem fio"
+  },
+  {
+   "id": "q088",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue direito civil e militar dos territórios"
+  },
+  {
+   "id": "q089",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fala de corrente atlântica com frases plausíveis"
+  },
+  {
+   "id": "q090",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B fala de tratamentos falsos; A é salada"
+  },
+  {
+   "id": "q091",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A segue seguros e taxas; ambos fracos"
+  },
+  {
+   "id": "q092",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B é de esporte; ambos fracos"
+  },
+  {
+   "id": "q093",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue biografia; B vira críquete e cardápio"
+  },
+  {
+   "id": "q094",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A segue legislação ambiental da UE"
+  },
+  {
+   "id": "q095",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue epidemiologia e tuberculose"
+  },
+  {
+   "id": "q096",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B é narrativa do casal em viagem"
+  },
+  {
+   "id": "q097",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue hospital e maternidade"
+  },
+  {
+   "id": "q098",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B segue enredo da série; A é salada"
+  },
+  {
+   "id": "q099",
+   "escolha": "empate",
+   "nota_A": 3,
+   "nota_B": 3,
+   "motivo": "textos idênticos, narrativa do casal"
+  },
+  {
+   "id": "q100",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "ambos fracos; A tem mais símbolos e ruído"
+  },
+  {
+   "id": "q101",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada sobre Khatmiyya"
+  },
+  {
+   "id": "q102",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B segue Missouri do prompt; ambos fracos"
+  },
+  {
+   "id": "q103",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A fala de inflação; B tem astronomia"
+  },
+  {
+   "id": "q104",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A fala de cúpula e governos; ambos fracos"
+  },
+  {
+   "id": "q105",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A fala de ombro e insulina; B é salada"
+  },
+  {
+   "id": "q106",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue o tema de seguro-saúde"
+  },
+  {
+   "id": "q107",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A segue a natureza da região; ambos fracos"
+  },
+  {
+   "id": "q108",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B fala de voluntários; ambos fracos"
+  },
+  {
+   "id": "q109",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A tem fio narrativo; ambos fracos"
+  },
+  {
+   "id": "q110",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B fala de música e artistas"
+  },
+  {
+   "id": "q111",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B fala de vigilância e ferramenta; ambos fracos"
+  },
+  {
+   "id": "q112",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fala de ombro e insulina"
+  },
+  {
+   "id": "q113",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A fala de parque e lista; ambos fracos"
+  },
+  {
+   "id": "q114",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A fala de sítios comunitários; B é salada"
+  },
+  {
+   "id": "q115",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B cita eleições e governador"
+  },
+  {
+   "id": "q116",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fala de pesca e clima, frases plausíveis"
+  },
+  {
+   "id": "q117",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B mantém tema do colégio e eclipse; A é salada"
+  },
+  {
+   "id": "q118",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue futebol e resultados"
+  },
+  {
+   "id": "q119",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue saúde mental; B é salada"
+  },
+  {
+   "id": "q120",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue o tema Vox; A é salada"
+  },
+  {
+   "id": "q121",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A segue o tema hospice; ambos fracos"
+  },
+  {
+   "id": "q122",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A segue a cena do carro"
+  },
+  {
+   "id": "q123",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "B continua as divisões sociais; ambos fracos"
+  },
+  {
+   "id": "q124",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A fala de visão e pesquisa; B é salada"
+  },
+  {
+   "id": "q125",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B fala de carreira acadêmica"
+  },
+  {
+   "id": "q126",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 3,
+   "motivo": "B segue legislação da UE; A é salada"
+  },
+  {
+   "id": "q127",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue a série sobre justiça"
+  },
+  {
+   "id": "q128",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos sem sentido"
+  },
+  {
+   "id": "q129",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos sem sentido"
+  },
+  {
+   "id": "q130",
+   "escolha": "B",
+   "nota_A": 1,
+   "nota_B": 2,
+   "motivo": "B tem frases com números; A é salada"
+  },
+  {
+   "id": "q131",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A cita guerra e forças; B é salada"
+  },
+  {
+   "id": "q132",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 1,
+   "motivo": "A fala de fundação e subsídio"
+  },
+  {
+   "id": "q133",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A fala de programa de energia; ambos fracos"
+  },
+  {
+   "id": "q134",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos idênticos, sobre política climática"
+  },
+  {
+   "id": "q135",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue o ano das eleições; B é salada"
+  },
+  {
+   "id": "q136",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A fala de autismo e redes sociais"
+  },
+  {
+   "id": "q137",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fala de ondas gravitacionais e colisões"
+  },
+  {
+   "id": "q138",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue o prompt; B desvia"
+  },
+  {
+   "id": "q139",
+   "escolha": "empate",
+   "nota_A": 1,
+   "nota_B": 1,
+   "motivo": "ambos salada"
+  },
+  {
+   "id": "q140",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos idênticos, sobre trabalho"
+  },
+  {
+   "id": "q141",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 1,
+   "motivo": "A segue o formato de elenco"
+  },
+  {
+   "id": "q142",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A fala de serviços e sem-teto; ambos fracos"
+  },
+  {
+   "id": "q143",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A fala de matemática e IA; ambos fracos"
+  },
+  {
+   "id": "q144",
+   "escolha": "B",
+   "nota_A": 2,
+   "nota_B": 3,
+   "motivo": "B fala de cúpula climática e metas"
+  },
+  {
+   "id": "q145",
+   "escolha": "A",
+   "nota_A": 3,
+   "nota_B": 2,
+   "motivo": "A segue IA, matemática e carta aberta"
+  },
+  {
+   "id": "q146",
+   "escolha": "empate",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "textos idênticos, sobre show"
+  },
+  {
+   "id": "q147",
+   "escolha": "A",
+   "nota_A": 2,
+   "nota_B": 2,
+   "motivo": "A segue a história do partido em 1944"
+  }
+ ]
+}

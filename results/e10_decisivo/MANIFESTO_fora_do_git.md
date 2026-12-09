@@ -38,3 +38,11 @@ Observações:
   `dec_leit7L_calm.pt`, `dec_leit7_llama.pt`) e os checkpoints de retomada (`dec_ckpt_v7`, `dec_ckpt_v7L`), se existirem,
   ficaram na Spark. Os JSONs de treino e de avaliação registram o nome de cada `.pt` usado.
 - A corrida longa da referência (`dec_leit7L_llama`, `dec_aval_v7L_llama`) ainda estava rodando e não entrou.
+
+## Referência longa do Llama e complemento 6 (08 e 09/12/2026)
+
+- Nenhum `.pt` dessas corridas está na cópia local da fila: `dec_leit7L_llama.pt`, `dec_leit7L_calm_l.pt`,
+  `dec_leit7L_calm_xl.pt` e os checkpoints de retomada em `dec_ckpt_v7L`, se existirem, ficaram na Spark (o job já foi
+  encerrado). Os JSONs de treino e de avaliação registram o nome de cada `.pt` usado.
+- A conferência humana não deixou arquivo fora do git além do próprio formulário, que fica na conta pessoal do Gustavo e
+  cujo link não entra no repositório.

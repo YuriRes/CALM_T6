@@ -1,0 +1,143 @@
+{
+ "descricao": "Respostas da conferência humana pela turma (formulário on-line, textos em tradução literal para o português). Parcial. Sem hora de envio e sem identificação dos respondentes; ordem por bloco. Chaves das perguntas como em experiments/e10_decisivo/conferencia_humana/mapa_pares.json.",
+ "coletado": "2026-12-08",
+ "parcial": true,
+ "n_respostas": 15,
+ "respostas": [
+  {
+   "bloco": 1,
+   "respostas": {
+    "b1p1": "A",
+    "b1p2": "E",
+    "b1p3": "B",
+    "b1p4": "B"
+   }
+  },
+  {
+   "bloco": 1,
+   "respostas": {
+    "b1p1": "B",
+    "b1p2": "E",
+    "b1p3": "B",
+    "b1p4": "A"
+   }
+  },
+  {
+   "bloco": 3,
+   "respostas": {
+    "b3p1": "A",
+    "b3p2": "B",
+    "b3p3": "E",
+    "b3p4": "A"
+   }
+  },
+  {
+   "bloco": 3,
+   "respostas": {
+    "b3p1": "A",
+    "b3p2": "B",
+    "b3p3": "E",
+    "b3p4": "B"
+   }
+  },
+  {
+   "bloco": 3,
+   "respostas": {
+    "b3p1": "A",
+    "b3p2": "B",
+    "b3p3": "E",
+    "b3p4": "E"
+   }
+  },
+  {
+   "bloco": 4,
+   "respostas": {
+    "b4p1": "A",
+    "b4p2": "A",
+    "b4p3": "A",
+    "b4p4": "A"
+   }
+  },
+  {
+   "bloco": 4,
+   "respostas": {
+    "b4p1": "A",
+    "b4p2": "A",
+    "b4p3": "E",
+    "b4p4": "A"
+   }
+  },
+  {
+   "bloco": 4,
+   "respostas": {
+    "b4p1": "A",
+    "b4p2": "A",
+    "b4p3": "E",
+    "b4p4": "A"
+   }
+  },
+  {
+   "bloco": 4,
+   "respostas": {
+    "b4p1": "E",
+    "b4p2": "B",
+    "b4p3": "B",
+    "b4p4": "A"
+   }
+  },
+  {
+   "bloco": 5,
+   "respostas": {
+    "b5p1": "B",
+    "b5p2": "B",
+    "b5p3": "A",
+    "b5p4": "A"
+   }
+  },
+  {
+   "bloco": 5,
+   "respostas": {
+    "b5p1": "B",
+    "b5p2": "B",
+    "b5p3": "B",
+    "b5p4": "B"
+   }
+  },
+  {
+   "bloco": 5,
+   "respostas": {
+    "b5p1": "B",
+    "b5p2": "B",
+    "b5p3": "E",
+    "b5p4": "E"
+   }
+  },
+  {
+   "bloco": 5,
+   "respostas": {
+    "b5p1": "E",
+    "b5p2": "E",
+    "b5p3": "B",
+    "b5p4": "A"
+   }
+  },
+  {
+   "bloco": 6,
+   "respostas": {
+    "b6p1": "A",
+    "b6p2": "A",
+    "b6p3": "B",
+    "b6p4": "A"
+   }
+  },
+  {
+   "bloco": 6,
+   "respostas": {
+    "b6p1": "A",
+    "b6p2": "B",
+    "b6p3": "B",
+    "b6p4": "A"
+   }
+  }
+ ]
+}
