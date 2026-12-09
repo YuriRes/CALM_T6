@@ -12,7 +12,7 @@ que não expressa o que o backbone sabe ou **(B)** o próprio h que é pobre. Tr
 (um backbone que sabidamente "sabe"). A leitura vai direto de h para tokens, com entropia cruzada, sem passar pelo
 autoencoder. A avaliação usa um conjunto **inédito de 2026** (posterior ao treino dos dois modelos) e o WikiText-103.
 O [PLANO.md](PLANO.md) foi registrado antes de qualquer código; cada versão nova entrou como adendo gravado **antes de
-rodar** (Adendos 1 a 9 e 9a, e os complementos 1 a 5 do Adendo 9), com o critério de decisão de cada uma.
+rodar** (Adendos 1 a 9 e 9a, e os complementos 1 a 6 do Adendo 9), com o critério de decisão de cada uma.
 
 ## Versões
 
@@ -27,8 +27,10 @@ rodar** (Adendos 1 a 9 e 9a, e os complementos 1 a 5 do Adendo 9), com o critér
 | 9a | 9a | julgamento cego exploratório dos textos gerados pela v3 | `montar_juiz_v3.py`, `analisar_juiz_v3.py`, `julgamento_v3/` |
 | v7 | 9 e complementos 1 e 2 | leitura com decoder pré-treinado (Llama-3.2-1B congelado + LoRA + prefixo de h), 2.000 passos, mais o piso sem h | `leitura_v7.py`, `treinar_v7.py`, `avaliar_v7.py`, `gerar_v7.py`, `fila_dec_v7.txt` |
 | v7L | complemento 3 | a mesma leitura até o platô (até 6.000 passos) | os mesmos scripts, `fila_dec_v7L.txt` |
-| braço Llama | 9 e complemento 5 | a mesma leitura sobre o vetor único do próprio Llama-1B (qualificação) | os mesmos scripts, `fila_dec_v7.txt`; a corrida longa da referência está em `fila_dec_v7L_llama.txt` (em andamento) |
+| braço Llama | 9 e complemento 5 | a mesma leitura sobre o vetor único do próprio Llama-1B (qualificação) | os mesmos scripts, `fila_dec_v7.txt` (2.000 passos) e `fila_dec_v7L_llama.txt` (corrida longa, até o platô) |
 | julgamentos v7 e v7L | complemento 4 | julgamento cego das gerações da v7 e da v7L | `montar_juiz_v7.py`, `analisar_juiz_v7.py`, `julgamento_v7/`, `julgamento_v7L/` |
+| escala (CALM-L e CALM-XL) | complemento 6 | a leitura da v7L sobre o h do CALM-L e do CALM-XL, e o julgamento cego das gerações | os scripts da v7 (com os braços `calm_l` e `calm_xl`), `fila_dec_v7L_escala.txt`, `montar_juiz_escala.py`, `analisar_juiz_escala.py`, `julgamento_v7L_l/`, `julgamento_v7L_xl/` |
+| conferência humana | — | 24 pares do julgamento da v7L conferidos por colegas de turma num formulário on-line, em tradução literal para o português | `conferencia_humana/` |
 
 Outros arquivos:
 - `LEIAME.md`: notas do implementador e dos revisores, por versão (inclui a seção da v7, gravada antes de rodar; não
@@ -52,14 +54,15 @@ O que ficou fora do git está em `results/e10_decisivo/MANIFESTO_fora_do_git.md`
   `repositorio_modificado: false`; esse é o commit da biblioteca, não o do script.
 - Para rodar de novo é preciso trocar os marcadores por caminhos reais, recriar `dados_ineditos/textos.jsonl` (com
   `baixar.py` e `selecionar.py`, conferindo o sha256 do `manifesto.json`) e regenerar `dec_dados/`.
-- Os scripts da v7 (`leitura_v7.py`, `treinar_v7.py`, `avaliar_v7.py`, `gerar_v7.py`) são as versões **anteriores ao
-  complemento 6** do Adendo 9, guardadas pelo orquestrador em `_saida_teste/v7/antes_complemento6/` às 17:06 de 08/12.
-  Foram essas que rodaram a v7, a v7L e o braço Llama (o último resultado, `dec_aval_v7_llama.json`, é das 16:19). A cópia
-  da pasta do laço já traz o complemento 6 (braços CALM-L e CALM-XL), que ainda não rodou e entra num PR próprio.
-- O `PLANO.md` também é a versão anterior ao complemento 6: tem os complementos 1 a 5 do Adendo 9. Em relação à versão
-  do PR anterior, ganhou os complementos 3 (11:12), 4 (11:55) e 5 (16:25), todos marcados "ANTES" de rodar ou de julgar, e
-  teve **uma linha antiga editada**: o horário do complemento 2 passou de "10:40" para "~10:12" (o `ESTADO_LACO.md`
-  registra a revisão do complemento 2 às 10:15).
+- Os scripts da v7 (`leitura_v7.py`, `treinar_v7.py`, `avaliar_v7.py`, `gerar_v7.py`) estão na versão **do complemento 6**
+  (editada às 17:06 de 08/12), que rodou a referência longa do Llama, o CALM-L e o CALM-XL. A v7, a v7L e o braço Llama de
+  2.000 passos rodaram com a versão anterior, que ficou no histórico do git (commit "E10: código da v7 e plano com os
+  complementos 3 a 5"). A diferença entre as duas é só a do complemento 6: o argumento `--modelo-calm` (m, l ou xl, com m
+  como padrão), os braços `calm_l` e `calm_xl`, as dimensões de h (1536 e 2560) e as conferências de que a leitura e o
+  checkpoint são do mesmo braço e de que o tokenizer é o do CALM-M; nada muda para os braços que já existiam.
+- O `PLANO.md` tem o Adendo 9 até o complemento 6 (08/12 ~17:00, registrado antes de rodar). Ao longo do processo, uma
+  linha antiga foi editada: o horário do complemento 2 passou de "10:40" para "~10:12" (o `ESTADO_LACO.md` registra a
+  revisão do complemento 2 às 10:15).
 
 ## Sanitização
 
@@ -79,15 +82,28 @@ pseudo-URL inventada pelo modelo com "@"; não é endereço real e não foi edit
 
 - `julgamento_v3/_chave` → `julgamento_v3/chave` (gabarito do julgamento cego 9a).
 - `julgamento_v7/_chave` → `julgamento_v7/chave` e `julgamento_v7L/_chave` → `julgamento_v7L/chave` (gabaritos dos
-  julgamentos das gerações da v7 e da v7L).
+  julgamentos das gerações da v7 e da v7L); o mesmo em `julgamento_v7L_l/` e `julgamento_v7L_xl/`.
+
+## Conferência humana
+
+`conferencia_humana/` tem o material da conferência pela turma: a página local (`conferencia_julgamento_cego.html`, em
+português, e a versão em inglês), a tradução literal dos textos (`traducao_literal.json`, feita por um subagente cego ao
+gabarito, mantendo erros e palavras inventadas), o mapa dos pares (`mapa_pares.json`) e o script de análise (`analisar.py`).
+- O mapa foi tirado do arquivo de mapa do formulário. **Saíram** o identificador do formulário, os links de edição e de
+  resposta e os identificadores das perguntas do formulário, que viraram chaves neutras (`b1p1` = bloco 1, posição 1). Ficou
+  só a estrutura dos blocos e dos pares e o gabarito que liga cada pergunta a um par do `julgamento_v7L/`.
+- As respostas estão em `results/e10_decisivo/conferencia_humana_respostas.json`, **sem a hora de envio** e sem nada que
+  identifique quem respondeu, em ordem neutra (por bloco); a data de coleta ficou só como data. A análise está em
+  `results/e10_decisivo/conferencia_humana_analise.json`.
+- É **parcial**: 15 respostas, 60 julgamentos, coletadas em 08/12 à noite; o bloco 2 não teve respostas.
+- O formulário ficou na conta pessoal do Gustavo, e o link não vai para o repositório.
 
 ## O que ficou de fora e por quê
 
-- **Complemento 6** (CALM-L e CALM-XL, ainda não rodou): as versões atuais dos scripts da v7, a `fila_dec_v7L_escala.txt`
-  e o trecho do PLANO com o complemento 6.
-- **Corrida longa da referência** (`dec_leit7L_llama`, `dec_aval_v7L_llama`): ainda rodando; entra num complemento.
-- **Prévia da v7 na CPU** (`_saida_teste/v7/`, não registrada) e os checkpoints da v7 (nenhum `.pt` da v7 está na cópia
-  local da fila).
+- **Prévia da v7 na CPU** (`_saida_teste/v7/`, não registrada) e os checkpoints da v7, da v7L, do Llama, do CALM-L e do
+  CALM-XL (nenhum `.pt` deles está na cópia local da fila).
+- **Conferência humana:** o identificador e os links do formulário, os identificadores das perguntas e a hora de cada
+  resposta.
 - **`dados_ineditos/textos.jsonl`** (1,1 MB): é texto de terceiros (notícias de The Conversation, Global Voices, Grist e
   KFF Health News, mais Wikipedia e Wikinews, com licenças CC BY, CC BY-ND, CC BY-NC-ND e outras). Vai para o manifesto
   com sha256. O `manifesto.json` e o `prompts.json` entraram; o `prompts.json` traz trechos curtos dos 64 documentos de

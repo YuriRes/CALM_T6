@@ -28,6 +28,8 @@ from torch.utils.checkpoint import checkpoint
 from leitura import amostrar_logits  # noqa: F401  (mesmo amostrador da v2/v3)
 
 K = 4
+MODELO_CALM = {"calm": "m", "calm_l": "l", "calm_xl": "xl"}     # braço -> checkpoint do CALM (complemento 6)
+BRACO_DO_MODELO = {v: k for k, v in MODELO_CALM.items()}
 REPO = "unsloth/Llama-3.2-1B"
 REV = "9535bd9b1d1dea6acafbdc4813b728796aeb28da"
 ID_MAX_DADOS = 128000          # ids dos dados: 0..127999 (texto) e 128000 (BOS); iguais nos dois tokenizers (conferido)
@@ -311,9 +313,9 @@ def carregar_fonte(braco: str, dev: str, rapido: bool = False):
     """Fonte de h do braço: calm -> comum.BaseCALM (sem cabeça/AE); llama -> FonteLlama; semh -> None."""
     if braco == "semh":
         return None
-    if braco == "calm":
+    if braco in MODELO_CALM:           # calm = CALM-M; calm_l / calm_xl = complemento 6 (mesma leitura sobre o h do L e do XL)
         import comum as C
-        base = C.BaseCALM(dev)
+        base = C.BaseCALM(dev, MODELO_CALM[braco])
         base.descartar_cabeca()
         return base
     if braco == "llama":

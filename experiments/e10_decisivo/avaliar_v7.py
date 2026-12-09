@@ -192,6 +192,8 @@ def main():
     ap.add_argument("--n-bootstrap", type=int, default=5000)
     ap.add_argument("--max-bytes", type=int, default=6000)
     ap.add_argument("--semente-embaralhar", type=int, default=20261208)
+    ap.add_argument("--modelo-calm", default="m", choices=["m", "l", "xl"],
+                    help="(complemento 6) checkpoint do CALM de onde sai h; a leitura --leitura-calm tem de ser do braço correspondente")
     ap.add_argument("--reguas-extras", default="pythia70m=EleutherAI/pythia-70m,pythia1b=EleutherAI/pythia-1b",
                     help="nome=repo,... de Pythias completas a pontuar como réguas de tamanho ('' desliga)")
     ap.add_argument("--rapido", action="store_true")
@@ -241,9 +243,11 @@ def main():
             torch.cuda.empty_cache()
 
     # ---------------- CALM: leitura v7 com h real e com h embaralhado
-    base = C.BaseCALM(dev)
+    base = C.BaseCALM(dev, args.modelo_calm)
+    assert base.tok.get_vocab() == tok.get_vocab(), "tokenizer do CALM escolhido difere do CALM-M"
     lc, d_lc = carregar(args.leitura_calm, "calm")
-    assert d_lc.get("braco") == "calm", d_lc.get("braco")
+    assert d_lc.get("braco") == L7.BRACO_DO_MODELO[args.modelo_calm], (d_lc.get("braco"), args.modelo_calm)
+    extra["modelo_calm"] = {"modelo": args.modelo_calm, "d_h": base.d_h, "revisao": base.revisao}
     def h_de(k, i):
         with C.autocast(dev):
             return base.h(torch.tensor([IDS[k][i][0]], device=dev)).reshape(-1, base.d_h)

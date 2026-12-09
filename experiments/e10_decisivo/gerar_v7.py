@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--prompts", default=None, help="prompts.json do dec_ineditos (padrão: ao lado do --ineditos, se existir)")
     ap.add_argument("--leitura-calm", required=True)
     ap.add_argument("--qual", default="melhor", choices=["melhor", "final"])
+    ap.add_argument("--modelo-calm", default="m", choices=["m", "l", "xl"], help="(complemento 6) checkpoint do CALM (backbone)")
     ap.add_argument("--saida", required=True)
     ap.add_argument("--bytes-prompt", type=int, default=240)
     ap.add_argument("--tokens-calm", type=int, default=96)
@@ -68,10 +69,10 @@ def main():
                          "texto": juiz, "bytes_texto_bruto": len(bruto.encode("utf-8")), "segundos": seg,
                          **G3.metricas(tok, novos, bruto)})
 
-    base = C.BaseCALM(dev)
+    base = C.BaseCALM(dev, args.modelo_calm)
     base.descartar_cabeca()
     lc, d_lc = L7.carregar_pequeno(args.leitura_calm, dev, args.qual)
-    assert d_lc.get("braco") == "calm", d_lc.get("braco")
+    assert d_lc.get("braco") == L7.BRACO_DO_MODELO[args.modelo_calm], (d_lc.get("braco"), args.modelo_calm)
     bracos_calm = {"calm_leitura7_T1": lambda h: lc.amostrar(h),
                    "calm_leitura7_p09": lambda h: lc.amostrar(h, top_p=0.9)}
     for braco, fn in bracos_calm.items():

@@ -39,7 +39,14 @@ import comum as C  # noqa: E402
 import leitura_v7 as L7  # noqa: E402
 
 LN2 = math.log(2)
-D_H = {"calm": 1024, "semh": 1024, "llama": 2048}
+D_H = {"calm": 1024, "calm_l": 1536, "calm_xl": 2560, "semh": 1024, "llama": 2048}
+
+
+def leitura_dh_ok(braco, fonte, d_h) -> bool:
+    """(complemento 6) o braço calm_l/calm_xl tem de estar lendo mesmo o checkpoint L/XL."""
+    if braco in L7.MODELO_CALM:
+        return int(fonte.modelo.config.hidden_size) == d_h == D_H[braco]
+    return True
 CHAVES_CKPT = ("braco", "lote", "micro", "seq_max", "val_max", "lr_lora", "lr_proj", "aquec", "val_cada", "plato_janela",
                "plato_min", "passos_max", "resfriamento", "lr_final_frac", "teto_gpu_min", "semente", "rapido")
 
@@ -57,7 +64,7 @@ def hash_congelados(leitura) -> str:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--braco", choices=["calm", "semh", "llama"], required=True)
+    ap.add_argument("--braco", choices=["calm", "calm_l", "calm_xl", "semh", "llama"], required=True)
     ap.add_argument("--dados", required=True)
     ap.add_argument("--saida", required=True)
     ap.add_argument("--saida-pt", required=True)
@@ -106,6 +113,7 @@ def main():
     d_h = D_H[args.braco] if fonte is None else int(fonte.d_h)
     if not args.rapido:
         assert d_h == D_H[args.braco], (d_h, args.braco)
+    assert leitura_dh_ok(args.braco, fonte, d_h)
     torch.manual_seed(args.semente)
     leitura = L7.criar(dev, d_h, sem_h=(args.braco == "semh"), rapido=args.rapido)
     p_lora, p_proj = leitura.grupos()

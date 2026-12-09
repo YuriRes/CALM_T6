@@ -646,3 +646,12 @@ Revisei linha a linha `leitura_v7.py`, `treinar_v7.py`, `avaliar_v7.py`, `gerar_
 - **Corrida longa da referência (`dec_leit7L_llama`):** mesma receita e mesmos tetos da `v7L` (`--passos-max 6000 --teto-gpu-min 170`, parada por platô), saídas `dec_leit7L_llama.{json,pt}`, checkpoints em `dec_ckpt_v7L`; avaliação `dec_aval_v7L_llama.json` com `dec_leit7L_calm.pt`, o mesmo piso e `dec_leit7L_llama.pt`.
 - **Leitura registrada.** A comparação que vale é F_calm(v7L) − F_llama(longa), com a mesma regra (≥ −0,05 → o h do CALM entrega tanto quanto um vetor de LM comum; ≤ −0,20 → reforça B; entre → não qualifica). Relata-se também a razão F_calm / F_llama ("fração do que um vetor único de um LM de 1,2 B entrega pela mesma leitura").
 - **Previsão (Fable):** F_llama(longa) = 0,78 [0,76; 0,81]; diferença −0,15 [−0,19; −0,12] → "não qualifica"; razão 0,80 [0,77; 0,83].
+
+### Adendo 9 — complemento 6 (08/12 ~17:00, orquestrador [Fable], pedido pelo Gustavo; registrado ANTES de rodar; limiares inalterados)
+
+- **Pergunta.** O diagnóstico da v7/v7L vale só para o CALM-M? A mesma leitura (mesmo decoder, mesma receita da `v7L`, mesmo piso, mesmo teto, mesmos textos) é treinada sobre o h do **CALM-L** (d_h 1536) e do **CALM-XL** (d_h 2560). O tokenizer é idêntico nos três (md5 do `tokenizer.json` conferido).
+- **Código.** `leitura_v7.carregar_fonte` aceita os braços `calm_l` e `calm_xl` (BaseCALM com o checkpoint L/XL); `treinar_v7 --braco calm_l|calm_xl`; `avaliar_v7`/`gerar_v7 --modelo-calm l|xl` (abortam se a leitura não for do braço correspondente). Nada muda para os braços existentes (teste na CPU com o CALM-L real: treino, avaliação, geração; e regressão do braço calm).
+- **Itens.** `dec_leit7L_calm_xl` (+ retomadas) → `dec_aval_v7L_xl` → `dec_geracao_v7L_xl`; depois o mesmo para `_l`. Tetos da `v7L` (6000 passos / 170 min, parada por platô).
+- **Leitura registrada.** F_L e F_XL contra F_M = 0,627 (`v7L`), nas mesmas réguas. "A escala conserta o h" se F_XL ≥ F_llama(longa) − 0,05; "a escala ajuda pouco" se F_XL − F_M < 0,05. Julgamento cego da geração: leitura sobre o h do XL × leitura sobre o h do M (`v7L`) e × `pythia_T1`.
+- **Ressalva.** A projeção cresce com d_h (8,4 M → 12,6 M → 21 M parâmetros); como no braço `llama`, isso favorece levemente os modelos maiores.
+- **Previsão (Fable).** F_L = 0,66 [0,63; 0,70]; F_XL = 0,70 [0,66; 0,75]; nenhum chega à Pythia-160m (0,775). Juiz: XL vence M em 0,65 [0,50; 0,80] e perde para a Pythia em ≥ 0,80.
