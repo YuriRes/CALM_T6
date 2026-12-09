@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "experimento": "E8: autoencoder com K = 2 (treino)",
+    "data_hora": "2026-12-08T16:34:01-03:00",
+    "comando": "python experiments/e08_k_autoencoder/treinar_ae.py --k 2 --passos 1000",
+    "commit_repositorio": "6e0a041c43673e2f9650e61e200441cb2873e8ec",
+    "repositorio_modificado": true,
+    "arquivos_modificados": [
+      "README.md",
+      "docs/diario.md",
+      "docs/experimentos.md",
+      "docs/plano-de-experimentos.md",
+      "scripts/baixar_checkpoints.py",
+      "src/calm_t6/data.py",
+      "src/calm_t6/upstream.py",
+      "experiments/e05_amostragem/",
+      "experiments/e08_k_autoencoder/",
+      "src/calm_t6/amostragem.py"
+    ],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Windows-10-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "threads_torch": 8,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "gpu_memoria_gb": 6.44,
+      "cuda": "12.4"
+    },
+    "revisao_hf": {
+      "autoencoder_de_partida": "615a8d00f37f3aebb34e43271d7b61f171bd0c56"
+    },
+    "dispositivo": "cuda",
+    "segundos_total": 993.9790050983429,
+    "memoria_pico_gb": 3.843713536
+  },
+  "config": {
+    "k": 2,
+    "passos": 1000,
+    "semente": 0,
+    "tokens_por_passo": 16384,
+    "tokens_por_microlote": 2048,
+    "tokens_vistos": 16384000,
+    "lr": 0.0003,
+    "aquecimento": 100,
+    "agenda": "linear até lr no aquecimento, depois constante (como o oficial)",
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "weight_decay": 0.1,
+    "clip": 1.0,
+    "partida": "pesos do autoencoder oficial, exceto as camadas que dependem de K",
+    "reiniciadas": [
+      "decoder.expand_layer.bias",
+      "decoder.expand_layer.weight",
+      "encoder.squeeze_layer.bias",
+      "encoder.squeeze_layer.weight"
+    ],
+    "congeladas": [
+      "encoder.embed_tokens.weight (= decoder.lm_head_weight)"
+    ],
+    "arquitetura": {
+      "patch_size": 2,
+      "latent_size": 128,
+      "hidden_size": 512,
+      "kl_weight": 0.001,
+      "kl_clamp": 0.5,
+      "ae_dropout": 0.15
+    },
+    "dados": "WikiText-103 raw (treino), EleutherAI/wikitext_document_level, blocos em posições sorteadas",
+    "validacao": "65536 tokens do WikiText-103 (validação), decodificando μ",
+    "calculo": "autocast bf16, pesos fp32",
+    "checkpoint": "checkpoints\\e08\\ae_k2"
+  },
+  "historico": [
+    {
+      "passo": 0,
+      "acuracia_token": 0.0022430419921875,
+      "acuracia_bloco": 0.0
+    },
+    {
+      "passo": 250,
+      "perda_treino": 2.0084700882434845,
+      "acuracia_token": 0.9991912841796875,
+      "acuracia_bloco": 0.99847412109375
+    },
+    {
+      "passo": 500,
+      "perda_treino": 1.9279687851667404,
+      "acuracia_token": 0.9996795654296875,
+      "acuracia_bloco": 0.999359130859375
+    },
+    {
+      "passo": 750,
+      "perda_treino": 1.9481351226568222,
+      "acuracia_token": 0.9998321533203125,
+      "acuracia_bloco": 0.999664306640625
+    },
+    {
+      "passo": 1000,
+      "perda_treino": 1.8701138347387314,
+      "acuracia_token": 0.9998931884765625,
+      "acuracia_bloco": 0.999786376953125
+    }
+  ]
+}

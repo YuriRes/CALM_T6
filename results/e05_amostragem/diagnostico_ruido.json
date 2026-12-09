@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "experimento": "E5: diagnóstico ruído × contexto da cabeça geradora",
+    "data_hora": "2026-12-08T19:57:01-03:00",
+    "comando": "python experiments/e05_amostragem/diagnostico_ruido.py",
+    "commit_repositorio": "cb0db49224f511c452dbad5763ecc34238d0abda",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Windows-10-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "threads_torch": 8,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "gpu_memoria_gb": 6.44,
+      "cuda": "12.4"
+    },
+    "revisao_hf": {
+      "modelo": "391dbc2b40aa292e8dd6dd8506fd8de46d5e1af6",
+      "autoencoder": "615a8d00f37f3aebb34e43271d7b61f171bd0c56"
+    },
+    "dispositivo": "cuda",
+    "segundos_total": 36.830732107162476
+  },
+  "config": {
+    "modelo": "m",
+    "contextos": "8 posições por bloco nos 8 primeiros blocos, sem reposição, numpy.default_rng(semente), estados ocultos com o contexto verdadeiro",
+    "ruidos": "torch.Generator(semente), U(−0,5; 0,5)^noise_size, os mesmos para todos os contextos",
+    "semente": 0,
+    "block_size": 8192,
+    "n_blocos": 8,
+    "decodificacao": "argmax do decoder do autoencoder",
+    "pesos": "fp32",
+    "calculo": "autocast bf16"
+  },
+  "resultado": {
+    "latente_fracao_da_variancia": {
+      "contexto": 0.1950932867172117,
+      "ruido_igual_para_todos": 0.41401097039916596,
+      "interacao": 0.39089574288362233
+    },
+    "latente_variancia_por_vetor": {
+      "total": 112.27806854248047,
+      "contexto": 21.90469741821289,
+      "ruido_igual_para_todos": 46.484352111816406,
+      "interacao": 43.88901901245117,
+      "posterior_do_vae_nos_alvos": 16.610916137695312
+    },
+    "concordancia_1o_token": {
+      "mesmo_contexto_ruidos_diferentes": 0.2442956349206349,
+      "mesmo_ruido_contextos_diferentes": 0.04396856398809524,
+      "contexto_e_ruido_diferentes": 0.009055654958742757
+    },
+    "concordancia_bloco": {
+      "mesmo_contexto_ruidos_diferentes": 0.03306361607142857,
+      "mesmo_ruido_contextos_diferentes": 0.0017516121031746032,
+      "contexto_e_ruido_diferentes": 0.0
+    },
+    "exemplos_mesmo_ruido": {
+      "ruido_0": [
+        " consolidated to the the",
+        " ceiling to  the",
+        " as the# the",
+        " Po ) \n include",
+        " consolidated to through the",
+        " consolidated to of the",
+        " consolidated to the the",
+        " reached to#20"
+      ],
+      "ruido_1": [
+        " is of itequ",
+        " television series. Hardy",
+        " as \" Craig \"",
+        " Po ), Den",
+        " ( m v r",
+        " is the.\n<j",
+        " look of the Roman",
+        "  normal19,"
+      ],
+      "ruido_2": [
+        " 2005 Asian",
+        "  Constructioniga the",
+        " as \" Craig \"",
+        " Po ), a",
+        " the first two to",
+        " the instant weirdization",
+        "-world within court a",
+        " 10,000"
+      ]
+    }
+  }
+}

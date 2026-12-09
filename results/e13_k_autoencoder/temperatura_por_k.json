@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "experimento": "E13b: K e a temperatura em lote, com um LM discreto como distribuição dos blocos",
+    "data_hora": "2026-12-08T19:08:56-03:00",
+    "comando": "python experiments/e13_k_autoencoder/temperatura_por_k.py",
+    "commit_repositorio": "cb0db49224f511c452dbad5763ecc34238d0abda",
+    "repositorio_modificado": false,
+    "arquivos_modificados": [],
+    "commit_upstream": "0249935517df77466a0ef76e33e5a8f18e3fd90a",
+    "versoes": {
+      "python": "3.11.18",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.43.0",
+      "tokenizers": "0.19.1",
+      "datasets": "3.1.0",
+      "accelerate": "0.30.1",
+      "huggingface-hub": "0.35.3",
+      "safetensors": "0.5.3",
+      "numpy": "2.1.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2"
+    },
+    "hardware": {
+      "sistema": "Windows-10-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "threads_torch": 8,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "gpu_memoria_gb": 6.44,
+      "cuda": "12.4"
+    },
+    "revisao_hf": {
+      "pythia": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f"
+    },
+    "dispositivo": "cuda",
+    "segundos_total": 3634.7271270751953
+  },
+  "config": {
+    "ks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16
+    ],
+    "contexto": 128,
+    "n_posicoes": 256,
+    "n_amostras": 1000,
+    "n_pequeno": 200,
+    "semente": 0,
+    "lote": 50,
+    "dados": "WikiText-103 teste, documentos tokenizados pelo Pythia e concatenados com <|endoftext|>; posições sorteadas sem reposição com numpy.default_rng(semente)",
+    "amostragem": "softmax com T = 1, sem top-k/top-p; cache do contexto reaproveitado; prefixos de uma amostra de 16 tokens dão as amostras de cada K",
+    "pesos_e_calculo": "bfloat16",
+    "softmax": "fp32",
+    "comparacao": "CALM-M (K = 4) do E1d, com contexto completo (não é o mesmo contexto)"
+  },
+  "por_k": {
+    "1": {
+      "t2_possivel_200": 1.0,
+      "t3_possivel_200": 1.0,
+      "t2_possivel_1000": 1.0,
+      "todas_diferentes_200": 0.0,
+      "distintos_200_media": 53.96484375,
+      "distintos_1000_media": 163.8203125,
+      "colisao_media": 0.2873272413038038,
+      "colisao_mediana": 0.16116616616616616,
+      "verdadeiro_entre_200": 0.765625
+    },
+    "2": {
+      "t2_possivel_200": 1.0,
+      "t3_possivel_200": 0.99609375,
+      "t2_possivel_1000": 1.0,
+      "todas_diferentes_200": 0.0,
+      "distintos_200_media": 115.4609375,
+      "distintos_1000_media": 443.90234375,
+      "colisao_media": 0.08998749530780781,
+      "colisao_mediana": 0.02238638638638639,
+      "verdadeiro_entre_200": 0.48046875
+    },
+    "3": {
+      "t2_possivel_200": 0.99609375,
+      "t3_possivel_200": 0.93359375,
+      "t2_possivel_1000": 1.0,
+      "todas_diferentes_200": 0.00390625,
+      "distintos_200_media": 157.37890625,
+      "distintos_1000_media": 683.8359375,
+      "colisao_media": 0.03178459709709709,
+      "colisao_mediana": 0.0046246246246246245,
+      "verdadeiro_entre_200": 0.28515625
+    },
+    "4": {
+      "t2_possivel_200": 0.9375,
+      "t3_possivel_200": 0.71484375,
+      "t2_possivel_1000": 1.0,
+      "todas_diferentes_200": 0.0625,
+      "distintos_200_media": 180.07421875,
+      "distintos_1000_media": 835.3671875,
+      "colisao_media": 0.015241077014514512,
+      "colisao_mediana": 0.0007817817817817817,
+      "verdadeiro_entre_200": 0.14453125
+    },
+    "6": {
+      "t2_possivel_200": 0.5,
+      "t3_possivel_200": 0.24609375,
+      "t2_possivel_1000": 0.89453125,
+      "todas_diferentes_200": 0.5,
+      "distintos_200_media": 195.078125,
+      "distintos_1000_media": 955.828125,
+      "colisao_media": 0.004651589089089089,
+      "colisao_mediana": 3.7037037037037037e-05,
+      "verdadeiro_entre_200": 0.0390625
+    },
+    "8": {
+      "t2_possivel_200": 0.18359375,
+      "t3_possivel_200": 0.0625,
+      "t2_possivel_1000": 0.5390625,
+      "todas_diferentes_200": 0.81640625,
+      "distintos_200_media": 198.28515625,
+      "distintos_1000_media": 986.3984375,
+      "colisao_media": 0.003260792042042042,
+      "colisao_mediana": 2.002002002002002e-06,
+      "verdadeiro_entre_200": 0.01171875
+    },
+    "12": {
+      "t2_possivel_200": 0.03515625,
+      "t3_possivel_200": 0.01953125,
+      "t2_possivel_1000": 0.12890625,
+      "todas_diferentes_200": 0.96484375,
+      "distintos_200_media": 199.23828125,
+      "distintos_1000_media": 995.68359375,
+      "colisao_media": 0.0029114661536536537,
+      "colisao_mediana": 0.0,
+      "verdadeiro_entre_200": 0.0
+    },
+    "16": {
+      "t2_possivel_200": 0.01171875,
+      "t3_possivel_200": 0.00390625,
+      "t2_possivel_1000": 0.05078125,
+      "todas_diferentes_200": 0.98828125,
+      "distintos_200_media": 199.375,
+      "distintos_1000_media": 996.5390625,
+      "colisao_media": 0.0021249608983983986,
+      "colisao_mediana": 0.0,
+      "verdadeiro_entre_200": 0.0
+    }
+  },
+  "acerto_1o_token": 0.2995234375,
+  "calm_m_e1d": {
+    "t2": 0.333984375,
+    "t3": 0.22265625,
+    "blocos_distintos_media": 192.0078125,
+    "verdadeiro_entre_200": 0.04296875,
+    "acerto_1o_token": 0.21670897884541773
+  }
+}
