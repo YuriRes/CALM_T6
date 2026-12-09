@@ -319,3 +319,28 @@ O próximo passo planejado é o E2 ([plano](plano-de-experimentos.md)).
   99,8%); com s = 1,0, 49,7%, um pouco abaixo dos 54,1% da rodada curta. Parte da queda de K = 8 era orçamento, mas,
   mesmo vendo 1,5× os blocos do K = 4, ele fica atrás.
 - Resultados no commit f7b55e3 (gerados no cb0db49).
+
+## 09/12/2026: E10 concluído, referência longa, escala e conferência humana (Gustavo)
+
+- Na noite de 08 para 09/12 terminaram as últimas corridas do experimento decisivo, na DGX Spark, fora do repositório, com a
+  biblioteca no commit 23eaa40 (≈ 5,8 h de GPU): a referência longa do Llama (complemento 5) e a mesma leitura da v7L sobre o h
+  do CALM-L e do CALM-XL (complemento 6), mais os julgamentos cegos das gerações do L e do XL. O job da Spark se encerrou
+  sozinho. Com isso, o E10 passa a **concluído**.
+- **Resultado:** o veredito pelo critério registrado continua intermediário. A referência longa dá F_llama = 0,775 [0,769; 0,780]
+  (o nível da Pythia-160m), e F_calm(v7L) − F_llama = −0,148 não qualifica. Na escala, F_M 0,627 < F_L 0,666 < F_XL 0,719 <
+  F_llama 0,775: o h melhora com o tamanho, mas o XL fica 0,056 abaixo do Llama, na fronteira da margem de 0,05, sem atingi-la.
+  Em texto, só o XL se distingue do M (0,66 [0,57; 0,74]; o L empata, 0,52), e todos perdem para a Pythia-410m.
+- **Conferência humana pela turma** (formulário on-line, textos em tradução literal para o português): parcial, com 15
+  respostas e 60 julgamentos, sem o bloco 2. Leitura × cabeça oficial 16–1 (0,94 [0,73; 0,99]); leitura × Pythia 6–12 (0,33
+  [0,16; 0,56]), menos severo que os juízes (0,08–0,09); controles corretos. Recalculei tudo a partir das respostas e do mapa
+  com `experiments/e10_decisivo/conferencia_humana/analisar.py`; os números batem com o registro do laço.
+- **Decisões:**
+  - Os scripts da v7 passam à versão do complemento 6, que rodou o L, o XL e a referência longa; a versão que rodou a v7, a v7L e o
+    braço Llama de 2.000 passos fica no histórico do git. A diferença é só a do complemento 6.
+  - **Conferência humana sem dados pessoais:** do mapa saíram o identificador do formulário, os links e os identificadores das
+    perguntas (trocados por chaves `bNpM`); das respostas saíram a hora de envio e qualquer identificação, e a data de coleta
+    ficou só como data. O formulário ficou na conta pessoal do Gustavo, e o link não vai para o repositório.
+  - Ficaram fora os lotes `bk_e8-{l,m}-64_x` (pares montados, não julgados), `_saida_teste/` e os caches. Nenhum `.pt` dessas
+    corridas está na cópia local (o manifesto registra).
+  - As partes do Yuri (E5, E13, E13b e as propostas E14 a E16) não foram tocadas; só a ficha, as linhas e a seção do E10 mudaram.
+  - Commits sem coautoria.

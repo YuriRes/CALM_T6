@@ -76,9 +76,27 @@ Escrito em 07/12/2026 ~23:35 pelo orquestrador horário. Fonte principal: `_spar
 - Leitura: em k=2..4 o h do CALM fica perto do vetor do Llama (diferença de 0,3 a 0,6 bit). A diferença se concentra em k=1 (5,94 × 4,32 bits).
 - Fonte: `_spark/calm-fila/dec_aval_v7_llama.json` (`decisao.comparacao_llama`).
 
+## v7L, braço llama (complemento 5: referência longa)
+- Mesma receita da v7L; os três braços pararam por platô (calm 4250, semh 1500, llama 4250 passos). F_llama = 0,775 [0,769; 0,780]; BPB 0,945; bits por k [4,14; 4,83; 4,98; 4,97].
+- F_calm(v7L) − F_llama = −0,148 [−0,153; −0,144] → **não qualifica** (regra do complemento 5). A classe continua intermediário. Razão F_calm/F_llama = 0,81. F_llama iguala o da Pythia-160m (0,775). Confirma a previsão registrada (0,78; −0,15; 0,80).
+- Fonte: `_spark/calm-fila/dec_aval_v7L_llama.json`.
+
+
+## v7L sobre o CALM-XL (complemento 6)
+- Mesma leitura v7L sobre o h do CALM-XL; parou por platô (4250 passos). F_XL = 0,719 [0,714; 0,725]; BPB 1,003; bits por k [5,17; 4,99; 4,98; 4,95]; F por k [0,80; 0,72; 0,65; 0,60]; WikiText 0,675.
+- F_XL − F_M(v7L) = +0,092 (escala ajuda; não é "ajuda pouco"). F_XL − F_llama(0,775) = −0,056: não atinge a margem de −0,05 de "a escala conserta" (falta 0,006; fronteira). Previsão registrada (0,70 [0,66; 0,75]) confirmada.
+- Julgamento cego (feito pelo orquestrador; `decisivo/julgamento_v7L_xl/analise.json`, controles perfeitos): X1 leitura XL × leitura M = 0,656 [0,566; 0,738]; X2 leitura XL × Pythia-410m = 0,20 e 0,125 (Pythia vence).
+- Fonte: `_spark/calm-fila/dec_aval_v7L_xl.json` (números conforme ESTADO_LACO.md 08/12 22:05–22:10). Braço CALM-L: ver seção seguinte.
+
 ## Julgamento cego exploratório da v3 (Adendo 9a)
 - Controles perfeitos nos 2 juízes.
 - J1, leitura × oficial: 0,86 [0,75; 0,92] e 0,97 [0,85; 0,995]; média 0,805 [0,746; 0,859]. O critério registrado (≥ 0,70 nos dois juízes) foi atendido. Notas absolutas no piso: 1,5 × 1,0–1,1.
 - J2, calm_leitura × pythia_leitura: 0,66 / 0,64.
 - J3, pythia_leitura × pythia_T1: 0,02 / 0,00. A leitura fraca destrói a Pythia.
 - Fonte: `decisivo/julgamento_v3/analise.json`.
+
+## v7L sobre o CALM-L (complemento 6)
+- Mesma leitura v7L sobre o h do CALM-L (d_h 1536); parou por platô (4250 passos). Campo decisao: **intermediário**, válido, não frágil, sem ressalvas. F_L = 0,666 [0,660; 0,672]; BPB 1,059 [1,038; 1,079]; bits por k [5,55; 5,28; 5,22; 5,16]; F por k ≈ [0,75; 0,67; 0,60; 0,54] (calculado dos bits por k: piso sem h, teto Llama completo); WikiText 1,316 BPB.
+- Sanidade: outro documento F = −0,52 [−0,53; −0,50] (ok); embaralhado −0,36.
+- Escala: F_M 0,627 < F_L 0,666 < F_XL 0,719 (monótono). F_L − F_llama(0,775) = −0,109. Réguas Pythia (mesma avaliação): 70m 0,656; 160m 0,775; 410m 0,887; 1b 0,930 — o CALM-L fica no nível da Pythia-70m.
+- Fonte: `_spark/calm-fila/dec_aval_v7L_l.json`. Sem julgamento cego aqui (orquestrador no Mac).

@@ -201,31 +201,35 @@ Do backlog, a sensibilidade do energy score e a cobertura em escala foram analis
 O que sobrou do E9 está "em h ou na forma como a cabeça transforma h em z". O experimento decisivo
 ([ficha](experimentos.md#e10-experimento-decisivo), [código e plano](../experiments/e10_decisivo/)) pergunta qual das
 duas: **(A)** a cabeça não expressa o que o backbone sabe, ou **(B)** o próprio h é pobre. Ele treina leituras de h direto
-para tokens sobre o backbone congelado do CALM-M e mede em texto inédito de 2026, publicado depois do treino dos modelos.
-A versão principal (v7) usa como leitura um LM pré-treinado no mesmo tokenizer (o Llama-3.2-1B congelado, com LoRA) e mede
-F, a fração do caminho entre a leitura sem h (piso) e o Llama completo com contexto (teto) que o h do CALM entrega.
+para tokens sobre o backbone congelado do CALM e mede em texto inédito de 2026, publicado depois do treino dos modelos.
+A versão principal usa como leitura um LM pré-treinado no mesmo tokenizer (o Llama-3.2-1B congelado, com LoRA) e mede
+F, a fração do caminho entre a leitura sem h (piso) e o Llama completo com contexto (teto) que o h entrega.
 
-**Veredito pelo critério registrado: intermediário** (F_calm = 0,627 [0,621; 0,633] na corrida longa v7L, convergida; A exigiria
-F ≥ 0,80 e B, F ≤ 0,50). O quadro tem três camadas:
+**Veredito pelo critério registrado: intermediário** (F_calm = 0,627 [0,621; 0,633] na corrida longa do CALM-M, convergida; A
+exigiria F ≥ 0,80 e B, F ≤ 0,50). O quadro tem três camadas:
 
 1. **Não é busca, temperatura, decoder, bug nem erro acumulado** (E9, acima).
 2. **A cabeça oficial desperdiça informação que está no h.** O mesmo h, com outra leitura, gera texto preferido ao da cabeça em
-   86–97% dos pares (v3), 97–100% (v7) e 98–100% (v7L), nos 2 juízes cegos, com controles corretos.
+   86–97% dos pares (v3), 97–100% (v7) e 98–100% (v7L), nos 2 juízes cegos, com controles corretos. Uma conferência humana
+   pela turma (parcial, 60 julgamentos, em tradução literal) confirma: 16 a 1 para a leitura.
 3. **O h entrega bem menos que um LM comum do mesmo tamanho.** F_calm = 0,627 fica logo abaixo da Pythia-70m (0,656); a
-   Pythia-410m tem 0,887. O texto da melhor leitura ainda perde para a Pythia-410m em ~91% dos pares.
+   Pythia-410m tem 0,887. O texto da melhor leitura ainda perde para a Pythia-410m: em ~91% dos pares para os juízes e em
+   dois terços dos não-empates para os humanos, que são menos severos.
 
-Parte da lacuna vem do formato "um vetor para 4 tokens" e da própria leitura: pela mesma leitura, o vetor do próprio Llama dá
-F = 0,745 [0,739; 0,751] (2.000 passos, ainda melhorando), e no 1º token a leitura fica 0,78 bit atrás do Llama completo.
-F_calm(v7) − F_llama = −0,140 não qualifica pela regra registrada. Na escala do juiz (ordinal), a cabeça oficial fica em ~1,0, a
-melhor leitura em ~2,0–2,2 e a Pythia em ~3,1–3,2: trocar a cabeça fecha cerca de metade da distância.
+**Escala.** A mesma leitura sobre o h do CALM-L e do CALM-XL mostra que o h melhora com o tamanho: F_M 0,627 < F_L 0,666 <
+F_XL 0,719, todos abaixo do vetor do próprio Llama pela mesma leitura (F_llama 0,775, o nível da Pythia-160m). O XL fica 0,056
+abaixo do Llama, na fronteira da margem registrada de 0,05, sem atingi-la. Em texto, só o XL se distingue do M (0,66 dos pares
+para a leitura sobre o XL; o L empata), e todos perdem para a Pythia.
 
-As sondas lineares (v4 a v6) contam a mesma história por outro ângulo: o h do CALM perde para o da Pythia no próximo token
-(Δ_1 ≥ +2,3 bits/token) e empata no resto do bloco por byte.
+Parte da lacuna vem do formato "um vetor para 4 tokens" e da própria leitura: nem o vetor do Llama chega ao teto, e no 1º token a
+leitura sobre ele fica 0,60 bit atrás do Llama completo. Na escala do juiz (ordinal), a cabeça oficial fica em ~1,0, a melhor
+leitura em ~2,0–2,2 e a Pythia em ~3,1–3,2: trocar a cabeça fecha cerca de metade da distância. As sondas lineares (v4 a v6) contam
+a mesma história por outro ângulo: o h do CALM-M perde para o da Pythia no próximo token (Δ_1 ≥ +2,3 bits/token) e empata no
+resto do bloco por byte.
 
 Ressalvas: F é limite inferior; a cabeça oficial acerta o bloco exato ~50× mais que a leitura (BrierLM 5,61 contra 1,07), uma
-informação "de moda" que F não mede; a referência longa do Llama ainda não convergiu; só o CALM-M foi testado; os juízes são
-modelos, com 64 prompts, sem conferência humana; o objetivo de treino da cabeça é o mecanismo mais provável, mas não foi testado
-por intervenção.
+informação "de moda" que F não mede; o L e o XL só foram testados com a v7L; os juízes são modelos, com 64 prompts, e a conferência
+humana é pequena e parcial; o objetivo de treino da cabeça é o mecanismo mais provável, mas não foi testado por intervenção.
 
 ## Todos os itens
 
